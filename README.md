@@ -28,12 +28,13 @@
 | `philosophy-kids/src/` | 正文 Markdown 源（唯一内容源头，一章一文件） |
 | `philosophy-kids/assets/` | 39 张手写 SVG 插图 |
 | `philosophy-kids/template.html` | 版式模板（排版、配色、明暗双主题） |
-| `philosophy-kids/build.py` | 构建链：Markdown → 单文件 HTML + 合并 Markdown |
+| `philosophy-kids/build.py` | 构建链：Markdown → 单文件 HTML + 合并 Markdown（+ PDF） |
 | `philosophy-kids/philosophy.html` | 构建产物：单文件图文版，双击即可阅读，图全部内联 |
 | `philosophy-kids/philosophy.md` | 构建产物：合并 Markdown 版，图走 `assets/` 相对链接 |
+| `philosophy-kids/philosophy.pdf` | 构建产物：A4 横版印刷稿，163 页，浅色强制、目录单独成页 |
 | `philosophy-kids/design/` | 设计方案与视觉样张 |
 
-两个产物由同一份 `src/*.md` 生成，正文逐字一致。字数口径：
+三个产物由同一份 `src/*.md` 生成，正文逐字一致。字数口径：
 
 | 口径 | 数 |
 | --- | --- |
@@ -41,12 +42,23 @@
 | Markdown 版全文 | 43,526 |
 | HTML 版去标签（另含 39 张图内标注） | 49,417 |
 
+图量口径两个，都是实测值，不互相替代：
+
+| 口径 | 数 |
+| --- | --- |
+| 图密度（整幅插图 / 印刷页） | 39 张 / 163 页 = 每 4.2 页一张 |
+| 图版面积占比（逐页量白底图版行） | 18.9% |
+
 ## 构建
 
 ```bash
 cd philosophy-kids
-python3 build.py        # 同时产出 philosophy.html 与 philosophy.md
+python3 build.py        # 产出 philosophy.html 与 philosophy.md
+python3 build.py --pdf  # 再加一步，调本机 Chrome 无头打印 philosophy.pdf
 ```
+
+PDF 走 `template.html` 里的 `@media print`：A4 横版、强制浅色（避免深色底印成黑页）、目录单独成页、
+每章另起一页、图版与人物卡不跨页断开。需要本机有 Chrome；无 Chrome 会自动跳过并只出前两个产物。
 
 构建脚本自带一个 Markdown 子集解析器，支持 `{{FIG:名称|图注}}`、`{{PEOPLE:名单}}`、
 `:::cn` / `:::do` / `:::shadow` / `:::deep` / `:::one` 等标记；内联 SVG 时自动给类名加图编号前缀，

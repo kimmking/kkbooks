@@ -480,6 +480,29 @@ COVER = ('<div class="cover"><div class="kicker">给 12 — 15 岁</div>'
          '<div class="sub">西方哲学 2600 年 · 25 个想不通的问题</div>'
          '<div class="meta">第一册 · 哲学卷 &nbsp;|&nbsp; 八章 · 四十五张人物卡 · 2600 年</div></div>')
 
+def export_pdf():
+    """调本机 Chrome 无头模式打印 A4 横版 PDF（走 template 里的 @media print）。"""
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not os.path.exists(chrome):
+        print("跳过 PDF：未找到 Chrome（macOS 路径）"); return None
+    import subprocess
+    pdf = os.path.join(ROOT, "philosophy.pdf")
+    cmd = [chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-first-run",
+           "--no-pdf-header-footer", "--print-to-pdf=" + pdf,
+           "--virtual-time-budget=12000", "file://" + OUT]
+    r = subprocess.run(cmd, stderr=subprocess.PIPE, stdout=subprocess.PIPE)
+    if not os.path.exists(pdf):
+        # 旧版参数名兼容
+        cmd[6] = "--print-to-pdf-no-header"
+        subprocess.run(cmd, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    if os.path.exists(pdf):
+        data = open(pdf, "rb").read()
+        pages = len(re.findall(rb"/Type\s*/Page[^s]", data))
+        print("built %s  %.1f KB  (%d 页)" % (pdf, len(data) / 1024, pages))
+        return pages
+    print("PDF 生成失败"); return None
+
+
 def main():
     files = sorted([f for f in os.listdir(SRC) if f.endswith(".md")])
     secs, tocs = [], []
@@ -495,6 +518,8 @@ def main():
     md_out = export_md(files)
     print("built %s  %.1f KB  (%d 章)" % (OUT, len(html_out) / 1024, len(files)))
     print("built %s  %.1f KB" % (MD_OUT, len(md_out.encode("utf-8")) / 1024))
+    if "--pdf" in sys.argv or "-p" in sys.argv:
+        export_pdf()
 
 if __name__ == "__main__":
     main()

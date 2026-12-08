@@ -152,14 +152,36 @@
     main{padding:0 22px}
     .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
   }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
   @media print{
-    #bar,aside.toc{display:none}
-    .shell{display:block}
-    body{font-size:10.5pt}
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
     .chap{page-break-before:always}
-    figure.plate, .people, .aside, blockquote, details.deep{break-inside:avoid}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
     details.deep{display:block}
+    details.deep summary{list-style:none}
     details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
   }
 </style>
 </head>
