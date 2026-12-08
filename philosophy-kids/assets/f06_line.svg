@@ -1,0 +1,49 @@
+<svg viewBox="0 0 1100 460" role="img" aria-label="原子的观念从公元前四世纪到今天的传承链">
+  <defs><style>
+    .y{font-family:"Songti SC",serif;font-size:15px;font-weight:600;fill:#a84b2f}
+    .n{font-family:"Songti SC",serif;font-size:15px;font-weight:600}
+    .s{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#5d574b}
+    .t{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+  </style></defs>
+  <rect width="1100" height="460" fill="#f6f2e8"/>
+  <text class="t" x="40" y="34">同一条观念，传了两千四百年。中间有两次「被忘掉」，又一次「被捡回来」。</text>
+  <line x1="60" y1="230" x2="1040" y2="230" stroke="#c9c0aa" stroke-width="2"/>
+  <g stroke="#b8ae99" stroke-width="1.4" fill="none">
+    <path d="M170,230 h120"/><path d="M350,230 h90"/><path d="M500,230 h110"/>
+    <path d="M680,230 h100"/><path d="M840,230 h110"/></g>
+
+  <!-- 节点 -->
+  <g><circle cx="130" cy="230" r="7" fill="#a84b2f"/><text class="y" x="130" y="200" text-anchor="middle">前 400</text>
+     <text class="n" x="130" y="268" text-anchor="middle">德谟克利特</text>
+     <text class="s" x="130" y="288" text-anchor="middle">原子 + 虚空</text>
+     <text class="t" x="130" y="306" text-anchor="middle">纯思辨，没有实验</text></g>
+  <g><circle cx="320" cy="230" r="7" fill="#8a8478"/><text class="y" x="320" y="200" text-anchor="middle">前 300 — 1600</text>
+     <text class="n" x="320" y="268" text-anchor="middle">被冷落</text>
+     <text class="s" x="320" y="288" text-anchor="middle">柏拉图与亚里士多德</text>
+     <text class="t" x="320" y="306" text-anchor="middle">更受欢迎的一千九百年</text></g>
+  <g><circle cx="490" cy="230" r="7" fill="#a84b2f"/><text class="y" x="490" y="200" text-anchor="middle">1649</text>
+     <text class="n" x="490" y="268" text-anchor="middle">伽桑狄</text>
+     <text class="s" x="490" y="288" text-anchor="middle">把原子论接回基督教</text>
+     <text class="t" x="490" y="306" text-anchor="middle">波义耳、牛顿都用它</text></g>
+  <g><circle cx="660" cy="230" r="7" fill="#a84b2f"/><text class="y" x="660" y="200" text-anchor="middle">1803</text>
+     <text class="n" x="660" y="268" text-anchor="middle">道尔顿</text>
+     <text class="s" x="660" y="288" text-anchor="middle">化学原子论</text>
+     <text class="t" x="660" y="306" text-anchor="middle">第一次可以称重、算比例</text></g>
+  <g><circle cx="800" cy="230" r="7" fill="#a84b2f"/><text class="y" x="800" y="200" text-anchor="middle">1905</text>
+     <text class="n" x="800" y="268" text-anchor="middle">爱因斯坦</text>
+     <text class="s" x="800" y="288" text-anchor="middle">布朗运动</text>
+     <text class="t" x="800" y="306" text-anchor="middle">原子真的在动，可以看见了</text></g>
+  <g><circle cx="950" cy="230" r="7" fill="#a84b2f"/><text class="y" x="950" y="200" text-anchor="middle">1970s →</text>
+     <text class="n" x="950" y="268" text-anchor="middle">标准模型</text>
+     <text class="s" x="950" y="288" text-anchor="middle">夸克、电子、场</text>
+     <text class="t" x="950" y="306" text-anchor="middle">「不可分」又被打破了</text></g>
+
+  <g fill="#a84b2f" opacity="0.9">
+    <path d="M240,230 l8,-5 l0,10 z"/><path d="M436,230 l8,-5 l0,10 z"/><path d="M592,230 l8,-5 l0,10 z"/>
+    <path d="M752,230 l8,-5 l0,10 z"/><path d="M920,230 l8,-5 l0,10 z"/></g>
+
+  <rect x="40" y="358" width="1020" height="1" fill="#d8d0bd"/>
+  <text class="s" x="40" y="390" fill="#5d574b">一个没有做过实验的猜想，为什么能活两千四百年？</text>
+  <text class="t" x="40" y="412">因为它做了一件别的东西做不到的事：把「变化」解释成「排列组合」。只要承认这一点，剩下的事就可以交给测量。</text>
+  <text class="t" x="40" y="432">德谟克利特自己也知道：他没有任何办法证明原子存在。他只是发现，「原子 + 空」是唯一一种能让运动讲得通的模型。</text>
+</svg>

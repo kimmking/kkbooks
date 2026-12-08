@@ -1,0 +1,55 @@
+<svg viewBox="0 0 1100 580" role="img" aria-label="一个苹果引出的三个哲学问题">
+  <defs><style>
+    .h{font-family:"Songti SC",serif;font-size:21px;font-weight:600}
+    .p{font-family:"PingFang SC",sans-serif;font-size:13.5px;fill:#3b352c}
+    .s{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#8a8478}
+    .k{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#8a8478;letter-spacing:.14em}
+  </style></defs>
+  <rect width="1100" height="580" fill="#f6f2e8"/>
+  <!-- 苹果 -->
+  <g transform="translate(550,96)">
+    <path d="M0,-26 C-26,-40 -54,-16 -54,16 C-54,50 -26,74 0,74 C26,74 54,50 54,16 C54,-16 26,-40 0,-26 Z" fill="#b5502f"/>
+    <path d="M0,-26 C-10,-34 -14,-40 -12,-50" fill="none" stroke="#6d5a3a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-10,-46 q18,-14 30,-2 q-14,14 -30,2 z" fill="#6f8f4e"/>
+    <ellipse cx="-18" cy="6" rx="9" ry="14" fill="#c9704f" opacity="0.55"/>
+  </g>
+  <text class="s" x="550" y="206" text-anchor="middle">一个苹果。三个完全不同的问题。</text>
+
+  <g stroke="#d8d0bd" stroke-width="1"><line x1="360" y1="236" x2="360" y2="540"/><line x1="726" y1="236" x2="726" y2="540"/></g>
+
+  <!-- 一 -->
+  <text class="k" x="60" y="262">问题一 · ONTOLOGY</text>
+  <text class="h" x="60" y="298">这是什么？</text>
+  <text class="p" x="60" y="336">它是一只水果。</text>
+  <text class="p" x="60" y="360">它是水、糖、纤维的组合。</text>
+  <text class="p" x="60" y="384">它是一堆原子的临时聚会。</text>
+  <text class="p" x="60" y="408">它是上帝给的。</text>
+  <text class="s" x="60" y="444">同一件东西，五种说法。</text>
+  <text class="s" x="60" y="466">分歧不在苹果，在「什么算真正存在」。</text>
+  <text class="s" x="60" y="506" fill="#a84b2f">→ 第 1 章 万物从哪来</text>
+  <text class="s" x="60" y="528" fill="#a84b2f">→ 第 5 章 康德的两层世界</text>
+
+  <!-- 二 -->
+  <text class="k" x="392" y="262">问题二 · EPISTEMOLOGY</text>
+  <text class="h" x="392" y="298">你怎么知道？</text>
+  <text class="p" x="392" y="336">我咬了一口，甜的。</text>
+  <text class="p" x="392" y="360">妈妈说是甜的。</text>
+  <text class="p" x="392" y="384">仪器测出含糖量 12%。</text>
+  <text class="p" x="392" y="408">我可能只是在做梦。</text>
+  <text class="s" x="392" y="444">舌头、别人的话、仪器、记忆——</text>
+  <text class="s" x="392" y="466">哪一个才算「真的知道了」？</text>
+  <text class="s" x="392" y="506" fill="#1f4b57">→ 第 4 章 我怀疑，所以我存在</text>
+  <text class="s" x="392" y="528" fill="#1f4b57">→ 第 7 章 语言出了什么问题</text>
+
+  <!-- 三 -->
+  <text class="k" x="758" y="262">问题三 · ETHICS</text>
+  <text class="h" x="758" y="298">我该不该吃？</text>
+  <text class="p" x="758" y="336">我很饿，所以吃。</text>
+  <text class="p" x="758" y="360">它不是我的，不该吃。</text>
+  <text class="p" x="758" y="384">吃了它，谁最高兴？</text>
+  <text class="p" x="758" y="408">如果它是一只虫子呢？</text>
+  <text class="s" x="758" y="444">事实不直接告诉你该怎么做，</text>
+  <text class="s" x="758" y="466">这一步永远要你自己迈。</text>
+  <text class="s" x="758" y="506" fill="#b8912f">→ 第 2 章 雅典街头</text>
+  <text class="s" x="758" y="528" fill="#b8912f">→ 第 8 章 今天还在吵的问题</text>
+</svg>

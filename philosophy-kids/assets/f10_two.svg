@@ -1,0 +1,76 @@
+<svg viewBox="0 0 1100 500" role="img" aria-label="柏拉图的两个世界与亚里士多德的一个世界">
+  <defs><style>
+    .h{font-family:"Songti SC",serif;font-size:17px;font-weight:600}
+    .b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .l{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#6d675c;letter-spacing:.06em}
+  </style></defs>
+  <rect width="1100" height="500" fill="#f6f2e8"/>
+
+  <!-- 柏拉图 -->
+  <text class="h" x="30" y="42" fill="#a84b2f">柏拉图：两个世界</text>
+  <text class="s" x="30" y="62">变化的东西靠不住，所以真实的一定不变。</text>
+  <rect x="30" y="80" width="505" height="132" fill="#e3edef" stroke="#b9cdd2"/>
+  <text class="l" x="44" y="102" fill="#2f5d69">理念世界 · 只可思，不可见</text>
+  <g stroke="#2f5d69" fill="none" stroke-width="1.8">
+    <circle cx="120" cy="160" r="34"/>
+    <path d="M210,190 l38,-60 l38,60 z"/>
+    <rect x="330" y="128" width="64" height="64"/>
+    <path d="M440,190 q16,-64 34,0 q16,-50 34,0" stroke-dasharray="4 4"/>
+  </g>
+  <g class="s" text-anchor="middle" fill="#2f5d69">
+    <text x="120" y="206">圆本身</text><text x="248" y="206">三角本身</text>
+    <text x="362" y="206">方本身</text><text x="470" y="206">马本身</text>
+  </g>
+
+  <g stroke="#a84b2f" stroke-width="1.6" fill="none">
+    <path d="M282,268 v-44"/><path d="M275,232 l7,-10 l7,10"/></g>
+  <text class="s" x="300" y="250" fill="#a84b2f">分有 / 模仿</text>
+
+  <rect x="30" y="276" width="505" height="132" fill="#e9e2d1" stroke="#c9bda3"/>
+  <text class="l" x="44" y="298" fill="#7a6a4a">可见世界 · 我们看见的</text>
+  <g stroke="#7a6a4a" fill="none" stroke-width="1.8">
+    <ellipse cx="120" cy="356" rx="34" ry="30" transform="rotate(-8 120 356)"/>
+    <path d="M210,386 l38,-56 l34,58 z"/>
+    <rect x="332" y="330" width="60" height="54" transform="rotate(6 362 356)"/>
+    <path d="M446,386 q14,-40 30,-4 q10,-26 22,4 q10,-30 26,0"/>
+  </g>
+  <g class="s" text-anchor="middle" fill="#7a6a4a">
+    <text x="120" y="402">这只碗不圆</text><text x="248" y="402">这块石头不像</text>
+    <text x="362" y="402">这张纸歪了</text><text x="470" y="402">这匹马会老死</text>
+  </g>
+  <text class="b" x="30" y="440" fill="#5d574b">你见过的每一个圆都不完美。所以「圆」不属于任何一只碗。</text>
+  <text class="b" x="30" y="462" fill="#5d574b">它只能存在于另一个地方——柏拉图叫它「理念」。</text>
+
+  <!-- 亚里士多德 -->
+  <line x1="552" y1="30" x2="552" y2="520" stroke="#d8d0bd"/>
+  <text class="h" x="580" y="42" fill="#1f4b57">亚里士多德：一个世界</text>
+  <text class="s" x="580" y="62">形式不在天上。它就在这东西身上。</text>
+  <rect x="580" y="80" width="485" height="382" fill="#eae8dc" stroke="#c3c0ae"/>
+  <text class="l" x="594" y="102" fill="#4b6552">现实世界 · 只有一个</text>
+
+  <g>
+    <rect x="604" y="120" width="140" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <path d="M640,250 q26,-70 34,0 q22,-56 34,0" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M640,250 q26,-70 34,0 q22,-56 34,0" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3" transform="translate(0,-10)"/>
+    <text class="s" x="674" y="284" text-anchor="middle">马：血肉 + 「马」</text>
+  </g>
+  <g>
+    <rect x="762" y="120" width="140" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <path d="M832,262 v-92 m0,0 q-30,14 -34,44 m34,-44 q30,14 34,44" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M832,262 v-92 m0,0 q-30,14 -34,44 m34,-44 q30,14 34,44" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3" transform="translate(8,0)"/>
+    <text class="s" x="832" y="284" text-anchor="middle">橡树：木 + 「长成橡树」</text>
+  </g>
+  <g>
+    <rect x="920" y="120" width="128" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <circle cx="984" cy="176" r="20" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M960,254 q4,-52 24,-52 q20,0 24,52" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <circle cx="984" cy="176" r="26" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text class="s" x="984" y="284" text-anchor="middle">人：身体 + 「理性」</text>
+  </g>
+  <text class="b" x="604" y="324" fill="#3b4a3e">每样东西都是「质料」加「形式」的组合。</text>
+  <text class="b" x="604" y="346" fill="#3b4a3e">形式不是另一个世界的东西，它是这东西「是什么」的答案。</text>
+  <text class="s" x="604" y="378" fill="#5d574b">柏拉图：先有「马本身」，才有这匹马。（形式先于事物）</text>
+  <text class="s" x="604" y="398" fill="#5d574b">亚里士多德：先有这匹马，我们才抽象出「马」。（形式在事物中）</text>
+  <text class="b" x="604" y="432" fill="#a84b2f">顺序反了一个个儿，西方哲学分成了两条河。</text>
+</svg>

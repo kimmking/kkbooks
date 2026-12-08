@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为什么世界是这样的？</title>
+<style>
+  :root{
+    --paper:#f6f2e8; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
+    --red:#a84b2f; --teal:#1f4b57; --gold:#b8912f; --line:#d8d0bd;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#14130f; --ink:#ece7db; --ink2:#b8b2a5; --ink3:#918a7c; --line:#3a362e;
+           --red:#d4765a; --teal:#5da3b0; --gold:#d9b455; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .chap .q b{color:var(--ink);font-weight:600}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h3 .no{color:var(--ink3);font-size:13px;letter-spacing:.2em;margin-right:10px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-size:46px;float:left;line-height:.86;padding:8px 9px 0 0;
+                      font-family:var(--serif);color:var(--red)}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  /* 目录卡（章末） */
+  .endlist{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink3)}
+  .endlist b{color:var(--ink2);font-weight:600}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @media print{
+    #bar,aside.toc{display:none}
+    .shell{display:block}
+    body{font-size:10.5pt}
+    .chap{page-break-before:always}
+    figure.plate, .people, .aside, blockquote, details.deep{break-inside:avoid}
+    details.deep{display:block}
+    details.deep .in{display:block}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">为什么世界是这样的？<small>第一册 · 哲学卷</small></div>
+  <ol><li><a href="#preface"><span class="n">序</span>一群不肯闭嘴的人</a></li><li><a class="sub" href="#一-一次换手的瞬间">一 一次换手的瞬间</a></li><li><a class="sub" href="#二-哲学问题不是-大问题-是-前提问题">二 哲学问题不是"大问题"，是"前提问题"</a></li><li><a class="sub" href="#三-三个问题-问了两千六百年">三 三个问题，问了两千六百年</a></li><li><a class="sub" href="#四-这本书不干什么">四 这本书不干什么</a></li><li><a href="#ch1"><span class="n">第一章</span>万物从哪来</a></li><li><a class="sub" href="#一-这不是一个蠢答案">一 这不是一个蠢答案</a></li><li><a class="sub" href="#二-八份答卷-一个问题">二 八份答卷，一个问题</a></li><li><a class="sub" href="#三-一个说-一切都在变-的人">三 一个说「一切都在变」的人</a></li><li><a class="sub" href="#四-一个把话说反的人">四 一个把话说反的人</a></li><li><a class="sub" href="#五-追不上的乌龟">五 追不上的乌龟</a></li><li><a class="sub" href="#六-原子与虚空">六 原子与虚空</a></li><li><a class="sub" href="#七-这条线后来怎么了">七 这条线后来怎么了</a></li><li><a href="#ch2"><span class="n">第二章</span>雅典街头</a></li><li><a class="sub" href="#一-收费教人说话的那批人">一 收费教人说话的那批人</a></li><li><a class="sub" href="#二-一个不收费的人">二 一个不收费的人</a></li><li><a class="sub" href="#三-他为什么必须死">三 他为什么必须死</a></li><li><a class="sub" href="#四-柏拉图-另一层世界">四 柏拉图：另一层世界</a></li><li><a class="sub" href="#五-亚里士多德-把世界拉回地面">五 亚里士多德：把世界拉回地面</a></li><li><a class="sub" href="#六-这一章的三条岔路">六 这一章的三条岔路</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>为什么世界<br><em>是这样的？</em></h1><div class="sub">西方哲学 2600 年 · 25 个想不通的问题</div><div class="meta">第一册 · 哲学卷 &nbsp;|&nbsp; 先读这三章：序、万物从哪来、雅典街头</div></div><section class="chap" id="preface"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>一群不肯闭嘴的人</h2><p class="q">什么叫「哲学问题」？它跟神话、跟科学，到底差在哪一步？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">公元前 585 年 5 月 28 日下午，小亚细亚西岸的港口城市米利都，天色突然暗了下来。</p>
+<p>太阳边缘先缺了一个口，然后整个被吞掉。白天变成黄昏，鸟落回巢里。集市上的人跪下去，士兵把刀丢在地上——天上出事了，一定是神发怒了。</p>
+<p>有一个人没有跪。他叫泰勒斯，是个做生意的，也管天气预报。</p>
+<p>他事先说过：今天会黑。</p>
+<p>不是“我感觉会黑”，是“按记录推算，该黑了”。他手里有巴比伦人攒了几百年的天象记录，那些泥板上写着：日食、月食，隔多少年一次。</p>
+<p>那一刻真正发生的，不是一次天文现象，而是一件更慢、更安静的事：<strong>解释世界的权力，从故事手里，被拿走了一角。</strong></p>
+<h3 id="一-一次换手的瞬间">一 一次换手的瞬间</h3>
+<p>这不算什么大事。泰勒斯没有推翻神庙，米利都人第二天照旧去献祭。但这个动作可以复制——“我不问是谁干的，我问它是怎么发生的”。</p>
+<p>从这里开始，有一小群人前赴后继地做同一件事：<strong>不满足于“大家都这么说”。</strong></p>
+<p>他们是希腊人。为什么是希腊人？一个城邦几百个公民，吵架要讲道理，法庭上要自己辩护，港口上每天见着几十个国家的商人、几十种神。你无法靠“我们祖辈就这么讲”说服一个埃及人或者波斯人。<strong>讲道理，是被迫练出来的。</strong></p>
+<figure class="plate"><svg viewBox="0 0 1100 540" role="img" aria-label="神话、哲学、科学三种回答的分叉图">
+  <defs><style>
+    .gf01-t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;letter-spacing:.04em}
+    .gf01-t2{font-family:"PingFang SC",sans-serif;font-size:14px;fill:#3b352c}
+    .gf01-t3{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#8a8478}
+    .gf01-t4{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#6d675c}
+  </style></defs>
+  <rect width="1100" height="540" fill="#f6f2e8"/>
+
+  <rect x="24" y="212" width="214" height="136" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+  <text class="gf01-t3" x="44" y="242">一个问题</text>
+  <text class="gf01-t1" x="44" y="278">天为什么</text>
+  <text class="gf01-t1" x="44" y="304">打雷？</text>
+  <text class="gf01-t3" x="44" y="330">三千年前，有人抬头问</text>
+
+  <g fill="none" stroke="#b8ae99" stroke-width="1.6">
+    <path d="M238,280 C276,280 276,105 314,105"/>
+    <path d="M238,280 L314,280"/>
+    <path d="M238,280 C276,280 276,455 314,455"/>
+  </g>
+  <circle cx="238" cy="280" r="4" fill="#b8ae99"/>
+
+  <g>
+    <rect x="314" y="40" width="756" height="130" fill="#b8912f" opacity="0.10"/>
+    <rect x="314" y="40" width="5" height="130" fill="#b8912f"/>
+    <text class="gf01-t1" x="342" y="74" fill="#b8912f">神话的回答</text>
+    <text class="gf01-t2" x="452" y="74">「宙斯在发怒，把斧头扔了下来。」</text>
+    <text class="gf01-t4" x="342" y="106">它给你一个故事：有人格的、有情绪的、可以求情的。</text>
+    <text class="gf01-t3" x="342" y="132">判据：祖辈都这么讲，祭祀有效。追问「你怎么知道」是失礼的。</text>
+  </g>
+  <g>
+    <rect x="314" y="215" width="756" height="130" fill="#a84b2f" opacity="0.07"/>
+    <rect x="314" y="215" width="5" height="130" fill="#a84b2f"/>
+    <text class="gf01-t1" x="342" y="249" fill="#a84b2f">哲学的回答</text>
+    <text class="gf01-t2" x="452" y="249">「雷是某种东西发出来的——那东西是什么？」</text>
+    <text class="gf01-t4" x="342" y="281">它不急着给答案，先问：你说的「雷」到底指什么？</text>
+    <text class="gf01-t3" x="342" y="307">判据：理由能不能被继续追问；说得出，还要守得住反驳。</text>
+  </g>
+  <g>
+    <rect x="314" y="390" width="756" height="130" fill="#1f4b57" opacity="0.08"/>
+    <rect x="314" y="390" width="5" height="130" fill="#1f4b57"/>
+    <text class="gf01-t1" x="342" y="424" fill="#1f4b57">科学的回答</text>
+    <text class="gf01-t2" x="452" y="424">「云里的电荷积累到一定程度，就放电。」</text>
+    <text class="gf01-t4" x="342" y="456">它必须能被检验：说得出一件「如果发生，我就错了」的事。</text>
+    <text class="gf01-t3" x="342" y="482">判据：可重复的实验；能被推翻，才算说上了话。</text>
+  </g>
+  
+</svg><figcaption>同一个问题，三种回答方式。<strong>它们今天仍然并存</strong>——你查天气预报，也写关于雷的诗，这不矛盾。</figcaption></figure>
+<h3 id="二-哲学问题不是-大问题-是-前提问题">二 哲学问题不是“大问题”，是“前提问题”</h3>
+<p>“人为什么活着”听起来很像哲学问题，其实不一定是。真正让一个提问变成哲学提问的，是它<strong>在追问一个别人以为已经知道的东西</strong>。</p>
+<p>举个例子：</p>
+<ul><li>「水在 100 度沸腾」——这是事实问题，科学管。测量、重复、修正，最终会有答案。</li><li>「我该不该把最后一瓶水让给陌生人」——这是价值问题，伦理学管。它永远没有“实验数据”。</li><li>「'水'到底是什么？」——这是哲学问题。因为物理学家说的“水”是 H₂O，你杯子里的水还混着氯和矿物质，那它算不算水？“算”和“不算”的界线，谁定的？</li></ul>
+<p>第三个问题听上去像文字游戏。但它决定了一件事：<strong>你说的话，到底在说什么。</strong></p>
+<p>哲学史上大部分人干的就是这个活——<strong>把含糊的词拆开，把藏在背后的假设翻出来，然后问：你凭什么这么假设？</strong></p>
+<h3 id="三-三个问题-问了两千六百年">三 三个问题，问了两千六百年</h3>
+<p>不管哪个时代、哪个国家，哲学家翻来覆去就问三件事。本书把它们画成三条颜色不同的线：</p>
+<figure class="plate"><svg viewBox="0 0 1100 580" role="img" aria-label="一个苹果引出的三个哲学问题">
+  <defs><style>
+    .gf02-h{font-family:"Songti SC",serif;font-size:21px;font-weight:600}
+    .gf02-p{font-family:"PingFang SC",sans-serif;font-size:13.5px;fill:#3b352c}
+    .gf02-s{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#8a8478}
+    .gf02-k{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#8a8478;letter-spacing:.14em}
+  </style></defs>
+  <rect width="1100" height="580" fill="#f6f2e8"/>
+  <!-- 苹果 -->
+  <g transform="translate(550,96)">
+    <path d="M0,-26 C-26,-40 -54,-16 -54,16 C-54,50 -26,74 0,74 C26,74 54,50 54,16 C54,-16 26,-40 0,-26 Z" fill="#b5502f"/>
+    <path d="M0,-26 C-10,-34 -14,-40 -12,-50" fill="none" stroke="#6d5a3a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-10,-46 q18,-14 30,-2 q-14,14 -30,2 z" fill="#6f8f4e"/>
+    <ellipse cx="-18" cy="6" rx="9" ry="14" fill="#c9704f" opacity="0.55"/>
+  </g>
+  <text class="gf02-s" x="550" y="206" text-anchor="middle">一个苹果。三个完全不同的问题。</text>
+
+  <g stroke="#d8d0bd" stroke-width="1"><line x1="360" y1="236" x2="360" y2="540"/><line x1="726" y1="236" x2="726" y2="540"/></g>
+
+  <!-- 一 -->
+  <text class="gf02-k" x="60" y="262">问题一 · ONTOLOGY</text>
+  <text class="gf02-h" x="60" y="298">这是什么？</text>
+  <text class="gf02-p" x="60" y="336">它是一只水果。</text>
+  <text class="gf02-p" x="60" y="360">它是水、糖、纤维的组合。</text>
+  <text class="gf02-p" x="60" y="384">它是一堆原子的临时聚会。</text>
+  <text class="gf02-p" x="60" y="408">它是上帝给的。</text>
+  <text class="gf02-s" x="60" y="444">同一件东西，五种说法。</text>
+  <text class="gf02-s" x="60" y="466">分歧不在苹果，在「什么算真正存在」。</text>
+  <text class="gf02-s" x="60" y="506" fill="#a84b2f">→ 第 1 章 万物从哪来</text>
+  <text class="gf02-s" x="60" y="528" fill="#a84b2f">→ 第 5 章 康德的两层世界</text>
+
+  <!-- 二 -->
+  <text class="gf02-k" x="392" y="262">问题二 · EPISTEMOLOGY</text>
+  <text class="gf02-h" x="392" y="298">你怎么知道？</text>
+  <text class="gf02-p" x="392" y="336">我咬了一口，甜的。</text>
+  <text class="gf02-p" x="392" y="360">妈妈说是甜的。</text>
+  <text class="gf02-p" x="392" y="384">仪器测出含糖量 12%。</text>
+  <text class="gf02-p" x="392" y="408">我可能只是在做梦。</text>
+  <text class="gf02-s" x="392" y="444">舌头、别人的话、仪器、记忆——</text>
+  <text class="gf02-s" x="392" y="466">哪一个才算「真的知道了」？</text>
+  <text class="gf02-s" x="392" y="506" fill="#1f4b57">→ 第 4 章 我怀疑，所以我存在</text>
+  <text class="gf02-s" x="392" y="528" fill="#1f4b57">→ 第 7 章 语言出了什么问题</text>
+
+  <!-- 三 -->
+  <text class="gf02-k" x="758" y="262">问题三 · ETHICS</text>
+  <text class="gf02-h" x="758" y="298">我该不该吃？</text>
+  <text class="gf02-p" x="758" y="336">我很饿，所以吃。</text>
+  <text class="gf02-p" x="758" y="360">它不是我的，不该吃。</text>
+  <text class="gf02-p" x="758" y="384">吃了它，谁最高兴？</text>
+  <text class="gf02-p" x="758" y="408">如果它是一只虫子呢？</text>
+  <text class="gf02-s" x="758" y="444">事实不直接告诉你该怎么做，</text>
+  <text class="gf02-s" x="758" y="466">这一步永远要你自己迈。</text>
+  <text class="gf02-s" x="758" y="506" fill="#b8912f">→ 第 2 章 雅典街头</text>
+  <text class="gf02-s" x="758" y="528" fill="#b8912f">→ 第 8 章 今天还在吵的问题</text>
+</svg><figcaption>从一个苹果出发，长出三棵完全不同的大树。</figcaption></figure>
+<ol><li><strong>这是什么？</strong>（本体论）——世界真正由什么构成？看见的就是真的吗？</li><li><strong>你怎么知道？</strong>（认识论）——你的把握可靠吗？感官、推理、仪器、别人的话，哪个算数？</li><li><strong>我该怎么办？</strong>（伦理学与政治哲学）——好生活是什么？凭什么这么分配？</li></ol>
+<p>先看一个例子，你会立刻感到这三问是咬在一起的。</p>
+<p>雅典人有一艘船，叫忒修斯号，是英雄忒修斯当年从克里特岛回来的那条。为了保存它，人们把朽掉的木板一块块换成新的。换了一百年，最后一块旧木板也被换掉了。</p>
+<p>问题来了：<strong>这艘船，还是原来那艘吗？</strong></p>
+<ul><li>说是：它的形状没变、名字没变、放在同一个地方。</li><li>说不是：它的材料全换了，一块原来的都没有。</li><li>第三种回答：真正的船不是木板，是“设计”——就像“人”不是细胞，是那个组织方式。</li><li>第四种：根本没有“船本身”，“忒修斯号”只是我们为了方便起的一个名字。</li></ul>
+<p>四个答案，正好落在三条线上：材料（本体）、标准（认识）、名字（语言）。</p>
+<p>这类问题没有实用价值——修船的人不需要它。但它有一种别的用处：<strong>它让你发现自己一直在用一个没定义过的词。</strong>“同一个”是什么意思？“我”是什么意思？</p>
+<p>你明天早上醒来，细胞换了一批，记忆也模糊了一点。你还是你吗？凭什么？</p>
+<figure class="plate"><svg viewBox="0 0 1100 768" role="img" aria-label="时代与三条线索的矩阵图">
+<defs><style>
+.gf00-era{font-family:"PingFang SC","Noto Sans SC",sans-serif;font-size:12.5px;fill:#1b1a17;font-weight:600}
+.gf00-ery{font-family:"PingFang SC",sans-serif;font-size:8.5px;fill:#8a8478;letter-spacing:.05em}
+.gf00-nm{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#1b1a17}
+.gf00-mt{font-family:"PingFang SC",sans-serif;font-size:9px;fill:#8a8478}
+.gf00-lna{font-family:"Songti SC",serif;font-size:13.5px;font-weight:600;letter-spacing:.08em}
+.gf00-lnb{font-family:"PingFang SC",sans-serif;font-size:8.5px;fill:#a09a8c;letter-spacing:.14em}
+</style></defs>
+<rect width="1100" height="768" fill="#f6f2e8"/>
+<rect x="100" y="46" width="150" height="48" fill="#a84b2f" opacity="0.10"/>
+<text class="gf00-era" x="111" y="66">古希腊早期</text>
+<text class="gf00-ery" x="111" y="81">前 600 — 前 450</text>
+<rect x="258" y="46" width="150" height="48" fill="#a84b2f" opacity="0.18"/>
+<text class="gf00-era" x="269" y="66">雅典</text>
+<text class="gf00-ery" x="269" y="81">前 450 — 前 320</text>
+<rect x="416" y="46" width="150" height="48" fill="#1f4b57" opacity="0.12"/>
+<text class="gf00-era" x="427" y="66">希腊化与罗马</text>
+<text class="gf00-ery" x="427" y="81">前 320 — 公元 300</text>
+<rect x="574" y="46" width="150" height="48" fill="#1f4b57" opacity="0.16"/>
+<text class="gf00-era" x="585" y="66">中世纪</text>
+<text class="gf00-ery" x="585" y="81">300 — 1400</text>
+<rect x="732" y="46" width="150" height="48" fill="#b8912f" opacity="0.16"/>
+<text class="gf00-era" x="743" y="66">近代</text>
+<text class="gf00-ery" x="743" y="81">1400 — 1780</text>
+<rect x="890" y="46" width="150" height="48" fill="#b8912f" opacity="0.26"/>
+<text class="gf00-era" x="901" y="66">现代</text>
+<text class="gf00-ery" x="901" y="81">1780 — 今天</text>
+<rect x="100" y="96" width="940" height="26" fill="#a84b2f" opacity="0.13"/>
+<text class="gf00-lna" x="110" y="114" fill="#a84b2f">世界是什么</text>
+<text class="gf00-lnb" x="1030" y="113" text-anchor="end">ONTOLOGY</text>
+<rect x="100" y="306" width="940" height="26" fill="#1f4b57" opacity="0.13"/>
+<text class="gf00-lna" x="110" y="324" fill="#1f4b57">我怎么知道</text>
+<text class="gf00-lnb" x="1030" y="323" text-anchor="end">EPISTEMOLOGY</text>
+<rect x="100" y="516" width="940" height="26" fill="#b8912f" opacity="0.13"/>
+<text class="gf00-lna" x="110" y="534" fill="#b8912f">我该怎么活</text>
+<text class="gf00-lnb" x="1030" y="533" text-anchor="end">ETHICS</text>
+<rect x="100" y="122" width="940" height="178" fill="#a84b2f" opacity="0.03"/>
+<rect x="100" y="332" width="940" height="178" fill="#1f4b57" opacity="0.03"/>
+<rect x="100" y="542" width="940" height="178" fill="#b8912f" opacity="0.03"/>
+<line x1="100" y1="96" x2="100" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="258" y1="96" x2="258" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="416" y1="96" x2="416" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="574" y1="96" x2="574" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="732" y1="96" x2="732" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="890" y1="96" x2="890" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="1000" y1="96" x2="1000" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="100" y1="122" x2="1040" y2="122" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="332" x2="1040" y2="332" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="542" x2="1040" y2="542" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="720" x2="1040" y2="720" stroke="#c9c0aa" stroke-width="1"/>
+<text class="gf00-nm" x="110" y="156">泰勒斯</text>
+<text class="gf00-mt" x="110" y="169">水 · 前585</text>
+<text class="gf00-nm" x="110" y="192">阿那克西曼德</text>
+<text class="gf00-mt" x="110" y="205">无定 · 前560</text>
+<text class="gf00-nm" x="268" y="156">柏拉图</text>
+<text class="gf00-mt" x="268" y="169">理念 · 前387</text>
+<text class="gf00-nm" x="268" y="192">亚里士多德</text>
+<text class="gf00-mt" x="268" y="205">实体与四因 · 前335</text>
+<text class="gf00-nm" x="426" y="156">斯多亚学派</text>
+<text class="gf00-mt" x="426" y="169">宇宙理性 · 前300</text>
+<text class="gf00-nm" x="426" y="192">普罗提诺</text>
+<text class="gf00-mt" x="426" y="205">太一 · 250</text>
+<text class="gf00-nm" x="584" y="156">奥古斯丁</text>
+<text class="gf00-mt" x="584" y="169">内在与意志 · 400</text>
+<text class="gf00-nm" x="584" y="192">阿奎那</text>
+<text class="gf00-mt" x="584" y="205">存在本身 · 1265</text>
+<text class="gf00-nm" x="742" y="156">笛卡尔</text>
+<text class="gf00-mt" x="742" y="169">思与广延 · 1641</text>
+<text class="gf00-nm" x="742" y="192">斯宾诺莎</text>
+<text class="gf00-mt" x="742" y="205">唯一实体 · 1677</text>
+<text class="gf00-nm" x="742" y="228">莱布尼茨</text>
+<text class="gf00-mt" x="742" y="241">单子 · 1714</text>
+<text class="gf00-nm" x="900" y="156">康德</text>
+<text class="gf00-mt" x="900" y="169">现象与物自体 · 1781</text>
+<text class="gf00-nm" x="900" y="192">黑格尔</text>
+<text class="gf00-mt" x="900" y="205">绝对精神 · 1807</text>
+<text class="gf00-nm" x="900" y="228">物理学接手</text>
+<text class="gf00-mt" x="900" y="241">1900 →</text>
+<text class="gf00-nm" x="110" y="366">赫拉克利特</text>
+<text class="gf00-mt" x="110" y="379">流变与逻各斯 · 前500</text>
+<text class="gf00-nm" x="110" y="402">巴门尼德</text>
+<text class="gf00-mt" x="110" y="415">思与存在同一 · 前475</text>
+<text class="gf00-nm" x="268" y="366">苏格拉底</text>
+<text class="gf00-mt" x="268" y="379">自知无知 · 前420</text>
+<text class="gf00-nm" x="268" y="402">柏拉图</text>
+<text class="gf00-mt" x="268" y="415">回忆说 · 前380</text>
+<text class="gf00-nm" x="426" y="366">皮浪</text>
+<text class="gf00-mt" x="426" y="379">悬置判断 · 前280</text>
+<text class="gf00-nm" x="426" y="402">塞克斯都</text>
+<text class="gf00-mt" x="426" y="415">怀疑论纲要 · 200</text>
+<text class="gf00-nm" x="584" y="366">奥古斯丁</text>
+<text class="gf00-mt" x="584" y="379">光照说 · 390</text>
+<text class="gf00-nm" x="584" y="402">安瑟尔谟</text>
+<text class="gf00-mt" x="584" y="415">本体论证明 · 1078</text>
+<text class="gf00-nm" x="742" y="366">培根</text>
+<text class="gf00-mt" x="742" y="379">四假象 · 1620</text>
+<text class="gf00-nm" x="742" y="402">洛克</text>
+<text class="gf00-mt" x="742" y="415">白板 · 1690</text>
+<text class="gf00-nm" x="742" y="438">休谟</text>
+<text class="gf00-mt" x="742" y="451">因果是习惯 · 1739</text>
+<text class="gf00-nm" x="900" y="366">康德</text>
+<text class="gf00-mt" x="900" y="379">先天综合 · 1781</text>
+<text class="gf00-nm" x="900" y="402">波普尔</text>
+<text class="gf00-mt" x="900" y="415">可证伪 · 1934</text>
+<text class="gf00-nm" x="900" y="438">库恩</text>
+<text class="gf00-mt" x="900" y="451">范式 · 1962</text>
+<text class="gf00-nm" x="110" y="576">梭伦</text>
+<text class="gf00-mt" x="110" y="589">立法者 · 前590</text>
+<text class="gf00-nm" x="110" y="612">毕达哥拉斯</text>
+<text class="gf00-mt" x="110" y="625">灵魂与数 · 前530</text>
+<text class="gf00-nm" x="268" y="576">苏格拉底</text>
+<text class="gf00-mt" x="268" y="589">德性即知识 · 前400</text>
+<text class="gf00-nm" x="268" y="612">亚里士多德</text>
+<text class="gf00-mt" x="268" y="625">中道与幸福 · 前330</text>
+<text class="gf00-nm" x="426" y="576">伊壁鸠鲁</text>
+<text class="gf00-mt" x="426" y="589">快乐主义 · 前300</text>
+<text class="gf00-nm" x="426" y="612">芝诺</text>
+<text class="gf00-mt" x="426" y="625">顺应自然 · 前300</text>
+<text class="gf00-nm" x="584" y="576">阿奎那</text>
+<text class="gf00-mt" x="584" y="589">自然法 · 1270</text>
+<text class="gf00-nm" x="584" y="612">奥卡姆</text>
+<text class="gf00-mt" x="584" y="625">意志与剃刀 · 1320</text>
+<text class="gf00-nm" x="742" y="576">马基雅维利</text>
+<text class="gf00-mt" x="742" y="589">权力 · 1513</text>
+<text class="gf00-nm" x="742" y="612">霍布斯</text>
+<text class="gf00-mt" x="742" y="625">利维坦 · 1651</text>
+<text class="gf00-nm" x="742" y="648">卢梭</text>
+<text class="gf00-mt" x="742" y="661">公意 · 1762</text>
+<text class="gf00-nm" x="900" y="576">马克思</text>
+<text class="gf00-mt" x="900" y="589">解放 · 1848</text>
+<text class="gf00-nm" x="900" y="612">尼采</text>
+<text class="gf00-mt" x="900" y="625">重估价值 · 1887</text>
+<text class="gf00-nm" x="900" y="648">罗尔斯</text>
+<text class="gf00-mt" x="900" y="661">无知之幕 · 1971</text>
+<text class="gf00-nm" x="20" y="742" fill="#b8912f" font-size="11.5">同期中国</text>
+<line x1="100" y1="736" x2="1040" y2="736" stroke="#b8912f" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/>
+<circle cx="120" cy="736" r="3" fill="#b8912f"/>
+<text class="gf00-mt" x="126" y="752">孔子 前551</text>
+<circle cx="372" cy="736" r="3" fill="#b8912f"/>
+<text class="gf00-mt" x="378" y="752">孟子 前372</text>
+<circle cx="650" cy="736" r="3" fill="#b8912f"/>
+<text class="gf00-mt" x="656" y="752">朱熹 1130</text>
+<circle cx="748" cy="736" r="3" fill="#b8912f"/>
+<text class="gf00-mt" x="754" y="752">王阳明 1472</text>
+</svg><figcaption>全书地图。横着看是时代，竖着看是同一个问题的接力。下方金黄色小点是<strong>同期中国</strong>，本书每一章都会在边栏里回望一次。</figcaption></figure>
+<p>你会发现一个规律：<strong>这三条线不是平均推进的。</strong>有时候两百年只在一个问题上打转；有时候一个问题被“解决”了，其实是交给了科学，哲学转身去问下一个。</p>
+<h3 id="四-这本书不干什么">四 这本书不干什么</h3>
+<p>先把话说清楚，免得你读到最后觉得被骗。</p>
+<ul><li><strong>它不给你人生答案。</strong> 没有哪一页会写“所以你应该怎样活”。真写了，那是鸡汤，不是哲学。</li><li><strong>它不要求你背人名。</strong> 人名只是路标。记不住阿那克西曼德没关系，记住“有人说本原不该是任何一种具体的东西”就够了。</li><li><strong>它不会假装每个问题都有结论。</strong> 有些问题吵了两千六百年还没结果，这不是哲学的失败，这是它的工作状态。</li></ul>
+<details class="deep"><summary>深水区 · 哲学、科学、宗教，界线到底在哪</summary><div class="in"><p>不在“问什么”，在“怎么算错”。</p>
+<ul><li>宗教的回答通常基于启示，判据是信仰与经典，一般不接受“被实验推翻”这种检验方式。</li><li>科学的回答必须可说清“什么情况下我错了”——也就是可检验、可反驳。</li><li>哲学的回答介于两者之间：它不靠实验，但必须<strong>讲得出理由，并且扛得住反驳</strong>。哲学没有实验室，它的实验室是别人的质疑。</li></ul>
+<p>所以三者不是一条进化链（神话→哲学→科学），而是三种不同的发问方式。今天的物理学家在讨论“时间是否存在”，这已经是哲学问题了；今天的伦理学家在讨论“算法该不该有投票权”，这马上会变成法律问题。<strong>边界一直在移动。</strong></p></div></details>
+<aside class="aside cn"><h4>同期中国 · 前 6 世纪</h4><p>几乎同时，另外两个地方也出现了“不再用神话解释世界”的人。</p>
+<p>中国的老子讲「道」，一个说不清、不能命名的东西生出万物；孔子不讲宇宙，只讲人该怎么相处。印度的佛陀讲“苦、无常、无我”，把注意力从世界转向了心。</p>
+<p>有意思的是：三条路都没走向“用数学描述自然”。希腊人往“世界是什么”走，中国人往“人该怎么活”走，印度人往“如何解脱”走。这不是谁比谁高，是<strong>各自被什么问题逼到了墙角</strong>。</p></aside>
+<aside class="aside do"><h4>动手 5 分钟</h4><p>拿一张纸，写下一个你最近真的想不通的问题（不用宏大，“我到底喜不喜欢数学”也算）。</p>
+<p>然后在它下面写三行：</p>
+<ol><li>这件事里，我用的词到底是什么意思？</li><li>我凭什么相信我现在的看法？</li><li>如果我是对的，会有什么后果？如果错了呢？</li></ol>
+<p>写完你会发现：<strong>大部分“想不通”，是因为第一个问题没问清。</strong></p></aside>
+<aside class="aside one"><h4>如果只记一件事</h4><p>哲学不是一堆知识，是一个习惯：<strong>不肯把“大家都这么说”当成理由。</strong></p></aside></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">第一章</div><h2>万物从哪来</h2><p class="q">如果把世界上所有东西一层层剥开，最后剩下什么？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">米利都不是一座安静的城市。</p>
+<p>它是爱奥尼亚最富的港口之一，船从埃及、腓尼基、黑海开进来，卸下粮食、铜、香料、奴隶，也卸下别人家的神。街上能听见五六种语言。码头上有人做皮革，有人放贷，有人画地图。</p>
+<p>一个天天看货、算账、看天的人，很容易生出一种不敬神的念头：<strong>这东西不管是谁造的，它总得有点规矩吧。</strong></p>
+<p>泰勒斯就在这儿说了一句话，这句话后来被当成西方哲学的第一句：</p>
+<blockquote><p>万物是水。</p><cite>——亚里士多德《形而上学》A.3 记载 · 转述</cite></blockquote>
+<h3 id="一-这不是一个蠢答案">一 这不是一个蠢答案</h3>
+<p>今天的人一听就笑：水？石头是水做的吗？</p>
+<p>先别笑。放到两千六百年前，这个答案有三个地方很硬：</p>
+<ol><li><strong>它不讲故事，讲理由。</strong> 不是“波塞冬干的”，是“因为万物都从水里来”。理由可以被追问，故事不能。</li><li><strong>水真的什么都变。</strong> 结冰是硬的，加热是气，河流冲下泥沙造出陆地。一种能变成冰、变成气、还能养出活物的东西，说它“什么都能变”很自然。</li><li><strong>万物离不开水。</strong> 种子要湿，人没水会死，尼罗河一泛滥就长出庄稼。他没做实验，但他观察了。</li></ol>
+<p>关键不在答案对不对，在于<strong>他把问题换了一个问法</strong>：</p>
+<p>从“谁干的”——变成“由什么构成”。</p>
+<p>这一步换了以后，剩下的就是排队改答案的事了。</p>
+<h3 id="二-八份答卷-一个问题">二 八份答卷，一个问题</h3>
+<p>后面一百五十年，米利都周围冒出一串人，全在答同一道题。答案一个比一个抽象。</p>
+<figure class="plate"><svg viewBox="0 0 1100 580" role="img" aria-label="八种本原提案">
+  <defs><style>
+    .gf03-n{font-family:"Songti SC",serif;font-size:17px;font-weight:600;fill:#1b1a17}
+    .gf03-y{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#a09a8c;letter-spacing:.04em}
+    .gf03-d{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#5d574b}
+  </style></defs>
+  <rect width="1100" height="580" fill="#f6f2e8"/>
+  <text class="gf03-d" x="40" y="34" fill="#8a8478">同一道题，八份不一样的答卷。时间从左到右、从上到下：前 6 世纪 → 前 5 世纪中叶。</text>
+
+  <!-- 1 泰勒斯 水 -->
+  <g transform="translate(40,56)">
+    <circle cx="120" cy="80" r="48" fill="#dce8ec" stroke="#a8c2cb" stroke-width="1.5"/>
+    <g stroke="#3b6b78" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M92,68 q10,-8 20,0 t20,0 t20,0"/><path d="M92,82 q10,-8 20,0 t20,0 t20,0"/>
+      <path d="M92,96 q10,-8 20,0 t20,0 t20,0"/></g>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">泰勒斯</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 624 — 前 546</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">万物是水</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">它能变，万物离不开它</text>
+  </g>
+  <!-- 2 阿那克西曼德 无定 -->
+  <g transform="translate(305,56)">
+    <circle cx="120" cy="80" r="48" fill="#efe9d9" stroke="#c9c0aa" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="120" y="96" text-anchor="middle" font-family="Songti SC,serif" font-size="38" fill="#b8ae99">?</text>
+    <text class="gf03-n" x="155" y="164" text-anchor="middle">阿那克西曼德</text>
+    <text class="gf03-y" x="155" y="182" text-anchor="middle">前 610 — 前 546</text>
+    <text class="gf03-d" x="155" y="206" text-anchor="middle">本原是「无定」</text>
+    <text class="gf03-d" x="155" y="224" text-anchor="middle" fill="#8a8478">不指定它是什么</text>
+  </g>
+  <!-- 3 阿那克西美尼 气 -->
+  <g transform="translate(570,56)">
+    <circle cx="120" cy="80" r="48" fill="#e9eee9" stroke="#a9bcae" stroke-width="1.5"/>
+    <g stroke="#4d6b57" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <path d="M88,96 C104,72 120,104 136,80 C146,64 152,72 152,80"/>
+      <path d="M88,110 C106,90 122,116 140,98"/></g>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">阿那克西美尼</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 586 — 前 526</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">万物是气</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">稀薄成火，凝聚成水石</text>
+  </g>
+  <!-- 4 毕达哥拉斯 数 -->
+  <g transform="translate(835,56)">
+    <circle cx="120" cy="80" r="48" fill="#efe7cf" stroke="#d3bd84" stroke-width="1.5"/>
+    <g fill="#8a6d22">
+      <circle cx="120" cy="56" r="4.6"/>
+      <circle cx="108" cy="70" r="4.6"/><circle cx="132" cy="70" r="4.6"/>
+      <circle cx="96" cy="84" r="4.6"/><circle cx="120" cy="84" r="4.6"/><circle cx="144" cy="84" r="4.6"/>
+      <circle cx="84" cy="98" r="4.6"/><circle cx="108" cy="98" r="4.6"/><circle cx="132" cy="98" r="4.6"/><circle cx="156" cy="98" r="4.6"/>
+    </g>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">毕达哥拉斯</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 570 — 前 495</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">万物是数</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">弦长 2:1，就弹出八度</text>
+  </g>
+
+  <!-- 5 赫拉克利特 火 -->
+  <g transform="translate(40,300)">
+    <circle cx="120" cy="80" r="48" fill="#f2e3d5" stroke="#d9a681" stroke-width="1.5"/>
+    <path d="M120,50 q-15,26 -6,42 q4,9 6,12 q2,-15 7,-24 q10,11 6,24 q15,-15 3,-36 q-5,-12 -16,-18 z" fill="#c96a34"/>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">赫拉克利特</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 535 — 前 475</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">万物是火</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">火一直在烧，也一直在变</text>
+  </g>
+  <!-- 6 巴门尼德 存在 -->
+  <g transform="translate(305,300)">
+    <circle cx="120" cy="80" r="48" fill="#1f4b57"/>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">巴门尼德</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 515 — 前 450</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">本原是「存在」</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">它不变、不分、没有空隙</text>
+  </g>
+  <!-- 7 恩培多克勒 四根 -->
+  <g transform="translate(570,300)">
+    <circle cx="120" cy="80" r="48" fill="#f0ece0" stroke="#c9c0aa" stroke-width="1.5"/>
+    <path d="M120,32 A48,48 0 0 1 168,80 L120,80 Z" fill="#c96a34" opacity="0.8"/>
+    <path d="M168,80 A48,48 0 0 1 120,128 L120,80 Z" fill="#a8c2cb" opacity="0.85"/>
+    <path d="M120,128 A48,48 0 0 1 72,80 L120,80 Z" fill="#8a7350" opacity="0.8"/>
+    <path d="M72,80 A48,48 0 0 1 120,32 L120,80 Z" fill="#a9bcae" opacity="0.85"/>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">恩培多克勒</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 495 — 前 435</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">水火土气，四种根</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">靠「爱」与「恨」分合</text>
+  </g>
+  <!-- 8 德谟克利特 原子 -->
+  <g transform="translate(835,300)">
+    <circle cx="120" cy="80" r="48" fill="#eae7dc" stroke="#b0a894" stroke-width="1.5"/>
+    <g fill="#4a4058">
+      <circle cx="100" cy="62" r="7"/><circle cx="128" cy="70" r="9"/><circle cx="110" cy="96" r="8"/>
+      <circle cx="140" cy="102" r="6"/><circle cx="88" cy="88" r="6"/><circle cx="122" cy="46" r="5"/>
+    </g>
+    <g stroke="#4a4058" stroke-width="1.6" fill="none">
+      <path d="M107,62 l3,-4"/><path d="M88,88 l-4,-2"/><path d="M140,102 l4,3"/></g>
+    <text class="gf03-n" x="120" y="164" text-anchor="middle">德谟克利特</text>
+    <text class="gf03-y" x="120" y="182" text-anchor="middle">前 460 — 前 370</text>
+    <text class="gf03-d" x="120" y="206" text-anchor="middle">原子与虚空</text>
+    <text class="gf03-d" x="120" y="224" text-anchor="middle" fill="#8a8478">不可分的小块 + 空</text>
+  </g>
+  
+</svg><figcaption>同一道题，八份不一样的答卷。注意最后一个：前面七个人都在说「万物是某一种东西」，只有德谟克利特说「万物是某一种东西 <strong>+ 空</strong>」。</figcaption></figure>
+<p><strong>阿那克西曼德</strong>（泰勒斯的晚辈）第一个站出来反对老师：水太具体了。你说万物是水，那火呢？水能灭掉的那个东西，也是水做的吗？</p>
+<p>他的答案是一个很别扭的词：<strong>无定</strong>（<i>apeiron</i>）。意思是——本原不该有任何确定的性质，因为它要能变成一切。一旦你说了它是什么，它就不能是别的了。</p>
+<p>这是哲学史上一个漂亮的动作：<strong>为了让解释覆盖一切，他把解释的内容抽空了。</strong>往后两千年，“存在”“物质”“能量”这些词都在做同样的事。</p>
+<p>顺便说，他还画了第一张世界地图，认为人是从鱼变来的。这两件事在他那里是一回事：<strong>都想知道事情是怎么一步步变成现在这样的。</strong></p>
+<p><strong>阿那克西美尼</strong>折中了一下：本原是气。气稀薄了成火，凝聚了成水、成土、成石。这样既能变，又有具体的质料。这大概是古代最像“物态变化”的模型。</p>
+<p><strong>毕达哥拉斯</strong>最奇怪。他不说万物是什么材料，他说万物是<strong>数</strong>。</p>
+<p>这个想法有一个具体的来源：他把一根弦分成两段，长度比 2:1，弹出的声音正好高八度；3:2 是五度；4:3 是四度。别的比例就不好听。</p>
+<p>于是他得出结论：<strong>让声音成其为声音的，不是弦的木头，是那个比例。</strong>既然世界里到处是这样的比例（行星的轨道、琴弦、正方形的对角线），那最真实的东西就不是材料，是<strong>数</strong>。</p>
+<p>这个念头在今天看来惊人地现代。伽利略两千年后说“自然之书是用数学写成的”，说的其实是同一件事。</p>
+<p>这套“万物是数”的理论，后来被自己人用一把尺子捅破了。</p>
+<p>画一个边长 1 的正方形，量它的对角线。勾股定理一算：1² + 1² = 2，所以对角线是 √2。问题是——<strong>√2 写不出来</strong>。它不是任何两个整数之比。写成小数是 1.41421356…，永远不循环，永远算不完。</p>
+<p>而毕达哥拉斯学派说的“数”，指的是整数和整数之比。√2 不属于这个家族。</p>
+<p>于是他们撞上了自己最怕的事：<strong>核心主张“万物皆数”，在一个最基本的图形上失效了。</strong>传说发现这件事的希帕索斯被同伴扔进了海里（也有人说只是被开除）。真假难辨，但结果是真的——“数”从此不得不扩容：不只有整数，还有无理数；不只有离散的比例，还有连续的量。</p>
+<p>这是哲学史上很典型的一幕：<strong>推翻一个体系的，往往不是另一个体系，而是它自己的一个反例。</strong>往后两千多年，这条规律反复出现。</p>
+<div class="people"><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="泰勒斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ece5d5"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f6470"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#c3ae86"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#c3ae86"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#9d8a6a"/>
+</svg></div><div class="b"><div class="nm">泰勒斯</div><div class="en">THALES</div><div class="yr">前 624 — 前 546</div><div class="q">「万物是水。」<small>亚里士多德《形而上学》A.3 · 转述</small></div><div class="kw"><span>水</span><span>自然</span><span>预测日食</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="阿那克西曼德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9e6da"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#7d4a33"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M54,92 q-5,-24 5,-36 l9,5 q-9,13 -6,31 z" fill="#5a4a33"/>
+<path d="M146,92 q5,-24 -5,-36 l-9,5 q9,13 6,31 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M70,98 q4,42 30,48 q26,-6 30,-48 q-14,16 -30,16 q-16,0 -30,-16 z" fill="#b5a381"/>
+<path d="M86,104 q14,9 28,0 q-5,10 -14,10 q-9,0 -14,-10 z" fill="#8f7f66"/>
+</svg></div><div class="b"><div class="nm">阿那克西曼德</div><div class="en">ANAXIMANDROS</div><div class="yr">前 610 — 前 546</div><div class="q">「本原是「无定」——不指定它是什么。」<small>《论自然》残篇 · 转述</small></div><div class="kw"><span>无定</span><span>宇宙图</span><span>演化</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="毕达哥拉斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ece7d0"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#8a6d22"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,70 q-2,-26 22,-34 q-12,18 -13,36 z" fill="#c3ae86"/>
+<path d="M144,70 q2,-26 -22,-34 q12,18 13,36 z" fill="#c3ae86"/>
+<path d="M52,96 q-4,-26 4,-36 l9,5 q-8,13 -6,31 z" fill="#5a4a33"/>
+<path d="M148,96 q4,-26 -4,-36 l-9,5 q8,13 6,31 z" fill="#5a4a33"/>
+<path d="M60,58 q40,11 80,-2 l3,11 q-43,13 -86,2 z" fill="#b8912f"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#9d8a6a"/>
+</svg></div><div class="b"><div class="nm">毕达哥拉斯</div><div class="en">PYTHAGORAS</div><div class="yr">前 570 — 前 495</div><div class="q">「数是万物的原型。」<small>学派内部传承 · 转述</small></div><div class="kw"><span>数</span><span>和谐</span><span>灵魂轮回</span></div></div></div></div>
+<details class="deep"><summary>深水区 · 为什么「水」比「神」进步，虽然它明显是错的</summary><div class="in"><p>因为一个错误的答案，也可能是一个<strong>好的错误</strong>。</p>
+<p>判断标准不是“对不对”，而是：这个答案能不能被改进？</p>
+<ul><li>“波塞冬干的”没法改进。你只能再去问神，或者再加一个神。</li><li>“万物是水”可以改进。阿那克西曼德马上就说：不对，应该是无定；阿那克西美尼说：是气。一百年里答案换了三次，<strong>每一次都是在同一个问题上往前挪</strong>。</li></ul>
+<p>科学史就是这么走的：错的答案 + 可检验的理由 = 下一步的台阶。</p></div></details>
+<h3 id="三-一个说-一切都在变-的人">三 一个说「一切都在变」的人</h3>
+<p>以弗所的赫拉克利特，性格很差。他瞧不起毕达哥拉斯（“博学不等于智慧”），瞧不起荷马（“该被赶出赛场抽一顿”），瞧不起以弗所人（“你们最好全都去上吊”）。</p>
+<p>他留下一句人人会背的话：</p>
+<blockquote><p>人不能两次踏进同一条河流。</p><cite>——柏拉图《克拉底鲁篇》402a · 转述</cite></blockquote>
+<p>理由是这样的：第二次踏进去的时候，水已经流走了，你也变了。你以为还是那条河，其实两次都不是同一条。</p>
+<p>他还有更狠的一句：<strong>我们踏进去，也没踏进去；我们是，也不是。</strong>（残篇 B49a）</p>
+<p>这不是文字游戏。他抓到了一件事：<strong>世界的基本状态不是“东西”，是“过程”。</strong></p>
+<p>他还提出了一个词，这个词后来变得极其重要：<strong>逻各斯</strong>（<i>logos</i>）。意思是——变化不是乱变，它有一个可被理解的秩序。火在烧，但烧得有规矩。</p>
+<blockquote><p>这个世界，对一切存在物都是同一个，不是任何神或人创造的，它过去是、现在是、将来也是一团永恒的活火，按分寸燃烧，按分寸熄灭。</p><cite>——残篇 B30</cite></blockquote>
+<p>“按分寸”三个字，就是逻各斯。<strong>世界是可以被讲清楚的</strong>——这句话是全部科学的出生证明。</p>
+<h3 id="四-一个把话说反的人">四 一个把话说反的人</h3>
+<p>然后来了一个人，把赫拉克利特整个翻过来。</p>
+<p>巴门尼德。他不写散文，写诗。诗的开头是：一个年轻人坐上马车，被少女们引到“真理之门”前，女神告诉他两条路——</p>
+<p>第一条：<strong>它是</strong>，它不能不是。 第二条：<strong>它不是</strong>，它必然不是。</p>
+<p>女神说：走第一条。</p>
+<p>于是巴门尼德推出一个结论：<strong>变化不存在。</strong></p>
+<p>他的论证很短，短到你第一遍读会觉得“这人是不是傻”：</p>
+<ol><li>能被思想的东西，必须是“是”的东西。</li><li>“无”不能被思想——你一想到“无”，它就已经是个“什么”了。</li><li>所以“无”不存在。</li><li>所以没有“从无到有”，也没有“从有到无”。</li><li>所以生成、消亡、运动，全是感官在骗你。</li></ol>
+<blockquote><p>思想与存在是同一的。</p><cite>——《论自然》残篇 B3</cite></blockquote>
+<p>你可能会说：这不胡扯吗？我一伸手就动了。</p>
+<p>巴门尼德会说：伸手是感官告诉你的，感官天天骗人（筷子插进水里是弯的）。<strong>能骗人的东西，不能当证据。</strong></p>
+<p>这就是哲学史上第一次把“理性”和“感官”摆到对立面。这个对立，一直吵到今天。</p>
+<figure class="plate"><svg viewBox="0 0 1040 300" role="img" aria-label="阿基里斯追乌龟四格分镜">
+  <defs><style>
+    .gf04-c{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .gf04-s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .gf04-r{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#a84b2f}
+    .gf04-n{font-family:"Songti SC",serif;font-size:12px;fill:#a84b2f}
+  </style></defs>
+  <rect width="1040" height="300" fill="#f6f2e8"/>
+  <g stroke="#c9c0aa" stroke-width="1" fill="none">
+    <rect x="10" y="16" width="242" height="264"/><rect x="272" y="16" width="242" height="264"/>
+    <rect x="534" y="16" width="242" height="264"/><rect x="796" y="16" width="242" height="264"/>
+  </g>
+  <g><text class="gf04-n" x="24" y="42">1</text><text class="gf04-n" x="286" y="42">2</text>
+     <text class="gf04-n" x="548" y="42">3</text><text class="gf04-n" x="810" y="42">4</text></g>
+
+  <!-- 1 -->
+  <line x1="26" y1="222" x2="238" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="48" cy="176" r="7"/>
+    <path d="M48,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M48,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M48,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="196" cy="212" rx="17" ry="10" fill="#5c7a4e"/>
+     <circle cx="214" cy="206" r="5" fill="#5c7a4e"/>
+     <path d="M186,220 v5 m10,-5 v5 m10,-5 v5" stroke="#5c7a4e" stroke-width="2.4"/>
+     <path d="M182,210 q-6,2 -7,8" stroke="#5c7a4e" stroke-width="2" fill="none"/></g>
+  <text class="gf04-c" x="24" y="70">他让乌龟先跑 100 米。</text>
+  <text class="gf04-s" x="24" y="90">他有把握：我一步顶它十步。</text>
+
+  <!-- 2 -->
+  <line x1="288" y1="222" x2="500" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="424" cy="176" r="7"/>
+    <path d="M424,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M424,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M424,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="470" cy="213" rx="13" ry="8" fill="#5c7a4e"/>
+     <circle cx="484" cy="208" r="4.4" fill="#5c7a4e"/>
+     <path d="M462,220 v4 m8,-4 v4 m8,-4 v4" stroke="#5c7a4e" stroke-width="2.2"/></g>
+  <text class="gf04-c" x="286" y="70">他跑到乌龟的起点。</text>
+  <text class="gf04-s" x="286" y="90">乌龟已经又往前挪了一点。</text>
+
+  <!-- 3 -->
+  <line x1="550" y1="222" x2="762" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="712" cy="176" r="7"/>
+    <path d="M712,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M712,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M712,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="740" cy="214" rx="10" ry="6.5" fill="#5c7a4e"/>
+     <circle cx="750" cy="210" r="3.6" fill="#5c7a4e"/>
+     <path d="M734,220 v3 m6,-3 v3 m6,-3 v3" stroke="#5c7a4e" stroke-width="2"/></g>
+  <text class="gf04-c" x="548" y="70">他再追到那儿。</text>
+  <text class="gf04-s" x="548" y="90">乌龟又挪了一点。如此一直下去。</text>
+
+  <!-- 4 -->
+  <line x1="812" y1="222" x2="1024" y2="222" stroke="#3b352c" stroke-width="2" stroke-dasharray="4 5"/>
+  <g fill="#a84b2f">
+    <circle cx="826" cy="128" r="3.4"/><circle cx="840" cy="128" r="3.4"/><circle cx="854" cy="128" r="3.4"/>
+  </g>
+  <text class="gf04-r" x="872" y="132">永远还差一小截</text>
+  <text class="gf04-c" x="810" y="70">所以：他永远追不上？</text>
+  <text class="gf04-s" x="810" y="90">可你明明看见他一步就超过了。</text>
+  <text class="gf04-r" x="810" y="252">矛盾出在哪里？先别急着翻答案。</text>
+</svg><figcaption>芝诺替老师辩护的方式：不跟你吵“变不变”，只跟你吵“运动”这个观念本身。</figcaption></figure>
+<h3 id="五-追不上的乌龟">五 追不上的乌龟</h3>
+<p>巴门尼德有个学生叫芝诺，专门用悖论替老师打仗。他一共提了四十多个，留下四个。</p>
+<p>最出名的是<strong>阿基里斯追乌龟</strong>：</p>
+<p>阿基里斯是希腊跑得最快的人。他让乌龟先跑 100 米，然后开始追。</p>
+<ul><li>他跑到乌龟起点时，乌龟已经往前挪了一点；</li><li>他再跑到那个点，乌龟又挪了一点；</li><li>每一次，他都要先到乌龟“刚才在”的地方，而乌龟已经不在那儿了。</li></ul>
+<p>于是他永远差一小截。</p>
+<p><strong>可你明明看见他一步就超过了。</strong>这就是悖论的力量：它把“看起来没问题”的东西，逼出一个“听起来没法反驳”的结论。要么你承认运动是假的，要么你找出论证里的漏洞。</p>
+<p>还有三个：</p>
+<ul><li><strong>二分法</strong>：你要走到终点，先得走一半；要走一半，先得走四分之一……所以你根本迈不出第一步。</li><li><strong>飞矢不动</strong>：飞着的箭，在任何一个瞬间都占据一个“和自身等长”的位置，也就是“停在那儿”。既然每个瞬间都停着，那它什么时候在动？</li><li><strong>运动场</strong>：两队人数相等的人以相同速度相向走过第三队，一半的时间走过了两倍的距离。</li></ul>
+<p>这两千四百年里，数学家一直在还这笔债。19 世纪，微积分把“无限多项相加”说清楚了：1/2 + 1/4 + 1/8 + … 加起来等于 1，不是无限大。<strong>有限的时间里可以完成无限多个步骤</strong>，只要它们越来越短。</p>
+<p>另外两个也可以还债，而且还得更漂亮：</p>
+<p><strong>二分法</strong>——“无限多个步骤”不等于“无限长的时间”。步骤越来越短，总时间收敛到一个有限值。1 秒里可以走完 1/2 秒、1/4 秒、1/8 秒……因为总和不超过 1 秒。</p>
+<p><strong>飞矢不动</strong>——它错在假设“瞬间”是一个静止的切片。运动不是“每个瞬间都在某个位置”，运动是<strong>位置随时间的变化率</strong>。牛顿和莱布尼茨把“变化率”变成一个可计算的东西（导数），这个悖论才彻底闭嘴。</p>
+<p>芝诺输了。但他赢得了一样东西：<strong>他证明了“常识”是可以用逻辑杀死的。</strong>从那以后，哲学家不敢再随便说“这不明摆着吗”。</p>
+<p>在德谟克利特之前，有人试过两头都保住。</p>
+<p>恩培多克勒来自西西里的阿克拉加斯。他说：本原不是一种，是<strong>四种</strong>——火、土、水、气。这四种本身不变（满足巴门尼德“存在不变”的要求），但它们可以按不同比例混合（满足赫拉克利特“万物在变”的要求）。一堵墙和一块骨头的差别，不在材料，在配比。</p>
+<p>那谁在调配？两种力量：<strong>爱</strong>把东西拉到一起，<strong>恨</strong>把它们分开。宇宙在这两股力之间来回摆——混成一团，散开，再混成一团。</p>
+<p>听上去像神话。但它做了一件关键的事：<strong>把“变化”解释成“组合与分离”，而不是“从无到有”。</strong>德谟克利特接过了这个思路，只把“四种根”换成了无数种形状不同的原子。</p>
+<h3 id="六-原子与虚空">六 原子与虚空</h3>
+<p>最后出场的人，把这章收了个尾：德谟克利特。</p>
+<p>他来自阿布德拉。传说他为了不让眼睛干扰思考，自己把眼睛弄瞎了（大概是编的）。他写过七十多本书，全部失传，我们只能从别人的转述里拼。</p>
+<p>他的答案只有两半：</p>
+<p><strong>一，万物由原子构成。</strong> 原子（<i>atomos</i>）的意思是“不可分割”。它们小到看不见，形状各异，有钩有槽，能互相勾住——所以水是流的，铁是硬的。</p>
+<p><strong>二，原子之间是空的，叫虚空。</strong> 这一半比第一半还重要。</p>
+<p>为什么必须要有“空”？因为如果没有空，所有东西都挤在一起，<strong>就没地方动了</strong>。运动需要一个“可以去的空处”。巴门尼德说“无”不存在，德谟克利特说：不对，“无”存在，它就是虚空，它是万物能运动的条件。</p>
+<figure class="plate"><svg viewBox="0 0 1100 340" role="img" aria-label="连续可分与原子加虚空两种世界模型">
+  <defs><style>
+    .gf05-h{font-family:"Songti SC",serif;font-size:18px;font-weight:600}
+    .gf05-b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .gf05-s{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#8a8478}
+  </style></defs>
+  <rect width="1100" height="340" fill="#f6f2e8"/>
+
+  <!-- 左：无限可分 -->
+  <rect x="30" y="30" width="500" height="270" fill="#b8912f" opacity="0.06"/>
+  <text class="gf05-h" x="50" y="62" fill="#b8912f">一派：怎么切都还是「东西」</text>
+  <text class="gf05-s" x="50" y="84">切一半，再切一半……永远有下一半。</text>
+  <g fill="#c9b07a" stroke="#8a7350" stroke-width="1.2">
+    <rect x="60" y="110" width="180" height="34"/>
+    <rect x="60" y="160" width="90" height="34"/>
+    <rect x="60" y="210" width="45" height="34"/>
+    <rect x="60" y="258" width="22" height="22"/>
+  </g>
+  <g stroke="#8a7350" stroke-width="1.4" fill="none" stroke-dasharray="4 4">
+    <path d="M240,127 h60"/><path d="M150,177 h150"/><path d="M105,227 h195"/></g>
+  <g fill="#8a7350">
+    <path d="M300,122 l8,5 l-8,5" /><path d="M300,172 l8,5 l-8,5"/><path d="M300,222 l8,5 l-8,5"/></g>
+  <text class="gf05-s" x="320" y="132">还是实心的</text>
+  <text class="gf05-s" x="320" y="182">还是实心的</text>
+  <text class="gf05-s" x="320" y="232">还是实心的</text>
+  <text class="gf05-b" x="60" y="290" fill="#8a6d22">结论：没有最小的一块。物质是连续的。</text>
+
+  <!-- 右：原子与虚空 -->
+  <rect x="560" y="30" width="510" height="270" fill="#4a4058" opacity="0.06"/>
+  <text class="gf05-h" x="580" y="62" fill="#4a4058">另一派：切到某一步，就切不动了</text>
+  <text class="gf05-s" x="580" y="84">最后剩下的小块，没有部分，不可再分——原子。</text>
+  <g fill="#4a4058">
+    <circle cx="614" cy="130" r="11"/><circle cx="648" cy="126" r="9"/><circle cx="680" cy="132" r="12"/>
+    <circle cx="716" cy="126" r="8"/><circle cx="746" cy="131" r="10"/>
+    <circle cx="622" cy="168" r="10"/><circle cx="658" cy="164" r="12"/><circle cx="694" cy="170" r="8"/>
+    <circle cx="726" cy="166" r="11"/><circle cx="758" cy="170" r="9"/>
+  </g>
+  <g stroke="#4a4058" stroke-width="1.5" fill="none" opacity="0.8">
+    <path d="M600,196 h180" stroke-dasharray="3 6"/></g>
+  <text class="gf05-s" x="600" y="216" fill="#4a4058">颗粒之间是空的（虚空）——不然它们没法动</text>
+  <text class="gf05-b" x="580" y="290" fill="#3b3220">结论：只有两样东西存在——原子，和空。</text>
+
+  <!-- 放大镜 -->
+  <circle cx="940" cy="160" r="66" fill="#eae7dc" stroke="#b0a894" stroke-width="2"/>
+  <g fill="#4a4058">
+    <circle cx="918" cy="142" r="13"/><circle cx="956" cy="152" r="16"/><circle cx="930" cy="180" r="12"/>
+  </g>
+  <g stroke="#b0a894" stroke-width="1" stroke-dasharray="2 4">
+    <line x1="780" y1="150" x2="874" y2="158"/></g>
+
+  <!-- 下：三个推论 -->
+  </svg><figcaption>左边那一派认为物质是连续的，怎么切都有下一半；右边那一派认为切到某一步就切不动了。<strong>这场争论一直打到 1900 年。</strong></figcaption></figure>
+<p>从这个模型里，他推出三件很凉的话：</p>
+<ol><li><strong>没有目的。</strong> 万物只是原子按必然性碰撞。没有“为了什么”，只有“因为如此”。</li><li><strong>颜色、甜、苦、冷、热，是“约定”，不是事物本身。</strong> 真正存在的只有形状、大小、排列。（残篇 B9）</li><li><strong>灵魂也是原子，只是更圆、更光滑、更活泼。</strong> 死亡就是它们散开。没有哪儿可以去。</li></ol>
+<p>第三条在当时是很危险的话。它把“死后还有我”这件事，直接删掉了。</p>
+<p>还有一句值得单独说。他并不因此劝人放纵。相反，他说人生的目标是<strong>愉快</strong>（euthymia）——但不是吃喝的愉快，是一种“不受扰动”的状态：不被恐惧推着走，不被欲望拖着跑。他说：“愉快是生活的起点，也是终点。”</p>
+<p>一个相信灵魂会散掉的人，反而去劝人节制。这件事本身就很有意思：<strong>“没有来世”不等于“随便活”。</strong></p>
+<p>读到这里该停下来问一句：这些人吵了一百五十年，为什么不去做个实验？</p>
+<p>不是因为他们笨。有三个具体的障碍。</p>
+<p><strong>一，没有这个观念。</strong> 在他们看来，自然是自己运行的；人伸手去干扰它，得到的不是自然，是“被人弄乱的东西”。要等一千九百年，培根才把“拷问自然”写成一种美德（见第四章）。</p>
+<p><strong>二，没有工具。</strong> 真空泵、透镜、精确计时器，一样都没有。凭肉眼和日晷，你能观察，但没法控制变量。</p>
+<p><strong>三，没有社会条件。</strong> 动手是奴隶和工匠的事，“思考”才是自由人的事。阿基米德是个例外，他还因此被看成有点怪。</p>
+<p>所以古希腊人做的是<strong>思想实验</strong>：在脑子里把条件推到极端，看结论会不会崩。芝诺的乌龟、柏拉图的洞穴、巴门尼德的“存在”，全是这么来的。这套方法有力——它能逼出概念的矛盾；也有极限——它没法告诉你世界的实际情况。</p>
+<p>你明天上的那节物理实验课，补的就是这一步。</p>
+<div class="people"><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="赫拉克利特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eae3d3"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5d3a2a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#9d8a6a"/>
+</svg></div><div class="b"><div class="nm">赫拉克利特</div><div class="en">HERAKLEITOS</div><div class="yr">前 535 — 前 475</div><div class="q">「人不能两次踏进同一条河流。」<small>柏拉图《克拉底鲁篇》402a · 转述</small></div><div class="kw"><span>火</span><span>流变</span><span>逻各斯</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="巴门尼德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e8e5d8"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2c4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M54,92 q-5,-24 5,-36 l9,5 q-9,13 -6,31 z" fill="#5a4a33"/>
+<path d="M146,92 q5,-24 -5,-36 l-9,5 q9,13 6,31 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#9d8a6a"/>
+</svg></div><div class="b"><div class="nm">巴门尼德</div><div class="en">PARMENIDES</div><div class="yr">前 515 — 前 450</div><div class="q">「思想与存在是同一的。」<small>《论自然》残篇 B3</small></div><div class="kw"><span>存在</span><span>不变</span><span>反感官</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="芝诺 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9e7d6"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d5a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#83745c"/>
+</svg></div><div class="b"><div class="nm">芝诺</div><div class="en">ZENON</div><div class="yr">前 490 — 前 430</div><div class="q">「运动不存在——你追不上乌龟。」<small>亚里士多德《物理学》卷六 · 转述</small></div><div class="kw"><span>悖论</span><span>无限</span><span>辩护</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="德谟克利特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e7e4d9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4058"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,70 q-2,-26 22,-34 q-12,18 -13,36 z" fill="#c3ae86"/>
+<path d="M144,70 q2,-26 -22,-34 q12,18 13,36 z" fill="#c3ae86"/>
+<path d="M52,96 q-4,-26 4,-36 l9,5 q-8,13 -6,31 z" fill="#5a4a33"/>
+<path d="M148,96 q4,-26 -4,-36 l-9,5 q8,13 6,31 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#83745c"/>
+</svg></div><div class="b"><div class="nm">德谟克利特</div><div class="en">DEMOKRITOS</div><div class="yr">前 460 — 前 370</div><div class="q">「愉快是生活的起点，也是终点。」<small>残篇 B188 · 转述</small></div><div class="kw"><span>原子</span><span>虚空</span><span>必然</span></div></div></div></div>
+<details class="deep"><summary>深水区 · 巴门尼德到底错在哪</summary><div class="in"><p>错在第 2 步和第 3 步之间的那一跳。</p>
+<p>“无不能被思想”这句话有两种读法：</p>
+<ul><li>读法一：<strong>我无法形成关于“无”的正面图像</strong>——这大概是对的。你想“无”，脑子里总是一片黑，而黑也是某种东西。</li><li>读法二：<strong>关于“无”，我什么都不能说，所以它不存在</strong>——这一步跳得太远了。</li></ul>
+<p>我无法想象“一个没有我的房间”，不等于“这个房间不能没有我”。<strong>“想不出来”是一种心理状态，“不存在”是一个关于世界的主张</strong>，这两件事之间没有必然通道。</p>
+<p>康德后来把这一类错误起名叫“把主观的条件当成了客观的性质”。这是哲学里最常见的一种病。</p></div></details>
+<h3 id="七-这条线后来怎么了">七 这条线后来怎么了</h3>
+<p>德谟克利特死后，原子论被冷落了将近两千年。为什么？因为柏拉图不喜欢它。</p>
+<p>柏拉图说：世界真正的样子是“理念”，原子这种粗糙的机械拼装解释不了“美”“正义”“生命”。而柏拉图的说法，正好合基督教的胃口。于是整个中世纪读的是柏拉图、亚里士多德，原子的书在修道院里睡着。</p>
+<p>直到 1649 年，伽桑狄把它捡回来；波义耳和牛顿拿它当工作假设；1803 年，道尔顿用它解释化学反应的比例；1905 年，爱因斯坦用布朗运动算出原子的大小——<strong>原子第一次可以被“看见”</strong>。</p>
+<figure class="plate"><svg viewBox="0 0 1100 460" role="img" aria-label="原子的观念从公元前四世纪到今天的传承链">
+  <defs><style>
+    .gf06-y{font-family:"Songti SC",serif;font-size:15px;font-weight:600;fill:#a84b2f}
+    .gf06-n{font-family:"Songti SC",serif;font-size:15px;font-weight:600}
+    .gf06-s{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#5d574b}
+    .gf06-t{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+  </style></defs>
+  <rect width="1100" height="460" fill="#f6f2e8"/>
+  <text class="gf06-t" x="40" y="34">同一条观念，传了两千四百年。中间有两次「被忘掉」，又一次「被捡回来」。</text>
+  <line x1="60" y1="230" x2="1040" y2="230" stroke="#c9c0aa" stroke-width="2"/>
+  <g stroke="#b8ae99" stroke-width="1.4" fill="none">
+    <path d="M170,230 h120"/><path d="M350,230 h90"/><path d="M500,230 h110"/>
+    <path d="M680,230 h100"/><path d="M840,230 h110"/></g>
+
+  <!-- 节点 -->
+  <g><circle cx="130" cy="230" r="7" fill="#a84b2f"/><text class="gf06-y" x="130" y="200" text-anchor="middle">前 400</text>
+     <text class="gf06-n" x="130" y="268" text-anchor="middle">德谟克利特</text>
+     <text class="gf06-s" x="130" y="288" text-anchor="middle">原子 + 虚空</text>
+     <text class="gf06-t" x="130" y="306" text-anchor="middle">纯思辨，没有实验</text></g>
+  <g><circle cx="320" cy="230" r="7" fill="#8a8478"/><text class="gf06-y" x="320" y="200" text-anchor="middle">前 300 — 1600</text>
+     <text class="gf06-n" x="320" y="268" text-anchor="middle">被冷落</text>
+     <text class="gf06-s" x="320" y="288" text-anchor="middle">柏拉图与亚里士多德</text>
+     <text class="gf06-t" x="320" y="306" text-anchor="middle">更受欢迎的一千九百年</text></g>
+  <g><circle cx="490" cy="230" r="7" fill="#a84b2f"/><text class="gf06-y" x="490" y="200" text-anchor="middle">1649</text>
+     <text class="gf06-n" x="490" y="268" text-anchor="middle">伽桑狄</text>
+     <text class="gf06-s" x="490" y="288" text-anchor="middle">把原子论接回基督教</text>
+     <text class="gf06-t" x="490" y="306" text-anchor="middle">波义耳、牛顿都用它</text></g>
+  <g><circle cx="660" cy="230" r="7" fill="#a84b2f"/><text class="gf06-y" x="660" y="200" text-anchor="middle">1803</text>
+     <text class="gf06-n" x="660" y="268" text-anchor="middle">道尔顿</text>
+     <text class="gf06-s" x="660" y="288" text-anchor="middle">化学原子论</text>
+     <text class="gf06-t" x="660" y="306" text-anchor="middle">第一次可以称重、算比例</text></g>
+  <g><circle cx="800" cy="230" r="7" fill="#a84b2f"/><text class="gf06-y" x="800" y="200" text-anchor="middle">1905</text>
+     <text class="gf06-n" x="800" y="268" text-anchor="middle">爱因斯坦</text>
+     <text class="gf06-s" x="800" y="288" text-anchor="middle">布朗运动</text>
+     <text class="gf06-t" x="800" y="306" text-anchor="middle">原子真的在动，可以看见了</text></g>
+  <g><circle cx="950" cy="230" r="7" fill="#a84b2f"/><text class="gf06-y" x="950" y="200" text-anchor="middle">1970s →</text>
+     <text class="gf06-n" x="950" y="268" text-anchor="middle">标准模型</text>
+     <text class="gf06-s" x="950" y="288" text-anchor="middle">夸克、电子、场</text>
+     <text class="gf06-t" x="950" y="306" text-anchor="middle">「不可分」又被打破了</text></g>
+
+  <g fill="#a84b2f" opacity="0.9">
+    <path d="M240,230 l8,-5 l0,10 z"/><path d="M436,230 l8,-5 l0,10 z"/><path d="M592,230 l8,-5 l0,10 z"/>
+    <path d="M752,230 l8,-5 l0,10 z"/><path d="M920,230 l8,-5 l0,10 z"/></g>
+
+  <rect x="40" y="358" width="1020" height="1" fill="#d8d0bd"/>
+  <text class="gf06-s" x="40" y="390" fill="#5d574b">一个没有做过实验的猜想，为什么能活两千四百年？</text>
+  <text class="gf06-t" x="40" y="412">因为它做了一件别的东西做不到的事：把「变化」解释成「排列组合」。只要承认这一点，剩下的事就可以交给测量。</text>
+  <text class="gf06-t" x="40" y="432">德谟克利特自己也知道：他没有任何办法证明原子存在。他只是发现，「原子 + 空」是唯一一种能让运动讲得通的模型。</text>
+</svg><figcaption>一个没做过任何实验的猜想，为什么能活两千四百年？</figcaption></figure>
+<aside class="aside cn"><h4>同期中国 · 前 6 — 前 4 世纪</h4><p>这一段时间，中国也在问“万物从哪来”，但答案的形状不一样。</p>
+<p>老子说「道生一，一生二，二生三，三生万物」。道不是某种材料，是一条路、一个过程。《尚书》里有五行：水、火、木、金、土。后来又有了「气」——一种连续的、能聚能散的充盈之物。</p>
+<p>注意这个差别：<strong>中国的“气”是连续的，希腊的“原子”是断续的。</strong>气里没有“空”，因为它处处都在；原子里必须有“空”，因为没有空就动不了。</p>
+<p>还有一个更妙的对照：芝诺提出“运动不存在”的差不多同时，中国的名家在吵「白马非马」（公孙龙）。一个用无限分割，一个用概念的层次。两边都在同一件事上卡住了——<strong>语言和世界之间有条缝</strong>。</p></aside>
+<aside class="aside do"><h4>动手 5 分钟</h4><p>闭上眼，试着想象“绝对的虚无”：没有光、没有声音、没有空间、没有你。</p>
+<p>坚持三十秒。</p>
+<p>大部分人会在脑子里造出一个“黑的、空的房间”——但那还是一个房间。<strong>你没法想象“什么都没有”。</strong></p>
+<p>这不是你笨。这是巴门尼德那个论证的起点。你现在已经站在两千五百年前的那个问题上了。</p></aside>
+<aside class="aside one"><h4>如果只记一件事</h4><p>这一章所有人都在做同一件事：<strong>把「谁干的」换成「由什么构成」。</strong>换完这一句，神话就让位了。</p></aside></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">第二章</div><h2>雅典街头</h2><p class="q">有没有「真的对」，还是只有「对你来说对」？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">公元前 399 年春天，雅典，五百零一人坐在审判席上。</p>
+<p>被告七十岁，披着一件旧斗篷，光脚。他被控两条罪：不敬城邦的神；败坏青年。</p>
+<p>按雅典惯例，被告可以带家人上来哭，可以求情，可以把几个孩子推到台前让陪审员心软。他没有。他站在那里，做了一件在当时很反常的事：</p>
+<p><strong>他向审判他的人提了几个问题。</strong></p>
+<figure class="plate"><svg viewBox="0 0 1100 580" role="img" aria-label="雅典法庭平面示意">
+<defs><style>.gf07-n{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#3b352c}.gf07-s{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#8a8478}.gf07-num{font-family:"Songti SC",serif;font-size:21px;font-weight:600;fill:#a84b2f}</style></defs>
+<rect width="1100" height="580" fill="#f6f2e8"/>
+
+<circle cx="416.9" cy="356.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="420.8" cy="346.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="425.5" cy="336.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="431.0" cy="326.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="437.3" cy="316.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="444.3" cy="308.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="452.0" cy="300.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="460.4" cy="292.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="469.3" cy="285.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="478.7" cy="279.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="488.6" cy="274.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="498.9" cy="269.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="509.5" cy="266.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="520.4" cy="263.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="531.5" cy="261.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="542.7" cy="260.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="553.9" cy="260.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="565.1" cy="260.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="576.2" cy="262.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="587.2" cy="265.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="597.9" cy="268.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="608.3" cy="272.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="618.3" cy="277.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="627.9" cy="283.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="637.0" cy="290.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="645.5" cy="297.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="653.4" cy="305.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="660.6" cy="314.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="667.1" cy="323.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="672.9" cy="333.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="677.9" cy="343.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="682.1" cy="353.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="376.9" cy="343.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="382.0" cy="330.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="388.1" cy="316.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="395.3" cy="304.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="403.5" cy="292.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="412.6" cy="280.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="422.7" cy="270.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="433.5" cy="260.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="445.1" cy="251.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="457.4" cy="243.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="470.2" cy="236.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="483.6" cy="230.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="497.4" cy="225.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="511.5" cy="222.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="525.9" cy="219.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="540.5" cy="218.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="555.1" cy="218.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="569.7" cy="219.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="584.1" cy="221.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="598.3" cy="224.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="612.2" cy="229.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="625.8" cy="234.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="638.8" cy="241.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="651.2" cy="248.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="663.0" cy="257.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="674.1" cy="266.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="684.4" cy="277.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="693.8" cy="288.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="702.3" cy="300.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="709.8" cy="312.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="716.3" cy="326.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="721.7" cy="339.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="337.0" cy="330.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="343.2" cy="313.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="350.8" cy="297.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="359.6" cy="282.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="369.7" cy="267.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="380.9" cy="253.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="393.3" cy="240.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="406.6" cy="227.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="420.9" cy="217.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="436.0" cy="207.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="451.8" cy="198.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="468.3" cy="191.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="485.3" cy="185.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="502.7" cy="181.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="520.4" cy="178.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="538.3" cy="176.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="556.3" cy="176.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="574.2" cy="177.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="592.0" cy="180.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="609.5" cy="184.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="626.6" cy="189.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="643.2" cy="196.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="659.3" cy="204.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="674.6" cy="213.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="689.1" cy="224.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="702.8" cy="236.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="715.4" cy="249.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="727.0" cy="262.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="737.4" cy="277.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="746.7" cy="292.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="754.6" cy="308.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="761.3" cy="325.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="297.0" cy="317.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="304.4" cy="297.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="313.4" cy="278.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="323.9" cy="259.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="335.9" cy="242.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="349.2" cy="225.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="363.9" cy="210.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="379.7" cy="195.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="396.7" cy="182.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="414.6" cy="171.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="433.4" cy="160.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="452.9" cy="152.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="473.1" cy="145.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="493.8" cy="140.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="514.8" cy="136.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="536.1" cy="134.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="557.4" cy="134.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="578.7" cy="135.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="599.8" cy="138.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="620.6" cy="143.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="641.0" cy="150.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="660.7" cy="158.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="679.8" cy="167.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="698.0" cy="179.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="715.2" cy="191.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="731.4" cy="205.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="746.4" cy="220.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="760.2" cy="237.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="772.6" cy="254.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="783.5" cy="272.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="793.0" cy="291.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="800.9" cy="311.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="257.1" cy="304.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="265.7" cy="281.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="276.1" cy="259.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="288.2" cy="237.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="302.1" cy="217.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="317.5" cy="197.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="334.5" cy="179.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="352.8" cy="163.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="372.5" cy="148.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="393.2" cy="134.9" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="415.0" cy="123.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="437.6" cy="113.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="461.0" cy="105.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="484.9" cy="99.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="509.3" cy="94.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="533.9" cy="92.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="558.6" cy="92.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="583.3" cy="93.8" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="607.7" cy="97.5" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="631.8" cy="103.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="655.3" cy="110.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="678.2" cy="120.0" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="700.3" cy="131.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="721.3" cy="144.1" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="741.3" cy="158.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="760.1" cy="174.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="777.4" cy="192.3" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="793.4" cy="211.2" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="807.7" cy="231.4" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="820.4" cy="252.6" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="831.4" cy="274.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<circle cx="840.5" cy="297.7" r="3.4" fill="#8a8478" opacity="0.75"/>
+<text class="gf07-s" x="550" y="120" text-anchor="middle" fill="#5d574b">501 名陪审员（示意）</text>
+<rect x="238" y="420" width="624" height="86" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf07-s" x="250" y="438">审判区</text>
+<rect x="256" y="450" width="106" height="46" fill="#b8912f" opacity="0.15" stroke="#b8912f" stroke-opacity="0.45"/>
+<text class="gf07-n" x="309" y="470" text-anchor="middle">执政官</text>
+<text class="gf07-s" x="309" y="486" text-anchor="middle">主持程序</text>
+<rect x="378" y="450" width="106" height="46" fill="#8a8478" opacity="0.15" stroke="#8a8478" stroke-opacity="0.45"/>
+<text class="gf07-n" x="431" y="470" text-anchor="middle">原告</text>
+<text class="gf07-s" x="431" y="486" text-anchor="middle">美勒托等三人</text>
+<rect x="500" y="450" width="106" height="46" fill="#a84b2f" opacity="0.15" stroke="#a84b2f" stroke-opacity="0.45"/>
+<text class="gf07-n" x="553" y="470" text-anchor="middle">被告</text>
+<text class="gf07-s" x="553" y="486" text-anchor="middle">苏格拉底，70 岁</text>
+<rect x="622" y="450" width="106" height="46" fill="#1f4b57" opacity="0.15" stroke="#1f4b57" stroke-opacity="0.45"/>
+<text class="gf07-n" x="675" y="470" text-anchor="middle">投票瓮</text>
+<text class="gf07-s" x="675" y="486" text-anchor="middle">两枚石丸</text>
+<rect x="744" y="450" width="106" height="46" fill="#8a8478" opacity="0.15" stroke="#8a8478" stroke-opacity="0.45"/>
+<text class="gf07-n" x="797" y="470" text-anchor="middle">水钟</text>
+<text class="gf07-s" x="797" y="486" text-anchor="middle">限制发言时间</text>
+<line x1="40" y1="534" x2="1060" y2="534" stroke="#d8d0bd"/>
+<text class="gf07-s" x="40" y="556" fill="#5d574b">两轮投票</text>
+<text class="gf07-num" x="40" y="590">280 : 221</text><text class="gf07-s" x="164" y="590">有罪 / 无罪</text>
+<text class="gf07-num" x="286" y="590">360 : 141</text><text class="gf07-s" x="410" y="590">死刑 / 其他</text>
+<text class="gf07-s" x="620" y="590" fill="#a84b2f">他本可以求情、交罚金、逃走——他一样都没做。</text>
+</svg><figcaption>雅典法庭没有法官、没有律师、没有交叉询问。五百零一个普通公民，听完两边的发言，直接投石丸。</figcaption></figure>
+<p>两轮投票的结果，传统记法是：第一轮 280 比 221，有罪；第二轮 360 比 141，死刑。</p>
+<p>他本可以不死。求个情、认个错、交一笔罚金、或者在被处决前逃走——他的朋友克里托把一切都安排好了，监狱的看守收了钱。他全拒绝了。</p>
+<p>雅典人杀了一个整天在街上问问题的人。这件事成了整个西方哲学史的伤口，也成了它的起点。</p>
+<h3 id="一-收费教人说话的那批人">一 收费教人说话的那批人</h3>
+<p>要理解这场审判，得先知道当时雅典流行什么。</p>
+<p>那几十年雅典刚打完一场长达二十七年的战争，输给了斯巴达。瘟疫死了一半人，神庙烧了，盟友跑了。<strong>一代人忽然发现：祖宗传下来的规矩，好像也没保佑我们。</strong></p>
+<p>这时候来了一批外乡人，自称<strong>智者</strong>（sophist）。他们教一件事：<strong>怎么把话说赢。</strong></p>
+<p>在雅典这种直接民主里，这项技能太值钱了。你要在公民大会上说服几千人出兵，要在一块石头上跟人打官司争遗产——<strong>口才就是权力</strong>。所以他们收费很高，学生排着队。</p>
+<p>智者里最有名的是普罗泰戈拉。他有句名言，你大概听过：</p>
+<blockquote><p>人是万物的尺度：是存在者存在的尺度，也是不存在者不存在的尺度。</p><cite>——柏拉图《泰阿泰德篇》152a · 引述</cite></blockquote>
+<p>这句话有两种读法，一种很危险，一种很了不起。</p>
+<p><strong>危险的读法</strong>：既然“人”是尺度，那我说对就对，你说对就对，没有更高的标准。风对健康人是冷的，对病人是冷的吗？随他说。真理变成“对谁而言”。</p>
+<p><strong>了不起的读法</strong>：在此之前，“什么是对的”由祭司和传统说了算。普罗泰戈拉说，判断的资格在每一个具体的人手里。<strong>这是民主的认识论版本。</strong></p>
+<p>另一种更狠的说法来自高尔吉亚，他一口气否定了三件事：</p>
+<ol><li>什么都不存在；</li><li>即使存在，人也不能认识；</li><li>即使认识，也没法告诉别人。</li></ol>
+<p>这三句今天看像抬杠，但它逼出了一个真问题：<strong>语言能不能装下世界？</strong>这个问题两千年后被重新捡起来，成了整个 20 世纪英美哲学的主线（见第七章）。</p>
+<p>顺带说一句这批人的历史位置。他们被柏拉图骂得很惨（“贩卖灵魂的商人”），但他们教会了雅典人一件现代世界每天在用的事：<strong>同一件事，换一种说法，会得到不同的判决。</strong></p>
+<p>这在法庭上是技巧，在政治上是危险的。一个能说会道的坏人，可以在公民大会上赢过一个不会说话的好人。雅典人后来吃够了这个苦头——他们投票处死过将军，也投错过很多事。</p>
+<p>所以“修辞”从第一天起就是双刃的：<strong>它让没有权势的人也能发声，也让会说话的人可以操纵没有防备的人。</strong>这件事今天一点没过时，只是场地从广场换成了屏幕。</p>
+<h3 id="二-一个不收费的人">二 一个不收费的人</h3>
+<p>苏格拉底跟智者混在同一片市场上，干的事却完全相反。</p>
+<p>智者收钱，他不收；智者教你怎么赢，他教你怎么输；智者让你更强，他让你更不安。他自己什么都没写——我们关于他的全部了解，来自学生柏拉图写的对话，和另一个学生色诺芬的回忆。</p>
+<p>他的方法是固定的，一步一步：</p>
+<ol><li>你自信地说出一个定义：正义就是帮助朋友。</li><li>他问：如果朋友疯了，向你要刀，你帮他吗？</li><li>你犹豫了。他说：那么“帮助朋友”就不是正义的定义，或者你刚才没说清“帮助”是什么意思。</li><li>你承认：我其实不知道什么是正义。</li><li>他说：好，现在我们可以开始找了。</li></ol>
+<figure class="plate"><svg viewBox="0 0 1100 450" role="img" aria-label="苏格拉底诘问法流程">
+<defs><style>.gf08-b{font-family:"PingFang SC",sans-serif;font-size:13px;fill:#1b1a17}.gf08-s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}.gf08-t{font-family:"Songti SC",serif;font-size:20px;font-weight:600}.gf08-k{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#a84b2f;letter-spacing:.16em}</style></defs>
+<rect width="1100" height="450" fill="#f6f2e8"/>
+<path d="M550,55 Q663,85 726,183" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M726,183 Q732,299 659,390" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M659,390 Q550,432 441,390" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M441,390 Q368,299 374,183" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M374,183 Q437,85 550,55" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="448" y="22" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf08-k" x="458" y="38">01</text>
+<text class="gf08-b" x="550" y="58" text-anchor="middle">「你说的 X，到底是什么？」</text>
+<text class="gf08-s" x="550" y="77" text-anchor="middle">先要一个定义，不要例子</text>
+<rect x="623" y="150" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf08-k" x="633" y="166">02</text>
+<text class="gf08-b" x="726" y="186" text-anchor="middle">你给出一个定义</text>
+<text class="gf08-s" x="726" y="205" text-anchor="middle">「正义就是帮朋友」</text>
+<rect x="556" y="357" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf08-k" x="566" y="373">03</text>
+<text class="gf08-b" x="659" y="393" text-anchor="middle">我找一个反例</text>
+<text class="gf08-s" x="659" y="412" text-anchor="middle">「帮一个疯了的朋友拿刀，也算正义？」</text>
+<rect x="339" y="357" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf08-k" x="349" y="373">04</text>
+<text class="gf08-b" x="441" y="393" text-anchor="middle">定义垮了</text>
+<text class="gf08-s" x="441" y="412" text-anchor="middle">你承认：我其实不知道</text>
+<rect x="272" y="150" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="gf08-k" x="282" y="166">05</text>
+<text class="gf08-b" x="374" y="186" text-anchor="middle">重新问，重新定义</text>
+<text class="gf08-s" x="374" y="205" text-anchor="middle">如此往复——直到你开始真的想</text>
+<text class="gf08-t" x="550" y="232" text-anchor="middle">诘问法</text>
+<text class="gf08-s" x="550" y="252" text-anchor="middle">elenchus</text>
+
+
+</svg><figcaption>诘问法（elenchus）。他不生产答案，他专门拆掉假答案。</figcaption></figure>
+<p>注意第 5 步。<strong>承认不知道，不是失败，是唯一能站人的地面。</strong></p>
+<p>苏格拉底有句话常被当成谦虚，其实是个方法：“我知道我一无所知。”意思是——你们以为自己知道，我知道自己不知道；<strong>这个差别，就是我能问、你们不能问的原因。</strong></p>
+<p>他还相信一件事：<strong>没有人是故意做坏事的。</strong>人做坏事，是因为不知道什么是好；真知道了，就会去做。（《普罗泰戈拉篇》《美诺篇》）这个说法争议很大——今天我们知道人会明知故犯。但他这么说的用意是：<strong>把道德问题变成认识问题</strong>，把“你坏”变成“你没想清楚”。这在当时是很温和、很不像话的想法。</p>
+<div class="people"><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="普罗泰戈拉 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ebe6d6"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#6b4a2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M70,98 q4,42 30,48 q26,-6 30,-48 q-14,16 -30,16 q-16,0 -30,-16 z" fill="#b5a381"/>
+<path d="M86,104 q14,9 28,0 q-5,10 -14,10 q-9,0 -14,-10 z" fill="#8f7f66"/>
+</svg></div><div class="b"><div class="nm">普罗泰戈拉</div><div class="en">PROTAGORAS</div><div class="yr">约前 490 — 前 420</div><div class="q">「人是万物的尺度。」<small>柏拉图《泰阿泰德篇》152a · 引述</small></div><div class="kw"><span>相对</span><span>修辞</span><span>收费授课</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="苏格拉底 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ece5d5"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#1f4b57"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#c3ae86"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#c3ae86"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#9d8a6a"/>
+</svg></div><div class="b"><div class="nm">苏格拉底</div><div class="en">SOKRATES</div><div class="yr">前 469 — 前 399</div><div class="q">「未经省察的人生，不值得过。」<small>《申辩篇》38a</small></div><div class="kw"><span>诘问法</span><span>自知无知</span><span>德性即知识</span></div></div></div></div>
+<h3 id="三-他为什么必须死">三 他为什么必须死</h3>
+<p>如果苏格拉底只是问问问题，没人会杀他。真正惹祸的是三件事：</p>
+<p><strong>第一，他证明了有头有脸的人无知。</strong> 他去问政治家、诗人、工匠，回来报告：他们懂本行，但一谈到“什么是好”，就全是空话。这些人后来成了他的陪审员。</p>
+<p><strong>第二，他被当成智者的同伙。</strong> 雅典人分不清“收费教人吵架的”和“免费拆人台”的。反正都在搅乱人心。</p>
+<p><strong>第三，政治背景。</strong> 他的几个学生（阿尔基比亚德、克里底亚）参与过推翻民主政权的政变，其中一个还是三十僭主里最血腥的。审判他的时候，这些事才过去四年。</p>
+<p>于是，“败坏青年”这条罪，不是空穴来风：<strong>在雅典人眼里，他就是那个教出一堆叛徒的人。</strong></p>
+<p>审判之后，他在监狱里待了一个月（因为要等圣船返航才能行刑）。克里托来劝他越狱，他拒绝了，理由是：</p>
+<p><strong>如果我一辈子受这座城邦的法律保护，临到对我不利就逃，那我这一辈子讲的“正义”，算什么？</strong></p>
+<p>这个理由今天仍然让人不舒服。它意味着：<strong>一个人可以为了“言行一致”，接受一个错误的判决。</strong>你可以说他迂腐，也可以说这是哲学史上最贵的一次自证。</p>
+<p>他喝下毒芹汁。柏拉图写下了最后一句话：“这就是我们的朋友，我们那时候可以这样说，他死了；他是那时候我们所认识的人当中最好的、最有智慧的、最正直的一个。”（《斐多篇》118a）</p>
+<h3 id="四-柏拉图-另一层世界">四 柏拉图：另一层世界</h3>
+<p>苏格拉底死后，他的学生柏拉图离开了雅典，在外面跑了十几年，回来后办了一所学校，叫<strong>学园</strong>（Akademia）。这所学校和它后来的变形，一直活到今天——<strong>“学院”（academy）这个词就是它的名字。</strong></p>
+<p>柏拉图的核心主张只有一个，但推得很远：</p>
+<p><strong>凡是被我们看见的东西，都是不完美的、会变的、会消失的。所以真正真实的，一定是那些不变的、完美的、不死的。</strong></p>
+<p>你见过的每一个圆都不圆——圆规画的也有误差，投影的会变形。可你脑子里有一个“完美的圆”，它不会歪。</p>
+<p>那这个“圆本身”在哪里？</p>
+<p>柏拉图说：在另一个层面上。他把那个层面叫<strong>理念</strong>（eidos / idea）。圆的理念、马的理念、美的理念、正义的理念，都在那儿，永恒不变。我们看到的具体东西，只是它们的<strong>影子</strong>或<strong>模仿</strong>。</p>
+<p>为了让人记住这个说法，他讲了一个故事。这是全书最重要的一张图：</p>
+<figure class="plate"><svg viewBox="0 0 1100 730" role="img" aria-label="柏拉图洞穴寓言剖面图">
+  <defs>
+    <pattern id="earth" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b8ae99" stroke-width="1.3"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cde0e7"/><stop offset="65%" stop-color="#edf0e5"/><stop offset="100%" stop-color="#f1ebd8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7cc74" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#d9963f" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#d9963f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#f4d391" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f4d391" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="day" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#fffdf4" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fffaea" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#fffaea" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <clipPath id="caveclip"><path d="M0,560 L0,252 C64,150 200,158 322,196 C430,230 520,214 594,246 C628,262 650,282 660,300 L660,560 Z"/></clipPath>
+    <style>
+      .gf09-lab{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#cdc5b4}
+      .gf09-labb{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#33484e}
+      .gf09-labs{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#9a9384}
+      .gf09-num{font-family:"Songti SC",serif;font-size:11px;fill:#f6f2e8;font-weight:700}
+      .gf09-out{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#2c3a3f}
+    </style>
+  </defs>
+  <rect width="1100" height="730" fill="#f6f2e8"/>
+  <text class="gf09-labs" x="30" y="34" font-size="10.5">地下岩层 · 剖面</text>
+
+  <rect x="660" y="0" width="440" height="560" fill="url(#sky)"/>
+  <circle cx="958" cy="112" r="37" fill="#f5d275"/>
+  <g stroke="#e3b64f" stroke-width="2.1" stroke-linecap="round" opacity="0.85">
+    <line x1="958" y1="54" x2="958" y2="42"/><line x1="958" y1="170" x2="958" y2="182"/>
+    <line x1="900" y1="112" x2="888" y2="112"/><line x1="1016" y1="112" x2="1028" y2="112"/>
+    <line x1="917" y1="71" x2="908" y2="62"/><line x1="999" y1="153" x2="1008" y2="162"/>
+    <line x1="999" y1="71" x2="1008" y2="62"/><line x1="917" y1="153" x2="908" y2="162"/>
+  </g>
+  <path d="M660,560 L716,474 L790,528 L862,448 L956,560 Z" fill="#b6c7bd" opacity="0.8"/>
+  <path d="M840,560 L912,492 L1000,560 Z" fill="#9fb4a9" opacity="0.6"/>
+  <rect x="660" y="560" width="440" height="90" fill="#cbd6b2"/>
+  <ellipse cx="792" cy="606" rx="58" ry="16" fill="#a9c9d2"/>
+  <ellipse cx="792" cy="604" rx="44" ry="10" fill="#d2e5e8" opacity="0.85"/>
+  <rect x="888" y="500" width="8" height="60" fill="#8a7350"/>
+  <circle cx="892" cy="486" r="29" fill="#8fae76"/>
+  <circle cx="872" cy="500" r="18" fill="#9dba82"/>
+  <circle cx="912" cy="500" r="16" fill="#9dba82"/>
+  <path d="M712,236 q9,-7 18,0 q9,-7 18,0" fill="none" stroke="#5d6b5a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <path d="M0,0 L660,0 L660,300 C650,282 628,262 594,246 C520,214 430,230 322,196 C200,158 64,150 0,252 Z" fill="url(#earth)" opacity="0.5"/>
+  <path d="M0,252 C64,150 200,158 322,196 C430,230 520,214 594,246 C628,262 650,282 660,300" fill="none" stroke="#8f8674" stroke-width="2.6"/>
+  <line x1="660" y1="0" x2="660" y2="300" stroke="#8f8674" stroke-width="2"/>
+
+  <path d="M0,560 L0,252 C64,150 200,158 322,196 C430,230 520,214 594,246 C628,262 650,282 660,300 L660,560 Z" fill="#3f3830"/>
+  <g clip-path="url(#caveclip)">
+    <circle cx="452" cy="512" r="150" fill="url(#glow)"/>
+    <polygon points="452,492 100,298 100,552 452,530" fill="url(#beam)"/>
+    <rect x="592" y="280" width="70" height="290" fill="url(#day)"/>
+  </g>
+
+  <path d="M100,300 L200,342 L200,556 L100,556 Z" fill="#2a261f" stroke="#544c40" stroke-width="1.4"/>
+  <g filter="url(#soft)" fill="#5f5749" opacity="0.9">
+    <ellipse cx="144" cy="404" rx="8" ry="12"/>
+    <path d="M144,416 q-12,9 -13,32 h26 q-1,-23 -13,-32 z"/>
+    <ellipse cx="168" cy="412" rx="6.5" ry="10"/>
+    <path d="M168,422 q-10,8 -11,26 h22 q-1,-18 -11,-26 z"/>
+    <path d="M120,384 q9,-11 18,-2 l-3,9 q-7,-5 -13,2 z" opacity="0.65"/>
+    <path d="M180,470 q8,4 9,22 h-11 q0,-16 2,-22 z" opacity="0.5"/>
+  </g>
+
+  <g fill="#141110" stroke="#141110">
+    <circle cx="252" cy="466" r="10"/><ellipse cx="252" cy="508" rx="15" ry="22"/>
+    <path d="M236,528 q16,-8 32,0 q-2,16 -16,17 q-14,-1 -16,-17 z"/>
+    <line x1="238" y1="484" x2="200" y2="482" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="312" cy="470" r="9.5"/><ellipse cx="312" cy="512" rx="14" ry="21"/>
+    <path d="M297,531 q15,-7 30,0 q-2,15 -15,16 q-13,-1 -15,-16 z"/>
+    <line x1="299" y1="500" x2="200" y2="498" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="370" cy="472" r="9"/><ellipse cx="370" cy="514" rx="13" ry="20"/>
+    <path d="M356,532 q14,-7 28,0 q-2,14 -14,15 q-12,-1 -14,-15 z"/>
+    <line x1="358" y1="516" x2="200" y2="514" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+
+  <ellipse cx="452" cy="556" rx="30" ry="6" fill="#6b4a28" opacity="0.5"/>
+  <path d="M452,468 q-17,28 -6,46 q4,10 6,14 q2,-17 8,-27 q10,12 6,27 q17,-17 4,-40 q-6,-13 -18,-20 z" fill="#dd8b38"/>
+  <path d="M452,500 q-8,14 -2,24 q3,6 4,8 q2,-9 5,-14 q6,8 4,14 q8,-10 2,-22 q-4,-6 -13,-10 z" fill="#f6c863"/>
+  <rect x="430" y="548" width="44" height="8" rx="3" fill="#4a3620"/>
+  <rect x="412" y="552" width="78" height="6" rx="3" fill="#4a3620" transform="rotate(-5 452 555)"/>
+
+  <g fill="#0e0c0a" stroke="#0e0c0a">
+    <circle cx="528" cy="450" r="9"/><path d="M528,459 q-13,4 -14,25 l0,70 h28 l0,-70 q-1,-21 -14,-25 z"/>
+    <circle cx="602" cy="454" r="8.5"/><path d="M602,463 q-12,4 -13,23 l0,68 h26 l0,-68 q-1,-19 -13,-23 z"/>
+  </g>
+  <rect x="496" y="488" width="132" height="68" fill="#4f483c"/>
+  <line x1="496" y1="488" x2="628" y2="488" stroke="#7d7464" stroke-width="2"/>
+  <line x1="496" y1="512" x2="628" y2="512" stroke="#3c362c" stroke-width="1"/>
+  <g stroke="#171410" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <line x1="540" y1="486" x2="540" y2="430"/>
+    <path d="M528,442 l12,-10 l12,10 l-4,13 h-16 z" fill="#171410"/>
+    <path d="M529,438 l-8,-8 m15,9 l8,-9"/>
+    <line x1="540" y1="455" x2="540" y2="465"/>
+    <line x1="596" y1="486" x2="596" y2="432"/>
+    <path d="M588,450 q8,-12 16,0 q-4,10 -8,10 q-4,0 -8,-10 z" fill="#171410"/>
+    <circle cx="576" cy="424" r="10" fill="#171410"/><line x1="576" y1="434" x2="576" y2="452"/>
+  </g>
+
+  <g fill="#161310" stroke="#161310">
+    <circle cx="646" cy="474" r="8.5"/><path d="M646,482 q-11,4 -12,22 l0,52 h24 l0,-52 q-1,-18 -12,-22 z"/>
+  </g>
+  <g fill="#3a4a3e" stroke="#3a4a3e">
+    <circle cx="706" cy="512" r="8"/><path d="M706,520 q-11,3 -12,20 l0,34 h24 l0,-34 q-1,-17 -12,-20 z"/>
+    <line x1="694" y1="546" x2="684" y2="574" stroke-width="2.4"/>
+    <line x1="716" y1="546" x2="726" y2="574" stroke-width="2.4"/>
+  </g>
+
+  <rect x="0" y="560" width="660" height="90" fill="#2c2822"/>
+  <line x1="0" y1="560" x2="1100" y2="560" stroke="#8f8674" stroke-width="2.2"/>
+
+  <g>
+    <circle cx="122" cy="344" r="12.5" fill="#a84b2f"/><text class="gf09-num" x="122" y="349" text-anchor="middle">1</text>
+    <circle cx="452" cy="396" r="12.5" fill="#a84b2f"/><text class="gf09-num" x="452" y="401" text-anchor="middle">2</text>
+    <circle cx="676" cy="444" r="12.5" fill="#a84b2f"/><text class="gf09-num" x="676" y="449" text-anchor="middle">3</text>
+    <circle cx="958" cy="196" r="12.5" fill="#a84b2f"/><text class="gf09-num" x="958" y="201" text-anchor="middle">4</text>
+  </g>
+
+  <text class="gf09-lab" x="150" y="540" text-anchor="middle">影子</text>
+  <text class="gf09-labs" x="150" y="524" text-anchor="middle">他们以为这就是全部</text>
+  <text class="gf09-lab" x="452" y="582" text-anchor="middle">火</text>
+  <text class="gf09-lab" x="562" y="582" text-anchor="middle">木偶与举偶人</text>
+  <text class="gf09-labs" x="562" y="598" text-anchor="middle">影子的真正来源</text>
+  <text class="gf09-out" x="958" y="164" text-anchor="middle">太阳</text>
+  <text class="gf09-labb" x="792" y="640" text-anchor="middle" font-size="10.5">水中倒影</text>
+  <text class="gf09-labb" x="700" y="430">转身，眼睛刺痛</text>
+
+  <line x1="0" y1="650" x2="1100" y2="650" stroke="#d8d0bd" stroke-width="1"/>
+  <g stroke="#a84b2f" stroke-width="1.7" stroke-dasharray="7 6" opacity="0.8">
+    <line x1="120" y1="708" x2="1002" y2="708"/>
+    <path d="M994,702 l10,6 l-10,6" fill="none"/>
+  </g>
+  <text class="gf09-labs" x="120" y="696" fill="#8f3c22" font-size="11.5">上升的四步：影子 → 木偶 → 实物 → 太阳（柏拉图说，这就是教育的全部过程）</text>
+</svg><figcaption>柏拉图《理想国》卷七 514a 起。四个数字是四个阶段：<strong>① 只看见影子</strong>·<strong>② 发现影子有来源</strong>·<strong>③ 转身时眼睛疼</strong>·<strong>④ 走出洞口</strong>。他还加了一句残酷的话：回去告诉洞里的人，他们会说你疯了。</figcaption></figure>
+<p>这个故事说的不只是“知识”，还有<strong>教育</strong>：</p>
+<ul><li>人不是被灌进知识的，是被<strong>转过去</strong>的。整个过程都要疼。</li><li>每个阶段都有代价：转身疼，出洞更疼；出去了再回来，眼睛又疼。</li><li>洞里的人不想走。他们给先走出来的人发过奖，也给回去的人判过死刑。</li></ul>
+<p><strong>那个回去被杀的人，就是苏格拉底。</strong></p>
+<details class="deep"><summary>深水区 · 柏拉图的“理念”到底是不是“另一个世界”</summary><div class="in"><p>这是个常见的误解。理念不是天上飘着的另一个星球。</p>
+<p>更准确的说法是：理念是<strong>事物的“是什么”</strong>。一匹马之所以是马，不是因为它的颜色和体重，而是因为它“分有”了马的形式。形式是标准、是定义、是“使它成为它自己”的那个东西。</p>
+<p>问题在于：这个“标准”到底<strong>独立存在</strong>，还是只<strong>存在于我们的思想里</strong>？柏拉图说独立存在；他的学生亚里士多德说只存在于事物之中；中世纪的教士为这件事吵了一千年（唯名论 vs 实在论）。</p>
+<p>这个争论听上去很学院，其实很要命：<strong>如果“人”有一个永恒的标准，那“不符合标准的人”算什么？</strong>这个问题的后果，第九章会讲。</p></div></details>
+<p>洞穴之前，柏拉图还讲过两个比喻，三个合起来是一座完整的梯子。</p>
+<p><strong>太阳的比喻</strong>：眼睛能看见东西，靠的是太阳的光；同样，理性之所以能认识真理，靠的是“善”。善在可知世界里的位置，就像太阳在可见世界里的位置——它本身不是被认识的对象，而是<strong>让一切被认识成为可能</strong>的那个东西。（《理想国》508）</p>
+<p><strong>线段的比喻</strong>：把一条线切成四段。最下面是影子，往上是实物，再往上是数学对象（三角形、数），最上面是理念。四段对应四种认识状态：猜测、相信、推理、直观。（509d）</p>
+<p>三个比喻连起来是一条路：<strong>从影子走到实物，从实物走到数学，从数学走到理念。</strong>每一步都要“转身”，每一步都疼。</p>
+<p>这也解释了柏拉图为什么那么看重数学。传说他的学园门口挂着一块牌子：“不懂几何者不得入内。”不管这块牌子是真是假，这句话的精神是真的：<strong>数学是唯一一门能让你不借实物、只靠推理就验证对错的学科</strong>——正好是“走出洞穴”的热身。</p>
+<h3 id="五-亚里士多德-把世界拉回地面">五 亚里士多德：把世界拉回地面</h3>
+<p>柏拉图学园里有个外乡学生，来了二十年，被柏拉图叫作“学园的大脑”。他叫亚里士多德。柏拉图死后，他离开雅典，去给马其顿的王子当老师——那个王子叫亚历山大。</p>
+<p>后来他回来，在雅典开了一所学校，叫<strong>吕克昂</strong>。因为他习惯边走边讲，学生被叫作“逍遥学派”。</p>
+<p>他做了一件跟老师相反的事：</p>
+<p><strong>形式不在天上。它就在这匹马身上。</strong></p>
+<p>一匹马 = 一堆血肉（质料）+ “马之所以为马”（形式）。形式不是另一个东西，它是这堆血肉的组织方式。你不用去另一个世界找它，你用脑子从这匹马身上<strong>抽象</strong>出来。</p>
+<p>这个反转看上去只是措辞，其实分出了两条河：柏拉图那条通向神学、数学、后来的理性主义；亚里士多德那条通向生物学、经验科学、后来的经验主义。</p>
+<p>他还留下一套问“为什么”的方法，叫<strong>四因</strong>。任何一个东西，你问四次“为什么”，会得到四种答案：</p>
+<figure class="plate"><svg viewBox="0 0 1100 580" role="img" aria-label="亚里士多德四因说">
+  <defs><style>
+    .gf11-h{font-family:"Songti SC",serif;font-size:15px;font-weight:600}
+    .gf11-b{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#3b352c}
+    .gf11-s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .gf11-k{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#a84b2f;letter-spacing:.14em}
+  </style></defs>
+  <rect width="1100" height="580" fill="#f6f2e8"/>
+  <text class="gf11-s" x="30" y="30">问「为什么」问了四次，会得到四种完全不同的答案。亚里士多德用一尊雕像演示。</text>
+
+  <!-- 雕像 -->
+  <g>
+    <rect x="492" y="392" width="116" height="30" fill="#cfc6b2" stroke="#a09580"/>
+    <rect x="506" y="368" width="88" height="24" fill="#dcd4c2" stroke="#a09580"/>
+    <g fill="#d9d3c4" stroke="#a09580" stroke-width="1.4">
+      <!-- 翅膀 -->
+      <path d="M536,238 q-30,-26 -44,-8 q10,18 26,28 q-22,2 -30,16 q22,10 46,4 z" fill="#e2dccb"/>
+      <path d="M564,238 q30,-26 44,-8 q-10,18 -26,28 q22,2 30,16 q-22,10 -46,4 z" fill="#e2dccb"/>
+      <!-- 头与冠 -->
+      <circle cx="550" cy="196" r="14"/>
+      <path d="M540,186 q10,-10 20,0" fill="none" stroke-width="2"/>
+      <!-- 袍 -->
+      <path d="M550,210 q-16,4 -18,30 l-8,118 q0,10 8,10 h36 q8,0 8,-10 l-8,-118 q-2,-26 -18,-30 z"/>
+      <path d="M540,246 q10,16 20,0" fill="none" stroke-width="1"/><path d="M545,320 q5,14 10,0" fill="none" stroke-width="1"/>
+      <!-- 举起的手臂 -->
+      <path d="M532,222 q-16,-10 -18,-30" fill="none" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <path d="M550,180 q-18,-8 -16,-22" fill="none" stroke="#a09580" stroke-width="2"/>
+    <text class="gf11-s" x="550" y="444" text-anchor="middle">一尊大理石雕像</text>
+  </g>
+
+  <!-- 形式因 -->
+  <rect x="360" y="36" width="380" height="70" fill="#a84b2f" opacity="0.08" stroke="#a84b2f" stroke-opacity="0.35"/>
+  <text class="gf11-k" x="376" y="56">形式因 · 它是什么</text>
+  <text class="gf11-b" x="376" y="78">「一位胜利女神」——先有这个概念，石头才可能被凿成这样</text>
+  <line x1="550" y1="106" x2="550" y2="172" stroke="#a84b2f" stroke-width="1.4"/>
+  <path d="M544,168 l6,8 l6,-8" fill="none" stroke="#a84b2f" stroke-width="1.4"/>
+
+  <!-- 质料因 -->
+  <rect x="24" y="216" width="300" height="80" fill="#b8912f" opacity="0.08" stroke="#b8912f" stroke-opacity="0.35"/>
+  <text class="gf11-k" x="40" y="238">质料因 · 它由什么做成</text>
+  <text class="gf11-b" x="40" y="260">帕罗斯大理石。换成木头，神像就不是这个神像了</text>
+  <text class="gf11-s" x="40" y="280">质料决定了它能做什么、不能做什么</text>
+  <line x1="324" y1="256" x2="486" y2="256" stroke="#a84b2f" stroke-width="0"/>
+  <line x1="330" y1="256" x2="480" y2="240" stroke="#b8912f" stroke-width="1.4"/>
+  <path d="M474,236 l10,5 l-9,6" fill="none" stroke="#b8912f" stroke-width="1.4"/>
+
+  <!-- 动力因 -->
+  <rect x="776" y="216" width="300" height="80" fill="#1f4b57" opacity="0.07" stroke="#1f4b57" stroke-opacity="0.3"/>
+  <text class="gf11-k" x="792" y="238">动力因 · 谁让它变成这样</text>
+  <text class="gf11-b" x="792" y="260">雕刻家菲狄亚斯的凿子，一下一下敲出来的</text>
+  <text class="gf11-s" x="792" y="280">没有这一下一下，概念永远停在脑子里</text>
+  <line x1="770" y1="256" x2="620" y2="240" stroke="#1f4b57" stroke-width="1.4"/>
+  <path d="M626,236 l-10,5 l9,6" fill="none" stroke="#1f4b57" stroke-width="1.4"/>
+
+  <!-- 目的因 -->
+  <rect x="360" y="470" width="380" height="80" fill="#6d675c" opacity="0.08" stroke="#6d675c" stroke-opacity="0.35"/>
+  <text class="gf11-k" x="376" y="492">目的因 · 为了什么</text>
+  <text class="gf11-b" x="376" y="514">立在神庙前，让每个路过的人记住那场胜仗</text>
+  <text class="gf11-s" x="376" y="534">在亚里士多德那里，这一问最重要——它解释「为什么值得做」</text>
+  <line x1="550" y1="470" x2="550" y2="444" stroke="#6d675c" stroke-width="1.4" stroke-dasharray="4 4"/>
+</svg><figcaption>四因不是四个“原因”，是四种“解释方式”。今天的科学基本只用动力因，另外三种被它挤到了哲学、生物学和人文里。</figcaption></figure>
+<ul><li><strong>质料因</strong>：它由什么做成？（大理石）</li><li><strong>形式因</strong>：它是什么？（一位胜利女神）</li><li><strong>动力因</strong>：谁让它变成这样？（雕刻家的凿子）</li><li><strong>目的因</strong>：为了什么？（立在神庙前纪念胜仗）</li></ul>
+<p>目的因后来成了大麻烦。它说橡子“为了”长成橡树，眼睛“为了”看东西——在亚里士多德那里这是常识。可到了 19 世纪，达尔文说：<strong>没有“为了”，只有“留下来的活下来了”。</strong>目的因被从生物学里请了出去，直到今天还在争（见第八章）。</p>
+<p>他还干了两件影响两千年的事：</p>
+<p><strong>一是逻辑。</strong> 他写了最早的“三段论”：所有人都会死；苏格拉底是人；所以苏格拉底会死。这套东西统治了西方逻辑学两千三百年，直到 19 世纪末弗雷格改写它（见第七章）。</p>
+<p><strong>二是中道。</strong> 勇敢是怯懦和鲁莽之间；慷慨是吝啬和挥霍之间。德性不是极端，是恰到好处——<strong>但不是算术上的中点，是“对的人、对的事、对的时机”上的中点。</strong>（《尼各马可伦理学》卷二）</p>
+<p>这两个人留下的不只是书，还有两种机构。</p>
+<p>柏拉图学园从公元前 387 年办到公元 529 年，被东罗马皇帝查士丁尼下令关闭——<strong>连续运转了大约九百年</strong>。它不算“大学”，更像一个带宿舍的研究共同体；但它的组织方式被后来的大学继承：有师承、有课程、有辩论、有毕业。</p>
+<p>亚里士多德的吕克昂走的是另一条路：<strong>收集。</strong>他让学生把希腊各城邦的政治制度一份份抄下来（据说一百五十八份），把动物一种种描述下来（《动物志》记了五百多种），把论证形式一条条归类。这是人类第一次大规模的“资料工程”。亚历山大东征的随军人员据说一路给他送标本——如果属实，那是历史上最早的“科研经费”之一。</p>
+<p>两条路今天仍然并存：一条追问“为什么”，一条整理“是什么”。你的学校里有物理实验室，也有图书馆，它们分别是这两条路的后代。</p>
+<p>还有个转折值得一提，因为它决定了后面一千年欧洲人读什么。</p>
+<p>亚里士多德死后，他的讲稿和笔记几经转手，被埋在地窖里，虫蛀了一百多年才被人重新发现、抄录、编目。而真正让他的书活下来的，不是雅典，是<strong>巴格达</strong>：9 世纪的阿拉伯学者把大量希腊哲学译成阿拉伯文，注释、纠正、发展，再经由西班牙的托莱多传回拉丁欧洲。</p>
+<p>于是出现了一个奇怪的局面：<strong>12 世纪的欧洲大学里，学生读的“哲学家”（the Philosopher），是一个刚从阿拉伯文转译过来的希腊人。</strong>阿奎那要花一辈子，才能把这个人跟基督教教义调和起来（见第三章）。</p>
+<p>书能不能留下来，从来不只是思想的事，还是纸张、战乱、翻译和钱的事。</p>
+<figure class="plate"><svg viewBox="0 0 1100 500" role="img" aria-label="柏拉图的两个世界与亚里士多德的一个世界">
+  <defs><style>
+    .gf10-h{font-family:"Songti SC",serif;font-size:17px;font-weight:600}
+    .gf10-b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .gf10-s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .gf10-l{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#6d675c;letter-spacing:.06em}
+  </style></defs>
+  <rect width="1100" height="500" fill="#f6f2e8"/>
+
+  <!-- 柏拉图 -->
+  <text class="gf10-h" x="30" y="42" fill="#a84b2f">柏拉图：两个世界</text>
+  <text class="gf10-s" x="30" y="62">变化的东西靠不住，所以真实的一定不变。</text>
+  <rect x="30" y="80" width="505" height="132" fill="#e3edef" stroke="#b9cdd2"/>
+  <text class="gf10-l" x="44" y="102" fill="#2f5d69">理念世界 · 只可思，不可见</text>
+  <g stroke="#2f5d69" fill="none" stroke-width="1.8">
+    <circle cx="120" cy="160" r="34"/>
+    <path d="M210,190 l38,-60 l38,60 z"/>
+    <rect x="330" y="128" width="64" height="64"/>
+    <path d="M440,190 q16,-64 34,0 q16,-50 34,0" stroke-dasharray="4 4"/>
+  </g>
+  <g class="gf10-s" text-anchor="middle" fill="#2f5d69">
+    <text x="120" y="206">圆本身</text><text x="248" y="206">三角本身</text>
+    <text x="362" y="206">方本身</text><text x="470" y="206">马本身</text>
+  </g>
+
+  <g stroke="#a84b2f" stroke-width="1.6" fill="none">
+    <path d="M282,268 v-44"/><path d="M275,232 l7,-10 l7,10"/></g>
+  <text class="gf10-s" x="300" y="250" fill="#a84b2f">分有 / 模仿</text>
+
+  <rect x="30" y="276" width="505" height="132" fill="#e9e2d1" stroke="#c9bda3"/>
+  <text class="gf10-l" x="44" y="298" fill="#7a6a4a">可见世界 · 我们看见的</text>
+  <g stroke="#7a6a4a" fill="none" stroke-width="1.8">
+    <ellipse cx="120" cy="356" rx="34" ry="30" transform="rotate(-8 120 356)"/>
+    <path d="M210,386 l38,-56 l34,58 z"/>
+    <rect x="332" y="330" width="60" height="54" transform="rotate(6 362 356)"/>
+    <path d="M446,386 q14,-40 30,-4 q10,-26 22,4 q10,-30 26,0"/>
+  </g>
+  <g class="gf10-s" text-anchor="middle" fill="#7a6a4a">
+    <text x="120" y="402">这只碗不圆</text><text x="248" y="402">这块石头不像</text>
+    <text x="362" y="402">这张纸歪了</text><text x="470" y="402">这匹马会老死</text>
+  </g>
+  <text class="gf10-b" x="30" y="440" fill="#5d574b">你见过的每一个圆都不完美。所以「圆」不属于任何一只碗。</text>
+  <text class="gf10-b" x="30" y="462" fill="#5d574b">它只能存在于另一个地方——柏拉图叫它「理念」。</text>
+
+  <!-- 亚里士多德 -->
+  <line x1="552" y1="30" x2="552" y2="520" stroke="#d8d0bd"/>
+  <text class="gf10-h" x="580" y="42" fill="#1f4b57">亚里士多德：一个世界</text>
+  <text class="gf10-s" x="580" y="62">形式不在天上。它就在这东西身上。</text>
+  <rect x="580" y="80" width="485" height="382" fill="#eae8dc" stroke="#c3c0ae"/>
+  <text class="gf10-l" x="594" y="102" fill="#4b6552">现实世界 · 只有一个</text>
+
+  <g>
+    <rect x="604" y="120" width="140" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <path d="M640,250 q26,-70 34,0 q22,-56 34,0" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M640,250 q26,-70 34,0 q22,-56 34,0" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3" transform="translate(0,-10)"/>
+    <text class="gf10-s" x="674" y="284" text-anchor="middle">马：血肉 + 「马」</text>
+  </g>
+  <g>
+    <rect x="762" y="120" width="140" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <path d="M832,262 v-92 m0,0 q-30,14 -34,44 m34,-44 q30,14 34,44" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M832,262 v-92 m0,0 q-30,14 -34,44 m34,-44 q30,14 34,44" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3" transform="translate(8,0)"/>
+    <text class="gf10-s" x="832" y="284" text-anchor="middle">橡树：木 + 「长成橡树」</text>
+  </g>
+  <g>
+    <rect x="920" y="120" width="128" height="150" fill="#f6f2e8" stroke="#c3c0ae"/>
+    <circle cx="984" cy="176" r="20" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <path d="M960,254 q4,-52 24,-52 q20,0 24,52" fill="none" stroke="#4b6552" stroke-width="2"/>
+    <circle cx="984" cy="176" r="26" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text class="gf10-s" x="984" y="284" text-anchor="middle">人：身体 + 「理性」</text>
+  </g>
+  <text class="gf10-b" x="604" y="324" fill="#3b4a3e">每样东西都是「质料」加「形式」的组合。</text>
+  <text class="gf10-b" x="604" y="346" fill="#3b4a3e">形式不是另一个世界的东西，它是这东西「是什么」的答案。</text>
+  <text class="gf10-s" x="604" y="378" fill="#5d574b">柏拉图：先有「马本身」，才有这匹马。（形式先于事物）</text>
+  <text class="gf10-s" x="604" y="398" fill="#5d574b">亚里士多德：先有这匹马，我们才抽象出「马」。（形式在事物中）</text>
+  <text class="gf10-b" x="604" y="432" fill="#a84b2f">顺序反了一个个儿，西方哲学分成了两条河。</text>
+</svg><figcaption>同一个问题，两种站位。差别只在顺序：<strong>形式在先，还是事物在先</strong>。这个顺序之争，中世纪的教士吵了一千年。</figcaption></figure>
+<div class="people"><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="柏拉图 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ece3d2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#a84b2f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M60,58 q40,11 80,-2 l3,11 q-43,13 -86,2 z" fill="#a84b2f"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M70,98 q4,42 30,48 q26,-6 30,-48 q-14,16 -30,16 q-16,0 -30,-16 z" fill="#b5a381"/>
+<path d="M86,104 q14,9 28,0 q-5,10 -14,10 q-9,0 -14,-10 z" fill="#8f7f66"/>
+</svg></div><div class="b"><div class="nm">柏拉图</div><div class="en">PLATO</div><div class="yr">前 427 — 前 347</div><div class="q">「你见过的每一匹马都会老死，但「马本身」不会。」<small>《理想国》卷十 · 转述</small></div><div class="kw"><span>理念论</span><span>洞穴</span><span>灵魂三分</span></div></div></div><div class="person"><div class="port"><svg viewBox="0 0 200 200" role="img" aria-label="亚里士多德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#ece7d0"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#b8912f"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#83745c"/>
+</svg></div><div class="b"><div class="nm">亚里士多德</div><div class="en">ARISTOTLE</div><div class="yr">前 384 — 前 322</div><div class="q">「吾爱吾师，吾更爱真理。」<small>后世转述 · 非原话</small></div><div class="kw"><span>四因说</span><span>三段论</span><span>中道</span></div></div></div></div>
+<aside class="aside shadow"><h4>阴影 · 伟大和错误可以住在同一个人身上</h4><p>读哲学史最容易犯的错，是把它读成圣徒传。这几个人都说过错得很厉害的话。</p>
+<p><strong>柏拉图</strong>在《理想国》里设计了一个等级森严的城邦：统治者、护卫者、生产者，各守其位。为了让所有人接受这个安排，他提出可以编一个“高贵的谎言”——告诉人们，你们是神用不同金属造出来的，所以有人天生该管人，有人天生该干活。（卷三 414b–415d）</p>
+<p>他还主张，为了城邦的利益，可以限制诗人的作品，把孩子从父母身边带走统一教育。</p>
+<p><strong>但同一个柏拉图</strong>，在《理想国》卷五里提出：<strong>女性只要天赋相当，就该和男性一样受同样的教育、当护卫者、当统治者。</strong>在公元前 4 世纪的雅典，这话非常出格。</p>
+<p><strong>亚里士多德</strong>则相反：他在《政治学》里说，有些人“天生就是奴隶”，奴隶制的存在是“自然”的；他还说女性的理性能力“有欠缺”。（1254b）</p>
+<p>这些不是“时代局限”四个字能打发掉的——<strong>同时代就有人反对</strong>。记下这一点，不是为了给他们减分，是因为：<strong>如果一个人能在这么重要的事情上错，那他说别的话时，你也得自己判断。</strong></p></aside>
+<h3 id="六-这一章的三条岔路">六 这一章的三条岔路</h3>
+<p>这三个人给后面的世界留下了三件不同的东西：</p>
+<table><thead><tr><th>谁</th><th>留下的</th><th>后来变成</th></tr></thead><tbody><tr><td>苏格拉底</td><td>一种动作：追问、要理由、承认不知道</td><td>科学的方法、法律的交叉询问、一切“请你论证”</td></tr><tr><td>柏拉图</td><td>一个信念：真实在别处</td><td>奥古斯丁的神学、文艺复兴的数学、康德的“两个世界”</td></tr><tr><td>亚里士多德</td><td>一套工具：分类、逻辑、四因、中道</td><td>大学课程、生物分类、《诗学》的悲剧结构（后世被简化为「三一律」）</td></tr></tbody></table>
+<aside class="aside cn"><h4>同期中国 · 前 6 — 前 3 世纪</h4><p>孔子（前 551—前 479）和苏格拉底（前 469—前 399）差不多是同一代人，两个人都在街上跟人说话，都有一群学生，都被当时掌权的人嫌烦。</p>
+<p>但问法不同。</p>
+<p>孔子问的是：<strong>怎么活？</strong> 答案是现成的——礼、仁、君子。他给答案。 苏格拉底问的是：<strong>是什么？</strong> 他没有答案，他拆答案。</p>
+<p>一个在修一条路，一个在挖一个坑。哪个更管用？两千年后看：修路的那条，让一个文明持续运转；挖坑的那条，让另一个文明不断改自己的路。</p>
+<p>再往后一点，墨家和名家在吵逻辑：「白马非马」（公孙龙）、「至大无外，谓之大一」（惠施）。他们跟芝诺卡在同一个地方——<strong>语言的结构和世界的结构，不重合。</strong>可惜这条线在中国没走远，成了绝学。</p></aside>
+<aside class="aside do"><h4>动手 10 分钟</h4><p>找一个人（同学、家人、你自己），用苏格拉底的方法问一个问题：</p>
+<p><strong>「什么是好朋友？」</strong></p>
+<p>规则：对方每给一个定义，你只许做一件事——<strong>找一个反例</strong>。</p>
+<ul><li>“好朋友就是经常一起玩的人。”→ 那你生病住院半年，他不来，他就不是朋友了？</li><li>“好朋友就是有困难会帮你的人。”→ 一个陌生人帮你抬了箱子，他是你朋友吗？</li><li>“好朋友就是了解你、还愿意留下的人。”→ 那他要是了解你以后走了呢？</li></ul>
+<p>三轮之内，对方多半会说“这问题好烦”。</p>
+<p><strong>恭喜，你们刚刚做了一次哲学。</strong></p></aside>
+<aside class="aside one"><h4>如果只记一件事</h4><p>这一章的三个人，分别做了一件事：<strong>苏格拉底拆，柏拉图建，亚里士多德落地。</strong>拆、建、落地，是哲学永远在循环的三个动作。</p></aside></section>
+<div class="footer">
+  <p><b>《为什么世界是这样的？》</b>· 第一册 哲学卷 · 第一批（序章 + 第 1—2 章）</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>build.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

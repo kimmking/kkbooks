@@ -1,0 +1,48 @@
+<svg viewBox="0 0 1100 540" role="img" aria-label="神话、哲学、科学三种回答的分叉图">
+  <defs><style>
+    .t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;letter-spacing:.04em}
+    .t2{font-family:"PingFang SC",sans-serif;font-size:14px;fill:#3b352c}
+    .t3{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#8a8478}
+    .t4{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#6d675c}
+  </style></defs>
+  <rect width="1100" height="540" fill="#f6f2e8"/>
+
+  <rect x="24" y="212" width="214" height="136" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+  <text class="t3" x="44" y="242">一个问题</text>
+  <text class="t1" x="44" y="278">天为什么</text>
+  <text class="t1" x="44" y="304">打雷？</text>
+  <text class="t3" x="44" y="330">三千年前，有人抬头问</text>
+
+  <g fill="none" stroke="#b8ae99" stroke-width="1.6">
+    <path d="M238,280 C276,280 276,105 314,105"/>
+    <path d="M238,280 L314,280"/>
+    <path d="M238,280 C276,280 276,455 314,455"/>
+  </g>
+  <circle cx="238" cy="280" r="4" fill="#b8ae99"/>
+
+  <g>
+    <rect x="314" y="40" width="756" height="130" fill="#b8912f" opacity="0.10"/>
+    <rect x="314" y="40" width="5" height="130" fill="#b8912f"/>
+    <text class="t1" x="342" y="74" fill="#b8912f">神话的回答</text>
+    <text class="t2" x="452" y="74">「宙斯在发怒，把斧头扔了下来。」</text>
+    <text class="t4" x="342" y="106">它给你一个故事：有人格的、有情绪的、可以求情的。</text>
+    <text class="t3" x="342" y="132">判据：祖辈都这么讲，祭祀有效。追问「你怎么知道」是失礼的。</text>
+  </g>
+  <g>
+    <rect x="314" y="215" width="756" height="130" fill="#a84b2f" opacity="0.07"/>
+    <rect x="314" y="215" width="5" height="130" fill="#a84b2f"/>
+    <text class="t1" x="342" y="249" fill="#a84b2f">哲学的回答</text>
+    <text class="t2" x="452" y="249">「雷是某种东西发出来的——那东西是什么？」</text>
+    <text class="t4" x="342" y="281">它不急着给答案，先问：你说的「雷」到底指什么？</text>
+    <text class="t3" x="342" y="307">判据：理由能不能被继续追问；说得出，还要守得住反驳。</text>
+  </g>
+  <g>
+    <rect x="314" y="390" width="756" height="130" fill="#1f4b57" opacity="0.08"/>
+    <rect x="314" y="390" width="5" height="130" fill="#1f4b57"/>
+    <text class="t1" x="342" y="424" fill="#1f4b57">科学的回答</text>
+    <text class="t2" x="452" y="424">「云里的电荷积累到一定程度，就放电。」</text>
+    <text class="t4" x="342" y="456">它必须能被检验：说得出一件「如果发生，我就错了」的事。</text>
+    <text class="t3" x="342" y="482">判据：可重复的实验；能被推翻，才算说上了话。</text>
+  </g>
+  
+</svg>

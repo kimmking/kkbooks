@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1040 300" role="img" aria-label="阿基里斯追乌龟四格分镜">
+  <defs><style>
+    .c{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .r{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#a84b2f}
+    .n{font-family:"Songti SC",serif;font-size:12px;fill:#a84b2f}
+  </style></defs>
+  <rect width="1040" height="300" fill="#f6f2e8"/>
+  <g stroke="#c9c0aa" stroke-width="1" fill="none">
+    <rect x="10" y="16" width="242" height="264"/><rect x="272" y="16" width="242" height="264"/>
+    <rect x="534" y="16" width="242" height="264"/><rect x="796" y="16" width="242" height="264"/>
+  </g>
+  <g><text class="n" x="24" y="42">1</text><text class="n" x="286" y="42">2</text>
+     <text class="n" x="548" y="42">3</text><text class="n" x="810" y="42">4</text></g>
+
+  <!-- 1 -->
+  <line x1="26" y1="222" x2="238" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="48" cy="176" r="7"/>
+    <path d="M48,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M48,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M48,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="196" cy="212" rx="17" ry="10" fill="#5c7a4e"/>
+     <circle cx="214" cy="206" r="5" fill="#5c7a4e"/>
+     <path d="M186,220 v5 m10,-5 v5 m10,-5 v5" stroke="#5c7a4e" stroke-width="2.4"/>
+     <path d="M182,210 q-6,2 -7,8" stroke="#5c7a4e" stroke-width="2" fill="none"/></g>
+  <text class="c" x="24" y="70">他让乌龟先跑 100 米。</text>
+  <text class="s" x="24" y="90">他有把握：我一步顶它十步。</text>
+
+  <!-- 2 -->
+  <line x1="288" y1="222" x2="500" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="424" cy="176" r="7"/>
+    <path d="M424,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M424,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M424,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="470" cy="213" rx="13" ry="8" fill="#5c7a4e"/>
+     <circle cx="484" cy="208" r="4.4" fill="#5c7a4e"/>
+     <path d="M462,220 v4 m8,-4 v4 m8,-4 v4" stroke="#5c7a4e" stroke-width="2.2"/></g>
+  <text class="c" x="286" y="70">他跑到乌龟的起点。</text>
+  <text class="s" x="286" y="90">乌龟已经又往前挪了一点。</text>
+
+  <!-- 3 -->
+  <line x1="550" y1="222" x2="762" y2="222" stroke="#3b352c" stroke-width="2"/>
+  <g stroke="#141110" fill="#141110" stroke-linecap="round">
+    <circle cx="712" cy="176" r="7"/>
+    <path d="M712,183 l0,18" stroke-width="3" fill="none"/>
+    <path d="M712,188 l-12,10 m12,-10 l12,8" stroke-width="2.6" fill="none"/>
+    <path d="M712,201 l-9,20 m9,-20 l11,19" stroke-width="2.6" fill="none"/>
+  </g>
+  <g><ellipse cx="740" cy="214" rx="10" ry="6.5" fill="#5c7a4e"/>
+     <circle cx="750" cy="210" r="3.6" fill="#5c7a4e"/>
+     <path d="M734,220 v3 m6,-3 v3 m6,-3 v3" stroke="#5c7a4e" stroke-width="2"/></g>
+  <text class="c" x="548" y="70">他再追到那儿。</text>
+  <text class="s" x="548" y="90">乌龟又挪了一点。如此一直下去。</text>
+
+  <!-- 4 -->
+  <line x1="812" y1="222" x2="1024" y2="222" stroke="#3b352c" stroke-width="2" stroke-dasharray="4 5"/>
+  <g fill="#a84b2f">
+    <circle cx="826" cy="128" r="3.4"/><circle cx="840" cy="128" r="3.4"/><circle cx="854" cy="128" r="3.4"/>
+  </g>
+  <text class="r" x="872" y="132">永远还差一小截</text>
+  <text class="c" x="810" y="70">所以：他永远追不上？</text>
+  <text class="s" x="810" y="90">可你明明看见他一步就超过了。</text>
+  <text class="r" x="810" y="252">矛盾出在哪里？先别急着翻答案。</text>
+</svg>

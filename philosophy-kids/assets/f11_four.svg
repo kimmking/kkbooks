@@ -1,0 +1,62 @@
+<svg viewBox="0 0 1100 580" role="img" aria-label="亚里士多德四因说">
+  <defs><style>
+    .h{font-family:"Songti SC",serif;font-size:15px;font-weight:600}
+    .b{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#3b352c}
+    .s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+    .k{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#a84b2f;letter-spacing:.14em}
+  </style></defs>
+  <rect width="1100" height="580" fill="#f6f2e8"/>
+  <text class="s" x="30" y="30">问「为什么」问了四次，会得到四种完全不同的答案。亚里士多德用一尊雕像演示。</text>
+
+  <!-- 雕像 -->
+  <g>
+    <rect x="492" y="392" width="116" height="30" fill="#cfc6b2" stroke="#a09580"/>
+    <rect x="506" y="368" width="88" height="24" fill="#dcd4c2" stroke="#a09580"/>
+    <g fill="#d9d3c4" stroke="#a09580" stroke-width="1.4">
+      <!-- 翅膀 -->
+      <path d="M536,238 q-30,-26 -44,-8 q10,18 26,28 q-22,2 -30,16 q22,10 46,4 z" fill="#e2dccb"/>
+      <path d="M564,238 q30,-26 44,-8 q-10,18 -26,28 q22,2 30,16 q-22,10 -46,4 z" fill="#e2dccb"/>
+      <!-- 头与冠 -->
+      <circle cx="550" cy="196" r="14"/>
+      <path d="M540,186 q10,-10 20,0" fill="none" stroke-width="2"/>
+      <!-- 袍 -->
+      <path d="M550,210 q-16,4 -18,30 l-8,118 q0,10 8,10 h36 q8,0 8,-10 l-8,-118 q-2,-26 -18,-30 z"/>
+      <path d="M540,246 q10,16 20,0" fill="none" stroke-width="1"/><path d="M545,320 q5,14 10,0" fill="none" stroke-width="1"/>
+      <!-- 举起的手臂 -->
+      <path d="M532,222 q-16,-10 -18,-30" fill="none" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <path d="M550,180 q-18,-8 -16,-22" fill="none" stroke="#a09580" stroke-width="2"/>
+    <text class="s" x="550" y="444" text-anchor="middle">一尊大理石雕像</text>
+  </g>
+
+  <!-- 形式因 -->
+  <rect x="360" y="36" width="380" height="70" fill="#a84b2f" opacity="0.08" stroke="#a84b2f" stroke-opacity="0.35"/>
+  <text class="k" x="376" y="56">形式因 · 它是什么</text>
+  <text class="b" x="376" y="78">「一位胜利女神」——先有这个概念，石头才可能被凿成这样</text>
+  <line x1="550" y1="106" x2="550" y2="172" stroke="#a84b2f" stroke-width="1.4"/>
+  <path d="M544,168 l6,8 l6,-8" fill="none" stroke="#a84b2f" stroke-width="1.4"/>
+
+  <!-- 质料因 -->
+  <rect x="24" y="216" width="300" height="80" fill="#b8912f" opacity="0.08" stroke="#b8912f" stroke-opacity="0.35"/>
+  <text class="k" x="40" y="238">质料因 · 它由什么做成</text>
+  <text class="b" x="40" y="260">帕罗斯大理石。换成木头，神像就不是这个神像了</text>
+  <text class="s" x="40" y="280">质料决定了它能做什么、不能做什么</text>
+  <line x1="324" y1="256" x2="486" y2="256" stroke="#a84b2f" stroke-width="0"/>
+  <line x1="330" y1="256" x2="480" y2="240" stroke="#b8912f" stroke-width="1.4"/>
+  <path d="M474,236 l10,5 l-9,6" fill="none" stroke="#b8912f" stroke-width="1.4"/>
+
+  <!-- 动力因 -->
+  <rect x="776" y="216" width="300" height="80" fill="#1f4b57" opacity="0.07" stroke="#1f4b57" stroke-opacity="0.3"/>
+  <text class="k" x="792" y="238">动力因 · 谁让它变成这样</text>
+  <text class="b" x="792" y="260">雕刻家菲狄亚斯的凿子，一下一下敲出来的</text>
+  <text class="s" x="792" y="280">没有这一下一下，概念永远停在脑子里</text>
+  <line x1="770" y1="256" x2="620" y2="240" stroke="#1f4b57" stroke-width="1.4"/>
+  <path d="M626,236 l-10,5 l9,6" fill="none" stroke="#1f4b57" stroke-width="1.4"/>
+
+  <!-- 目的因 -->
+  <rect x="360" y="470" width="380" height="80" fill="#6d675c" opacity="0.08" stroke="#6d675c" stroke-opacity="0.35"/>
+  <text class="k" x="376" y="492">目的因 · 为了什么</text>
+  <text class="b" x="376" y="514">立在神庙前，让每个路过的人记住那场胜仗</text>
+  <text class="s" x="376" y="534">在亚里士多德那里，这一问最重要——它解释「为什么值得做」</text>
+  <line x1="550" y1="470" x2="550" y2="444" stroke="#6d675c" stroke-width="1.4" stroke-dasharray="4 4"/>
+</svg>

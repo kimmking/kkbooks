@@ -1,0 +1,52 @@
+<svg viewBox="0 0 1100 340" role="img" aria-label="连续可分与原子加虚空两种世界模型">
+  <defs><style>
+    .h{font-family:"Songti SC",serif;font-size:18px;font-weight:600}
+    .b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+    .s{font-family:"PingFang SC",sans-serif;font-size:11px;fill:#8a8478}
+  </style></defs>
+  <rect width="1100" height="340" fill="#f6f2e8"/>
+
+  <!-- 左：无限可分 -->
+  <rect x="30" y="30" width="500" height="270" fill="#b8912f" opacity="0.06"/>
+  <text class="h" x="50" y="62" fill="#b8912f">一派：怎么切都还是「东西」</text>
+  <text class="s" x="50" y="84">切一半，再切一半……永远有下一半。</text>
+  <g fill="#c9b07a" stroke="#8a7350" stroke-width="1.2">
+    <rect x="60" y="110" width="180" height="34"/>
+    <rect x="60" y="160" width="90" height="34"/>
+    <rect x="60" y="210" width="45" height="34"/>
+    <rect x="60" y="258" width="22" height="22"/>
+  </g>
+  <g stroke="#8a7350" stroke-width="1.4" fill="none" stroke-dasharray="4 4">
+    <path d="M240,127 h60"/><path d="M150,177 h150"/><path d="M105,227 h195"/></g>
+  <g fill="#8a7350">
+    <path d="M300,122 l8,5 l-8,5" /><path d="M300,172 l8,5 l-8,5"/><path d="M300,222 l8,5 l-8,5"/></g>
+  <text class="s" x="320" y="132">还是实心的</text>
+  <text class="s" x="320" y="182">还是实心的</text>
+  <text class="s" x="320" y="232">还是实心的</text>
+  <text class="b" x="60" y="290" fill="#8a6d22">结论：没有最小的一块。物质是连续的。</text>
+
+  <!-- 右：原子与虚空 -->
+  <rect x="560" y="30" width="510" height="270" fill="#4a4058" opacity="0.06"/>
+  <text class="h" x="580" y="62" fill="#4a4058">另一派：切到某一步，就切不动了</text>
+  <text class="s" x="580" y="84">最后剩下的小块，没有部分，不可再分——原子。</text>
+  <g fill="#4a4058">
+    <circle cx="614" cy="130" r="11"/><circle cx="648" cy="126" r="9"/><circle cx="680" cy="132" r="12"/>
+    <circle cx="716" cy="126" r="8"/><circle cx="746" cy="131" r="10"/>
+    <circle cx="622" cy="168" r="10"/><circle cx="658" cy="164" r="12"/><circle cx="694" cy="170" r="8"/>
+    <circle cx="726" cy="166" r="11"/><circle cx="758" cy="170" r="9"/>
+  </g>
+  <g stroke="#4a4058" stroke-width="1.5" fill="none" opacity="0.8">
+    <path d="M600,196 h180" stroke-dasharray="3 6"/></g>
+  <text class="s" x="600" y="216" fill="#4a4058">颗粒之间是空的（虚空）——不然它们没法动</text>
+  <text class="b" x="580" y="290" fill="#3b3220">结论：只有两样东西存在——原子，和空。</text>
+
+  <!-- 放大镜 -->
+  <circle cx="940" cy="160" r="66" fill="#eae7dc" stroke="#b0a894" stroke-width="2"/>
+  <g fill="#4a4058">
+    <circle cx="918" cy="142" r="13"/><circle cx="956" cy="152" r="16"/><circle cx="930" cy="180" r="12"/>
+  </g>
+  <g stroke="#b0a894" stroke-width="1" stroke-dasharray="2 4">
+    <line x1="780" y1="150" x2="874" y2="158"/></g>
+
+  <!-- 下：三个推论 -->
+  </svg>

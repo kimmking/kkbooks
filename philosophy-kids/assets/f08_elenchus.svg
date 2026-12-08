@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1100 450" role="img" aria-label="苏格拉底诘问法流程">
+<defs><style>.b{font-family:"PingFang SC",sans-serif;font-size:13px;fill:#1b1a17}.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}.t{font-family:"Songti SC",serif;font-size:20px;font-weight:600}.k{font-family:"PingFang SC",sans-serif;font-size:10px;fill:#a84b2f;letter-spacing:.16em}</style></defs>
+<rect width="1100" height="450" fill="#f6f2e8"/>
+<path d="M550,55 Q663,85 726,183" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M726,183 Q732,299 659,390" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M659,390 Q550,432 441,390" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M441,390 Q368,299 374,183" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M374,183 Q437,85 550,55" fill="none" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="448" y="22" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="458" y="38">01</text>
+<text class="b" x="550" y="58" text-anchor="middle">「你说的 X，到底是什么？」</text>
+<text class="s" x="550" y="77" text-anchor="middle">先要一个定义，不要例子</text>
+<rect x="623" y="150" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="633" y="166">02</text>
+<text class="b" x="726" y="186" text-anchor="middle">你给出一个定义</text>
+<text class="s" x="726" y="205" text-anchor="middle">「正义就是帮朋友」</text>
+<rect x="556" y="357" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="566" y="373">03</text>
+<text class="b" x="659" y="393" text-anchor="middle">我找一个反例</text>
+<text class="s" x="659" y="412" text-anchor="middle">「帮一个疯了的朋友拿刀，也算正义？」</text>
+<rect x="339" y="357" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="349" y="373">04</text>
+<text class="b" x="441" y="393" text-anchor="middle">定义垮了</text>
+<text class="s" x="441" y="412" text-anchor="middle">你承认：我其实不知道</text>
+<rect x="272" y="150" width="205" height="66" rx="3" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="282" y="166">05</text>
+<text class="b" x="374" y="186" text-anchor="middle">重新问，重新定义</text>
+<text class="s" x="374" y="205" text-anchor="middle">如此往复——直到你开始真的想</text>
+<text class="t" x="550" y="232" text-anchor="middle">诘问法</text>
+<text class="s" x="550" y="252" text-anchor="middle">elenchus</text>
+
+
+</svg>

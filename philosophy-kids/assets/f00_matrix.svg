@@ -1,0 +1,146 @@
+<svg viewBox="0 0 1100 768" role="img" aria-label="时代与三条线索的矩阵图">
+<defs><style>
+.era{font-family:"PingFang SC","Noto Sans SC",sans-serif;font-size:12.5px;fill:#1b1a17;font-weight:600}
+.ery{font-family:"PingFang SC",sans-serif;font-size:8.5px;fill:#8a8478;letter-spacing:.05em}
+.nm{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#1b1a17}
+.mt{font-family:"PingFang SC",sans-serif;font-size:9px;fill:#8a8478}
+.lna{font-family:"Songti SC",serif;font-size:13.5px;font-weight:600;letter-spacing:.08em}
+.lnb{font-family:"PingFang SC",sans-serif;font-size:8.5px;fill:#a09a8c;letter-spacing:.14em}
+</style></defs>
+<rect width="1100" height="768" fill="#f6f2e8"/>
+<rect x="100" y="46" width="150" height="48" fill="#a84b2f" opacity="0.10"/>
+<text class="era" x="111" y="66">古希腊早期</text>
+<text class="ery" x="111" y="81">前 600 — 前 450</text>
+<rect x="258" y="46" width="150" height="48" fill="#a84b2f" opacity="0.18"/>
+<text class="era" x="269" y="66">雅典</text>
+<text class="ery" x="269" y="81">前 450 — 前 320</text>
+<rect x="416" y="46" width="150" height="48" fill="#1f4b57" opacity="0.12"/>
+<text class="era" x="427" y="66">希腊化与罗马</text>
+<text class="ery" x="427" y="81">前 320 — 公元 300</text>
+<rect x="574" y="46" width="150" height="48" fill="#1f4b57" opacity="0.16"/>
+<text class="era" x="585" y="66">中世纪</text>
+<text class="ery" x="585" y="81">300 — 1400</text>
+<rect x="732" y="46" width="150" height="48" fill="#b8912f" opacity="0.16"/>
+<text class="era" x="743" y="66">近代</text>
+<text class="ery" x="743" y="81">1400 — 1780</text>
+<rect x="890" y="46" width="150" height="48" fill="#b8912f" opacity="0.26"/>
+<text class="era" x="901" y="66">现代</text>
+<text class="ery" x="901" y="81">1780 — 今天</text>
+<rect x="100" y="96" width="940" height="26" fill="#a84b2f" opacity="0.13"/>
+<text class="lna" x="110" y="114" fill="#a84b2f">世界是什么</text>
+<text class="lnb" x="1030" y="113" text-anchor="end">ONTOLOGY</text>
+<rect x="100" y="306" width="940" height="26" fill="#1f4b57" opacity="0.13"/>
+<text class="lna" x="110" y="324" fill="#1f4b57">我怎么知道</text>
+<text class="lnb" x="1030" y="323" text-anchor="end">EPISTEMOLOGY</text>
+<rect x="100" y="516" width="940" height="26" fill="#b8912f" opacity="0.13"/>
+<text class="lna" x="110" y="534" fill="#b8912f">我该怎么活</text>
+<text class="lnb" x="1030" y="533" text-anchor="end">ETHICS</text>
+<rect x="100" y="122" width="940" height="178" fill="#a84b2f" opacity="0.03"/>
+<rect x="100" y="332" width="940" height="178" fill="#1f4b57" opacity="0.03"/>
+<rect x="100" y="542" width="940" height="178" fill="#b8912f" opacity="0.03"/>
+<line x1="100" y1="96" x2="100" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="258" y1="96" x2="258" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="416" y1="96" x2="416" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="574" y1="96" x2="574" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="732" y1="96" x2="732" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="890" y1="96" x2="890" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="1000" y1="96" x2="1000" y2="720" stroke="#d8d0bd" stroke-width="1"/>
+<line x1="100" y1="122" x2="1040" y2="122" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="332" x2="1040" y2="332" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="542" x2="1040" y2="542" stroke="#c9c0aa" stroke-width="1"/>
+<line x1="100" y1="720" x2="1040" y2="720" stroke="#c9c0aa" stroke-width="1"/>
+<text class="nm" x="110" y="156">泰勒斯</text>
+<text class="mt" x="110" y="169">水 · 前585</text>
+<text class="nm" x="110" y="192">阿那克西曼德</text>
+<text class="mt" x="110" y="205">无定 · 前560</text>
+<text class="nm" x="268" y="156">柏拉图</text>
+<text class="mt" x="268" y="169">理念 · 前387</text>
+<text class="nm" x="268" y="192">亚里士多德</text>
+<text class="mt" x="268" y="205">实体与四因 · 前335</text>
+<text class="nm" x="426" y="156">斯多亚学派</text>
+<text class="mt" x="426" y="169">宇宙理性 · 前300</text>
+<text class="nm" x="426" y="192">普罗提诺</text>
+<text class="mt" x="426" y="205">太一 · 250</text>
+<text class="nm" x="584" y="156">奥古斯丁</text>
+<text class="mt" x="584" y="169">内在与意志 · 400</text>
+<text class="nm" x="584" y="192">阿奎那</text>
+<text class="mt" x="584" y="205">存在本身 · 1265</text>
+<text class="nm" x="742" y="156">笛卡尔</text>
+<text class="mt" x="742" y="169">思与广延 · 1641</text>
+<text class="nm" x="742" y="192">斯宾诺莎</text>
+<text class="mt" x="742" y="205">唯一实体 · 1677</text>
+<text class="nm" x="742" y="228">莱布尼茨</text>
+<text class="mt" x="742" y="241">单子 · 1714</text>
+<text class="nm" x="900" y="156">康德</text>
+<text class="mt" x="900" y="169">现象与物自体 · 1781</text>
+<text class="nm" x="900" y="192">黑格尔</text>
+<text class="mt" x="900" y="205">绝对精神 · 1807</text>
+<text class="nm" x="900" y="228">物理学接手</text>
+<text class="mt" x="900" y="241">1900 →</text>
+<text class="nm" x="110" y="366">赫拉克利特</text>
+<text class="mt" x="110" y="379">流变与逻各斯 · 前500</text>
+<text class="nm" x="110" y="402">巴门尼德</text>
+<text class="mt" x="110" y="415">思与存在同一 · 前475</text>
+<text class="nm" x="268" y="366">苏格拉底</text>
+<text class="mt" x="268" y="379">自知无知 · 前420</text>
+<text class="nm" x="268" y="402">柏拉图</text>
+<text class="mt" x="268" y="415">回忆说 · 前380</text>
+<text class="nm" x="426" y="366">皮浪</text>
+<text class="mt" x="426" y="379">悬置判断 · 前280</text>
+<text class="nm" x="426" y="402">塞克斯都</text>
+<text class="mt" x="426" y="415">怀疑论纲要 · 200</text>
+<text class="nm" x="584" y="366">奥古斯丁</text>
+<text class="mt" x="584" y="379">光照说 · 390</text>
+<text class="nm" x="584" y="402">安瑟尔谟</text>
+<text class="mt" x="584" y="415">本体论证明 · 1078</text>
+<text class="nm" x="742" y="366">培根</text>
+<text class="mt" x="742" y="379">四假象 · 1620</text>
+<text class="nm" x="742" y="402">洛克</text>
+<text class="mt" x="742" y="415">白板 · 1690</text>
+<text class="nm" x="742" y="438">休谟</text>
+<text class="mt" x="742" y="451">因果是习惯 · 1739</text>
+<text class="nm" x="900" y="366">康德</text>
+<text class="mt" x="900" y="379">先天综合 · 1781</text>
+<text class="nm" x="900" y="402">波普尔</text>
+<text class="mt" x="900" y="415">可证伪 · 1934</text>
+<text class="nm" x="900" y="438">库恩</text>
+<text class="mt" x="900" y="451">范式 · 1962</text>
+<text class="nm" x="110" y="576">梭伦</text>
+<text class="mt" x="110" y="589">立法者 · 前590</text>
+<text class="nm" x="110" y="612">毕达哥拉斯</text>
+<text class="mt" x="110" y="625">灵魂与数 · 前530</text>
+<text class="nm" x="268" y="576">苏格拉底</text>
+<text class="mt" x="268" y="589">德性即知识 · 前400</text>
+<text class="nm" x="268" y="612">亚里士多德</text>
+<text class="mt" x="268" y="625">中道与幸福 · 前330</text>
+<text class="nm" x="426" y="576">伊壁鸠鲁</text>
+<text class="mt" x="426" y="589">快乐主义 · 前300</text>
+<text class="nm" x="426" y="612">芝诺</text>
+<text class="mt" x="426" y="625">顺应自然 · 前300</text>
+<text class="nm" x="584" y="576">阿奎那</text>
+<text class="mt" x="584" y="589">自然法 · 1270</text>
+<text class="nm" x="584" y="612">奥卡姆</text>
+<text class="mt" x="584" y="625">意志与剃刀 · 1320</text>
+<text class="nm" x="742" y="576">马基雅维利</text>
+<text class="mt" x="742" y="589">权力 · 1513</text>
+<text class="nm" x="742" y="612">霍布斯</text>
+<text class="mt" x="742" y="625">利维坦 · 1651</text>
+<text class="nm" x="742" y="648">卢梭</text>
+<text class="mt" x="742" y="661">公意 · 1762</text>
+<text class="nm" x="900" y="576">马克思</text>
+<text class="mt" x="900" y="589">解放 · 1848</text>
+<text class="nm" x="900" y="612">尼采</text>
+<text class="mt" x="900" y="625">重估价值 · 1887</text>
+<text class="nm" x="900" y="648">罗尔斯</text>
+<text class="mt" x="900" y="661">无知之幕 · 1971</text>
+<text class="nm" x="20" y="742" fill="#b8912f" font-size="11.5">同期中国</text>
+<line x1="100" y1="736" x2="1040" y2="736" stroke="#b8912f" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/>
+<circle cx="120" cy="736" r="3" fill="#b8912f"/>
+<text class="mt" x="126" y="752">孔子 前551</text>
+<circle cx="372" cy="736" r="3" fill="#b8912f"/>
+<text class="mt" x="378" y="752">孟子 前372</text>
+<circle cx="650" cy="736" r="3" fill="#b8912f"/>
+<text class="mt" x="656" y="752">朱熹 1130</text>
+<circle cx="748" cy="736" r="3" fill="#b8912f"/>
+<text class="mt" x="754" y="752">王阳明 1472</text>
+</svg>
