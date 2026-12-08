@@ -274,6 +274,102 @@ def chapter(md_path, first=False):
         toc.append('<li><a class="sub" href="#%s">%s</a></li>' % (sid, t2))
     return sec, "".join(toc), cid
 
+# ---------------- Markdown 版导出 ----------------
+MD_OUT = os.path.join(ROOT, "philosophy.md")
+
+def plain(t):
+    """去掉行内标记，用于图片 alt 等只能放纯文本的地方。"""
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"\*(?!\s)(.+?)\*", r"\1", t)
+    return t.replace("`", "").replace("[", "（").replace("]", "）")
+
+def md_fig(name, cap):
+    alt = plain(cap) if cap else name
+    s = "![%s](assets/%s.svg)" % (alt, name)
+    if cap:
+        # 图注统一去掉粗体再包斜体，避免 ** 与 * 嵌套产生 *** 这种坏标记
+        s += "\n\n*%s*" % plain(cap)
+    return s
+
+def md_people(ks):
+    rows = ["| 人物 | 生卒 | 一句话主张 | 出处 | 关键词 |",
+            "| --- | --- | --- | --- | --- |"]
+    for k in ks:
+        p = PEOPLE[k]
+        rows.append("| **%s**<br>%s | %s | %s | %s | %s |"
+                    % (p["nm"], p["en"].title(), p["yr"], p["q"], p["qs"] or "—", "、".join(p["kw"])))
+    return "\n".join(rows)
+
+def md_render(body):
+    """把带自定义标记的正文转成纯 Markdown（图走 assets/ 相对链接）。"""
+    lines = body.split("\n")
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        s = lines[i].strip()
+        if not s:
+            out.append(""); i += 1; continue
+        # 围栏块
+        m = re.match(r"^:::\s*(\w+)\s*(.*)$", s)
+        if m:
+            typ, title = m.group(1), m.group(2).strip()
+            i += 1; buf = []
+            while i < n and not lines[i].strip().startswith(":::"):
+                buf.append(lines[i]); i += 1
+            i += 1
+            inner = md_render("\n".join(buf)).strip("\n")
+            if typ == "deep":
+                out += ["<details>", "<summary><b>%s</b></summary>" % plain(title),
+                        "", inner, "", "</details>", ""]
+            else:
+                out.append("> **%s**" % title)
+                out.append(">")
+                for b in inner.split("\n"):
+                    out.append(("> " + b) if b.strip() else ">")
+                out.append("")
+            continue
+        # 整版图
+        m = re.match(r"^\{\{FIG:([^}|]+)(?:\|(.*?))?\}\}$", s)
+        if m:
+            out.append(md_fig(m.group(1).strip(), (m.group(2) or "").strip()))
+            out.append(""); i += 1; continue
+        # 人物卡组 → 表格
+        m = re.match(r"^\{\{PEOPLE:([^}]+)\}\}$", s)
+        if m:
+            ks = [x.strip() for x in m.group(1).split(",") if x.strip()]
+            out.append(md_people(ks)); out.append(""); i += 1; continue
+        # 首字下沉标记：md 不需要
+        if s.startswith("!") and not s.startswith("!["):
+            s = s[1:].lstrip()
+        out.append(s); i += 1
+    return "\n".join(out)
+
+def export_md(files):
+    parts = ["# 为什么世界是这样的？", "",
+             "> 西方哲学 2600 年 · 25 个想不通的问题  ",
+             "> 给 12—15 岁 · 第一册 哲学卷", "",
+             "---", "",
+             "<!-- 本文件由 build.py 自动生成，请勿直接编辑；改动请改 src/*.md 后重新构建。",
+             "     图片为 assets/ 目录下的 SVG 相对链接，需与 assets 一起分发。 -->", "",
+             "## 目录", ""]
+    metas = []
+    for f in files:
+        meta, body = parse_front(open(os.path.join(SRC, f), encoding="utf-8").read())
+        metas.append((meta, body))
+        q = meta.get("question", "")
+        parts.append("- **%s　%s**%s" % (meta.get("no", ""), meta.get("title", ""),
+                                        ("　—　" + q) if q else ""))
+    parts += ["", "---", ""]
+    for meta, body in metas:
+        parts += ["", "# %s　%s" % (meta.get("no", ""), meta.get("title", "")), ""]
+        if meta.get("question"):
+            parts += ["> %s" % meta["question"], ""]
+        parts += [md_render(body).strip("\n"), "", "---", ""]
+    md = "\n".join(parts) + "\n"
+    # 与 HTML 版一致：成对的英文双引号换成中文引号
+    md = re.sub(r'"([^"\n]{1,80})"', "“\\1”", md)
+    open(MD_OUT, "w", encoding="utf-8").write(md)
+    return md
+
 COVER = ('<div class="cover"><div class="kicker">给 12 — 15 岁</div>'
          '<h1>为什么世界<br><em>是这样的？</em></h1>'
          '<div class="sub">西方哲学 2600 年 · 25 个想不通的问题</div>'
@@ -291,7 +387,9 @@ def main():
                    .replace("{{KICK}}", "第一册 · 哲学卷")
                    .replace("{{TITLE}}", "为什么世界是这样的？"))
     open(OUT, "w", encoding="utf-8").write(html_out)
+    md_out = export_md(files)
     print("built %s  %.1f KB  (%d 章)" % (OUT, len(html_out) / 1024, len(files)))
+    print("built %s  %.1f KB" % (MD_OUT, len(md_out.encode("utf-8")) / 1024))
 
 if __name__ == "__main__":
     main()
