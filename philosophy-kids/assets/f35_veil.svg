@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="罗尔斯的无知之幕"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="540" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">把自己是谁遮住，再定规则</text>
+<text class="s" x="40" y="66">不知道将来是谁，你才会认真想「如果我是最倒霉的那个」。</text>
+<rect x="60" y="96" width="90" height="194" fill="#4a4058" opacity="0.85"/>
+<rect x="60" y="96" width="90" height="26" fill="#3f3830"/>
+<text class="s" x="105" y="132" text-anchor="middle" fill="#f6f2e8">幕</text>
+<circle cx="240" cy="168" r="14" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text class="s" x="240" y="200" text-anchor="middle" fill="#8a8478">?</text>
+<circle cx="293" cy="168" r="14" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text class="s" x="293" y="200" text-anchor="middle" fill="#8a8478">?</text>
+<circle cx="346" cy="168" r="14" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text class="s" x="346" y="200" text-anchor="middle" fill="#8a8478">?</text>
+<circle cx="399" cy="168" r="14" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text class="s" x="399" y="200" text-anchor="middle" fill="#8a8478">?</text>
+<text class="s" x="310" y="240" text-anchor="middle">不知道自己是谁：性别、天赋、家境、健康</text>
+<text class="s" x="310" y="262" text-anchor="middle">多数还是少数</text>
+<path d="M470,260 h60" stroke="#8a6d22" stroke-width="1.6"/><path d="M524,255 l8,5 l-8,5" fill="#8a6d22"/>
+<text class="s" x="500" y="248" text-anchor="middle" fill="#8a6d22">会定出</text>
+<rect x="556" y="96" width="220" height="150" fill="#e3edef" stroke="#b9cdd2"/>
+<text class="k" x="572" y="118" fill="#2f5d69">原则一</text>
+<text class="b" x="572" y="146" fill="#2f5d69">平等自由</text>
+<text class="s" x="572" y="172">每个人有一样的、</text>
+<text class="s" x="572" y="192">最广泛的基本自由。</text>
+<text class="s" x="572" y="228" fill="#8f3c22">万一我就是那类人</text>
+<rect x="800" y="96" width="260" height="182" fill="#efe7cf" stroke="#d3bd84"/>
+<text class="k" x="816" y="118" fill="#8a6d22">原则二</text>
+<text class="b" x="816" y="146" fill="#8a6d22">差异原则</text>
+<text class="s" x="816" y="172">不平等只有在</text>
+<text class="s" x="816" y="192">「最有利于最不利者」</text>
+<text class="s" x="816" y="212">时才被允许。</text>
+<text class="s" x="816" y="228" fill="#8f3c22">可以让富的更富，</text>
+<text class="s" x="816" y="244" fill="#8f3c22">前提是穷的也变好</text>
+<line x1="40" y1="300" x2="1060" y2="300" stroke="#d8d0bd"/>
+<text class="b" x="40" y="332" fill="#8f3c22">这个设计最妙的地方：它不需要你变圣人。</text>
+<text class="s" x="40" y="356">你只需要「不知道自己是谁」，自私就会自动把你推向公平。</text>
+<rect x="40" y="382" width="1020" height="120" fill="#f6f2e8" stroke="#d8d0bd"/>
+<text class="k" x="56" y="404" fill="#7a2f26">诺齐克的反驳 · 1974</text>
+<text class="b" x="56" y="430">「东西已经是有主的了，不是一块无主的蛋糕。」</text>
+<text class="s" x="56" y="456">只要获取、转让、矫正三条来路正当，它就是你的。以「更公平」为理由拿走，是强制劳动。</text>
+<text class="s" x="56" y="478" fill="#8f3c22">罗尔斯派问「对最弱的人有没有好处」，诺齐克派问「这东西本来是谁的」。</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="今天还在吵的五个问题"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="520" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">五个战场：老的骨架，新的形态</text>
+<text class="s" x="40" y="66">每一个都能追到一个两千年没解决的老问题。</text>
+<text class="k" x="56" y="100" fill="#8a8478">今天的形态</text>
+<text class="k" x="400" y="100" fill="#8a8478">老问题</text>
+<text class="k" x="640" y="100" fill="#8a8478">现在争的是什么</text>
+<rect x="40" y="112" width="1020" height="74" fill="#f6f2e8" stroke="#d8d0bd"/>
+<rect x="40" y="112" width="4" height="74" fill="#4a4058"/>
+<text class="b" x="60" y="144">AI 有没有意识、该不该有权利</text>
+<text class="s" x="400" y="144" fill="#4a4058">中文屋 · 困难问题</text>
+<text class="s" x="640" y="144">你要什么证据才肯承认「它有感觉」</text>
+<text class="k" x="1020" y="142" text-anchor="end" fill="#a09a8c">01</text>
+<rect x="40" y="192" width="1020" height="74" fill="#f6f2e8" stroke="#d8d0bd"/>
+<rect x="40" y="192" width="4" height="74" fill="#1f4b57"/>
+<text class="b" x="60" y="224">气候责任怎么分</text>
+<text class="s" x="400" y="224" fill="#1f4b57">帕菲特 · 未来世代</text>
+<text class="s" x="640" y="224">谁排的多谁多付？还没出生的人有权利吗</text>
+<text class="k" x="1020" y="222" text-anchor="end" fill="#a09a8c">02</text>
+<rect x="40" y="272" width="1020" height="74" fill="#f6f2e8" stroke="#d8d0bd"/>
+<rect x="40" y="272" width="4" height="74" fill="#8a6d22"/>
+<text class="b" x="60" y="304">税收与基本收入</text>
+<text class="s" x="400" y="304" fill="#8a6d22">罗尔斯 vs 诺齐克</text>
+<text class="s" x="640" y="304">机器人替代劳动之后，人靠什么活</text>
+<text class="k" x="1020" y="302" text-anchor="end" fill="#a09a8c">03</text>
+<rect x="40" y="352" width="1020" height="74" fill="#f6f2e8" stroke="#d8d0bd"/>
+<rect x="40" y="352" width="4" height="74" fill="#3d5a44"/>
+<text class="b" x="60" y="384">动物与基因编辑</text>
+<text class="s" x="400" y="384" fill="#3d5a44">辛格 · 感受苦乐的能力</text>
+<text class="s" x="640" y="384">「它是什么物种」该不该决定它被怎么对待</text>
+<text class="k" x="1020" y="382" text-anchor="end" fill="#a09a8c">04</text>
+<rect x="40" y="432" width="1020" height="74" fill="#f6f2e8" stroke="#d8d0bd"/>
+<rect x="40" y="432" width="4" height="74" fill="#a84b2f"/>
+<text class="b" x="60" y="464">数据与隐私</text>
+<text class="s" x="400" y="464" fill="#a84b2f">「你是谁」「谁有权知道」</text>
+<text class="s" x="640" y="464">被预测、被定价、被安排，算不算被控制</text>
+<text class="k" x="1020" y="462" text-anchor="end" fill="#a09a8c">05</text>
+<text class="s" x="40" y="504" fill="#8f3c22">哲学不能替你决定。它能做的是：让你在争论里认出「哦，这是那个老问题」。</text>
+</svg>

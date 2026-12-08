@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="同一张图，6 还是 9"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.d6{font-family:"DejaVu Sans",Helvetica,Arial,sans-serif;font-size:150px;font-weight:700}
+</style></defs>
+<rect width="1100" height="470" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">同一张图，两种读法</text>
+<text class="s" x="40" y="66">图没变，你看见的东西变了。维特根斯坦说，很多「发现」其实是这个。</text>
+<rect x="60" y="100" width="290" height="250" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="d6" x="205" y="272" text-anchor="middle" fill="#3b352c">6</text>
+<text class="s" x="205" y="330" text-anchor="middle">正着看：六</text>
+<line x1="390" y1="225" x2="470" y2="225" stroke="#a84b2f" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M464,220 l8,5 l-8,5" fill="#a84b2f"/>
+<text class="s" x="430" y="212" text-anchor="middle" fill="#a84b2f">倒过来</text>
+<rect x="480" y="100" width="290" height="250" fill="#efe8d7" stroke="#c9c0aa"/>
+<g transform="rotate(180 625 225)"><text class="d6" x="625" y="272" text-anchor="middle" fill="#3b352c">6</text></g>
+<text class="s" x="625" y="330" text-anchor="middle" fill="#8a6d22">倒过来看：九</text>
+<line x1="820" y1="100" x2="820" y2="380" stroke="#d8d0bd"/>
+<text class="t2" x="850" y="128">两种「看见」</text>
+<text class="b" x="850" y="166">看 6</text>
+<text class="s" x="850" y="188">那个圈在下面</text>
+<text class="b" x="850" y="224">看 9</text>
+<text class="s" x="850" y="246">那个圈在上面</text>
+<text class="b" x="850" y="282">你没法同时</text>
+<text class="s" x="850" y="304">切换时你感觉得到</text>
+<text class="s" x="850" y="352" fill="#8f3c22">哲学问题常卡在这里：</text>
+<text class="s" x="850" y="372">不是缺证据，是卡在一个看法里出不来。</text>
+<text class="s" x="40" y="400" fill="#8f3c22">维特根斯坦管这叫「面相转换」（aspect shift）：看清一件事，有时不是多知道，是换个方式看。</text>
+<text class="s" x="40" y="426">很多「无解的争论」，其实是两个人在两套看法里各说各话，各自都有道理，但都看不见对方的那个「6」。</text>
+</svg>

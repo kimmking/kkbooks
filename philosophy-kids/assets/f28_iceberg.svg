@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" role="img" aria-label="弗洛伊德的无意识冰山"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="660" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">露出水面的，只是一角</text>
+<text class="s" x="40" y="66">真正推着船走的那一大块，你潜水也看不见。</text>
+<rect x="40" y="200" width="720" height="410" fill="#dce8ec" opacity="0.55"/>
+<line x1="40" y1="200" x2="760" y2="200" stroke="#7fa4b0" stroke-width="1.6"/>
+<path d="M60,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M142,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M224,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M306,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M388,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M470,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M552,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M634,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M716,200 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#9fc4cf" stroke-width="1.2" opacity="0.8"/>
+<path d="M330,200 L392,132 L430,200 Z" fill="#f2f6f7" stroke="#a8c2cb" stroke-width="1.4"/>
+<path d="M392,132 L412,200 L430,200 Z" fill="#e3edef" stroke="#a8c2cb" stroke-width="1.2"/>
+<path d="M272,200 L528,200 L516,300 L490,404 L338,404 L298,300 Z" fill="#e8eef0" stroke="#a8c2cb" stroke-width="1.5"/>
+
+
+<text class="s" x="392" y="120" text-anchor="middle" fill="#2f5d69">意识 · 你此刻知道的</text>
+<line x1="392" y1="126" x2="392" y2="150" stroke="#2f5d69" stroke-width="1"/>
+<text class="s" x="250" y="182" text-anchor="end">水面</text>
+<line x1="562" y1="248" x2="504" y2="240" stroke="#2f5d69" stroke-width="1"/><text class="s" x="566" y="248" fill="#2f5d69">前意识</text>
+<text class="s" x="566" y="266" fill="#8a8478">想一下能想起来</text>
+<text class="s" x="414" y="372" text-anchor="middle" fill="#3b352c">无意识</text>
+<text class="s" x="414" y="392" text-anchor="middle" fill="#8a8478">被压下去的欲望、创伤、恨</text>
+<text class="t2" x="800" y="128">三层结构</text>
+<rect x="800" y="150" width="270" height="66" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="800" y="150" width="4" height="66" fill="#a84b2f"/>
+<text class="b" x="818" y="176" fill="#a84b2f">本我 · Es</text>
+<text class="s" x="818" y="198">原始欲望，快乐原则</text>
+<rect x="800" y="230" width="270" height="66" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="800" y="230" width="4" height="66" fill="#b8912f"/>
+<text class="b" x="818" y="256" fill="#b8912f">自我 · Ich</text>
+<text class="s" x="818" y="278">协调者，现实原则</text>
+<rect x="800" y="310" width="270" height="66" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="800" y="310" width="4" height="66" fill="#1f4b57"/>
+<text class="b" x="818" y="336" fill="#1f4b57">超我 · Über-Ich</text>
+<text class="s" x="818" y="358">内化的规矩，那个「你不该」</text>
+<text class="s" x="800" y="404" fill="#8f3c22">三件事今天还在用：</text>
+<text class="s" x="800" y="428">· 你不是想法的全部主人</text>
+<text class="s" x="800" y="450">· 压抑不会消失，只会变形</text>
+<text class="s" x="800" y="472">· 说出来比憋着好</text>
+<text class="s" x="40" y="640">注意：这个模型的具体主张很多被推翻了，但「水下有东西」这件事没被推翻。</text>
+</svg>

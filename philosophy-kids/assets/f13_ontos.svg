@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="安瑟尔谟本体论证明的七步链与两个反驳"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="560" fill="#f6f2e8"/>
+<text class="t1" x="40" y="42">一句话，七步，一个跳板</text>
+<text class="s" x="40" y="62">左边是证明，右边是两个最有力的反驳。真正的问题在第 4 步和第 5 步之间。</text>
+<rect x="40" y="88" width="640" height="50" rx="2" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="70" cy="113" r="12" fill="#b8ae99"/>
+<text x="70" y="118" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">1</text>
+<text class="b" x="94" y="119">「神」定义为：无法设想比它更伟大的存在者。</text>
+<rect x="40" y="150" width="640" height="50" rx="2" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="70" cy="175" r="12" fill="#b8ae99"/>
+<text x="70" y="180" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">2</text>
+<text class="b" x="94" y="181">这句话你听懂了 → 这个概念已经在你心里。</text>
+<rect x="40" y="212" width="640" height="50" rx="2" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="70" cy="237" r="12" fill="#b8ae99"/>
+<text x="70" y="242" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">3</text>
+<text class="b" x="94" y="243">但它也可能只存在于心里，像画中的风景。</text>
+<rect x="40" y="274" width="640" height="50" rx="2" fill="#f4e6dd" stroke="#a84b2f"/>
+<circle cx="70" cy="299" r="12" fill="#a84b2f"/>
+<text x="70" y="304" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">4</text>
+<text class="b" x="94" y="305">那么还能设想一个：既在心里、又在现实中的版本。</text>
+<text class="s" x="650" y="305" text-anchor="end" fill="#a84b2f">跳板</text>
+<rect x="40" y="336" width="640" height="50" rx="2" fill="#f4e6dd" stroke="#a84b2f"/>
+<circle cx="70" cy="361" r="12" fill="#a84b2f"/>
+<text x="70" y="366" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">5</text>
+<text class="b" x="94" y="367">后者更伟大 → 与第 1 步矛盾。</text>
+<text class="s" x="650" y="367" text-anchor="end" fill="#a84b2f">跳板</text>
+<rect x="40" y="398" width="640" height="50" rx="2" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="70" cy="423" r="12" fill="#b8ae99"/>
+<text x="70" y="428" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">6</text>
+<text class="b" x="94" y="429">所以它不可能只存在于心里。</text>
+<rect x="40" y="460" width="640" height="50" rx="2" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="70" cy="485" r="12" fill="#b8ae99"/>
+<text x="70" y="490" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">7</text>
+<text class="b" x="94" y="491">所以它存在。</text>
+<text class="t2" x="754" y="96">两个反驳</text>
+<rect x="754" y="112" width="306" height="180" fill="#e9e2d1" stroke="#c9bda3"/>
+<text class="b" x="770" y="138" fill="#7a6a4a">高尼罗：完美岛</text>
+<text class="s" x="770" y="162">照这逻辑，我设想一个</text>
+<text class="s" x="770" y="182">「无法设想更伟大的岛」，</text>
+<text class="s" x="770" y="202">也能证明它存在。</text>
+<text class="s" x="770" y="238" fill="#8a6d22">→ 只对「无限」成立，对岛不成立</text>
+<rect x="754" y="316" width="306" height="190" fill="#e3edef" stroke="#b9cdd2"/>
+<text class="b" x="770" y="342" fill="#2f5d69">康德：存在不是属性</text>
+<text class="s" x="770" y="366">一百块真银币，并没有比</text>
+<text class="s" x="770" y="386">一百块可能的银币，多出</text>
+<text class="s" x="770" y="406">任何「概念上的内容」。</text>
+<text class="s" x="770" y="426">所以靠分析概念，推不出</text>
+<text class="s" x="770" y="446">现实里真有东西。</text>
+<text class="s" x="770" y="482" fill="#2f5d69">→ 分析概念推不出现实</text>
+</svg>

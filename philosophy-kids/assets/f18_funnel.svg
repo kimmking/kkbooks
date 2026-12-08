@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" role="img" aria-label="笛卡尔的怀疑漏斗"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.n{font-family:"Songti SC",serif;font-size:13px;font-weight:600;fill:#f6f2e8}
+</style></defs><rect width="1100" height="660" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">把一切推倒，看还剩什么</text>
+<text class="s" x="40" y="66">每一层砍掉的更多，剩下的更少，但更硬。</text>
+<path d="M60,92 L60,92 L980,92 L580,580 Z" fill="#efe8d7" stroke="#c9c0aa" stroke-width="1.4"/>
+<path d="M60,92 L980,92 L900,190 L140,190 Z" fill="#8a8478" opacity="0.10"/>
+<line x1="140" y1="190" x2="900" y2="190" stroke="#c9c0aa" stroke-width="1"/>
+<text class="b" x="520" y="160" text-anchor="middle">常识世界</text>
+<text class="s" x="520" y="178" text-anchor="middle">桌子、太阳、我的手</text>
+<path d="M140,190 L900,190 L820,287 L220,287 Z" fill="#b8912f" opacity="0.10"/>
+<line x1="220" y1="287" x2="820" y2="287" stroke="#c9c0aa" stroke-width="1"/>
+<text class="b" x="520" y="257" text-anchor="middle">感官可能骗人</text>
+<text class="s" x="520" y="275" text-anchor="middle">远塔看起来是圆的</text>
+<path d="M220,287 L820,287 L740,385 L300,385 Z" fill="#a84b2f" opacity="0.10"/>
+<line x1="300" y1="385" x2="740" y2="385" stroke="#c9c0aa" stroke-width="1"/>
+<text class="b" x="520" y="355" text-anchor="middle">也许我在做梦</text>
+<text class="s" x="520" y="373" text-anchor="middle">梦里也心跳、也吃饭</text>
+<path d="M300,385 L740,385 L660,482 L380,482 Z" fill="#7a2f26" opacity="0.10"/>
+<line x1="380" y1="482" x2="660" y2="482" stroke="#c9c0aa" stroke-width="1"/>
+<text class="b" x="520" y="452" text-anchor="middle">也许有恶魔</text>
+<text class="s" x="520" y="470" text-anchor="middle">它让我连 2+2 都算错</text>
+<path d="M380,482 L660,482 L580,580 L460,580 Z" fill="#1f4b57" opacity="0.10"/>
+<line x1="460" y1="580" x2="580" y2="580" stroke="#c9c0aa" stroke-width="1"/>
+<text class="b" x="520" y="550" text-anchor="middle">只剩：我正在被骗</text>
+<text class="s" x="520" y="568" text-anchor="middle">骗必须有被骗的「我」</text>
+<circle cx="520" cy="592" r="9" fill="#1f4b57"/>
+<text class="t2" x="520" y="624" text-anchor="middle" fill="#1f4b57">我 思</text>
+<line x1="900" y1="190" x2="1080" y2="190" stroke="#8a8478" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+<text class="s" x="1080" y="184" text-anchor="end" fill="#8a8478">砍掉：感官的可靠</text>
+<line x1="820" y1="287" x2="1080" y2="287" stroke="#b8912f" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+<text class="s" x="1080" y="281" text-anchor="end" fill="#b8912f">砍掉：醒着的确定</text>
+<line x1="740" y1="385" x2="1080" y2="385" stroke="#a84b2f" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+<text class="s" x="1080" y="379" text-anchor="end" fill="#a84b2f">砍掉：数学的确定</text>
+<line x1="660" y1="482" x2="1080" y2="482" stroke="#7a2f26" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+<text class="s" x="1080" y="476" text-anchor="end" fill="#7a2f26">砍掉：「有东西存在」</text>
+<line x1="580" y1="580" x2="1080" y2="580" stroke="#1f4b57" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+<text class="s" x="1080" y="574" text-anchor="end" fill="#1f4b57">砍掉：连「我」都只剩动作</text>
+<text class="s" x="40" y="640">它不是证明「世界不存在」，是先把所有可怀疑的搁置，找出不可怀疑的那一块。</text>
+</svg>

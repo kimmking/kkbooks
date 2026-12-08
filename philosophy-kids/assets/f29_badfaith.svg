@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 330" role="img" aria-label="萨特的自欺四格"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1040" height="330" fill="#f6f2e8"/>
+<rect width="1040" height="330" fill="#f6f2e8"/>
+<rect x="10" y="14" width="234" height="302" fill="none" stroke="#c9c0aa"/>
+<text x="24" y="40" font-family="Songti SC,serif" font-size="13" font-weight="600" fill="#a84b2f">1</text>
+<rect x="272" y="14" width="234" height="302" fill="none" stroke="#c9c0aa"/>
+<text x="286" y="40" font-family="Songti SC,serif" font-size="13" font-weight="600" fill="#a84b2f">2</text>
+<rect x="534" y="14" width="234" height="302" fill="none" stroke="#c9c0aa"/>
+<text x="548" y="40" font-family="Songti SC,serif" font-size="13" font-weight="600" fill="#a84b2f">3</text>
+<rect x="796" y="14" width="234" height="302" fill="none" stroke="#c9c0aa"/>
+<text x="810" y="40" font-family="Songti SC,serif" font-size="13" font-weight="600" fill="#a84b2f">4</text>
+<text class="b" x="34" y="70" font-weight="600">他做得太标准</text>
+<text class="s" x="34" y="90">走路有点僵，鞠躬角度刚好</text>
+<text class="b" x="296" y="70" font-weight="600">他在扮演</text>
+<text class="s" x="296" y="90">把自己当成一个「东西」</text>
+<text class="b" x="558" y="70" font-weight="600">他找到一个借口</text>
+<text class="s" x="558" y="90">「我是侍者，所以必须这样」</text>
+<text class="b" x="820" y="70" font-weight="600">这就是自欺</text>
+<text class="s" x="820" y="90">把「我在选」说成「我被规定」</text>
+<circle cx="120" cy="150" r="12" fill="none" stroke="#3b352c" stroke-width="1.6"/>
+<path d="M120,162 v28 m0,-14 l-12,10 m12,-10 l14,8 m-14,6 l-10,26 m10,-26 l12,24" stroke="#3b352c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="150" y="150" width="34" height="8" fill="#8a8478"/><circle cx="160" cy="146" r="5" fill="#8a8478"/>
+<rect x="330" y="140" width="60" height="90" fill="none" stroke="#8a8478" stroke-width="1.4"/>
+<text class="s" x="360" y="190" text-anchor="middle">侍者</text>
+<path d="M396,150 l30,-14" stroke="#8a8478" stroke-width="1.2"/><text class="s" x="430" y="140">标签</text>
+<path d="M600,240 q30,-60 60,0" fill="none" stroke="#8a8478" stroke-width="1.6"/>
+<circle cx="630" cy="196" r="26" fill="#efe8d7" stroke="#a84b2f" stroke-width="1.4"/>
+<text class="s" x="630" y="200" text-anchor="middle" fill="#a84b2f">借口</text>
+<text class="s" x="630" y="264" text-anchor="middle">自由被挡住了</text>
+<rect x="830" y="150" width="70" height="96" fill="none" stroke="#1f4b57" stroke-width="1.6"/>
+<text class="s" x="865" y="196" text-anchor="middle" fill="#1f4b57">我在选</text>
+<text class="s" x="865" y="216" text-anchor="middle" fill="#8a8478">↓ 说成 ↓</text>
+<text class="s" x="865" y="240" text-anchor="middle" fill="#a84b2f">我被规定</text>
+<text class="s" x="24" y="300" fill="#8a8478">自欺不是骗别人，是自己躲开自己的自由。</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 320" role="img" aria-label="休谟的台球论证"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.n{font-family:"Songti SC",serif;font-size:13px;font-weight:600;fill:#f6f2e8}
+</style></defs><rect width="1040" height="320" fill="#f6f2e8"/>
+<rect width="1040" height="320" fill="#f6f2e8"/>
+<rect x="10" y="14" width="234" height="292" fill="none" stroke="#c9c0aa"/>
+<text class="n" x="24" y="40" fill="#a84b2f">1</text>
+<rect x="272" y="14" width="234" height="292" fill="none" stroke="#c9c0aa"/>
+<text class="n" x="286" y="40" fill="#a84b2f">2</text>
+<rect x="534" y="14" width="234" height="292" fill="none" stroke="#c9c0aa"/>
+<text class="n" x="548" y="40" fill="#a84b2f">3</text>
+<rect x="796" y="14" width="234" height="292" fill="none" stroke="#c9c0aa"/>
+<text class="n" x="810" y="40" fill="#a84b2f">4</text>
+<text class="b" x="24" y="72">白球撞红球，红球动。</text>
+<text class="s" x="24" y="92">你看见了，无数次。</text>
+<rect x="30" y="200" width="194" height="60" fill="#dfe8d6"/>
+<circle cx="86" cy="230" r="17" fill="#f6f2e8" stroke="#8a8478" stroke-width="1.6"/>
+<circle cx="166" cy="230" r="17" fill="#b5502f"/>
+<line x1="106" y1="230" x2="146" y2="230" stroke="#3b352c" stroke-width="1.6"/><path d="M142,225 l8,5 l-8,5" fill="#3b352c"/>
+<text class="b" x="286" y="72">你实际看见的只有两件事：</text>
+<text class="s" x="286" y="94">先、后。挨着、离开。</text>
+<rect x="292" y="200" width="194" height="60" fill="#efe8d7"/>
+<text class="s" x="389" y="236" text-anchor="middle">靠近 → 接触 → 离开</text>
+<text class="b" x="548" y="72">「必然联系」你没看见。</text>
+<text class="s" x="548" y="94">它不在画面里的任何一格。</text>
+<rect x="554" y="200" width="194" height="60" fill="#e9e2d1"/>
+<text class="s" x="651" y="236" text-anchor="middle">画面里没有「必须」</text>
+<path d="M600,180 q60,-40 110,0" fill="none" stroke="#a84b2f" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text class="s" x="651" y="172" text-anchor="middle" fill="#a84b2f">虚线是补上去的</text>
+<text class="b" x="806" y="72">那它从哪来？习惯。</text>
+<text class="s" x="806" y="94">见多了，心里形成期待。</text>
+<rect x="812" y="196" width="194" height="70" fill="#e3edef"/>
+<text class="s" x="909" y="224" text-anchor="middle">一万次重复</text>
+<text class="s" x="909" y="244" text-anchor="middle">→ 心里的期待</text>
+<text class="b" x="806" y="284" fill="#a84b2f">因果 = 习惯，不是世界里的绳索。</text>
+<text class="s" x="24" y="284" fill="#8a8478">这不是说世界没规律，是说「规律」是你加的。</text>
+</svg>

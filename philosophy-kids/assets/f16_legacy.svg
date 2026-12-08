@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="中世纪留下的四样东西"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="520" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">一千年留下的，不是「黑暗」两个字</text>
+<text class="s" x="40" y="66">四样东西，今天都还在你身边运转。</text>
+<rect x="40" y="102" width="120" height="72" fill-opacity="0.18" fill="#a84b2f" opacity="0.10"/>
+<text class="s" x="100" y="144" text-anchor="middle" fill="#a84b2f">12 世纪</text>
+<rect x="176" y="102" width="340" height="72" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="b" x="192" y="130" font-weight="600">大学</text>
+<text class="s" x="192" y="152">课程 · 学位 · 答辩</text>
+<line x1="530" y1="138" x2="628" y2="138" stroke="#a84b2f" stroke-width="1.4"/>
+<path d="M622,138 l9,-4 l0,8 z" fill="#a84b2f"/>
+<text class="s" x="580" y="132" text-anchor="middle" fill="#a84b2f">传下来</text>
+<rect x="638" y="102" width="402" height="72" fill="#f6f2e8" stroke="#a84b2f" stroke-opacity="0.45"/>
+<text class="b" x="654" y="144" fill="#a84b2f">你今天上的每一节课</text>
+<rect x="40" y="198" width="120" height="72" fill-opacity="0.18" fill="#1f4b57" opacity="0.10"/>
+<text class="s" x="100" y="240" text-anchor="middle" fill="#1f4b57">12 世纪</text>
+<rect x="176" y="198" width="340" height="72" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="b" x="192" y="226" font-weight="600">法律的「意图」</text>
+<text class="s" x="192" y="248">看行为，也看动机</text>
+<line x1="530" y1="234" x2="628" y2="234" stroke="#1f4b57" stroke-width="1.4"/>
+<path d="M622,234 l9,-4 l0,8 z" fill="#1f4b57"/>
+<text class="s" x="580" y="228" text-anchor="middle" fill="#1f4b57">传下来</text>
+<rect x="638" y="198" width="402" height="72" fill="#f6f2e8" stroke="#1f4b57" stroke-opacity="0.45"/>
+<text class="b" x="654" y="240" fill="#1f4b57">刑法里的故意与过失</text>
+<rect x="40" y="294" width="120" height="72" fill-opacity="0.18" fill="#b8912f" opacity="0.10"/>
+<text class="s" x="100" y="336" text-anchor="middle" fill="#b8912f">13 世纪末</text>
+<rect x="176" y="294" width="340" height="72" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="b" x="192" y="322" font-weight="600">修道院的机械钟</text>
+<text class="s" x="192" y="344">把一天切成均等的块</text>
+<line x1="530" y1="330" x2="628" y2="330" stroke="#b8912f" stroke-width="1.4"/>
+<path d="M622,330 l9,-4 l0,8 z" fill="#b8912f"/>
+<text class="s" x="580" y="324" text-anchor="middle" fill="#b8912f">传下来</text>
+<rect x="638" y="294" width="402" height="72" fill="#f6f2e8" stroke="#b8912f" stroke-opacity="0.45"/>
+<text class="b" x="654" y="336" fill="#b8912f">上课铃 · 打卡机 · deadline</text>
+<rect x="40" y="390" width="120" height="72" fill-opacity="0.18" fill="#4a4058" opacity="0.10"/>
+<text class="s" x="100" y="432" text-anchor="middle" fill="#4a4058">12—13 世纪</text>
+<rect x="176" y="390" width="340" height="72" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="b" x="192" y="418" font-weight="600">正反—解答</text>
+<text class="s" x="192" y="440">让对立意见在同一框架里对撞</text>
+<line x1="530" y1="426" x2="628" y2="426" stroke="#4a4058" stroke-width="1.4"/>
+<path d="M622,426 l9,-4 l0,8 z" fill="#4a4058"/>
+<text class="s" x="580" y="420" text-anchor="middle" fill="#4a4058">传下来</text>
+<rect x="638" y="390" width="402" height="72" fill="#f6f2e8" stroke="#4a4058" stroke-opacity="0.45"/>
+<text class="b" x="654" y="432" fill="#4a4058">议会 · 法庭 · 论文答辩</text>
+<text class="s" x="40" y="500">「中世纪的人只会祈祷」这句话，说的人一般没意识到：他今天的生活被这四样东西安排着。</text>
+</svg>

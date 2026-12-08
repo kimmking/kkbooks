@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-label="康德的眼镜：物自体、镜片、现象"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="600" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">你戴着一副摘不掉的眼镜</text>
+<text class="s" x="40" y="66">镜片是时间、空间和十二个范畴。没有它，感觉只是一团噪声。</text>
+<circle cx="150" cy="300" r="76" fill="#e2ded2" opacity="0.55"/>
+<circle cx="150" cy="300" r="76" fill="none" stroke="#b0a894" stroke-dasharray="6 5"/>
+<text x="150" y="312" text-anchor="middle" font-family="Songti SC,serif" font-size="40" fill="#a09580">?</text>
+<text class="t2" x="150" y="404" text-anchor="middle" fill="#7a6a4a">物自体</text>
+<text class="s" x="150" y="424" text-anchor="middle">Ding an sich</text>
+<text class="s" x="150" y="452" text-anchor="middle" fill="#a84b2f">永远接触不到</text>
+<line x1="226" y1="300" x2="404" y2="300" stroke="#c9c0aa" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="596" y1="300" x2="770" y2="300" stroke="#c9c0aa" stroke-width="1.6"/>
+<g fill="none" stroke="#4a4058" stroke-width="3">
+<circle cx="444" cy="300" r="42"/>
+<circle cx="556" cy="300" r="42"/>
+<path d="M486,298 q14,-10 28,0"/>
+<path d="M402,292 q-24,-8 -34,-22"/>
+<path d="M598,292 q24,-8 34,-22"/>
+</g>
+<circle cx="444" cy="300" r="36" fill="#9fc4cf" opacity="0.28"/>
+<circle cx="556" cy="300" r="36" fill="#9fc4cf" opacity="0.28"/>
+<text class="t2" x="500" y="404" text-anchor="middle" fill="#4a4058">眼镜</text>
+<text class="s" x="500" y="426" text-anchor="middle">时间 · 空间</text>
+<text class="s" x="500" y="446" text-anchor="middle">因果 · 实体</text>
+<text class="s" x="500" y="466" text-anchor="middle">十二范畴</text>
+<rect x="770" y="212" width="290" height="176" fill="#efe8d7" stroke="#c9c0aa"/>
+<circle cx="836" cy="256" r="20" fill="#f5d275"/>
+<path d="M790,388 L830,300 L870,388 Z" fill="#b6c7bd"/>
+<path d="M860,388 L900,318 L940,388 Z" fill="#9fb4a9"/>
+<rect x="960" y="316" width="72" height="72" fill="#e3ddd0" stroke="#a09580"/>
+<path d="M960,316 l18,-14 h72 l-18,14 M1032,388 l18,-14 v-72 l-18,14" fill="none" stroke="#a09580"/>
+<text class="t2" x="915" y="424" text-anchor="middle" fill="#8a6d22">现象</text>
+<text class="s" x="915" y="444" text-anchor="middle">你能看见、能测量、能研究</text>
+<line x1="40" y1="492" x2="1060" y2="492" stroke="#d8d0bd"/>
+<text class="b" x="40" y="522" fill="#8f3c22">材料是外面给的，加工方式是里面带来的。</text>
+<text class="s" x="40" y="546">所以「世界是蓝的」这句话，说的可能是世界，也可能是你的镜片——你分不出来，因为你没见过不戴眼镜的样子。</text>
+<text class="s" x="40" y="572">康德的比喻里，唯一能确认的是：镜片存在，而且你摘不下来。这就是他说的「哥白尼式革命」。</text>
+</svg>

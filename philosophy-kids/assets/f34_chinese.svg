@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-label="塞尔的中文屋"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="620" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">他一个字都不懂</text>
+<text class="s" x="40" y="66">输入中文，输出中文，答得还挺好。中间发生的是搬运，不是理解。</text>
+<rect x="330" y="108" width="440" height="360" fill="#efe8d7" stroke="#8a7350" stroke-width="2.4"/>
+<rect x="330" y="108" width="440" height="26" fill="#dcd4c2" stroke="#8a7350"/>
+<text class="s" x="550" y="126" text-anchor="middle" fill="#7a6a4a">中文屋</text>
+<circle cx="470" cy="230" r="26" fill="none" stroke="#3b352c" stroke-width="2"/>
+<text class="s" x="470" y="236" text-anchor="middle" fill="#5d574b">你</text>
+<path d="M470,256 q-26,10 -28,58 l0,74 h56 l0,-74 q-2,-48 -28,-58 z" fill="#e3ddd0" stroke="#3b352c" stroke-width="1.6"/>
+<text class="s" x="470" y="410" text-anchor="middle">完全不懂中文</text>
+<rect x="560" y="212" width="140" height="180" fill="#f6f2e8" stroke="#8a7350"/>
+<text class="s" x="630" y="232" text-anchor="middle">规则手册</text>
+<line x1="574" y1="250" x2="686" y2="250" stroke="#c9c0aa"/>
+<line x1="574" y1="272" x2="686" y2="272" stroke="#c9c0aa"/>
+<line x1="574" y1="294" x2="686" y2="294" stroke="#c9c0aa"/>
+<line x1="574" y1="316" x2="686" y2="316" stroke="#c9c0aa"/>
+<line x1="574" y1="338" x2="686" y2="338" stroke="#c9c0aa"/>
+<line x1="574" y1="360" x2="686" y2="360" stroke="#c9c0aa"/>
+<text class="k" x="630" y="316" text-anchor="middle" fill="#a84b2f">看到 → 照抄</text>
+<path d="M300,196 h30" stroke="#1f4b57" stroke-width="2"/><path d="M324,191 l8,5 l-8,5" fill="#1f4b57"/>
+<rect x="150" y="168" width="146" height="56" fill="#e3edef" stroke="#b9cdd2"/>
+<text class="s" x="223" y="192" text-anchor="middle" fill="#2f5d69">递进来：中文问题</text>
+<text class="s" x="223" y="212" text-anchor="middle">「你今天吃了什么？」</text>
+<path d="M770,196 h30" stroke="#a84b2f" stroke-width="2"/><path d="M794,191 l8,5 l-8,5" fill="#a84b2f"/>
+<rect x="804" y="168" width="166" height="56" fill="#f2e6d8" stroke="#d9c3a8"/>
+<text class="s" x="887" y="192" text-anchor="middle" fill="#8f5a2a">递出去：中文回答</text>
+<text class="s" x="887" y="212" text-anchor="middle">「我吃了面条。」</text>
+<circle cx="887" cy="290" r="18" fill="none" stroke="#3b352c" stroke-width="1.6"/>
+<path d="M887,308 q-18,8 -20,40 h40 q-2,-32 -20,-40 z" fill="#dcd4c2" stroke="#3b352c" stroke-width="1.4"/>
+<text class="s" x="887" y="370" text-anchor="middle">外面的人：</text>
+<text class="s" x="887" y="390" text-anchor="middle" fill="#a84b2f">「它懂中文」</text>
+<line x1="40" y1="496" x2="1060" y2="496" stroke="#d8d0bd"/>
+<text class="b" x="40" y="526" fill="#8f3c22">塞尔的结论：正确地操作符号，不等于理解符号。</text>
+<text class="s" x="40" y="550">反驳（系统回应）：屋里的人不懂，但「人 + 手册 + 纸笔」这个整体懂了——就像你的神经元不懂中文，你懂。</text>
+<text class="s" x="40" y="574">塞尔的回击：那就把整间屋子搬进他脑子里，他还是可以背下规则，还是不懂。</text>
+<text class="s" x="40" y="598">这场争论没有结论。但它是今天「大模型懂不懂」所有争论的原型。</text>
+</svg>

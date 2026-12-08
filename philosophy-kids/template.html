@@ -73,16 +73,20 @@
   ul{list-style:none}
   ul li{position:relative}
   ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
-  .drop::first-letter{font-size:46px;float:left;line-height:.86;padding:8px 9px 0 0;
-                      font-family:var(--serif);color:var(--red)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
   strong{font-weight:600}
   i{font-style:italic}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
        background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
-  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px}
-  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
   th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
   td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
   em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
 
   /* 图版 */
@@ -170,7 +174,7 @@
 <div class="wrap">
 {{CONTENT}}
 <div class="footer">
-  <p><b>《为什么世界是这样的？》</b>· 第一册 哲学卷 · 第一批（序章 + 第 1—2 章）</p>
+  <p><b>《为什么世界是这样的？》</b>· 第一册 哲学卷 · 全本 · 序章至附录</p>
   <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
   <p>正文以 Markdown 为源，经 <code>build.py</code> 生成本文件——请勿直接编辑 HTML。</p>
 </div>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="白天鹅与黑天鹅：证伪"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="470" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">一万只白天鹅，抵不上一只黑的</text>
+<text class="s" x="40" y="66">「所有天鹅都是白的」这句话，永远证实不了，但一证就伪。</text>
+<rect x="40" y="92" width="470" height="250" fill="#efe8d7" stroke="#c9c0aa"/>
+<text class="k" x="56" y="116" fill="#8a8478">观察 · 第 1 到第 10000 次</text>
+<ellipse cx="90" cy="170" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M104,162 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="120" cy="144" r="4" fill="#a09580"/>
+<ellipse cx="90" cy="226" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M104,218 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="120" cy="200" r="4" fill="#a09580"/>
+<ellipse cx="166" cy="170" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M180,162 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="196" cy="144" r="4" fill="#a09580"/>
+<ellipse cx="166" cy="226" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M180,218 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="196" cy="200" r="4" fill="#a09580"/>
+<ellipse cx="242" cy="170" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M256,162 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="272" cy="144" r="4" fill="#a09580"/>
+<ellipse cx="242" cy="226" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M256,218 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="272" cy="200" r="4" fill="#a09580"/>
+<ellipse cx="318" cy="170" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M332,162 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="348" cy="144" r="4" fill="#a09580"/>
+<ellipse cx="318" cy="226" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M332,218 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="348" cy="200" r="4" fill="#a09580"/>
+<ellipse cx="394" cy="170" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M408,162 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="424" cy="144" r="4" fill="#a09580"/>
+<ellipse cx="394" cy="226" rx="20" ry="12" fill="#f6f2e8" stroke="#a09580" stroke-width="1.2"/>
+<path d="M408,218 q4,-18 14,-18 q8,0 6,8" fill="none" stroke="#a09580" stroke-width="1.2"/>
+<circle cx="424" cy="200" r="4" fill="#a09580"/>
+<text class="s" x="275" y="322" text-anchor="middle">结论：天鹅是白的（暂时）</text>
+<rect x="590" y="92" width="470" height="250" fill="#e9e2d1" stroke="#c9bda3"/>
+<text class="k" x="606" y="116" fill="#8a6d22">观察 · 第 10001 次</text>
+<ellipse cx="825" cy="200" rx="30" ry="18" fill="#2c2822"/>
+<path d="M825,182 q6,-26 22,-26 q12,0 9,12" fill="none" stroke="#2c2822" stroke-width="2.4"/>
+<circle cx="855" cy="160" r="6" fill="#2c2822"/>
+<text class="b" x="825" y="262" text-anchor="middle" fill="#a84b2f">一只黑的</text>
+<text class="s" x="825" y="284" text-anchor="middle">整句话倒了</text>
+<text class="s" x="825" y="322" text-anchor="middle" fill="#8f3c22">结论：这句话错了</text>
+<path d="M520,216 h56" stroke="#a84b2f" stroke-width="1.6"/><path d="M570,211 l8,5 l-8,5" fill="#a84b2f"/>
+<line x1="40" y1="368" x2="1060" y2="368" stroke="#d8d0bd"/>
+<text class="b" x="40" y="398" fill="#8f3c22">所以：科学的标志不是「能证明对」，是「说得出怎么错」。</text>
+<text class="s" x="40" y="422">爱因斯坦预言「光线经过太阳会偏折」。测不到，他就错了——这是一条可以被砍断的绳子。</text>
+<text class="s" x="40" y="444">精神分析什么都能解释，所以什么都砍不断。波普尔说：这不是优点，是问题。</text>
+</svg>

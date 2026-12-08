@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" role="img" aria-label="尼采：精神的三种变形"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="450" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">骆驼 → 狮子 → 婴儿</text>
+<text class="s" x="40" y="66">不是年龄，是三种活法。中间那一步是暴力的：必须先推翻，才谈得上创造。</text>
+<rect x="40" y="96" width="320" height="300" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="40" y="96" width="320" height="4" fill="#8a8478"/>
+<text class="k" x="58" y="122" fill="#8a8478">STAGE 01</text>
+<text class="t2" x="58" y="152">骆驼</text>
+<ellipse cx="200" cy="246" rx="54" ry="26" fill="none" stroke="#8a8478" stroke-width="1.6"/>
+<path d="M246,242 q-8,-30 12,-40 q14,-8 20,10" fill="none" stroke="#8a8478" stroke-width="1.6"/>
+<circle cx="262" cy="198" r="9" fill="none" stroke="#8a8478" stroke-width="1.6"/>
+<path d="M170,268 l-4,20 m16,-20 l4,20" stroke="#8a8478" stroke-width="1.6"/>
+<rect x="156" y="226" width="34" height="16" fill="#8a8478" opacity="0.3"/>
+<rect x="192" y="216" width="28" height="14" fill="#8a8478" opacity="0.3"/>
+<text class="b" x="200" y="310" text-anchor="middle" fill="#8a8478">「你应当」</text>
+<text class="s" x="200" y="334" text-anchor="middle">背得动一切，但没有一样是自</text>
+<text class="s" x="200" y="351" text-anchor="middle">己选的</text>
+<rect x="390" y="96" width="320" height="300" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="390" y="96" width="320" height="4" fill="#a84b2f"/>
+<text class="k" x="408" y="122" fill="#a84b2f">STAGE 02</text>
+<text class="t2" x="408" y="152">狮子</text>
+<circle cx="542" cy="222" r="20" fill="none" stroke="#a84b2f" stroke-width="1.8"/>
+<path d="M542,240 q-16,8 -20,26 M542,240 q16,8 20,26" fill="none" stroke="#a84b2f" stroke-width="1.8"/>
+<path d="M560,208 q30,-30 66,-6" fill="none" stroke="#a84b2f" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M622,202 l-12,-4 l10,-8 z" fill="#a84b2f"/>
+<text class="s" x="566" y="186" fill="#a84b2f">巨龙：你应当</text>
+<text class="b" x="550" y="310" text-anchor="middle" fill="#a84b2f">「我要」</text>
+<text class="s" x="550" y="334" text-anchor="middle">只能说不。它争出空地，还不</text>
+<text class="s" x="550" y="351" text-anchor="middle">能创造</text>
+<rect x="740" y="96" width="320" height="300" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="740" y="96" width="320" height="4" fill="#1f4b57"/>
+<text class="k" x="758" y="122" fill="#1f4b57">STAGE 03</text>
+<text class="t2" x="758" y="152">婴儿</text>
+<circle cx="900" cy="232" r="38" fill="none" stroke="#1f4b57" stroke-width="1.4"/>
+<circle cx="900" cy="232" r="24" fill="none" stroke="#1f4b57" stroke-width="1.4" opacity="0.6"/>
+<circle cx="900" cy="232" r="10" fill="#1f4b57" opacity="0.35"/>
+<path d="M900,238 q-16,10 -14,28 M900,238 q16,10 14,28" fill="none" stroke="#1f4b57" stroke-width="1.4"/>
+<text class="b" x="900" y="310" text-anchor="middle" fill="#1f4b57">「我愿」</text>
+<text class="s" x="900" y="334" text-anchor="middle">不背、不斗，只是开始——神</text>
+<text class="s" x="900" y="351" text-anchor="middle">圣的肯定</text>
+<text class="s" x="40" y="430">狮子只能否定，婴儿才能肯定。尼采把「创造」放在「破坏」之后，而不是之前。</text>
+</svg>

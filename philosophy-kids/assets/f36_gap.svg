@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="解释鸿沟"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="470" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">左边全可以写下来，右边只有你知道</text>
+<text class="s" x="40" y="66">查尔默斯：意识问题分两个，容易的能解，难的那道还卡着。</text>
+<rect x="40" y="96" width="420" height="256" fill="#e3edef" stroke="#b9cdd2"/>
+<text class="k" x="56" y="118" fill="#2f5d69">容易问题 · 可机制化</text>
+<circle cx="72" cy="142" r="4" fill="#2f5d69"/>
+<text class="s" x="86" y="146">被针扎</text>
+<line x1="72" y1="146" x2="72" y2="180" stroke="#9fc4cf" stroke-width="1"/>
+<circle cx="72" cy="180" r="4" fill="#2f5d69"/>
+<text class="s" x="86" y="184">A 纤维放电</text>
+<line x1="72" y1="184" x2="72" y2="218" stroke="#9fc4cf" stroke-width="1"/>
+<circle cx="72" cy="218" r="4" fill="#2f5d69"/>
+<text class="s" x="86" y="222">信号传到脊髓</text>
+<line x1="72" y1="222" x2="72" y2="256" stroke="#9fc4cf" stroke-width="1"/>
+<circle cx="72" cy="256" r="4" fill="#2f5d69"/>
+<text class="s" x="86" y="260">大脑皮层激活</text>
+<line x1="72" y1="260" x2="72" y2="294" stroke="#9fc4cf" stroke-width="1"/>
+<circle cx="72" cy="294" r="4" fill="#2f5d69"/>
+<text class="s" x="86" y="298">你缩手</text>
+<rect x="640" y="96" width="420" height="256" fill="#f2e6d8" stroke="#d9c3a8"/>
+<text class="k" x="656" y="118" fill="#8f5a2a">困难问题 · 还卡着</text>
+<text x="850" y="220" text-anchor="middle" font-family="Songti SC,serif" font-size="52" fill="#a84b2f">疼</text>
+<text class="s" x="850" y="256" text-anchor="middle">这感觉本身，是什么？</text>
+<text class="s" x="850" y="280" text-anchor="middle">所有机制都说完了，它还在。</text>
+<path d="M470,110 l40,20 l-30,30 l36,26 l-26,34 l40,30 l-34,40 l30,44" fill="none" stroke="#a84b2f" stroke-width="2" stroke-dasharray="0"/>
+<text class="s" x="540" y="150" fill="#a84b2f">解释鸿沟</text>
+<text class="s" x="540" y="170" fill="#8f3c22">从机制推不出感觉</text>
+<text class="b" x="40" y="392" fill="#8f3c22">丹尼特的回应：根本没有那道缝。</text>
+<text class="s" x="40" y="416">「哲学僵尸」这个假设本身是错的——它假设了一个「额外的感觉」，但那东西不存在。</text>
+<text class="s" x="40" y="438">意识不是加在大脑之上的层，它就是这些处理过程本身。就像「生命」不是加在化学之上的东西。</text>
+</svg>

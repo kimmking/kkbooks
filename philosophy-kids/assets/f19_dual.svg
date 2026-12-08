@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-label="思维实体与广延实体"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.n{font-family:"Songti SC",serif;font-size:13px;font-weight:600;fill:#f6f2e8}
+</style></defs><rect width="1100" height="540" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">两种实体，一个说不清的接口</text>
+<text class="s" x="40" y="66">笛卡尔把人和世界都劈成了两半。这个分法好用，但留下一个洞。</text>
+<rect x="40" y="92" width="400" height="300" fill="#e3edef" stroke="#b9cdd2"/>
+<text class="k" x="56" y="116" fill="#2f5d69">RES COGITANS</text>
+<text class="t2" x="56" y="144" fill="#2f5d69">思维实体</text>
+<text class="s" x="56" y="166">会怀疑、会想象、会想要</text>
+<g fill="none" stroke="#2f5d69" stroke-width="1.5">
+<path d="M140,230 q40,-46 80,0 q22,26 0,52 q-40,30 -80,0 q-24,-26 0,-52"/>
+</g>
+<text class="s" x="96" y="316" fill="#2f5d69">· 无形</text>
+<text class="s" x="96" y="336" fill="#2f5d69">· 无重量</text>
+<text class="s" x="96" y="356" fill="#2f5d69">· 不可分割</text>
+<rect x="660" y="92" width="400" height="300" fill="#f2e6d8" stroke="#d9c3a8"/>
+<text class="k" x="676" y="116" fill="#8f5a2a">RES EXTENSA</text>
+<text class="t2" x="676" y="144" fill="#8f5a2a">广延实体</text>
+<text class="s" x="676" y="166">有长宽高，占地方</text>
+<g fill="none" stroke="#8f5a2a" stroke-width="1.5">
+<rect x="820" y="212" width="80" height="80"/>
+<path d="M820,212 l30,-22 h80 l-30,22 M900,292 l30,-22 v-80 l-30,22"/>
+</g>
+<text class="s" x="716" y="316" fill="#8f5a2a">· 有形状</text>
+<text class="s" x="716" y="336" fill="#8f5a2a">· 可测量</text>
+<text class="s" x="716" y="356" fill="#8f5a2a">· 可分、会坏</text>
+<line x1="440" y1="240" x2="660" y2="240" stroke="#c9c0aa" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="550" cy="240" r="34" fill="#efe8d7" stroke="#8a8478"/>
+<ellipse cx="550" cy="240" rx="7" ry="10" fill="#8a6a4a"/>
+<text class="s" x="550" y="296" text-anchor="middle">松果体？</text>
+<path d="M604,222 l40,-10" stroke="#8a8478" stroke-width="1"/><path d="M456,258 l-40,10" stroke="#8a8478" stroke-width="1"/>
+<text class="s" x="40" y="424" fill="#8f3c22">于是留下三个问题，三百年没解决：</text>
+<rect x="40" y="440" width="330" height="76" fill="#f6f2e8" stroke="#d8d0bd"/>
+<text class="b" x="54" y="466">心身如何互相影响？</text>
+<text class="s" x="54" y="488">想抬手，手就抬了。中间那一步在哪？</text>
+<rect x="390" y="440" width="330" height="76" fill="#f6f2e8" stroke="#d8d0bd"/>
+<text class="b" x="404" y="466">动物有没有心灵？</text>
+<text class="s" x="404" y="488">笛卡尔说动物是机器，不会疼。你信吗？</text>
+<rect x="740" y="440" width="330" height="76" fill="#f6f2e8" stroke="#d8d0bd"/>
+<text class="b" x="754" y="466">别人的心你能知道吗？</text>
+<text class="s" x="754" y="488">你只看见行为，看不见他的疼。</text>
+</svg>

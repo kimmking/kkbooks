@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="信仰与理性的四种共存模式"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:15px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.b2{font-family:"PingFang SC",sans-serif;font-size:11.5px;fill:#5d574b}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.n{font-family:"Songti SC",serif;font-size:13px;font-weight:600;fill:#a84b2f}
+.box{fill:#efe8d7;stroke:#c9c0aa}
+</style></defs><rect width="1100" height="520" fill="#f6f2e8"/>
+<text class="t1" x="40" y="46">同一个问题，四种答法</text>
+<text class="s" x="40" y="66">差别只有一个：理性被允许走到哪一步。</text>
+<line x1="60" y1="102" x2="1040" y2="102" stroke="#c9c0aa" stroke-width="1.4"/>
+<path d="M1036,96 l10,6 l-10,6" fill="#c9c0aa"/>
+<text class="s" x="60" y="94" fill="#8a8478">理性只是整理工具</text>
+<text class="s" x="1040" y="94" text-anchor="end" fill="#8a8478">理性完全独立</text>
+<rect class="box" x="40" y="124" width="246" height="352" rx="2"/>
+<rect x="40" y="124" width="246" height="4" fill="#b8912f"/>
+<text class="k" x="56" y="152">MODE 01</text>
+<text class="t2" x="56" y="180">理性当仆人</text>
+<text class="s" x="56" y="200">奥古斯丁 · 安瑟尔谟</text>
+<line x1="56" y1="214" x2="270" y2="214" stroke="#d8d0bd"/>
+<text class="b" x="56" y="238">先相信，再理解。</text>
+<text class="s" x="56" y="296">理性可以解释，但不能判断</text>
+<text class="s" x="56" y="312">该信什么。</text>
+<text class="s" x="56" y="372" fill="#1f6b4a">＋ 给普通人一条能走的路</text>
+<text class="s" x="56" y="394" fill="#a84b2f">－ 信错了，自己发现不了</text>
+<rect class="box" x="300" y="124" width="246" height="352" rx="2"/>
+<rect x="300" y="124" width="246" height="4" fill="#a84b2f"/>
+<text class="k" x="316" y="152">MODE 02</text>
+<text class="t2" x="316" y="180">两套真理</text>
+<text class="s" x="316" y="200">托马斯 · 阿奎那</text>
+<line x1="316" y1="214" x2="530" y2="214" stroke="#d8d0bd"/>
+<text class="b" x="316" y="238">自然理性管世界，启示管</text>
+<text class="b" x="316" y="256">神。</text>
+<text class="s" x="316" y="296">两边不重叠；真冲突了，是</text>
+<text class="s" x="316" y="312">推理错了或读经错了。</text>
+<text class="s" x="316" y="372" fill="#1f6b4a">＋ 给科学留了地</text>
+<text class="s" x="316" y="394" fill="#a84b2f">－ 一冲突就说「你读错了」</text>
+<rect class="box" x="560" y="124" width="246" height="352" rx="2"/>
+<rect x="560" y="124" width="246" height="4" fill="#1f4b57"/>
+<text class="k" x="576" y="152">MODE 03</text>
+<text class="t2" x="576" y="180">辩证法</text>
+<text class="s" x="576" y="200">阿伯拉尔</text>
+<line x1="576" y1="214" x2="790" y2="214" stroke="#d8d0bd"/>
+<text class="b" x="576" y="238">把最强反方摆出来，让两</text>
+<text class="b" x="576" y="256">方对撞。</text>
+<text class="s" x="576" y="296">理性是独立工具，但结论仍</text>
+<text class="s" x="576" y="312">要服从教义。</text>
+<text class="s" x="576" y="372" fill="#1f6b4a">＋ 逼出精确的定义</text>
+<text class="s" x="576" y="394" fill="#a84b2f">－ 容易被判为异端</text>
+<rect class="box" x="820" y="124" width="246" height="352" rx="2"/>
+<rect x="820" y="124" width="246" height="4" fill="#4a4058"/>
+<text class="k" x="836" y="152">MODE 04</text>
+<text class="t2" x="836" y="180">互不干涉</text>
+<text class="s" x="836" y="200">奥卡姆的威廉</text>
+<line x1="836" y1="214" x2="1050" y2="214" stroke="#d8d0bd"/>
+<text class="b" x="836" y="238">神不可证明，只能信；世</text>
+<text class="b" x="836" y="256">界交给理性。</text>
+<text class="s" x="836" y="296">理性彻底独立，不再给信仰</text>
+<text class="s" x="836" y="312">打下手。</text>
+<text class="s" x="836" y="372" fill="#1f6b4a">＋ 科学被解放</text>
+<text class="s" x="836" y="394" fill="#a84b2f">－ 信仰变成纯私人事</text>
+<text class="s" x="40" y="504">四种方案今天都还在用：科普写作多用 02，宗教辩护多用 04，网络争论多用 01。</text>
+</svg>

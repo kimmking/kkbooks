@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="培根的四假象"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+.n{font-family:"Songti SC",serif;font-size:13px;font-weight:600;fill:#f6f2e8}
+</style></defs><rect width="1100" height="470" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">脑子里的四种假象</text>
+<text class="s" x="40" y="66">培根说：不清掉这四样，你看到的都不是世界，是世界的变形。</text>
+<rect x="40" y="92" width="248" height="330" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="40" y="92" width="248" height="4" fill="#a84b2f"/>
+<text class="k" x="56" y="118" fill="#a84b2f">IDOLS OF THE TRIBE</text>
+<text class="t2" x="56" y="148">种族假象</text>
+<circle cx="164" cy="210" r="26" fill="none" stroke="#a84b2f" stroke-width="1.4"/><circle cx="164" cy="210" r="3" fill="#a84b2f"/>
+<path d="M190,210 l30,-14 M138,210 l-30,-14 M164,236 v34" stroke="#a84b2f" stroke-width="1" opacity="0.6"/>
+<text class="b" x="56" y="280">人用自己的尺度量一切。</text>
+<text class="s" x="56" y="306">你觉得「很久」是五分钟，</text>
+<text class="s" x="56" y="324">蚂蚁不这么想。</text>
+<rect x="300" y="92" width="248" height="330" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="300" y="92" width="248" height="4" fill="#b8912f"/>
+<text class="k" x="316" y="118" fill="#b8912f">OF THE CAVE</text>
+<text class="t2" x="316" y="148">洞穴假象</text>
+<path d="M402,210 q22,-30 44,0 q-10,34 -44,34 q-34,0 -44,-34 q22,-30 44,0" fill="none" stroke="#b8912f" stroke-width="1.4"/>
+<circle cx="424" cy="210" r="4" fill="#b8912f"/>
+<text class="b" x="316" y="280">每个人住在自己的经历里。</text>
+<text class="s" x="316" y="306">专业、家教、脾气，构成一</text>
+<text class="s" x="316" y="324">个洞，你只看洞壁。</text>
+<rect x="560" y="92" width="248" height="330" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="560" y="92" width="248" height="4" fill="#1f4b57"/>
+<text class="k" x="576" y="118" fill="#1f4b57">OF THE MARKET</text>
+<text class="t2" x="576" y="148">市场假象</text>
+<path d="M654,198 q10,-12 20,0 t20,0 t20,0" fill="none" stroke="#1f4b57" stroke-width="1.4" opacity="1.0"/>
+<path d="M654,210 q10,-12 20,0 t20,0 t20,0" fill="none" stroke="#1f4b57" stroke-width="1.4" opacity="0.8"/>
+<path d="M654,222 q10,-12 20,0 t20,0 t20,0" fill="none" stroke="#1f4b57" stroke-width="1.4" opacity="0.5"/>
+<text class="b" x="576" y="280">语言在骗你。</text>
+<text class="s" x="576" y="306">「自由」十个人用有十种意</text>
+<text class="s" x="576" y="324">思，吵半天不在同一件事上</text>
+<text class="s" x="576" y="342">。</text>
+<rect x="820" y="92" width="248" height="330" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="820" y="92" width="248" height="4" fill="#4a4058"/>
+<text class="k" x="836" y="118" fill="#4a4058">OF THE THEATRE</text>
+<text class="t2" x="836" y="148">剧场假象</text>
+<rect x="918" y="191" width="52" height="38" fill="none" stroke="#4a4058" stroke-width="1.4"/>
+<path d="M918,220 l52,-12" stroke="#4a4058" stroke-width="1.4"/>
+<text class="b" x="836" y="280">被理论体系骗。</text>
+<text class="s" x="836" y="306">信了一套说法，就看不见它</text>
+<text class="s" x="836" y="324">解释不了的东西。</text>
+<text class="s" x="40" y="448" fill="#8f3c22">第三种最毒：人们以为理性统治语言，其实是语言统治理性。</text>
+</svg>

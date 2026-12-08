@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="可说与不可说的分界线"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="560" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">一条线，把问题分成两堆</text>
+<text class="s" x="40" y="66">线上：能跟世界对照，说得出真假。线下：只能显示，说不出来。</text>
+<rect x="40" y="90" width="1020" height="180" fill="#dce8ec" opacity="0.45"/>
+<rect x="40" y="270" width="1020" height="200" fill="#efe8d7" opacity="0.6"/>
+<line x1="40" y1="270" x2="1060" y2="270" stroke="#1b1a17" stroke-width="2"/>
+<text class="s" x="56" y="104" fill="#2f5d69">可说 · 有真值</text>
+<text class="s" x="56" y="288" fill="#7a6a4a">不可说 · 只能显示</text>
+<rect x="70" y="130" width="290" height="66" fill="#f6f2e8" stroke="#b9cdd2"/>
+<text class="b" x="86" y="156" fill="#2f5d69">事实命题</text>
+<text class="s" x="86" y="178">这杯水是 20 度</text>
+<rect x="400" y="130" width="290" height="66" fill="#f6f2e8" stroke="#b9cdd2"/>
+<text class="b" x="416" y="156" fill="#2f5d69">逻辑与数学</text>
+<text class="s" x="416" y="178">2+2=4</text>
+<rect x="730" y="130" width="290" height="66" fill="#f6f2e8" stroke="#b9cdd2"/>
+<text class="b" x="746" y="156" fill="#2f5d69">可验证的预测</text>
+<text class="s" x="746" y="178">明天日食在几点</text>
+<rect x="70" y="312" width="290" height="66" fill="#f6f2e8" stroke="#c9bda3"/>
+<text class="b" x="86" y="338" fill="#7a6a4a">伦理</text>
+<text class="s" x="86" y="360">你该善待朋友</text>
+<rect x="400" y="312" width="290" height="66" fill="#f6f2e8" stroke="#c9bda3"/>
+<text class="b" x="416" y="338" fill="#7a6a4a">美学</text>
+<text class="s" x="416" y="360">这幅画真好</text>
+<rect x="730" y="312" width="290" height="66" fill="#f6f2e8" stroke="#c9bda3"/>
+<text class="b" x="746" y="338" fill="#7a6a4a">宗教与人生意义</text>
+<text class="s" x="746" y="360">我为什么活着</text>
+<circle cx="860" cy="424" r="34" fill="none" stroke="#8a8478" stroke-width="1.4"/>
+<circle cx="860" cy="424" r="9" fill="#3b352c"/>
+<line x1="826" y1="424" x2="894" y2="424" stroke="#8a8478" stroke-width="1"/>
+<text class="s" x="860" y="482" text-anchor="middle">眼睛看不见视野本身</text>
+<text class="s" x="40" y="522" fill="#8f3c22">维特根斯坦的判词：传统哲学的大部分问题，都掉在线的下面——不是答错了，是问法本身越界。</text>
+<text class="s" x="40" y="544">他后来推翻了这套说法。但这条线，成了 20 世纪哲学最常画的一条。</text>
+</svg>

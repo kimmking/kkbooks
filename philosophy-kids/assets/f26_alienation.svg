@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="马克思的异化三步"><defs><style>
+.t1{font-family:"Songti SC",serif;font-size:19px;font-weight:600;fill:#1b1a17}
+.t2{font-family:"Songti SC",serif;font-size:14px;font-weight:600;fill:#1b1a17}
+.b{font-family:"PingFang SC",sans-serif;font-size:12.5px;fill:#3b352c}
+.s{font-family:"PingFang SC",sans-serif;font-size:10.5px;fill:#8a8478}
+.k{font-family:"PingFang SC",sans-serif;font-size:9.5px;fill:#a09a8c;letter-spacing:.12em}
+</style></defs><rect width="1100" height="470" fill="#f6f2e8"/>
+<text class="t1" x="40" y="44">你造的东西，最后站到了你对面</text>
+<text class="s" x="40" y="66">异化不是「心情不好」，是一个结构：产品离开了你，又回来规定你。</text>
+<rect x="60" y="110" width="280" height="150" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="60" y="110" width="280" height="4" fill="#1f4b57"/>
+<circle cx="88" cy="140" r="13" fill="#1f4b57"/>
+<text x="88" y="145" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">1</text>
+<text class="t2" x="112" y="176">你劳动</text>
+<text class="s" x="80" y="204">把力气、时间、想法放进一件东西</text>
+<text class="s" x="80" y="222">里</text>
+<line x1="341" y1="185" x2="378" y2="185" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M314,180 l8,5 l-8,5" fill="#8a8478"/>
+<rect x="390" y="110" width="280" height="150" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="390" y="110" width="280" height="4" fill="#b8912f"/>
+<circle cx="418" cy="140" r="13" fill="#b8912f"/>
+<text x="418" y="145" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">2</text>
+<text class="t2" x="442" y="176">产品不属于你</text>
+<text class="s" x="410" y="204">它归老板、归市场、归别人</text>
+<line x1="671" y1="185" x2="708" y2="185" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M314,180 l8,5 l-8,5" fill="#8a8478"/>
+<rect x="720" y="110" width="280" height="150" fill="#efe8d7" stroke="#c9c0aa"/>
+<rect x="720" y="110" width="280" height="4" fill="#a84b2f"/>
+<circle cx="748" cy="140" r="13" fill="#a84b2f"/>
+<text x="748" y="145" text-anchor="middle" font-family="Songti SC,serif" font-size="12" font-weight="600" fill="#f6f2e8">3</text>
+<text class="t2" x="772" y="176">它回来管你</text>
+<text class="s" x="740" y="204">它的价格决定你的工资，它的销量</text>
+<text class="s" x="740" y="222">决定你加不加班</text>
+<path d="M900,282 C900,360 600,380 340,360 C220,350 160,320 150,266" fill="none" stroke="#a84b2f" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M144,274 l6,-12 l8,10" fill="none" stroke="#a84b2f" stroke-width="1.8"/>
+<text class="s" x="560" y="392" text-anchor="middle" fill="#a84b2f">第三步：产品变成一股力量，回头规定你的生活</text>
+<text class="s" x="40" y="440">马克思说：这不是道德问题，是结构问题。换一个好人当老板，结构还在。</text>
+</svg>
