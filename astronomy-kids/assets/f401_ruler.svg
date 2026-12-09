@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="500" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一把尺</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">全书地图：每章换一个尺度。每翻一章，上一章的东西就缩成一个点。</text>
+<path d="M290,108 L290,460" fill="none" stroke="#ccd2dd" stroke-width="1.4" stroke-linecap="round"/>
+<text x="278" y="128" font-size="11" text-anchor="end" fill="#42495a" class="h">1 米</text>
+<rect x="298" y="120" width="8" height="7" rx="2" fill="#2b4a6f"/>
+<text x="314" y="127" font-size="11" text-anchor="start" fill="#7e8598">你</text>
+<text x="278" y="156" font-size="11" text-anchor="end" fill="#42495a" class="h">38 万公里</text>
+<rect x="298" y="148" width="18" height="7" rx="2" fill="#2b4a6f"/>
+<text x="324" y="155" font-size="11" text-anchor="start" fill="#7e8598">地月距离 · 1.3 秒光</text>
+<text x="278" y="184" font-size="11" text-anchor="end" fill="#42495a" class="h">1.5 亿公里</text>
+<rect x="298" y="176" width="30" height="7" rx="2" fill="#2b4a6f"/>
+<text x="336" y="183" font-size="11" text-anchor="start" fill="#7e8598">日地距离 · 8 分 20 秒光</text>
+<text x="278" y="212" font-size="11" text-anchor="end" fill="#42495a" class="h">10¹⁴ 米</text>
+<rect x="298" y="204" width="42" height="7" rx="2" fill="#2b4a6f"/>
+<text x="348" y="211" font-size="11" text-anchor="start" fill="#7e8598">海王星轨道 · 4 小时光</text>
+<text x="278" y="240" font-size="11" text-anchor="end" fill="#42495a" class="h">10¹⁶ 米</text>
+<rect x="298" y="232" width="56" height="7" rx="2" fill="#2b4a6f"/>
+<text x="362" y="239" font-size="11" text-anchor="start" fill="#7e8598">奥尔特云 · 太阳引力的边界</text>
+<text x="278" y="268" font-size="11" text-anchor="end" fill="#42495a" class="h">4.2 光年</text>
+<rect x="298" y="260" width="84" height="7" rx="2" fill="#2b4a6f"/>
+<text x="390" y="267" font-size="11" text-anchor="start" fill="#7e8598">比邻星 · 最近的恒星邻居</text>
+<text x="278" y="296" font-size="11" text-anchor="end" fill="#42495a" class="h">1000 光年</text>
+<rect x="298" y="288" width="118" height="7" rx="2" fill="#2b4a6f"/>
+<text x="424" y="295" font-size="11" text-anchor="start" fill="#7e8598">肉眼能看到的恒星大多在这一层</text>
+<text x="278" y="324" font-size="11" text-anchor="end" fill="#42495a" class="h">10 万光年</text>
+<rect x="298" y="316" width="168" height="7" rx="2" fill="#2b4a6f"/>
+<text x="474" y="323" font-size="11" text-anchor="start" fill="#7e8598">银河系的直径</text>
+<text x="278" y="352" font-size="11" text-anchor="end" fill="#42495a" class="h">250 万光年</text>
+<rect x="298" y="344" width="208" height="7" rx="2" fill="#a8822f"/>
+<text x="514" y="351" font-size="11" text-anchor="start" fill="#7e8598">仙女座星系 · 最近的旋涡邻居</text>
+<text x="278" y="380" font-size="11" text-anchor="end" fill="#42495a" class="h">1 亿光年</text>
+<rect x="298" y="372" width="248" height="7" rx="2" fill="#a8822f"/>
+<text x="554" y="379" font-size="11" text-anchor="start" fill="#7e8598">室女座星系团</text>
+<text x="278" y="408" font-size="11" text-anchor="end" fill="#42495a" class="h">10 亿光年</text>
+<rect x="298" y="400" width="292" height="7" rx="2" fill="#8d3b3b"/>
+<text x="598" y="407" font-size="11" text-anchor="start" fill="#7e8598">拉尼亚凯亚超星系团</text>
+<text x="278" y="436" font-size="11" text-anchor="end" fill="#42495a" class="h">138 亿光年</text>
+<rect x="298" y="428" width="350" height="7" rx="2" fill="#8d3b3b"/>
+<text x="656" y="435" font-size="11" text-anchor="start" fill="#7e8598">可观测宇宙的边界 · 光走了多久</text>
+<text x="278" y="486" font-size="11" text-anchor="end" fill="#7e8598">指数每涨一格，就换一章。</text>
+</svg>

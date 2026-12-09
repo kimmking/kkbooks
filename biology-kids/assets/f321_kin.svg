@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 350" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="350" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">帮别人，账怎么算</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">亲缘选择：帮的人少留后代，被帮的人多留——只要乘上亲缘系数，账就划得来</text>
+<rect x="70" y="108" width="230" height="60" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M71.6,116 v44" stroke="#a2492f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="185.0" y="130.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">帮的人</text>
+<text x="185.0" y="151.205" font-size="12.5" text-anchor="middle" fill="#4a463f">少留几个后代</text>
+<text x="330" y="146" font-size="26" text-anchor="middle" fill="#838c7d" class="h">×</text>
+<rect x="360" y="108" width="230" height="60" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M361.6,116 v44" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="475.0" y="130.735" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">亲缘系数</text>
+<text x="475.0" y="150.985" font-size="12.5" text-anchor="middle" fill="#4a463f">你们共享基因的概率</text>
+<text x="620" y="146" font-size="26" text-anchor="middle" fill="#838c7d" class="h">×</text>
+<rect x="650" y="108" width="230" height="60" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M651.6,116 v44" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="765.0" y="130.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">被帮的人</text>
+<text x="765.0" y="151.205" font-size="12.5" text-anchor="middle" fill="#4a463f">多留几个后代</text>
+<rect x="70" y="208" width="810" height="56" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M71.6,216 v40" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="475.0" y="239.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">只要乘积大于零，这笔帮助就会被基因「记」下来</text>
+<text x="70" y="306" font-size="12.5" text-anchor="start" fill="#454d44">例子：工蜂不生育，帮蜂王养妹妹——工蜂和妹妹共享基因的概率，比自己和妹妹生女儿还高。</text>
+<text x="70" y="330" font-size="12.5" text-anchor="start" fill="#838c7d">帮的不是「亲戚」这个面子，是藏在亲戚身上的那份基因。</text>
+</svg>

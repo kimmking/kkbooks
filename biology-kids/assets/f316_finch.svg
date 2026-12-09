@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 436" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="436" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一代一代，比例在挪</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">干旱年，小种子没了，只剩硬种子：喙深的鸟活下来，喙浅的少了</text>
+<text x="210" y="116" font-size="14" text-anchor="middle" fill="#1a1f1a" class="h">第 0 年</text>
+<circle cx="108" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M124,156 L137,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="208" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M224,156 L237,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="308" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M324,156 L331,159" stroke="#a8822f" stroke-width="2.2"/>
+<circle cx="108" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M124,252 L131,255" stroke="#a8822f" stroke-width="2.2"/>
+<circle cx="208" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M224,252 L231,255" stroke="#a8822f" stroke-width="2.2"/>
+<circle cx="308" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M324,252 L331,255" stroke="#a8822f" stroke-width="2.2"/>
+<text x="210" y="344" font-size="12" text-anchor="middle" fill="#838c7d">喙深 2 / 6</text>
+<path d="M366,214 L396,214" fill="none" stroke="#838c7d" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="540" y="116" font-size="14" text-anchor="middle" fill="#1a1f1a" class="h">第 1 年</text>
+<circle cx="438" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M454,156 L467,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="538" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M554,156 L567,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="638" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M654,156 L667,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="438" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M454,252 L467,258" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="538" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M554,252 L561,255" stroke="#a8822f" stroke-width="2.2"/>
+<circle cx="638" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M654,252 L661,255" stroke="#a8822f" stroke-width="2.2"/>
+<text x="540" y="344" font-size="12" text-anchor="middle" fill="#838c7d">喙深 4 / 6</text>
+<path d="M696,214 L726,214" fill="none" stroke="#838c7d" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="870" y="116" font-size="14" text-anchor="middle" fill="#1a1f1a" class="h">第 3 年</text>
+<circle cx="768" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M784,156 L797,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="868" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M884,156 L897,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="968" cy="158" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M984,156 L997,162" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="768" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M784,252 L797,258" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="868" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M884,252 L897,258" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="968" cy="254" r="17" fill="none" stroke="#454d44" stroke-width="1.6"/>
+<path d="M984,252 L991,255" stroke="#a8822f" stroke-width="2.2"/>
+<text x="870" y="344" font-size="12" text-anchor="middle" fill="#838c7d">喙深 5 / 6</text>
+<text x="70" y="392" font-size="12.5" text-anchor="start" fill="#454d44">鸟没有「决定」长深喙：深喙的在硬种子上活得好，留后代多；浅喙的留得少。</text>
+<text x="70" y="416" font-size="12.5" text-anchor="start" fill="#838c7d">一代代下来，整个种群的比例就挪了——这就是选择压。</text>
+</svg>

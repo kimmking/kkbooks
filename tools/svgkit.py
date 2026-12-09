@@ -49,6 +49,7 @@ def svg(w, h, body, bg=PAPER):
 
 
 def T(x, y, s, size=13, fill=None, anchor="middle", cls="", weight=None, rot=None):
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     a = ' text-anchor="%s"' % anchor
     if fill:
         a += ' fill="%s"' % fill
@@ -115,9 +116,13 @@ def chip(x, y, s, w=None, h=26, fill=None, stroke=None, size=11.5, color=None):
             + T(x + w / 2, y + h / 2 + size * 0.36, s, size, color or INK2))
 
 
-def dot(x, y, r=5, fill=None, stroke=None):
-    return '<circle cx="%s" cy="%s" r="%s" fill="%s"%s/>' % (
-        x, y, r, fill or "none", (' stroke="%s" stroke-width="1.6"' % stroke) if stroke else "")
+def dot(x, y, r=5, fill=None, stroke=None, op=None):
+    a = ' fill="%s"' % (fill or "none")
+    if stroke:
+        a += ' stroke="%s" stroke-width="1.6"' % stroke
+    if op:
+        a += ' fill-opacity="%s"' % op
+    return '<circle cx="%s" cy="%s" r="%s"%s/>' % (x, y, r, a)
 
 
 def title(x, y, s, size=17, anchor="start", fill=None):

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="500" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">宇宙膨胀</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">星系不是自己在跑，是网格在被拉长——每个点看别的点，都在退。</text>
+<text x="230" y="120" font-size="12" text-anchor="middle" fill="#7e8598" class="h">早先</text>
+<circle cx="120" cy="150" r="3.4" fill="#42495a"/>
+<circle cx="120" cy="202" r="3.4" fill="#42495a"/>
+<circle cx="120" cy="254" r="3.4" fill="#42495a"/>
+<circle cx="120" cy="306" r="3.4" fill="#42495a"/>
+<circle cx="178" cy="150" r="3.4" fill="#42495a"/>
+<circle cx="178" cy="202" r="3.4" fill="#42495a"/>
+<circle cx="178" cy="254" r="3.4" fill="#42495a"/>
+<circle cx="178" cy="306" r="3.4" fill="#42495a"/>
+<circle cx="236" cy="150" r="3.4" fill="#42495a"/>
+<circle cx="236" cy="202" r="3.4" fill="#42495a"/>
+<circle cx="236" cy="254" r="3.4" fill="#42495a"/>
+<circle cx="236" cy="306" r="3.4" fill="#42495a"/>
+<circle cx="294" cy="150" r="3.4" fill="#42495a"/>
+<circle cx="294" cy="202" r="3.4" fill="#42495a"/>
+<circle cx="294" cy="254" r="3.4" fill="#42495a"/>
+<circle cx="294" cy="306" r="3.4" fill="#42495a"/>
+<path d="M120,150 L294,150" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M120,202 L294,202" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M120,254 L294,254" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M120,306 L294,306" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M120,150 L120,306" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M178,150 L178,306" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M236,150 L236,306" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M294,150 L294,306" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<text x="230" y="380" font-size="11" text-anchor="middle" fill="#7e8598">点少，间距小</text>
+<path d="M400,250 L480,250" fill="none" stroke="#2b4a6f" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="440" y="236" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">空间在拉长</text>
+<text x="760" y="120" font-size="12" text-anchor="middle" fill="#7e8598" class="h">现在</text>
+<circle cx="560" cy="140" r="3.4" fill="#42495a"/>
+<circle cx="560" cy="212" r="3.4" fill="#42495a"/>
+<circle cx="560" cy="284" r="3.4" fill="#42495a"/>
+<circle cx="560" cy="356" r="3.4" fill="#42495a"/>
+<circle cx="660" cy="140" r="3.4" fill="#42495a"/>
+<circle cx="660" cy="212" r="3.4" fill="#42495a"/>
+<circle cx="660" cy="284" r="3.4" fill="#42495a"/>
+<circle cx="660" cy="356" r="3.4" fill="#42495a"/>
+<circle cx="760" cy="140" r="3.4" fill="#42495a"/>
+<circle cx="760" cy="212" r="3.4" fill="#42495a"/>
+<circle cx="760" cy="284" r="3.4" fill="#42495a"/>
+<circle cx="760" cy="356" r="3.4" fill="#42495a"/>
+<circle cx="860" cy="140" r="3.4" fill="#42495a"/>
+<circle cx="860" cy="212" r="3.4" fill="#42495a"/>
+<circle cx="860" cy="284" r="3.4" fill="#42495a"/>
+<circle cx="860" cy="356" r="3.4" fill="#42495a"/>
+<path d="M560,140 L860,140" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M560,212 L860,212" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M560,284 L860,284" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M560,356 L860,356" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M560,140 L560,356" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M660,140 L660,356" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M760,140 L760,356" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<path d="M860,140 L860,356" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-linecap="round"/>
+<text x="760" y="380" font-size="11" text-anchor="middle" fill="#7e8598">点没多，间距大了</text>
+<rect x="70" y="420" width="920" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,428 v46" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="444.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">哈勃定律：退行速度 ∝ 距离——越远的星系，红移越大</text>
+<text x="530.0" y="463.28499999999997" font-size="11.5" text-anchor="middle" fill="#4a463f">1929 年哈勃发现；不是星系在跑，是它们之间的空间在变多</text>
+</svg>

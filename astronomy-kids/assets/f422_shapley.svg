@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="430" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">沙普利的位置</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">1918 年，沙普利数了 93 个球状星团——它们的分布不对称，不对称就说明中心不在我们这边。</text>
+<text x="300" y="128" font-size="13" text-anchor="middle" fill="#191d24" class="h">球状星团的分布</text>
+<circle cx="300" cy="250" r="112" fill="none" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M188,250 L412,250" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+<path d="M300,138 L300,362" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+<circle cx="260.6174073201408" cy="207.67959630852948" r="2.429655460681544" fill="#2b4a6f"/>
+<circle cx="318.31603724692013" cy="331.5567657880452" r="2.037215669095511" fill="#2b4a6f"/>
+<circle cx="343.93369779900837" cy="275.9174191004141" r="2.3237872239113773" fill="#2b4a6f"/>
+<circle cx="397.02031828013907" cy="253.34552175292762" r="2.32079958793165" fill="#2b4a6f"/>
+<circle cx="286.5781659563679" cy="185.45451995792553" r="2.12260949467594" fill="#2b4a6f"/>
+<circle cx="357.4904291794938" cy="244.88504395864865" r="2.6679081494284507" fill="#2b4a6f"/>
+<circle cx="340.15219109870054" cy="138.70860140677195" r="3.084895254355567" fill="#2b4a6f"/>
+<circle cx="411.4330469136188" cy="259.6972526080395" r="2.9647918155572395" fill="#2b4a6f"/>
+<circle cx="264.1557291242763" cy="278.14367926095775" r="2.853262877335694" fill="#2b4a6f"/>
+<circle cx="405.1393372114738" cy="180.15624914794833" r="3.134090985757342" fill="#2b4a6f"/>
+<circle cx="291.75349785824443" cy="197.56228618903455" r="2.970203579756234" fill="#2b4a6f"/>
+<circle cx="264.10852391643016" cy="283.152734536883" r="2.0216696039993094" fill="#2b4a6f"/>
+<circle cx="266.79077683137587" cy="224.38641873209906" r="1.9916779818555705" fill="#2b4a6f"/>
+<circle cx="263.84695732111203" cy="213.96492872752506" r="2.390514438489677" fill="#2b4a6f"/>
+<circle cx="351.68350054342466" cy="328.5414650835269" r="1.8414117749449914" fill="#2b4a6f"/>
+<circle cx="404.31641033591495" cy="262.81196005871857" r="2.9283694702676817" fill="#2b4a6f"/>
+<circle cx="391.0865771013419" cy="258.9584987068862" r="2.2539326006084455" fill="#2b4a6f"/>
+<circle cx="321.9397110183344" cy="292.23124145707806" r="2.8837921114623795" fill="#2b4a6f"/>
+<circle cx="354.5546337197397" cy="239.00999752840062" r="2.8999521489740854" fill="#2b4a6f"/>
+<circle cx="316.7118582584749" cy="212.85998952793065" r="2.850320147949449" fill="#2b4a6f"/>
+<circle cx="333.7839693202396" cy="219.9643712096375" r="2.239679802362631" fill="#2b4a6f"/>
+<circle cx="364.84464974230457" cy="245.1666419107284" r="2.2573449597726674" fill="#2b4a6f"/>
+<circle cx="411.20185630745" cy="267.7892024865822" r="2.7925495203693957" fill="#2b4a6f"/>
+<circle cx="329.14821763882105" cy="188.56183660768164" r="2.8141883510732395" fill="#2b4a6f"/>
+<circle cx="339.48366475673305" cy="221.5368290270192" r="2.8440781389447656" fill="#2b4a6f"/>
+<circle cx="270.267008277149" cy="165.45264661146078" r="3.3335500270485765" fill="#2b4a6f"/>
+<circle cx="292.3581724316817" cy="210.8000540666732" r="1.8984699490614159" fill="#2b4a6f"/>
+<circle cx="366.18939737460823" cy="266.67603800017207" r="2.637958091091865" fill="#2b4a6f"/>
+<circle cx="279.1604032803416" cy="208.47029648336292" r="2.217918676878532" fill="#2b4a6f"/>
+<circle cx="325.84690367867836" cy="311.75720930572487" r="2.6075376578473737" fill="#2b4a6f"/>
+<circle cx="269.1638918791116" cy="224.73771890951363" r="1.8999512537919871" fill="#2b4a6f"/>
+<circle cx="411.25751448467145" cy="306.35395220497577" r="2.5333299142495767" fill="#2b4a6f"/>
+<circle cx="231.27260851984704" cy="204.47805608394" r="3.1896283877014224" fill="#2b4a6f"/>
+<circle cx="348" cy="214" r="6" fill="#8d3b3b"/>
+<text x="348" y="200" font-size="10.5" text-anchor="middle" fill="#8d3b3b" class="h">假想中心</text>
+<circle cx="268" cy="268" r="5" fill="#a8822f"/>
+<text x="268" y="286" font-size="10.5" text-anchor="middle" fill="#a8822f">我们在这一头</text>
+<text x="300" y="386" font-size="10.5" text-anchor="middle" fill="#7e8598">星团不是均匀罩着我们：右上方密、左下方疏</text>
+<rect x="560" y="150" width="430" height="92" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M561.6,158 v76" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="775.0" y="172.13" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">三步</text>
+<text x="775.0" y="189.95" font-size="11" text-anchor="middle" fill="#4a463f">① 用造父变星量出 93 个球状星团的距离</text>
+<text x="775.0" y="207.76999999999998" font-size="11" text-anchor="middle" fill="#4a463f">② 画出来：分布偏向一个方向</text>
+<text x="775.0" y="225.59" font-size="11" text-anchor="middle" fill="#4a463f">③ 结论：中心在那边，我们不在中心</text>
+<rect x="560" y="256" width="430" height="78" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M561.6,264 v62" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="775.0" y="280.04" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">代价</text>
+<text x="775.0" y="297.86" font-size="11" text-anchor="middle" fill="#4a463f">沙普利把太阳放到离银心很远的地方</text>
+<text x="775.0" y="315.68" font-size="11" text-anchor="middle" fill="#4a463f">柯蒂斯不同意——1920 年那场辩论</text>
+<text x="70" y="400" font-size="11.5" text-anchor="start" fill="#42495a">1920 年大辩论：沙普利说宇宙只有银河系那么大；柯蒂斯说那些旋涡星云是「岛宇宙」。</text>
+</svg>

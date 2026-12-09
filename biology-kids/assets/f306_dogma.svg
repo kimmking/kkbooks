@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 464" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="464" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">中心法则：信息往哪边走</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">DNA → RNA → 蛋白质，是主干道。旁边三条小路，后来都修通了</text>
+<rect x="90" y="170" width="220" height="90" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M91.6,178 v74" stroke="#1a1f1a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="200.0" y="200.11" font-size="17" text-anchor="middle" fill="#1b1a17" class="h">DNA</text>
+<text x="200.0" y="218.74" font-size="11.5" text-anchor="middle" fill="#4a463f">说明书原件</text>
+<text x="200.0" y="237.37" font-size="11.5" text-anchor="middle" fill="#4a463f">留在保险柜里</text>
+<rect x="420" y="170" width="220" height="90" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M421.6,178 v74" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="200.11" font-size="17" text-anchor="middle" fill="#1b1a17" class="h">RNA</text>
+<text x="530.0" y="218.74" font-size="11.5" text-anchor="middle" fill="#4a463f">抄出来的工作单</text>
+<text x="530.0" y="237.37" font-size="11.5" text-anchor="middle" fill="#4a463f">送到车间</text>
+<rect x="750" y="170" width="220" height="90" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M751.6,178 v74" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="860.0" y="200.11" font-size="17" text-anchor="middle" fill="#1b1a17" class="h">蛋白质</text>
+<text x="860.0" y="218.74" font-size="11.5" text-anchor="middle" fill="#4a463f">干活的机器</text>
+<text x="860.0" y="237.37" font-size="11.5" text-anchor="middle" fill="#4a463f">酶、骨架、抗体</text>
+<path d="M314,215 L416,215" fill="none" stroke="#838c7d" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="365" y="198" font-size="12.5" text-anchor="middle" fill="#454d44" class="h">转录</text>
+<path d="M644,215 L746,215" fill="none" stroke="#838c7d" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="695" y="198" font-size="12.5" text-anchor="middle" fill="#454d44" class="h">翻译</text>
+<path d="M420,236 Q365,320 314,236" fill="none" stroke="#a2492f" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="365" y="330" font-size="12" text-anchor="middle" fill="#a2492f" class="h">逆转录</text>
+<text x="365" y="350" font-size="11" text-anchor="middle" fill="#838c7d">HIV 用 RNA 抄回 DNA</text>
+<path d="M530,168 Q530,96 640,168" fill="none" stroke="#2f5d43" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#at)"/>
+<text x="585" y="96" font-size="11.5" text-anchor="middle" fill="#2f5d43">RNA 自我复制</text>
+<text x="585" y="116" font-size="11" text-anchor="middle" fill="#838c7d">很多 RNA 病毒走这条</text>
+<path d="M860,262 Q860,330 750,262" fill="none" stroke="#a8822f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="860" y="344" font-size="11.5" text-anchor="middle" fill="#a8822f">蛋白质 → 折叠状态</text>
+<text x="860" y="364" font-size="11" text-anchor="middle" fill="#838c7d">剪接、修饰、表观标记</text>
+<text x="70" y="420" font-size="12.5" text-anchor="start" fill="#838c7d">1958 年克里克提出主干；1970 年逆转录被找到；后来剪接和表观遗传又加了几条岔路。</text>
+<text x="70" y="442" font-size="12.5" text-anchor="start" fill="#838c7d">法则说的是「信息」的走向，不是「一切物质」的走向——这个细节后来吵过很多年。</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 444" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="444" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">恒温器不是比喻，是原理</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">温度、血糖、渗透压，三条负反馈长得一模一样：偏了 → 传感器报 → 纠正 → 回到原位</text>
+<text x="70" y="152" font-size="15" text-anchor="start" fill="#1a1f1a" class="h">体温</text>
+<rect x="190" y="112" width="190" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="285.0" y="146.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">偏离</text>
+<rect x="410" y="112" width="210" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="515.0" y="145.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">偏冷 → 打颤、收血管</text>
+<rect x="650" y="112" width="180" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="740.0" y="146.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">纠正回来</text>
+<rect x="860" y="112" width="130" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M861.6,120 v46" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="925.0" y="145.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">37 °C 上下</text>
+<path d="M382,143 L406,143" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M622,143 L646,143" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M832,143 L856,143" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M925,176 L925,206" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M925,206 Q560,220 196,176" fill="none" stroke="#838c7d" stroke-width="1.4"/>
+<text x="70" y="248" font-size="15" text-anchor="start" fill="#1a1f1a" class="h">血糖</text>
+<rect x="190" y="208" width="190" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="285.0" y="242.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">偏离</text>
+<rect x="410" y="208" width="210" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="515.0" y="241.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">偏高 → 胰岛素来收</text>
+<rect x="650" y="208" width="180" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="740.0" y="242.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">纠正回来</text>
+<rect x="860" y="208" width="130" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M861.6,216 v46" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="925.0" y="241.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">一条平线</text>
+<path d="M382,239 L406,239" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M622,239 L646,239" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M832,239 L856,239" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="344" font-size="15" text-anchor="start" fill="#1a1f1a" class="h">渗透压</text>
+<rect x="190" y="304" width="190" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="285.0" y="338.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">偏离</text>
+<rect x="410" y="304" width="210" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="515.0" y="337.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">水少了 → 渴、抗尿激素</text>
+<rect x="650" y="304" width="180" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="740.0" y="338.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">纠正回来</text>
+<rect x="860" y="304" width="130" height="62" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M861.6,312 v46" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="925.0" y="337.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">浓度不变</text>
+<path d="M382,335 L406,335" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M622,335 L646,335" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M832,335 L856,335" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="424" font-size="12.5" text-anchor="start" fill="#454d44">三条回路共用一句话：身体不追「更好」，只追「别偏」——偏离多少，就纠正多少。</text>
+</svg>

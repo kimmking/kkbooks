@@ -1,0 +1,567 @@
+{
+  "title": "我们在宇宙的哪个角落？",
+  "sub": "从抬头数星星到 138 亿年 · 25 个关于「位置」的问题",
+  "vol": "第五册 · 天文学卷",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "我们在宇宙的",
+  "coverB": "哪个角落？",
+  "meta": "第五册 · 天文学卷 &nbsp;|&nbsp; 八章 · 三十一张人物卡 · 36 张图 · 138 亿年",
+  "out": "astronomy",
+  "footer": "<b>《我们在宇宙的哪个角落？》</b>· 第五册 天文学卷 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#eef0f2",
+    "ink": "#191d24",
+    "ink2": "#42495a",
+    "ink3": "#7e8598",
+    "line": "#ccd2dd",
+    "red": "#8d3b3b",
+    "teal": "#2b4a6f",
+    "gold": "#a8822f",
+    "dark_paper": "#10131a",
+    "dark_ink": "#e4e7ee",
+    "dark_ink2": "#b0b6c6",
+    "dark_ink3": "#868da0",
+    "dark_line": "#2c3342",
+    "dark_red": "#cf8a7a",
+    "dark_teal": "#7fa3cc",
+    "dark_gold": "#d2ac56"
+  },
+  "people": {
+    "ptolemy": {
+      "nm": "托勒密",
+      "en": "CLAUDIUS PTOLEMY",
+      "yr": "约 100 — 170",
+      "robe": "#5c4a33",
+      "disc": "#e9e4d3",
+      "hair": "cap",
+      "beard": "short",
+      "face": "wide",
+      "q": "不用地球动，只要本轮套着均轮，天就能跑成看到的样子。",
+      "qs": "《天文学大成》约 150 年 · 转述",
+      "kw": [
+        "地心说",
+        "本轮",
+        "一千四百年"
+      ]
+    },
+    "copernicus": {
+      "nm": "哥白尼",
+      "en": "NICOLAUS COPERNICUS",
+      "yr": "1473 — 1543",
+      "robe": "#4a3f58",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "太阳坐在中间，转的只是地球——顺序换了，数字就对上了。",
+      "qs": "《天球运行论》1543 · 转述",
+      "kw": [
+        "日心说",
+        "临死出版",
+        "四十年的账"
+      ]
+    },
+    "tycho": {
+      "nm": "第谷",
+      "en": "TYCHO BRAHE",
+      "yr": "1546 — 1601",
+      "robe": "#6b3a3a",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "没有望远镜的年代，他把眼睛测到了误差一分——之后二十年，都是他的数据在说话。",
+      "qs": "转述",
+      "kw": [
+        "肉眼极限",
+        "超新星",
+        "数据比人长寿"
+      ]
+    },
+    "kepler": {
+      "nm": "开普勒",
+      "en": "JOHANNES KEPLER",
+      "yr": "1571 — 1630",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "轨道不是圆，是椭圆；扫过的面积快慢有别——三条定律，全是从第谷那堆数据里磨出来的。",
+      "qs": "《新天文学》1609 · 转述",
+      "kw": [
+        "椭圆轨道",
+        "面积定律",
+        "硬算三十年"
+      ]
+    },
+    "galileo": {
+      "nm": "伽利略",
+      "en": "GALILEO GALILEI",
+      "yr": "1564 — 1642",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "beardcol": "#9a9284",
+      "q": "木星旁边有四颗小点，绕着木星转——不是所有东西都绕着地球。",
+      "qs": "《星际信使》1610 · 转述",
+      "kw": [
+        "望远镜",
+        "木卫",
+        "审判"
+      ]
+    },
+    "newton": {
+      "nm": "牛顿",
+      "en": "ISAAC NEWTON",
+      "yr": "1643 — 1727",
+      "robe": "#2e3a4a",
+      "disc": "#e7e5d6",
+      "hair": "long",
+      "beard": "none",
+      "face": "narrow",
+      "q": "让苹果落地的东西，和让月亮留在轨道上的东西，是同一种东西。",
+      "qs": "《自然哲学的数学原理》1687 · 转述",
+      "kw": [
+        "万有引力",
+        "同一把尺",
+        "天上地下"
+      ]
+    },
+    "herschel": {
+      "nm": "赫歇尔",
+      "en": "WILLIAM HERSCHEL",
+      "yr": "1738 — 1822",
+      "robe": "#3a4a44",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "把镜子磨到两米宽，第一次给银河画了张形状图——我们住在里面。",
+      "qs": "转述",
+      "kw": [
+        "反射望远镜",
+        "银河形状",
+        "天王星"
+      ]
+    },
+    "leavitt": {
+      "nm": "勒维特",
+      "en": "HENRIETTA LEAVITT",
+      "yr": "1868 — 1921",
+      "robe": "#4a3f58",
+      "disc": "#e8e3d4",
+      "hair": "updo",
+      "beard": "none",
+      "face": "narrow",
+      "q": "造父变星越亮，闪得越慢——周期就是尺子。她按星表编号数了 1777 颗。",
+      "qs": "哈佛天文台计算员 · 转述",
+      "kw": [
+        "造父变星",
+        "周光关系",
+        "被算出来的发现"
+      ]
+    },
+    "shapley": {
+      "nm": "沙普利",
+      "en": "HARLOW SHAPLEY",
+      "yr": "1885 — 1972",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "球状星团满天都是，不对称——中心不在地球，在人马座方向。",
+      "qs": "转述",
+      "kw": [
+        "银河系大小",
+        "太阳的位置",
+        "大辩论前半场"
+      ]
+    },
+    "curtis": {
+      "nm": "柯蒂斯",
+      "en": "HEBER CURTIS",
+      "yr": "1872 — 1942",
+      "robe": "#5c4a33",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "full",
+      "face": "narrow",
+      "q": "那些旋涡星云不是银河里的气体，是别的银河系——宇宙大得多。",
+      "qs": "1920 华伯辩论 · 转述",
+      "kw": [
+        "岛宇宙",
+        "大辩论",
+        "一票之差"
+      ]
+    },
+    "hubble": {
+      "nm": "哈勃",
+      "en": "EDWIN HUBBLE",
+      "yr": "1889 — 1953",
+      "robe": "#2e3a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "越远的星系，红得越多——退行速度和距离成正比。空间自己在拉长。",
+      "qs": "1929 · 转述",
+      "kw": [
+        "哈勃定律",
+        "膨胀",
+        "星系红移"
+      ]
+    },
+    "lemaitre": {
+      "nm": "勒梅特",
+      "en": "GEORGES LEMAÎTRE",
+      "yr": "1894 — 1966",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "把膨胀倒着放回去，一切曾经挤在一个「原始原子」里——宇宙有生日。",
+      "qs": "转述",
+      "kw": [
+        "原始原子",
+        "大爆炸",
+        "神父兼数学家"
+      ]
+    },
+    "gamow": {
+      "nm": "伽莫夫",
+      "en": "GEORGE GAMOW",
+      "yr": "1904 — 1968",
+      "robe": "#3a4a44",
+      "disc": "#e7e5d6",
+      "hair": "wild",
+      "beard": "none",
+      "face": "wide",
+      "q": "早期的宇宙是一块核熔炉：三分钟，烧出氢、氦和一点锂。",
+      "qs": "大爆炸核合成 · 转述",
+      "kw": [
+        "原初核合成",
+        "元素比例",
+        "宇宙的背景温度"
+      ]
+    },
+    "penzias": {
+      "nm": "彭齐亚斯",
+      "en": "ARNIE PENZIAS",
+      "yr": "1933 — ",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "天线里怎么擦都擦不掉的噪声——后来知道，那是宇宙 38 万岁时留下的光。",
+      "qs": "1965 发现宇宙微波背景 · 转述",
+      "kw": [
+        "微波背景",
+        "喇叭天线",
+        "鸽子和噪声"
+      ]
+    },
+    "wilson_p": {
+      "nm": "威尔逊",
+      "en": "ROBERT WOODROW WILSON",
+      "yr": "1936 — ",
+      "robe": "#4a3f58",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "stubble",
+      "face": "narrow",
+      "q": "那个噪声各个方向一样强——不是仪器坏，是宇宙在四面八方都亮。",
+      "qs": "1965 · 转述",
+      "kw": [
+        "各向同性",
+        "大爆炸的证据",
+        "1978 诺奖"
+      ]
+    },
+    "zwicky": {
+      "nm": "兹威基",
+      "en": "FRITZ ZWICKY",
+      "haircol": "#8e887c",
+      "yr": "1898 — 1974",
+      "robe": "#6b3a3a",
+      "disc": "#eae5d5",
+      "hair": "wild",
+      "beard": "none",
+      "face": "narrow",
+      "q": "后发座星系团里，星系跑得太快，早该散架——除非有看不见的东西拽着。",
+      "qs": "1933 · 转述",
+      "kw": [
+        "暗物质第一案",
+        "超新星",
+        "快得不合常理"
+      ]
+    },
+    "rubin": {
+      "nm": "鲁宾",
+      "en": "VERA COOPER RUBIN",
+      "yr": "1928 — 2016",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "shortbob",
+      "beard": "none",
+      "face": "narrow",
+      "q": "旋涡星系外缘的恒星，转得跟内缘一样快——按质量算，早就该甩出去了。",
+      "qs": "旋转曲线 · 转述",
+      "kw": [
+        "旋转曲线",
+        "暗物质证据",
+        "被拒了三次"
+      ]
+    },
+    "permute": {
+      "nm": "佩尔穆特",
+      "en": "SAUL PERLMUTER",
+      "yr": "1959 — ",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "那些 Ia 型超新星比该亮的暗——不是尘埃挡了，是膨胀自己在加速。",
+      "qs": "1998 超新星宇宙学计划 · 转述",
+      "kw": [
+        "标准烛光",
+        "加速膨胀",
+        "暗能量"
+      ]
+    },
+    "schmidt_a": {
+      "nm": "施密特",
+      "en": "BRIAN SCHMIDT",
+      "yr": "1967 — ",
+      "robe": "#3a4a44",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "远的那颗超新星偏暗——要么宇宙在加速，要么我们测错了。1998 年大家选了前者。",
+      "qs": "1998 · 转述",
+      "kw": [
+        "暗能量",
+        "光谱",
+        "越远越暗"
+      ]
+    },
+    "reiss": {
+      "nm": "里斯",
+      "en": "ADAM REISS",
+      "yr": "1969 — ",
+      "robe": "#2e3a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "stubble",
+      "face": "wide",
+      "q": "高红移的 Ia 超新星也偏暗——加速不是本地的怪事，是宇宙尺度的。",
+      "qs": "超新星宇宙学计划 · 转述",
+      "kw": [
+        "高红移",
+        "独立验证",
+        "2011 诺奖"
+      ]
+    },
+    "chandrasekhar": {
+      "nm": "钱德拉塞卡",
+      "en": "SUBRAHMANYAN CHANDRASEKHAR",
+      "yr": "1910 — 1995",
+      "robe": "#5c4a33",
+      "disc": "#e9e4d3",
+      "hair": "baldlong",
+      "beard": "none",
+      "face": "narrow",
+      "skin": "#d6ad86",
+      "q": "白矮星不能再小：电子顶着，顶到 1.4 个太阳质量就顶不住——再压，就是中子星或黑洞。",
+      "qs": "钱德拉塞卡极限 · 转述",
+      "kw": [
+        "白矮星",
+        "电子简并压",
+        "被泼冷水二十年"
+      ]
+    },
+    "bethe": {
+      "nm": "贝特",
+      "en": "HANS BETHE",
+      "yr": "1906 — 2005",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "恒星不是烧煤，是核聚变：氢合成氦，四个质子变一个氦核，中间缺的一点质量变成了光。",
+      "qs": "恒星核合成 · 转述",
+      "kw": [
+        "质子-质子链",
+        "碳氮氧循环",
+        "恒星为什么亮"
+      ]
+    },
+    "hoyle": {
+      "nm": "霍伊尔",
+      "en": "FRED HOYLE",
+      "yr": "1915 — 2001",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "碳只能在恒星里造：三个氦核必须同时撞上——三体制率极低，除非碳有共振能级。",
+      "qs": "1957 B²FH · 转述",
+      "kw": [
+        "碳共振",
+        "元素合成",
+        "稳恒态的反对者"
+      ]
+    },
+    "eddington": {
+      "nm": "爱丁顿",
+      "en": "ARTHUR EDDINGTON",
+      "yr": "1882 — 1944",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "beardcol": "#9a9284",
+      "q": "恒星内部：向外的辐射压顶着，向内的重力压着——压了一百亿年，平衡了一百亿年。",
+      "qs": "《恒星内部结构》· 转述",
+      "kw": [
+        "流体静力学平衡",
+        "质光关系",
+        "日食验证"
+      ]
+    },
+    "sagan": {
+      "nm": "萨根",
+      "en": "CARL SAGAN",
+      "yr": "1934 — 1996",
+      "robe": "#3a4a44",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "你身上的碳，是某颗星核心里烧出来的——我们都是星尘。",
+      "qs": "《伊甸园的飞龙》《宇宙》· 转述",
+      "kw": [
+        "星尘",
+        "金星温室",
+        "给探测器写名片"
+      ]
+    },
+    "drake": {
+      "nm": "德雷克",
+      "en": "FRANK DRAKE",
+      "yr": "1930 — ",
+      "robe": "#4a3f58",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "把「有多少文明」拆成七个因子相乘——每个都不确定，乘出来从 0.0001 到几百万。",
+      "qs": "德雷克方程 1961 · 转述",
+      "kw": [
+        "德雷克方程",
+        "SETI",
+        "四个因子"
+      ]
+    },
+    "fermi": {
+      "nm": "费米",
+      "en": "ENRICO FERMI",
+      "yr": "1901 — 1954",
+      "robe": "#6b3a3a",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "银河系这么大，文明应该不少——他们在哪儿？",
+      "qs": "费米悖论 1950 · 转述",
+      "kw": [
+        "费米悖论",
+        "大过滤器",
+        "沉默的理由"
+      ]
+    },
+    "hawking": {
+      "nm": "霍金",
+      "en": "STEPHEN HAWKING",
+      "yr": "1942 — 2018",
+      "robe": "#2e3a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "黑洞不是全黑的：边界也在辐射，温度跟质量成反比——小黑洞更热。",
+      "qs": "霍金辐射 1974 · 转述",
+      "kw": [
+        "黑洞辐射",
+        "奇点定理",
+        "时间有起点"
+      ]
+    },
+    "penrose": {
+      "nm": "彭罗斯",
+      "en": "ROGER PENROSE",
+      "yr": "1931 — ",
+      "robe": "#5c4a33",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "奇点不是数学的意外：坍缩的恒星一旦越过某个界，必然出现奇点——广义相对论自己长出来的。",
+      "qs": "奇点定理 1965 · 转述",
+      "kw": [
+        "奇点定理",
+        "扭量",
+        "黑洞不是意外"
+      ]
+    },
+    "mayor": {
+      "nm": "梅厄",
+      "en": "MICHEL MAYOR",
+      "yr": "1942 — ",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "stubble",
+      "face": "wide",
+      "q": "恒星被行星拽着一圈一圈地晃——晃动的周期和幅度，就是行星的质量和轨道。",
+      "qs": "径向速度法 · 转述",
+      "kw": [
+        "径向速度",
+        "飞马座 51 b",
+        "1995 诺奖"
+      ]
+    },
+    "borucki": {
+      "nm": "博鲁奇",
+      "en": "WILLIAM BORUCKI",
+      "yr": "1939 — ",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "行星从恒星前面过，亮度掉一丝——盯住十几万颗恒星，就能把那一丝挑出来。",
+      "qs": "开普勒任务 · 转述",
+      "kw": [
+        "凌星法",
+        "开普勒望远镜",
+        "数千颗系外行星"
+      ]
+    }
+  }
+}

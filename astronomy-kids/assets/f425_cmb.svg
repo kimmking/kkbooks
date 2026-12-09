@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="460" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">最老的光</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">1964 年，两个天线工程师拆不掉一段噪声。后来知道：那是大爆炸留下的一层余温，38 万年时放出来的。</text>
+<text x="300" y="128" font-size="12.5" text-anchor="middle" fill="#191d24" class="h">全天图（摩尔维豪图式的冷热点）</text>
+<rect x="120" y="150" width="360" height="170" fill="#f7f8fa" stroke="#ccd2dd" stroke-width="1.2"/>
+<rect x="128.3" y="172.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="364.7" y="176.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="205.6" y="276.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="384.7" y="261.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="312.6" y="226.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="474.7" y="169.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="454.8" y="219.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="240.3" y="213.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="198.0" y="189.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="316.7" y="308.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="249.1" y="187.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="472.1" y="158.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="429.7" y="259.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="404.4" y="272.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="349.6" y="189.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="242.3" y="208.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="351.7" y="289.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="467.7" y="314.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="231.8" y="182.6" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="316.1" y="263.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="191.9" y="303.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="368.8" y="169.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="444.4" y="259.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="193.3" y="227.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="280.5" y="281.8" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="165.5" y="170.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="166.0" y="185.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="375.1" y="292.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="299.3" y="281.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="255.1" y="253.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="137.4" y="172.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="379.2" y="266.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="394.2" y="195.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="470.7" y="210.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="256.1" y="199.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="139.9" y="174.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="141.6" y="253.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="192.0" y="287.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="188.7" y="227.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="308.6" y="293.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="308.5" y="270.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="376.4" y="229.6" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="167.5" y="280.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="455.8" y="265.8" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="182.5" y="292.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="273.6" y="176.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="232.1" y="222.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="314.6" y="193.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="382.8" y="288.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="340.4" y="299.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="195.2" y="285.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="265.3" y="286.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="193.9" y="188.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="369.6" y="213.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="147.2" y="194.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="292.8" y="235.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="221.6" y="183.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="293.8" y="202.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="126.0" y="154.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="390.7" y="202.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="327.9" y="219.4" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="206.1" y="252.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="314.4" y="205.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="326.1" y="184.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="314.9" y="306.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="306.8" y="293.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="260.5" y="263.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="202.0" y="220.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="209.3" y="268.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="460.0" y="264.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="470.1" y="283.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="211.4" y="233.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="173.5" y="161.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="139.8" y="220.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="279.0" y="176.9" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="406.6" y="225.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="292.3" y="265.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="415.1" y="271.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="183.4" y="168.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="144.0" y="246.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="237.4" y="217.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="456.4" y="264.8" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="137.7" y="272.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="265.3" y="286.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="444.5" y="273.6" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="274.7" y="244.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="283.7" y="176.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="430.7" y="295.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="258.1" y="191.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="461.7" y="222.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="219.9" y="225.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="244.6" y="184.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="215.5" y="300.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="389.4" y="171.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="217.6" y="280.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="151.5" y="169.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="314.8" y="232.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="367.4" y="232.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="335.5" y="204.8" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="317.3" y="279.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="372.9" y="252.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="435.2" y="243.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="394.0" y="196.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="401.0" y="250.3" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="425.2" y="312.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="150.3" y="253.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="465.3" y="230.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="411.7" y="294.9" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="283.6" y="183.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="170.9" y="296.1" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="261.0" y="299.4" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="242.3" y="235.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="190.1" y="176.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="181.1" y="268.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="332.2" y="210.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="400.9" y="165.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="348.1" y="200.9" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="158.5" y="285.4" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="246.4" y="183.2" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="269.7" y="202.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="228.8" y="287.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="266.2" y="237.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="136.8" y="166.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="467.0" y="293.6" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="440.6" y="206.7" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="430.2" y="252.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="250.4" y="220.9" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="434.6" y="180.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="128.8" y="244.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="323.9" y="178.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="352.8" y="171.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="356.3" y="233.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="180.5" y="229.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="206.0" y="258.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="459.9" y="310.9" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="376.1" y="214.8" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="323.6" y="313.0" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="287.0" y="208.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="458.6" y="230.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="333.2" y="249.2" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="397.4" y="229.1" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="394.1" y="158.4" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="366.0" y="312.4" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="223.2" y="311.5" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="283.4" y="179.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="261.9" y="265.0" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="169.0" y="260.5" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="220.5" y="159.7" width="14" height="12" fill="#c9a06a" opacity=".55"/>
+<rect x="368.7" y="255.3" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<rect x="440.8" y="218.6" width="14" height="12" fill="#2b4a6f" opacity=".55"/>
+<text x="300" y="336" font-size="10.5" text-anchor="middle" fill="#7e8598">冷点 / 热点：千分之几度的温差</text>
+<rect x="560" y="140" width="96" height="26" rx="13.0" fill="#ccd2dd" stroke="#ccd2dd" stroke-width="1"/><text x="608.0" y="156.96" font-size="11" text-anchor="middle" fill="#191d24">38 万年</text>
+<text x="672" y="158" font-size="11" text-anchor="start" fill="#42495a">电子和核结合成原子，光第一次跑出来</text>
+<rect x="560" y="196" width="96" height="26" rx="13.0" fill="#ccd2dd" stroke="#ccd2dd" stroke-width="1"/><text x="608.0" y="212.96" font-size="11" text-anchor="middle" fill="#191d24">一百多亿年</text>
+<text x="672" y="214" font-size="11" text-anchor="start" fill="#42495a">空间拉长，波长被拉成微波</text>
+<rect x="560" y="252" width="96" height="26" rx="13.0" fill="#ccd2dd" stroke="#ccd2dd" stroke-width="1"/><text x="608.0" y="268.96" font-size="11" text-anchor="middle" fill="#191d24">2.7 K</text>
+<text x="672" y="270" font-size="11" text-anchor="start" fill="#42495a">今天测到的温度：绝对零度上 2.7 度</text>
+<rect x="560" y="308" width="96" height="26" rx="13.0" fill="#ccd2dd" stroke="#ccd2dd" stroke-width="1"/><text x="608.0" y="324.96" font-size="11" text-anchor="middle" fill="#191d24">1964</text>
+<text x="672" y="326" font-size="11" text-anchor="start" fill="#42495a">彭齐亚斯和威尔逊拆噪声，拆出了它</text>
+<rect x="70" y="372" width="920" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,380 v46" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="396.84" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">这层光是「往回看」的证据：它来自宇宙还年轻时</text>
+<text x="530.0" y="414.65999999999997" font-size="11" text-anchor="middle" fill="#4a463f">它的存在，是膨胀 + 热大爆炸两个预测里最硬的那一个</text>
+</svg>

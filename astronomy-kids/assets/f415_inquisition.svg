@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 410" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="410" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">日心说为什么难接受</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">1543 年哥白尼出版《天球运行论》，1616 年上禁书目录——中间隔了七十年，四个反对意见一直没人能驳。</text>
+<rect x="70" y="120" width="440" height="96" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,128 v80" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="290.0" y="170.75" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">要是地球在动，石头为什么落在脚边？</text>
+<text x="290" y="186" font-size="11" text-anchor="middle" fill="#2b4a6f">伽利略的回答：一起动，感觉不出来</text>
+<path d="M290,160 L290,172" fill="none" stroke="#ccd2dd" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="540" y="120" width="440" height="96" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M541.6,128 v80" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="760.0" y="170.75" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">为什么没看到恒星的视差？</text>
+<text x="760" y="186" font-size="11" text-anchor="middle" fill="#2b4a6f">因为恒星太远——视差小于一角秒（1838 年才量到）</text>
+<path d="M760,160 L760,172" fill="none" stroke="#ccd2dd" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="238" width="440" height="96" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,246 v80" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="290.0" y="288.75" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">月亮为什么不掉下来？</text>
+<text x="290" y="304" font-size="11" text-anchor="middle" fill="#2b4a6f">它在「掉」，只是横向速度够快，一直掉不拢</text>
+<path d="M290,278 L290,290" fill="none" stroke="#ccd2dd" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="540" y="238" width="440" height="96" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M541.6,246 v80" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="760.0" y="288.75" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">地球动了，我们怎么不知道？</text>
+<text x="760" y="304" font-size="11" text-anchor="middle" fill="#2b4a6f">运动是相对的——船离岸，你看的是岸在退</text>
+<path d="M760,278 L760,290" fill="none" stroke="#ccd2dd" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="380" font-size="11.5" text-anchor="start" fill="#7e8598">四个意见都不致命——但要驳倒它们，得先有望远镜、有引力、有视差。哥白尼只有几何。</text>
+</svg>

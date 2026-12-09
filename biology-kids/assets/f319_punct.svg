@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 380" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="380" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">化石记录不是一条平滑的线</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">渐变论 vs 间断平衡：化石里既有慢慢挪的，也有大段时间没动静、然后一下子变样的</text>
+<text x="110" y="130" font-size="12.5" text-anchor="start" fill="#838c7d">化石</text>
+<path d="M110,270 L960,270" stroke="#d6d4bc" stroke-width="1.4"/>
+<path d="M110,270 L110,120" stroke="#d6d4bc" stroke-width="1.4"/>
+<path d="M150,262 C300,258 430,250 560,242 C640,237 660,200 740,196 C820,192 860,188 950,184" fill="none" stroke="#2f5d43" stroke-width="2.6"/>
+<circle cx="150" cy="262" r="3.6" fill="#2f5d43"/>
+<circle cx="283" cy="249" r="3.6" fill="#2f5d43"/>
+<circle cx="416" cy="236" r="3.6" fill="#2f5d43"/>
+<circle cx="549" cy="223" r="3.6" fill="#2f5d43"/>
+<circle cx="682" cy="210" r="3.6" fill="#2f5d43"/>
+<circle cx="815" cy="197" r="3.6" fill="#2f5d43"/>
+<circle cx="948" cy="184" r="3.6" fill="#2f5d43"/>
+<path d="M150,262 C300,258 430,250 560,242" fill="none" stroke="#a8822f" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="330" y="296" font-size="11.5" text-anchor="middle" fill="#2f5d43">渐变论：长时间里匀速小步</text>
+<text x="700" y="236" font-size="11.5" text-anchor="middle" fill="#a8822f">间断平衡：大段静止，然后突变一段</text>
+<text x="110" y="300" font-size="11.5" text-anchor="start" fill="#838c7d">时间 →</text>
+<text x="110" y="336" font-size="12.5" text-anchor="start" fill="#454d44">两种都对一部分：化石不完整，本身就会把「快变」看成像「慢变」。</text>
+<text x="110" y="360" font-size="12.5" text-anchor="start" fill="#838c7d">这是科学内部的争论——证据怎么读，不是信仰怎么选。</text>
+</svg>

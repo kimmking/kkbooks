@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 416" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="416" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">搭便车的人怎么办</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">合作一旦有利可图，就有人想白占——每套合作系统都带着防白占的机制</text>
+<rect x="70" y="108" width="420" height="64" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M71.6,116 v48" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="280.0" y="143.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">合作：一起干，都有好处</text>
+<path d="M492,140 L536,140" fill="none" stroke="#838c7d" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="540" y="108" width="390" height="64" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M541.6,116 v48" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="735.0" y="143.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">搭便车者：白拿一份，不出力</text>
+<text x="70" y="214" font-size="13.5" text-anchor="start" fill="#1a1f1a" class="h">防白占的三招：</text>
+<rect x="70" y="236" width="290" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="215.0" y="276.735" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">认得出来</text>
+<text x="215.0" y="296.985" font-size="12.5" text-anchor="middle" fill="#4a463f">反复照面，谁偷懒看得见</text>
+<rect x="385" y="236" width="290" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="530.0" y="276.735" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">记得住</text>
+<text x="530.0" y="296.985" font-size="12.5" text-anchor="middle" fill="#4a463f">你这次白拿，下次我不借</text>
+<rect x="700" y="236" width="290" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<text x="845.0" y="276.735" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">罚得起</text>
+<text x="845.0" y="296.985" font-size="12.5" text-anchor="middle" fill="#4a463f">白占的代价高于省下的力</text>
+<text x="70" y="372" font-size="12.5" text-anchor="start" fill="#454d44">吸血蝙蝠把半消化过的血分给没找到的同伴，对方下次也还——因为彼此都跑不掉。</text>
+<text x="70" y="396" font-size="12.5" text-anchor="start" fill="#838c7d">合作不是道德，是反复照面里算出来的稳定策略。</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="470" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">勒梅特的倒放</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">哈勃说星系都在退。勒梅特把电影倒放：退回去，所有东西挤在同一团——那就有一个起点。</text>
+<text x="230" y="126" font-size="13" text-anchor="middle" fill="#191d24" class="h">现在</text>
+<rect x="90" y="150" width="280" height="180" fill="none" stroke="#ccd2dd" stroke-width="1.2"/>
+<circle cx="142.88686475663147" cy="270.3627078748108" r="4.231999809295106" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="224.56612273493732" cy="194.56229566302446" r="4.736426746240789" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="310.0421185078912" cy="241.99299834201491" r="3.816269291104038" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="161.37465450901473" cy="160.50890089764755" r="3.3873494132227453" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="252.1942492673523" cy="171.0823621093298" r="4.740003269942289" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="160.3857062726371" cy="197.2311922239286" r="2.335473333283804" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="359.3659143060221" cy="278.19004031503374" r="5.000126466912486" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="260.1314231371765" cy="165.45120949359628" r="3.252573908332571" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="229.36360270096364" cy="178.5295696840479" r="5.246285174796837" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="195.79612661926654" cy="184.77008907916758" r="4.816030218326185" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="132.46804632424823" cy="308.47101809924783" r="3.6500083008074427" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="243.52074749320073" cy="214.867427827529" r="3.7510516441130064" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="148.5962786743649" cy="165.94232853644132" r="4.970833869460687" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="161.06519132407058" cy="284.8414959876268" r="2.867399088711604" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="351.8799393531496" cy="303.0345328545518" r="4.615335844738636" fill="#2b4a6f" fill-opacity="0.85"/>
+<circle cx="298.3260879913129" cy="252.9225134716262" r="4.535223604939624" fill="#2b4a6f" fill-opacity="0.85"/>
+<text x="230" y="350" font-size="10.5" text-anchor="middle" fill="#7e8598">点之间：距离大</text>
+<path d="M390,240 L470,240" fill="none" stroke="#a8822f" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="430" y="226" font-size="11.5" text-anchor="middle" fill="#a8822f" class="h">倒放</text>
+<text x="430" y="262" font-size="10.5" text-anchor="middle" fill="#7e8598">时间往回走</text>
+<text x="700" y="126" font-size="13" text-anchor="middle" fill="#191d24" class="h">一百多亿年前</text>
+<rect x="560" y="150" width="280" height="180" fill="none" stroke="#ccd2dd" stroke-width="1.2"/>
+<circle cx="612.8868647566314" cy="270.3627078748108" r="4.231999809295106" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="694.5661227349374" cy="194.56229566302446" r="4.736426746240789" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="780.0421185078912" cy="241.99299834201491" r="3.816269291104038" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="631.3746545090147" cy="160.50890089764755" r="3.3873494132227453" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="722.1942492673522" cy="171.0823621093298" r="4.740003269942289" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="630.3857062726371" cy="197.2311922239286" r="2.335473333283804" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="829.3659143060221" cy="278.19004031503374" r="5.000126466912486" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="730.1314231371765" cy="165.45120949359628" r="3.252573908332571" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="699.3636027009636" cy="178.5295696840479" r="5.246285174796837" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="665.7961266192666" cy="184.77008907916758" r="4.816030218326185" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="602.4680463242482" cy="308.47101809924783" r="3.6500083008074427" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="713.5207474932007" cy="214.867427827529" r="3.7510516441130064" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="618.5962786743648" cy="165.94232853644132" r="4.970833869460687" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="631.0651913240706" cy="284.8414959876268" r="2.867399088711604" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="821.8799393531497" cy="303.0345328545518" r="4.615335844738636" fill="#a8822f" fill-opacity="0.9"/>
+<circle cx="768.3260879913129" cy="252.9225134716262" r="4.535223604939624" fill="#a8822f" fill-opacity="0.9"/>
+<text x="700" y="350" font-size="10.5" text-anchor="middle" fill="#7e8598">点之间：距离小</text>
+<rect x="70" y="386" width="920" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,394 v46" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="410.84" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">点没多，也没少——是空间本身在拉长</text>
+<text x="530.0" y="428.65999999999997" font-size="11" text-anchor="middle" fill="#4a463f">所以每个星系看别人都在退：没有中心，人人都是「中心」</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 420" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="420" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">25 个术语</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">按三线索分组：🟥 机制 / 🟦 演化 / 🟨 生态——术语跟着问题走，不单独背</text>
+<text x="86" y="138" font-size="14" text-anchor="start" fill="#838c7d">🟥</text>
+<rect x="130" y="108" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="128.32" font-size="12" text-anchor="middle" fill="#4a463f">细胞</text>
+<rect x="346" y="108" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="128.32" font-size="12" text-anchor="middle" fill="#4a463f">细胞核</text>
+<rect x="562" y="108" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="128.32" font-size="12" text-anchor="middle" fill="#4a463f">DNA</text>
+<rect x="778" y="108" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="128.32" font-size="12" text-anchor="middle" fill="#4a463f">基因</text>
+<rect x="130" y="148" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="168.32" font-size="12" text-anchor="middle" fill="#4a463f">开关</text>
+<rect x="346" y="148" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="168.32" font-size="12" text-anchor="middle" fill="#4a463f">表观遗传</text>
+<rect x="562" y="148" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="168.32" font-size="12" text-anchor="middle" fill="#4a463f">稳态</text>
+<rect x="778" y="148" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="168.32" font-size="12" text-anchor="middle" fill="#4a463f">负反馈</text>
+<rect x="130" y="188" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="208.32" font-size="12" text-anchor="middle" fill="#4a463f">恒温器</text>
+<text x="86" y="234" font-size="14" text-anchor="start" fill="#838c7d">🟦</text>
+<rect x="130" y="204" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="224.32" font-size="12" text-anchor="middle" fill="#4a463f">自然选择</text>
+<rect x="346" y="204" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="224.32" font-size="12" text-anchor="middle" fill="#4a463f">选择压</text>
+<rect x="562" y="204" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="224.32" font-size="12" text-anchor="middle" fill="#4a463f">亲缘选择</text>
+<rect x="778" y="204" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="224.32" font-size="12" text-anchor="middle" fill="#4a463f">利他</text>
+<rect x="130" y="244" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="264.32" font-size="12" text-anchor="middle" fill="#4a463f">中性漂移</text>
+<rect x="346" y="244" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="264.32" font-size="12" text-anchor="middle" fill="#4a463f">间断平衡</text>
+<rect x="562" y="244" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="264.32" font-size="12" text-anchor="middle" fill="#4a463f">关键种</text>
+<rect x="778" y="244" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="264.32" font-size="12" text-anchor="middle" fill="#4a463f">演化树</text>
+<text x="86" y="330" font-size="14" text-anchor="start" fill="#838c7d">🟨</text>
+<rect x="130" y="300" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="320.32" font-size="12" text-anchor="middle" fill="#4a463f">共生</text>
+<rect x="346" y="300" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="320.32" font-size="12" text-anchor="middle" fill="#4a463f">内共生</text>
+<rect x="562" y="300" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="320.32" font-size="12" text-anchor="middle" fill="#4a463f">线粒体</text>
+<rect x="778" y="300" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="320.32" font-size="12" text-anchor="middle" fill="#4a463f">传粉</text>
+<rect x="130" y="340" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="230.0" y="360.32" font-size="12" text-anchor="middle" fill="#4a463f">食物网</text>
+<rect x="346" y="340" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="446.0" y="360.32" font-size="12" text-anchor="middle" fill="#4a463f">微生物组</text>
+<rect x="562" y="340" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="662.0" y="360.32" font-size="12" text-anchor="middle" fill="#4a463f">生态位</text>
+<rect x="778" y="340" width="200" height="32" rx="16.0" fill="none" stroke="#d6d4bc" stroke-width="1"/><text x="878.0" y="360.32" font-size="12" text-anchor="middle" fill="#4a463f">演化</text>
+<text x="70" y="400" font-size="12.5" text-anchor="start" fill="#838c7d">每个术语在附录里有一句话解释；先混个脸熟，读到章节里再对上号。</text>
+</svg>

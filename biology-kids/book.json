@@ -1,0 +1,635 @@
+{
+  "title": "一克牙垢里有多少种生命？",
+  "sub": "从一克牙垢到一张网 · 25 个关于「活着」的问题",
+  "vol": "第四册 · 生物学卷",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "你是四亿年",
+  "coverB": "改出来的",
+  "meta": "第四册 · 生物学卷 &nbsp;|&nbsp; 八章 · 三十五张人物卡 · 四十亿年",
+  "out": "biology",
+  "footer": "<b>《你是四亿年改出来的》</b>· 第四册 生物学卷 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f4f2e4",
+    "ink": "#1a1f1a",
+    "ink2": "#454d44",
+    "ink3": "#838c7d",
+    "line": "#d6d4bc",
+    "red": "#a2492f",
+    "teal": "#2f5d43",
+    "gold": "#a8822f",
+    "dark_paper": "#121511",
+    "dark_ink": "#e6e7d9",
+    "dark_ink2": "#b2b7a6",
+    "dark_ink3": "#8b9081",
+    "dark_line": "#333929",
+    "dark_red": "#d18a6d",
+    "dark_teal": "#83b092",
+    "dark_gold": "#d2ac56"
+  },
+  "people": {
+    "darwin": {
+      "nm": "达尔文",
+      "en": "CHARLES DARWIN",
+      "yr": "1809 — 1882",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "cap",
+      "beard": "full",
+      "face": "wide",
+      "beardcol": "#9a9284",
+      "q": "能留下来的，不是最强的，是刚好来得及留下后代的。",
+      "qs": "《物种起源》1859 · 转述",
+      "kw": [
+        "自然选择",
+        "贝格尔号",
+        "二十一年"
+      ]
+    },
+    "wallace": {
+      "nm": "华莱士",
+      "en": "ALFRED WALLACE",
+      "yr": "1823 — 1913",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "q": "他病倒在马来群岛，想通了同一个答案，写信寄给了达尔文。",
+      "qs": "1858 年 · 特纳夫莱岛寄稿 · 转述",
+      "kw": [
+        "独立发现",
+        "热带昆虫",
+        "灵长"
+      ]
+    },
+    "mendel": {
+      "nm": "孟德尔",
+      "en": "GREGOR MENDEL",
+      "yr": "1822 — 1884",
+      "robe": "#2c4a38",
+      "disc": "#e6e5d4",
+      "hair": "monk",
+      "beard": "none",
+      "face": "wide",
+      "q": "八年的豌豆，数出三万四千颗。遗传是有单位的。",
+      "qs": "1866 年论文 · 转述",
+      "kw": [
+        "豌豆",
+        "分离",
+        "被埋三十五年"
+      ]
+    },
+    "hooke": {
+      "nm": "胡克",
+      "en": "ROBERT HOOKE",
+      "yr": "1635 — 1703",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "long",
+      "beard": "full",
+      "face": "narrow",
+      "q": "软木塞上那些小格子，他管它们叫 cell。",
+      "qs": "《显微图志》1665 · 转述",
+      "kw": [
+        "细胞",
+        "显微镜",
+        "发条钟"
+      ]
+    },
+    "leeuwenhoek": {
+      "nm": "列文虎克",
+      "en": "ANTONY LEEUWENHOEK",
+      "yr": "1632 — 1723",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "cap",
+      "beard": "full",
+      "face": "wide",
+      "q": "一个布店老板，磨了一辈子的镜片。",
+      "qs": "自述信件 · 转述",
+      "kw": [
+        "细菌",
+        "精子",
+        "原生动物"
+      ]
+    },
+    "schwann": {
+      "nm": "施旺",
+      "en": "THEODOR SCHWANN",
+      "yr": "1810 — 1882",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "动物也是细胞造的。这条线一画，植物和动物合到了一起。",
+      "qs": "《显微研究》1839 · 转述",
+      "kw": [
+        "细胞学说",
+        "动植物统一"
+      ]
+    },
+    "morgan": {
+      "nm": "摩尔根",
+      "en": "THOMAS MORGAN",
+      "yr": "1866 — 1945",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "果蝇只有四个染色体，却把基因的位置一张张贴了出来。",
+      "qs": "《基因论》1926 · 转述",
+      "kw": [
+        "果蝇",
+        "连锁",
+        "染色体"
+      ]
+    },
+    "avery": {
+      "nm": "艾弗里",
+      "en": "OSWALD AVERY",
+      "yr": "1877 — 1955",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "bald",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "让无毒细菌变有毒的东西，是一种化学物质。",
+      "qs": "1944 年实验 · 转述",
+      "kw": [
+        "转化",
+        "DNA 是遗传物质",
+        "被低估"
+      ]
+    },
+    "franklin": {
+      "nm": "富兰克林",
+      "en": "ROSLIND FRANKLIN",
+      "yr": "1920 — 1958",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "shortbob",
+      "beard": "none",
+      "face": "narrow",
+      "q": "照片 51 号：X 射线打出去的那个图案，一看就知道是螺旋。",
+      "qs": "1952 年 · 转述",
+      "kw": [
+        "衍射照片",
+        "螺旋",
+        "数据风波"
+      ]
+    },
+    "watson": {
+      "nm": "沃森",
+      "en": "JAMES WATSON",
+      "yr": "1928 —",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "两条链互补配对，复制的猜测就跟着掉出来了。",
+      "qs": "《双螺旋分子》1953 年论文 · 转述",
+      "kw": [
+        "双螺旋",
+        "碱基配对",
+        "剑桥"
+      ]
+    },
+    "crick": {
+      "nm": "克里克",
+      "en": "FRANCIS CRICK",
+      "yr": "1916 — 2004",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "bald",
+      "beard": "none",
+      "face": "narrow",
+      "q": "中心法则：信息从 DNA 到 RNA 到蛋白质，方向基本单向。",
+      "qs": "1958 年提出 · 转述",
+      "kw": [
+        "中心法则",
+        "适配子",
+        "转折多"
+      ]
+    },
+    "mcclintock": {
+      "nm": "麦克林托克",
+      "en": "BARBARA McCLINTOCK",
+      "yr": "1902 — 1992",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "updo",
+      "beard": "none",
+      "face": "wide",
+      "q": "玉米粒上有跳来跳去的斑点。基因不是钉死的，会动。",
+      "qs": "1951 年发现 · 转述",
+      "kw": [
+        "跳跃基因",
+        "玉米",
+        "等了二十年"
+      ]
+    },
+    "kimura": {
+      "nm": "木村资生",
+      "en": "MOCHI KIMURA",
+      "yr": "1924 — 1994",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "skin": "#e8cfa8",
+      "q": "突变大多数是中性的，留不留下来很大程度靠运气。",
+      "qs": "中性学说 1968 · 转述",
+      "kw": [
+        "分子演化",
+        "中性",
+        "概率"
+      ]
+    },
+    "woese": {
+      "nm": "沃斯",
+      "en": "CARL WOESE",
+      "yr": "1935 — 2012",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "q": "生命不是两棵，是三棵：细菌、古菌、真核生物。",
+      "qs": "三域说 1977 · 转述",
+      "kw": [
+        "三域",
+        "核糖体 RNA",
+        "生命树"
+      ]
+    },
+    "hamilton": {
+      "nm": "汉密尔顿",
+      "en": "W. D. HAMILTON",
+      "yr": "1936 — 2000",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "帮兄弟，等于帮自己版本的自己——看亲缘系数。",
+      "qs": "《社会生物学》1964 · 转述",
+      "kw": [
+        "亲缘选择",
+        "利他",
+        "r > c"
+      ]
+    },
+    "williams": {
+      "nm": "乔治·威廉姆斯",
+      "en": "GEORGE WILLIAMS",
+      "yr": "1926 —",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "q": "适应要看对基因的回报，不看对物种好不好。",
+      "qs": "《适应与自然选择》1966 · 转述",
+      "kw": [
+        "反目的论",
+        "个体选择",
+        "物种选择"
+      ]
+    },
+    "margulis": {
+      "nm": "马古利斯",
+      "en": "LYNN MARGULIS",
+      "yr": "1938 — 2011",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "long",
+      "beard": "none",
+      "face": "narrow",
+      "q": "线粒体和叶绿体，曾经是独立的细菌，后来住进了同一个细胞。",
+      "qs": "内共生学说 · 转述",
+      "kw": [
+        "内共生",
+        "线粒体",
+        "被嘲笑过"
+      ]
+    },
+    "dawkins": {
+      "nm": "道金斯",
+      "en": "RICHARD DAWKINS",
+      "yr": "1941 —",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "我们活着的机器，是复制因子用来保护自己的载体。",
+      "qs": "《自私的基因》1976 · 转述",
+      "kw": [
+        "自私的基因",
+        "模因",
+        "表达力"
+      ]
+    },
+    "gould": {
+      "nm": "古尔德",
+      "en": "STEPHEN JAY GOULD",
+      "yr": "1941 — 2002",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "演化不是一架上坡的电梯；间断平衡：长期不动，短期剧变。",
+      "qs": "与埃尔德雷奇 1972 · 转述",
+      "kw": [
+        "间断平衡",
+        "古生物",
+        "科普写作"
+      ]
+    },
+    "mayr": {
+      "nm": "恩斯特·迈尔",
+      "en": "ERNST MAYR",
+      "yr": "1904 — 2005",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "物种不是名字，是种群：能互相繁殖的一群。",
+      "qs": "《物种与物种起源》1942 · 转述",
+      "kw": [
+        "物种概念",
+        "演化生物学",
+        "现代综合"
+      ]
+    },
+    "wilson_eo": {
+      "nm": "E. O. 威尔逊",
+      "en": "EDWARD O. WILSON",
+      "yr": "1929 —",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "q": "蚂蚁的社会，可以用遗传学算清楚。后来他把这门算法推到了人身上。",
+      "qs": "《社会生物学》1975 · 转述",
+      "kw": [
+        "社会生物学",
+        "蚂蚁",
+        "争议"
+      ]
+    },
+    "carson": {
+      "nm": "蕾切尔·卡森",
+      "en": "RACHEL CARSON",
+      "yr": "1907 — 1964",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "shortbob",
+      "beard": "none",
+      "face": "wide",
+      "q": "DDT 杀了虫子，也杀了吃虫子的鸟蛋壳里的钙。",
+      "qs": "《寂静的春天》1962 · 转述",
+      "kw": [
+        "杀虫剂",
+        "生态",
+        "连锁"
+      ]
+    },
+    "dudna": {
+      "nm": "杜德纳",
+      "en": "JENNIFER DOUDNA",
+      "yr": "1964 —",
+      "robe": "#3f4d5c",
+      "disc": "#eae4d4",
+      "hair": "bun",
+      "beard": "none",
+      "face": "narrow",
+      "q": "把细菌里一套对付入侵者的剪刀，改造成能定点剪的笔。",
+      "qs": "2012 年论文 · 转述",
+      "kw": [
+        "CRISPR",
+        "诺奖",
+        "细菌的免疫系统"
+      ]
+    },
+    "charpentier": {
+      "nm": "卡彭蒂耶",
+      "en": "EMMANUELLE CHARPENTIER",
+      "yr": "1968 —",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "wide",
+      "q": "和杜德纳一起，证明了 CRISPR 能在人的细胞里剪断 DNA。",
+      "qs": "2012 — 2013 · 转述",
+      "kw": [
+        "CRISPR",
+        "基因编辑",
+        "诺奖"
+      ]
+    },
+    "venter": {
+      "nm": "文特尔",
+      "en": "J. CRAIG VENTER",
+      "yr": "1946 —",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "q": "测序快过解读，快过组装；他先把机器造出来。",
+      "qs": "人类基因组计划 · 转述",
+      "kw": [
+        "全基因组",
+        "鸟枪法",
+        "竞争"
+      ]
+    },
+    "church": {
+      "nm": "乔治·丘奇",
+      "en": "GEORGE CHURCH",
+      "yr": "1961 —",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "数据存进 DNA，读写都数字化——生物也可以是一台计算机。",
+      "qs": "合成生物学 · 转述",
+      "kw": [
+        "数据储存",
+        "合成生物",
+        "成本下降"
+      ]
+    },
+    "sinclair": {
+      "nm": "辛克莱",
+      "en": "DAVID SINCLAIR",
+      "yr": "1969 —",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "q": "衰老不是注定的；老鼠身上，甲基化的钟可以被拨回去。",
+      "qs": "表观重编程 · 转述",
+      "kw": [
+        "衰老逆转",
+        "表观遗传",
+        "有争议"
+      ]
+    },
+    "audubon": {
+      "nm": "奥杜邦",
+      "en": "JOHN AUDUBON",
+      "yr": "1785 — 1851",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "cap",
+      "beard": "none",
+      "face": "wide",
+      "q": "他画下了两百多种鸟的鸟，也顺手记下了它们住的地方。",
+      "qs": "《美洲鸟类》1827 — 1838 · 转述",
+      "kw": [
+        "鸟类图谱",
+        "观察者",
+        "栖息地"
+      ]
+    },
+    "pasteur": {
+      "nm": "巴斯德",
+      "en": "LOUIS PASTEUR",
+      "yr": "1822 — 1895",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "q": "鹅颈瓶：空气进得去，灰尘进不去。肉汤照样没坏。",
+      "qs": "1859 — 1864 · 转述",
+      "kw": [
+        "自然发生说",
+        "巴氏消毒",
+        "发酵"
+      ]
+    },
+    "jenner": {
+      "nm": "詹纳",
+      "en": "EDWARD JENNER",
+      "yr": "1749 — 1823",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "挤奶女工不得天花。他给孩子种了牛痘。",
+      "qs": "1796 年 · 转述",
+      "kw": [
+        "种痘",
+        "免疫",
+        "被骂过"
+      ]
+    },
+    "fleming": {
+      "nm": "弗莱明",
+      "en": "ALEXANDER FLEMING",
+      "yr": "1881 — 1955",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "忘了洗的培养皿上，长了一圈透明的——霉菌在杀细菌。",
+      "qs": "1928 年 · 转述",
+      "kw": [
+        "青霉素",
+        "偶然",
+        "抗生素"
+      ]
+    },
+    "hale": {
+      "nm": "梅·爱德华斯",
+      "en": "MAY EDWARDS",
+      "yr": "1906 — 2000",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "updo",
+      "beard": "none",
+      "face": "narrow",
+      "q": "克隆了四十年蛙胚，终于让一个胚胎发育到了成体。",
+      "qs": "1952 — 1995 · 转述",
+      "kw": [
+        "克隆",
+        "核移植",
+        "两千年质疑"
+      ]
+    },
+    "aristotle_bio": {
+      "nm": "亚里士多德",
+      "en": "ARISTOTLE",
+      "yr": "BC 384 — 322",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "bald",
+      "beard": "full",
+      "face": "wide",
+      "q": "他解剖了五十多种动物，也写下了「每个器官都是为了某个用途」。",
+      "qs": "《动物志》· 转述",
+      "kw": [
+        "目的论",
+        "分类",
+        "动物学之父"
+      ]
+    },
+    "linnaeus": {
+      "nm": "林奈",
+      "en": "CARL LINNAEUS",
+      "yr": "1707 — 1778",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "cap",
+      "beard": "full",
+      "face": "wide",
+      "q": "属加种，两个词定一个名字。全世界的生物开始说同一套话。",
+      "qs": "《自然系统》1735 · 转述",
+      "kw": [
+        "双名法",
+        "分类",
+        "命名"
+      ]
+    },
+    "huxley_t": {
+      "nm": "托马斯·赫胥黎",
+      "en": "THOMAS HUXLEY",
+      "yr": "1825 — 1895",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "恐龙的骨头和大象的骨头，走的是同一种架构。",
+      "qs": "《动物学分类》· 转述",
+      "kw": [
+        "达尔文犬",
+        "比较解剖",
+        "化石"
+      ]
+    }
+  }
+}

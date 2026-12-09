@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 360" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="360" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">元素来源</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">你身体里的碳、氧、铁，是哪颗星做的——一条从大爆炸到你的生产线。</text>
+<rect x="70" y="130" width="210" height="120" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,138 v104" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="175.0" y="183.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">大爆炸 · 3 分钟</text>
+<text x="175.0" y="202.395" font-size="11.5" text-anchor="middle" fill="#4a463f">氢、氦、一点锂</text>
+<text x="175" y="270" font-size="10.5" text-anchor="middle" fill="#7e8598">宇宙里 98% 的原子</text>
+<path d="M280,190 L310,190" fill="none" stroke="#ccd2dd" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="310" y="130" width="210" height="120" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M311.6,138 v104" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="415.0" y="183.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">恒星核心</text>
+<text x="415.0" y="202.395" font-size="11.5" text-anchor="middle" fill="#4a463f">氢 → 氦 → 碳 → 氧</text>
+<text x="415" y="270" font-size="10.5" text-anchor="middle" fill="#7e8598">烧到铁为止</text>
+<path d="M520,190 L550,190" fill="none" stroke="#ccd2dd" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="550" y="130" width="210" height="120" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M551.6,138 v104" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="655.0" y="183.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">超新星</text>
+<text x="655.0" y="202.395" font-size="11.5" text-anchor="middle" fill="#4a463f">铁往上的重元素</text>
+<text x="655" y="270" font-size="10.5" text-anchor="middle" fill="#7e8598">一次爆发，造出半个周期表</text>
+<path d="M760,190 L790,190" fill="none" stroke="#ccd2dd" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="790" y="130" width="210" height="120" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M791.6,138 v104" stroke="#191d24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="895.0" y="183.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">你</text>
+<text x="895.0" y="202.395" font-size="11.5" text-anchor="middle" fill="#4a463f">碳、氧、铁、钙</text>
+<text x="895" y="270" font-size="10.5" text-anchor="middle" fill="#7e8598">身体里的重元素，全是星尘</text>
+<text x="70" y="330" font-size="11.5" text-anchor="start" fill="#7e8598">证据：陨石里的氦、太阳的谱线、恒星演化模型算出来的比例——都对得上。</text>
+</svg>

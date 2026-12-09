@@ -8,7 +8,7 @@ text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
 .r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
 </style>
 <text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">变化盲视：一扇门过去，人换了</text>
-<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478"> Simons & Levin 1998：约一半的路人没有发现</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478"> Simons &amp; Levin 1998：约一半的路人没有发现</text>
 <circle cx="190" cy="150" r="18" fill="#e8cfa8"/><rect x="173" y="168" width="34" height="86" rx="10" fill="#3f4d5c"/><rect x="176" y="252" width="12" height="40" fill="#8a8478"/><rect x="192" y="252" width="12" height="40" fill="#8a8478"/>
 <circle cx="790" cy="150" r="18" fill="#e8cfa8"/><rect x="773" y="168" width="34" height="86" rx="10" fill="#4a4058"/><rect x="776" y="252" width="12" height="40" fill="#8a8478"/><rect x="792" y="252" width="12" height="40" fill="#8a8478"/><path d="M772,138 q18,-14 36,0 z" fill="#a84b2f"/>
 <rect x="400" y="96" width="240" height="220" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>

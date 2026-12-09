@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="470" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">两条证据线</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">同一样东西，从两头摸：一头是星系团里星系跑得太快，一头是星系外面转得太快。</text>
+<rect x="70" y="130" width="440" height="168" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,138 v152" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="290.0" y="181.22000000000003" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">1933 兹威基 · 后发座星系团</text>
+<text x="290.0" y="199.04000000000002" font-size="11" text-anchor="middle" fill="#4a463f">① 量星系的速度弥散：几百到一千公里/秒</text>
+<text x="290.0" y="216.86" font-size="11" text-anchor="middle" fill="#4a463f">② 用速度算「该有多少质量」</text>
+<text x="290.0" y="234.68000000000004" font-size="11" text-anchor="middle" fill="#4a463f">③ 把发光气体、恒星都算上，差几十倍</text>
+<text x="290.0" y="252.50000000000003" font-size="11" text-anchor="middle" fill="#4a463f">④ 当时叫「缺的质量」，后来叫暗物质</text>
+<rect x="550" y="130" width="440" height="168" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M551.6,138 v152" stroke="#8d3b3b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="770.0" y="181.22000000000003" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">1970 鲁宾 · 旋涡星系</text>
+<text x="770.0" y="199.04000000000002" font-size="11" text-anchor="middle" fill="#4a463f">① 沿旋臂量恒星的转速随距离变化</text>
+<text x="770.0" y="216.86" font-size="11" text-anchor="middle" fill="#4a463f">② 该掉的地方不掉，一路平着走</text>
+<text x="770.0" y="234.68000000000004" font-size="11" text-anchor="middle" fill="#4a463f">③ 平的那一段 = 外面还包着一圈质量</text>
+<text x="770.0" y="252.50000000000003" font-size="11" text-anchor="middle" fill="#4a463f">④ 后来叫它「暗物质晕」</text>
+<text x="530" y="214" font-size="11" text-anchor="middle" fill="#7e8598" class="h">各走各的</text>
+<rect x="70" y="320" width="920" height="74" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,328 v58" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="350.545" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">两条线互不相干，指向同一件事</text>
+<text x="530.0" y="369.175" font-size="11.5" text-anchor="middle" fill="#4a463f">星系团缺的、星系数出来的，都落在同一个方向：看得见的不算数</text>
+<text x="70" y="434" font-size="11.5" text-anchor="start" fill="#7e8598">中间隔了三十七年。兹威基 1933 年的话没人接；鲁宾 1970 年的曲线一出来，才被回头翻出来。</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 364" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="364" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">从一克牙垢到一张网</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">全书的收束：细菌 → 细胞 → 个体 → 种群 → 生态，五步走完</text>
+<rect x="70" y="116" width="170" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M71.6,124 v80" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="155.0" y="156.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">一克牙垢</text>
+<text x="155.0" y="177.205" font-size="12.5" text-anchor="middle" fill="#4a463f">千亿细菌</text>
+<text x="155" y="240" font-size="11.5" text-anchor="middle" fill="#838c7d">序 章</text>
+<path d="M242,164 L260,164" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="262" y="116" width="170" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M263.6,124 v80" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="347.0" y="156.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">一个细胞</text>
+<text x="347.0" y="177.205" font-size="12.5" text-anchor="middle" fill="#4a463f">两米 DNA + 细菌室友</text>
+<text x="347" y="240" font-size="11.5" text-anchor="middle" fill="#838c7d">一二 章</text>
+<path d="M434,164 L452,164" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="454" y="116" width="170" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M455.6,124 v80" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="539.0" y="156.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">一个个体</text>
+<text x="539.0" y="177.205" font-size="12.5" text-anchor="middle" fill="#4a463f">开关 × 环境 × 稳态</text>
+<text x="539" y="240" font-size="11.5" text-anchor="middle" fill="#838c7d">三四 章</text>
+<path d="M626,164 L644,164" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="646" y="116" width="170" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M647.6,124 v80" stroke="#2f5d43" stroke-width="3.5" stroke-linecap="round"/>
+<text x="731.0" y="156.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">一群个体</text>
+<text x="731.0" y="177.205" font-size="12.5" text-anchor="middle" fill="#4a463f">选择压挪比例</text>
+<text x="731" y="240" font-size="11.5" text-anchor="middle" fill="#838c7d">五六 章</text>
+<path d="M818,164 L836,164" fill="none" stroke="#838c7d" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="838" y="116" width="170" height="96" rx="3" fill="#fdfaf1" stroke="#d6d4bc" stroke-width="1.2"/>
+<path d="M839.6,124 v80" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="923.0" y="156.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">一张网</text>
+<text x="923.0" y="177.205" font-size="12.5" text-anchor="middle" fill="#4a463f">共生、传粉、关键种</text>
+<text x="923" y="240" font-size="11.5" text-anchor="middle" fill="#838c7d">七 章</text>
+<text x="70" y="320" font-size="12.5" text-anchor="start" fill="#454d44">五步里每一步都不丢东西：细胞里有细菌，个体里有细胞，种群里有个体，网里有种群。</text>
+<text x="70" y="344" font-size="13" text-anchor="start" fill="#1a1f1a" class="h">你不是站在网上看——你就是网本身。</text>
+</svg>

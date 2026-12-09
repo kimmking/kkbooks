@@ -28,15 +28,15 @@
   <g><circle cx="660" cy="230" r="7" fill="#a84b2f"/><text class="y" x="660" y="200" text-anchor="middle">1803</text>
      <text class="n" x="660" y="268" text-anchor="middle">道尔顿</text>
      <text class="s" x="660" y="288" text-anchor="middle">化学原子论</text>
-     <text class="t" x="660" y="306" text-anchor="middle">第一次可以称重、算比例</text></g>
+     <text class="t" x="660" y="306" text-anchor="middle">第一次能称重、能算比例</text></g>
   <g><circle cx="800" cy="230" r="7" fill="#a84b2f"/><text class="y" x="800" y="200" text-anchor="middle">1905</text>
      <text class="n" x="800" y="268" text-anchor="middle">爱因斯坦</text>
      <text class="s" x="800" y="288" text-anchor="middle">布朗运动</text>
-     <text class="t" x="800" y="306" text-anchor="middle">原子真的在动，可以看见了</text></g>
+     <text class="t" x="800" y="306" text-anchor="middle">原子真的在动，看得见</text></g>
   <g><circle cx="950" cy="230" r="7" fill="#a84b2f"/><text class="y" x="950" y="200" text-anchor="middle">1970s →</text>
      <text class="n" x="950" y="268" text-anchor="middle">标准模型</text>
      <text class="s" x="950" y="288" text-anchor="middle">夸克、电子、场</text>
-     <text class="t" x="950" y="306" text-anchor="middle">「不可分」又被打破了</text></g>
+     <text class="t" x="950" y="306" text-anchor="middle">「不可分」又破了</text></g>
 
   <g fill="#a84b2f" opacity="0.9">
     <path d="M240,230 l8,-5 l0,10 z"/><path d="M436,230 l8,-5 l0,10 z"/><path d="M592,230 l8,-5 l0,10 z"/>

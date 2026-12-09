@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 420" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="420" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">德雷克方程</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">把「有多少文明」拆成几个因子相乘——每个都不确定，乘出来从 0.0001 到几百万。</text>
+<rect x="70" y="130" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,138 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="160.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">恒星形成率</text>
+<text x="215.0" y="177.88" font-size="11" text-anchor="middle" fill="#4a463f">每年多少颗</text>
+<text x="344" y="186" font-size="11.5" text-anchor="end" fill="#a8822f" class="h">1—10 颗/年</text>
+<rect x="390" y="130" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M391.6,138 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="535.0" y="160.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">有行星的恒星</text>
+<text x="535.0" y="177.88" font-size="11" text-anchor="middle" fill="#4a463f">比例</text>
+<text x="664" y="186" font-size="11.5" text-anchor="end" fill="#a8822f" class="h">约一半以上</text>
+<rect x="710" y="130" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M711.6,138 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="160.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">宜居行星</text>
+<text x="855.0" y="177.88" font-size="11" text-anchor="middle" fill="#4a463f">每颗恒星几个</text>
+<text x="984" y="186" font-size="11.5" text-anchor="end" fill="#a8822f" class="h">0.1—3 个</text>
+<rect x="70" y="222" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,230 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="252.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">真能出现生命</text>
+<text x="215.0" y="269.88" font-size="11" text-anchor="middle" fill="#4a463f">比例</text>
+<text x="344" y="278" font-size="11.5" text-anchor="end" fill="#8d3b3b" class="h">？</text>
+<rect x="390" y="222" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M391.6,230 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="535.0" y="252.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">智慧生命</text>
+<text x="535.0" y="269.88" font-size="11" text-anchor="middle" fill="#4a463f">比例</text>
+<text x="664" y="278" font-size="11.5" text-anchor="end" fill="#8d3b3b" class="h">？</text>
+<rect x="710" y="222" width="290" height="72" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M711.6,230 v56" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="252.06" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">能通讯的文明</text>
+<text x="855.0" y="269.88" font-size="11" text-anchor="middle" fill="#4a463f">持续多久</text>
+<text x="984" y="278" font-size="11.5" text-anchor="end" fill="#8d3b3b" class="h">？</text>
+<rect x="70" y="330" width="920" height="66" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M71.6,338 v50" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="356.545" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">连乘起来：N = R× f p× n e× f l× f i× f c</text>
+<text x="530.0" y="375.175" font-size="11.5" text-anchor="middle" fill="#4a463f">每个因子给区间，结果从 0.0001 到几百万——方程不是答案，是把「不知道」摆出来</text>
+</svg>

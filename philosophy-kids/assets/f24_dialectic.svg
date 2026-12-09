@@ -20,7 +20,8 @@
 <circle cx="880" cy="180" r="9" fill="#4a4058"/>
 <text class="b" x="880" y="160" text-anchor="middle" fill="#4a4058">新的正题</text>
 <text class="s" x="880" y="176" text-anchor="middle">更高的层面</text>
-<line x1="880" y1="180" x2="880" y2="120" stroke="#4a4058" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="932" y1="180" x2="932" y2="126" stroke="#4a4058" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M928,132 l4,-8 l4,8" fill="none" stroke="#4a4058" stroke-width="1.4"/>
 <path d="M874,126 l6,-8 l6,8" fill="none" stroke="#4a4058" stroke-width="1.4"/>
 <rect x="90" y="470" width="440" height="76" fill="#efe8d7" stroke="#c9c0aa"/>
 <text class="b" x="106" y="496">折中：各让一半</text>

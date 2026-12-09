@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="480" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">赫罗图</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">一张散点图：横着是温度（反着排），竖着是亮度。恒星自己分成几群，太阳在中间那条带上。</text>
+<rect x="150" y="120" width="560" height="300" fill="none" stroke="#ccd2dd" stroke-width="1.2"/>
+<text x="430.0" y="446" font-size="11" text-anchor="middle" fill="#7e8598">温度（左低右高，反着排）→</text>
+<text x="136" y="270.0" font-size="11" text-anchor="middle" fill="#7e8598" transform="rotate(-90 136 270.0)">亮度 ↑</text>
+<circle cx="190.0" cy="382.663009558573" r="3" fill="#2b4a6f"/>
+<circle cx="200.44444444444446" cy="386.34952941939775" r="3" fill="#2b4a6f"/>
+<circle cx="210.88888888888889" cy="376.58096688556844" r="3" fill="#2b4a6f"/>
+<circle cx="221.33333333333334" cy="378.24309441402676" r="3" fill="#2b4a6f"/>
+<circle cx="231.77777777777777" cy="373.96461295946995" r="3" fill="#2b4a6f"/>
+<circle cx="242.22222222222223" cy="353.3903636142703" r="3" fill="#2b4a6f"/>
+<circle cx="252.66666666666666" cy="347.03537043020316" r="3" fill="#2b4a6f"/>
+<circle cx="263.1111111111111" cy="365.22691207647864" r="3" fill="#2b4a6f"/>
+<circle cx="273.55555555555554" cy="344.1508012900731" r="3" fill="#2b4a6f"/>
+<circle cx="284.0" cy="338.5612669093075" r="3" fill="#2b4a6f"/>
+<circle cx="294.44444444444446" cy="354.98916650540406" r="3" fill="#2b4a6f"/>
+<circle cx="304.8888888888889" cy="335.3896004328508" r="3" fill="#2b4a6f"/>
+<circle cx="315.3333333333333" cy="340.7542539690162" r="3" fill="#2b4a6f"/>
+<circle cx="325.77777777777777" cy="325.7823342880258" r="3" fill="#2b4a6f"/>
+<circle cx="336.22222222222223" cy="325.4494634907921" r="3" fill="#2b4a6f"/>
+<circle cx="346.66666666666663" cy="306.88392653932533" r="3" fill="#2b4a6f"/>
+<circle cx="357.1111111111111" cy="315.5538762097631" r="3" fill="#2b4a6f"/>
+<circle cx="367.55555555555554" cy="317.1941574889012" r="3" fill="#2b4a6f"/>
+<circle cx="378.0" cy="302.64907389073244" r="3" fill="#2b4a6f"/>
+<circle cx="388.44444444444446" cy="303.8661630847528" r="3" fill="#2b4a6f"/>
+<circle cx="398.8888888888889" cy="297.02174353257084" r="3" fill="#2b4a6f"/>
+<circle cx="409.33333333333337" cy="275.1262136036892" r="3" fill="#2b4a6f"/>
+<circle cx="419.77777777777777" cy="289.67489134047537" r="3" fill="#2b4a6f"/>
+<circle cx="430.2222222222222" cy="280.1063438776324" r="3" fill="#2b4a6f"/>
+<circle cx="440.66666666666663" cy="267.1021611331066" r="3" fill="#2b4a6f"/>
+<circle cx="451.11111111111114" cy="254.64610681893078" r="3" fill="#2b4a6f"/>
+<circle cx="461.55555555555554" cy="273.12365152429936" r="3" fill="#2b4a6f"/>
+<circle cx="472.0" cy="257.23697448263306" r="3" fill="#2b4a6f"/>
+<circle cx="482.44444444444446" cy="259.2381809849536" r="3" fill="#2b4a6f"/>
+<circle cx="492.8888888888889" cy="258.8289806293757" r="3" fill="#2b4a6f"/>
+<circle cx="503.3333333333333" cy="249.328958874447" r="3" fill="#2b4a6f"/>
+<circle cx="513.7777777777778" cy="250.23520713679295" r="3" fill="#2b4a6f"/>
+<circle cx="524.2222222222222" cy="230.61453086757638" r="3" fill="#2b4a6f"/>
+<circle cx="534.6666666666666" cy="237.09211225425307" r="3" fill="#2b4a6f"/>
+<circle cx="545.1111111111111" cy="222.22716734719907" r="3" fill="#2b4a6f"/>
+<circle cx="555.5555555555555" cy="231.08531709661548" r="3" fill="#2b4a6f"/>
+<circle cx="566.0" cy="224.60826648946517" r="3" fill="#2b4a6f"/>
+<circle cx="576.4444444444443" cy="197.83983178357568" r="3" fill="#2b4a6f"/>
+<circle cx="586.8888888888889" cy="194.02935030784096" r="3" fill="#2b4a6f"/>
+<circle cx="597.3333333333334" cy="191.40896768786115" r="3" fill="#2b4a6f"/>
+<circle cx="607.7777777777778" cy="207.47788833359414" r="3" fill="#2b4a6f"/>
+<circle cx="618.2222222222222" cy="187.7680878211236" r="3" fill="#2b4a6f"/>
+<circle cx="628.6666666666667" cy="188.21281881093716" r="3" fill="#2b4a6f"/>
+<circle cx="639.1111111111111" cy="174.20651133369194" r="3" fill="#2b4a6f"/>
+<circle cx="649.5555555555555" cy="175.09169243610256" r="3" fill="#2b4a6f"/>
+<circle cx="660.0" cy="166.80425524765727" r="3" fill="#2b4a6f"/>
+<text x="280" y="360" font-size="12" text-anchor="middle" fill="#2b4a6f" class="h">主序带</text>
+<circle cx="604.5637342139127" cy="183.40296429621455" r="3.4" fill="#8d3b3b"/>
+<circle cx="620.897625507914" cy="196.168070833911" r="3.4" fill="#8d3b3b"/>
+<circle cx="627.7387495644476" cy="197.1578240480007" r="3.4" fill="#8d3b3b"/>
+<circle cx="639.9480396477729" cy="199.6395857947526" r="3.4" fill="#8d3b3b"/>
+<circle cx="626.9891479513763" cy="166.52398487884278" r="3.4" fill="#8d3b3b"/>
+<circle cx="640.2446273181388" cy="198.58531789236247" r="3.4" fill="#8d3b3b"/>
+<circle cx="643.3287189158566" cy="182.76430013897294" r="3.4" fill="#8d3b3b"/>
+<circle cx="629.967191412194" cy="168.44499934702392" r="3.4" fill="#8d3b3b"/>
+<circle cx="638.2125551191348" cy="182.9412940940514" r="3.4" fill="#8d3b3b"/>
+<text x="630" y="154" font-size="11.5" text-anchor="middle" fill="#8d3b3b" class="h">红巨星</text>
+<circle cx="204.24787309931025" cy="366.0307384686473" r="3" fill="#a8822f"/>
+<circle cx="232.697124421134" cy="395.6737924774906" r="3" fill="#a8822f"/>
+<circle cx="194.42590465548642" cy="389.61905028024006" r="3" fill="#a8822f"/>
+<circle cx="210.52309136729545" cy="368.8244919824899" r="3" fill="#a8822f"/>
+<circle cx="204.6945623409531" cy="388.60134039287504" r="3" fill="#a8822f"/>
+<circle cx="233.63835123141007" cy="365.41408195614537" r="3" fill="#a8822f"/>
+<circle cx="220.72662642659043" cy="365.43808779187316" r="3" fill="#a8822f"/>
+<text x="230" y="416" font-size="11.5" text-anchor="middle" fill="#a8822f" class="h">白矮星</text>
+<circle cx="450" cy="270" r="5.5" fill="#191d24"/>
+<path d="M450,270 L510,240" fill="none" stroke="#7e8598" stroke-width="1.2" stroke-linecap="round"/>
+<text x="516" y="238" font-size="11.5" text-anchor="start" fill="#191d24" class="h">太阳</text>
+<rect x="760" y="130" width="250" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M761.6,138 v46" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="154.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">横轴是反的</text>
+<text x="885.0" y="173.285" font-size="11.5" text-anchor="middle" fill="#4a463f">越往右越热</text>
+<rect x="760" y="208" width="250" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M761.6,216 v46" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="232.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">主序带</text>
+<text x="885.0" y="251.285" font-size="11.5" text-anchor="middle" fill="#4a463f">九成恒星在这儿</text>
+<rect x="760" y="286" width="250" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M761.6,294 v46" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="310.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">红巨星</text>
+<text x="885.0" y="329.28499999999997" font-size="11.5" text-anchor="middle" fill="#4a463f">烧完了，膨胀</text>
+<rect x="760" y="364" width="250" height="62" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M761.6,372 v46" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="388.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">白矮星</text>
+<text x="885.0" y="407.28499999999997" font-size="11.5" text-anchor="middle" fill="#4a463f">剩下的核</text>
+</svg>

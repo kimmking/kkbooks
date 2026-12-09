@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="470" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">天球</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">抬头看到的不是「上面」，是一张球的内壁——星星钉在球上，球跟着你转。</text>
+<circle cx="250" cy="290" r="130" fill="none" stroke="#ccd2dd" stroke-width="1.6"/>
+<path d="M120,290 L380,290" fill="none" stroke="#ccd2dd" stroke-width="1.4" stroke-linecap="round"/>
+<text x="124" y="282" font-size="10.5" text-anchor="start" fill="#7e8598">地平线</text>
+<circle cx="234.28521122201477" cy="268.10120436011215" r="2.350234806029365" fill="#42495a"/>
+<circle cx="226.42616829788133" cy="288.89782642645514" r="2.20710395712734" fill="#42495a"/>
+<circle cx="172.73412469765512" cy="210.33471337482945" r="2.407944128064498" fill="#42495a"/>
+<circle cx="265.0755828186694" cy="255.82794535794562" r="2.414240229127453" fill="#42495a"/>
+<circle cx="214.17108142953705" cy="247.28736262609985" r="2.366842251993381" fill="#42495a"/>
+<text x="250" y="446" font-size="12" text-anchor="middle" fill="#191d24" class="h">你站在球心</text>
+<text x="250" y="466" font-size="10.5" text-anchor="middle" fill="#7e8598">星星远近不同，但看起来都钉在同一个球面上</text>
+<path d="M130,220 Q250,126 370,220" fill="none" stroke="#2b4a6f" stroke-width="1.6" marker-end="url(#at)"/>
+<text x="250" y="130" font-size="10.5" text-anchor="middle" fill="#2b4a6f">一天转一圈</text>
+<rect x="520" y="130" width="460" height="74" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M521.6,138 v58" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="750.0" y="160.175" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">看到的位置</text>
+<text x="750.0" y="180.425" font-size="12.5" text-anchor="middle" fill="#4a463f">方向，不是距离</text>
+<rect x="520" y="222" width="460" height="74" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M521.6,230 v58" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="750.0" y="252.175" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">球为什么转</text>
+<text x="750.0" y="272.425" font-size="12.5" text-anchor="middle" fill="#4a463f">其实是地球在转</text>
+<rect x="520" y="314" width="460" height="74" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M521.6,322 v58" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="750.0" y="344.175" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">北极星</text>
+<text x="750.0" y="364.425" font-size="12.5" text-anchor="middle" fill="#4a463f">几乎不动，因为正好对着地轴</text>
+<text x="520" y="420" font-size="11.5" text-anchor="start" fill="#7e8598">天球不是真的球——是「把所有方向都投影到一个球上」的办法。</text>
+</svg>

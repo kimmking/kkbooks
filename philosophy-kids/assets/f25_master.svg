@@ -23,22 +23,22 @@
 <text class="b" x="820" y="70" font-weight="600">承认</text>
 <text class="s" x="820" y="90">奴隶在劳动里认出自己</text>
 <circle cx="86" cy="170" r="14" fill="none" stroke="#3b352c" stroke-width="1.6"/><text class="s" x="86" y="206" text-anchor="middle">A</text>
-<circle cx="166" cy="170" r="14" fill="none" stroke="#3b352c" stroke-width="1.6"/><text class="s" x="166" y="206" text-anchor="middle">B</text>
+<circle cx="166" cy="170" r="14" fill="none" stroke="#3b352c" stroke-width="1.6"/><text class="s" x="166" y="160" text-anchor="middle" fill="#3b352c">B</text>
 <path d="M104,170 h44" stroke="#8a8478" stroke-width="1.2" stroke-dasharray="3 3"/>
 <text class="s" x="126" y="160" text-anchor="middle">承认？</text>
 <circle cx="96" cy="158" r="12" fill="#a84b2f"/><path d="M96,170 v30" stroke="#a84b2f" stroke-width="3"/>
 <circle cx="166" cy="196" r="11" fill="none" stroke="#3b352c" stroke-width="1.6"/><path d="M166,207 q-10,6 -10,20" stroke="#3b352c" stroke-width="1.6" fill="none"/>
-<text class="s" x="96" y="216" text-anchor="middle" fill="#a84b2f">主人</text>
-<text class="s" x="176" y="240" text-anchor="middle">奴隶</text>
+<text class="s" x="72" y="222" text-anchor="middle" fill="#a84b2f">主人</text>
+<text class="s" x="176" y="252" text-anchor="middle">奴隶</text>
 <rect x="40" y="180" width="70" height="10" fill="#8a8478"/><rect x="44" y="190" width="6" height="30" fill="#8a8478"/><rect x="100" y="190" width="6" height="30" fill="#8a8478"/>
 <circle cx="76" cy="164" r="11" fill="#a84b2f"/>
 <rect x="140" y="188" width="56" height="34" fill="#efe8d7" stroke="#8a8478"/>
-<text class="s" x="168" y="210" text-anchor="middle">工具</text>
+<text class="s" x="168" y="230" text-anchor="middle">工具</text>
 <circle cx="176" cy="150" r="10" fill="none" stroke="#3b352c" stroke-width="1.6"/>
 <path d="M176,160 q-6,10 0,26" stroke="#3b352c" stroke-width="1.6" fill="none"/>
 <rect x="136" y="164" width="60" height="58" fill="none" stroke="#8a6d22" stroke-width="1.6"/>
 <circle cx="166" cy="146" r="10" fill="#8a6d22"/>
 <path d="M166,156 v22 m0,0 l-14,16 m14,-16 l14,16" stroke="#8a6d22" stroke-width="2" fill="none"/>
-<text class="s" x="166" y="248" text-anchor="middle" fill="#8a6d22">「这是我的」</text>
+<text class="s" x="228" y="248" text-anchor="middle" fill="#8a6d22">「这是我的」</text>
 <text class="s" x="24" y="300" fill="#8a8478">强者得到服从，弱者得到世界。</text>
 </svg>

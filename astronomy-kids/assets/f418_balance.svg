@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="430" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">恒星的平衡</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">恒星一生都在打架：核聚变往外顶，重力往里压。顶住的那天，它就不动也不灭。</text>
+<circle cx="530" cy="230" r="80" fill="#e8c25a" stroke="#a8822f" stroke-width="1.6"/>
+<text x="530" y="230" font-size="13" text-anchor="middle" fill="#191d24" class="h">恒星</text>
+<path d="M574.0,153.78976446696942 L594.0,119.14874831559186" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M612.6929506291599,199.90222738734116 L650.2806554605963,186.2214216543144" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M612.6929506291599,260.09777261265884 L650.2806554605963,273.7785783456856" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M574.0,306.2102355330306 L594.0,340.8512516844081" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M442.0,230.0 L402.0,230.00000000000003" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M462.5880890055299,286.56530965241546 L431.94631128077083,312.2768140398771" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M462.5880890055299,173.43469034758454 L431.94631128077083,147.72318596012298" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M514.7189603653102,143.3369177349257 L507.7730332586329,103.94460761443737" fill="none" stroke="#8d3b3b" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="116" font-size="11.5" text-anchor="middle" fill="#8d3b3b" class="h">辐射压 · 往外顶</text>
+<path d="M664.0577775458212,117.51216830485563 L633.4159998210621,143.2236726923172" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M705.0,230.0 L665.0,230.0" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M664.0577775458212,342.48783169514434 L633.4159998210621,316.7763273076828" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M442.50000000000006,381.5544456622768 L462.5,346.9134295108992" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M355.0,230.00000000000003 L395.0,230.00000000000003" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M442.49999999999994,78.44555433772328 L462.49999999999994,113.08657048910082" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="372" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">重力 · 往里压</text>
+<rect x="760" y="150" width="250" height="150" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M761.6,158 v134" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="210.04000000000002" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">平衡的代价</text>
+<text x="885.0" y="227.86" font-size="11" text-anchor="middle" fill="#4a463f">燃料烧完 → 顶不住 → 塌</text>
+<text x="885.0" y="245.68" font-size="11" text-anchor="middle" fill="#4a463f">塌了再烧 → 膨胀 / 爆炸</text>
+<text x="70" y="400" font-size="11.5" text-anchor="start" fill="#7e8598">爱丁顿说：恒星就是一场打了一百亿年的平手。平手一断，就是超新星。</text>
+</svg>

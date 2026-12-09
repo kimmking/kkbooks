@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="430" fill="#eef0f2"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">引力透镜</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">质量让光线拐弯。背景星系被前面一团东西拧成弧——弯多少，就知道那团东西有多重。</text>
+<text x="280" y="126" font-size="13" text-anchor="middle" fill="#191d24" class="h">几何</text>
+<path d="M110,250 L450,250" fill="none" stroke="#ccd2dd" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="112" y="240" font-size="10" text-anchor="start" fill="#7e8598">背景星系</text>
+<text x="448" y="240" font-size="10" text-anchor="end" fill="#7e8598">我们</text>
+<circle cx="280" cy="250" r="52" fill="#f7f8fa" stroke="#a8822f" stroke-width="1.3" opacity=".7"/>
+<text x="280" y="254" font-size="11" text-anchor="middle" fill="#a8822f" class="h">透镜</text>
+<path d="M140,200 Q280,168 420,200" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M140,300 Q280,332 420,300" fill="none" stroke="#2b4a6f" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="280" y="172" font-size="10.5" text-anchor="middle" fill="#2b4a6f">上下的像被拧开</text>
+<text x="280" y="350" font-size="10.5" text-anchor="middle" fill="#7e8598">弯多少 ∝ 透镜的质量</text>
+<rect x="560" y="150" width="430" height="92" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M561.6,158 v76" stroke="#2b4a6f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="775.0" y="181.04000000000002" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">为什么这条证据最硬</text>
+<text x="775.0" y="198.86" font-size="11" text-anchor="middle" fill="#4a463f">它不靠发光，只靠「光走了几条路」</text>
+<text x="775.0" y="216.68" font-size="11" text-anchor="middle" fill="#4a463f">发光多少、有没有气体，都不影响它</text>
+<rect x="560" y="256" width="430" height="78" rx="3" fill="#fdfaf1" stroke="#ccd2dd" stroke-width="1.2"/>
+<path d="M561.6,264 v62" stroke="#a8822f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="775.0" y="280.04" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">1979 年第一次</text>
+<text x="775.0" y="297.86" font-size="11" text-anchor="middle" fill="#4a463f">两个类星体的像被同一个星系拧成双像</text>
+<text x="775.0" y="315.68" font-size="11" text-anchor="middle" fill="#4a463f">后来用它称星系团、称黑洞</text>
+<text x="70" y="400" font-size="11.5" text-anchor="start" fill="#42495a">透镜是「称」出来的：把光当秤，质量当砝码。</text>
+</svg>

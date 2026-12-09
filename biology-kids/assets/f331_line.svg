@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 396" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="396" fill="#f4f2e4"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">治疗还是增强：一条没有刻度的线</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">修好一个缺陷叫治疗；把正常水平推得更高，叫增强——中间没有清楚的分界</text>
+<path d="M120,240 L940,240" stroke="#d6d4bc" stroke-width="1.6"/>
+<text x="150" y="232" font-size="14" text-anchor="start" fill="#2f5d43" class="h">治疗</text>
+<text x="150" y="264" font-size="11.5" text-anchor="start" fill="#838c7d">把 0 拉回正常</text>
+<text x="880" y="232" font-size="14" text-anchor="end" fill="#a2492f" class="h">增强</text>
+<text x="880" y="264" font-size="11.5" text-anchor="end" fill="#838c7d">把正常推得更高</text>
+<circle cx="530" cy="240" r="7" fill="#a8822f"/>
+<text x="530" y="210" font-size="20" text-anchor="middle" fill="#a8822f" class="h">？</text>
+<text x="530" y="292" font-size="11.5" text-anchor="middle" fill="#838c7d">矮个基因：修到正常算治疗，修到两米算增强</text>
+<text x="70" y="352" font-size="12.5" text-anchor="start" fill="#454d44">线在哪，取决于你从哪头看：轮椅使用者眼里是治疗，</text>
+<text x="70" y="376" font-size="12.5" text-anchor="start" fill="#838c7d">「不想让孩子再矮」的父母眼里是增强。同一份技术，两种名字。</text>
+</svg>
