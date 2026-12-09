@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 462" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="462" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一个家庭的三十年账本</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">从 ×1 出发，往右是变贵，往左是变便宜。同一份收入，买到的东西换了一批</text>
+<path d="M560,108 L560,356" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<text x="560" y="380" font-size="11.5" text-anchor="middle" fill="#8a8478">×1（三十年前的价格）</text>
+<text x="300" y="137" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">家庭年收入</text>
+<rect x="564" y="128" width="66" height="18" rx="2" fill="#1f4b57" opacity=".45"/>
+<text x="880" y="137" font-size="11.5" text-anchor="start" fill="#1f4b57">涨了 6 倍</text>
+<text x="300" y="183" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">一套房</text>
+<rect x="564" y="174" width="165" height="18" rx="2" fill="#a84b2f" opacity=".45"/>
+<text x="880" y="183" font-size="11.5" text-anchor="start" fill="#a84b2f">涨了 15 倍</text>
+<text x="300" y="229" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">大学四年学费</text>
+<rect x="564" y="220" width="110" height="18" rx="2" fill="#a84b2f" opacity=".45"/>
+<text x="880" y="229" font-size="11.5" text-anchor="start" fill="#a84b2f">涨了 10 倍</text>
+<text x="300" y="275" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">一顿家常饭</text>
+<rect x="564" y="266" width="88" height="18" rx="2" fill="#a84b2f" opacity=".45"/>
+<text x="880" y="275" font-size="11.5" text-anchor="start" fill="#a84b2f">涨了 8 倍</text>
+<text x="300" y="321" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">一部手机</text>
+<rect x="336" y="312" width="220" height="18" rx="2" fill="#1f4b57" opacity=".45"/>
+<text x="880" y="321" font-size="11.5" text-anchor="start" fill="#1f4b57">便宜了 20 倍</text>
+<text x="70" y="412" font-size="12.5" text-anchor="start" fill="#8a8478">收入涨 6 倍，房子涨 15 倍：账本上每一行都在动，动的速度不一样。</text>
+<text x="70" y="436" font-size="12.5" text-anchor="start" fill="#8a8478">手机那一头方向相反——有些东西反而越来越便宜。</text>
+</svg>

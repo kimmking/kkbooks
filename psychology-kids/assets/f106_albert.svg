@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 426" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="426" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">小艾伯特：把「怕」接到一只白鼠身上</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">1920 年，约翰·霍普金斯大学，一名不到一岁的被试</text>
+<rect x="70" y="110" width="250" height="90" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,118 v74" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="195.0" y="148.14" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">第一步</text>
+<text x="195.0" y="167.57999999999998" font-size="12" text-anchor="middle" fill="#4a463f">给白鼠，他伸手去摸</text>
+<rect x="70" y="250" width="250" height="90" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,258 v74" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="195.0" y="288.14" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">同时</text>
+<text x="195.0" y="307.58" font-size="12" text-anchor="middle" fill="#4a463f">背后敲响钢条，吓哭</text>
+<path d="M330,150 q40,0 40,50 q0,40 -40,50" fill="none" stroke="#8a8478" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="390" y="170" width="230" height="110" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M391.6,178 v94" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="505.0" y="218.14" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">配对 7 次</text>
+<text x="505.0" y="237.57999999999998" font-size="12" text-anchor="middle" fill="#4a463f">只给白鼠，不敲钢条</text>
+<path d="M620,225 L690,225" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="690" y="190" width="170" height="70" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M691.6,198 v54" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="775.0" y="228.08" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">哭，爬走</text>
+<text x="690" y="310" font-size="13" text-anchor="start" fill="#4a463f" class="h">泛化：</text>
+<rect x="760" y="292" width="62" height="26" rx="13.0" fill="none" stroke="#d8d0bd" stroke-width="1"/><text x="791.0" y="309.14" font-size="11.5" text-anchor="middle" fill="#4a463f">白兔</text>
+<text x="791" y="338" font-size="11.5" text-anchor="middle" fill="#a84b2f">也怕</text>
+<rect x="830" y="292" width="62" height="26" rx="13.0" fill="none" stroke="#d8d0bd" stroke-width="1"/><text x="861.0" y="309.14" font-size="11.5" text-anchor="middle" fill="#4a463f">棉花</text>
+<text x="861" y="338" font-size="11.5" text-anchor="middle" fill="#a84b2f">也怕</text>
+<rect x="900" y="292" width="62" height="26" rx="13.0" fill="none" stroke="#d8d0bd" stroke-width="1"/><text x="931.0" y="309.14" font-size="11.5" text-anchor="middle" fill="#4a463f">面具</text>
+<text x="931" y="338" font-size="11.5" text-anchor="middle" fill="#a84b2f">也怕</text>
+<text x="70" y="400" font-size="12.5" text-anchor="start" fill="#8a8478">这个实验今天做不了了。它留下的问题，比结论更长。</text>
+</svg>

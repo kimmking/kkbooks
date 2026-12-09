@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 346" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="346" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">没有情绪，选择会瘫掉</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">达马西奥的病人埃利奥特：智力完好，人生却崩了</text>
+<rect x="60" y="110" width="210" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M61.6,118 v68" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="165.0" y="145.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">四个选项</text>
+<text x="165.0" y="164.395" font-size="11.5" text-anchor="middle" fill="#4a463f">中午吃什么</text>
+<rect x="305" y="110" width="210" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M306.6,118 v68" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="410.0" y="145.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">身体信号</text>
+<text x="410.0" y="164.395" font-size="11.5" text-anchor="middle" fill="#4a463f">「这个行 / 这个不行」</text>
+<path d="M273,152 L301,152" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="550" y="110" width="210" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M551.6,118 v68" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="655.0" y="145.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">前额叶整合</text>
+<text x="655.0" y="164.395" font-size="11.5" text-anchor="middle" fill="#4a463f">排优先级、算后果</text>
+<path d="M518,152 L546,152" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="795" y="110" width="210" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M796.6,118 v68" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="900.0" y="145.76500000000001" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">做出决定</text>
+<text x="900.0" y="164.395" font-size="11.5" text-anchor="middle" fill="#4a463f">去吃饭</text>
+<path d="M763,152 L791,152" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="250" font-size="13" text-anchor="start" fill="#a84b2f" class="h">埃利奥特这一格空了：</text>
+<rect x="280" y="226" width="300" height="52" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M281.6,234 v36" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="430.0" y="254.75" font-size="12.5" text-anchor="middle" fill="#1b1a17" class="h">没有信号 → 一直算</text>
+<rect x="620" y="226" width="380" height="52" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M621.6,234 v36" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="810.0" y="254.64" font-size="12" text-anchor="middle" fill="#1b1a17" class="h">不是不知道好坏，是「好坏」不再有分量</text>
+<text x="70" y="316" font-size="13" text-anchor="start" fill="#4a463f">结论：情绪不是理性的敌人，它替你把「算不完的选项」压缩成一个信号。</text>
+</svg>

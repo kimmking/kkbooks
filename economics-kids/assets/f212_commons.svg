@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 452" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="452" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">公地：十户人家，一片草场</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">草场是大家的，牛是自己的。每户多放一头，自己全赚，代价十家分摊</text>
+<ellipse cx="300" cy="262" rx="210" ry="118" fill="#e8eadb" stroke="#8a8478"/>
+<circle cx="240" cy="176" r="7" fill="#1f4b57"/>
+<circle cx="351" cy="162" r="7" fill="#1f4b57"/>
+<circle cx="312" cy="212" r="7" fill="#1f4b57"/>
+<circle cx="150" cy="236" r="7" fill="#1f4b57"/>
+<circle cx="143" cy="224" r="7" fill="#1f4b57"/>
+<circle cx="274" cy="291" r="7" fill="#1f4b57"/>
+<circle cx="172" cy="188" r="7" fill="#1f4b57"/>
+<circle cx="343" cy="311" r="7" fill="#1f4b57"/>
+<circle cx="326" cy="217" r="7" fill="#1f4b57"/>
+<circle cx="422" cy="199" r="7" fill="#1f4b57"/>
+<circle cx="235" cy="289" r="7" fill="#1f4b57"/>
+<circle cx="191" cy="249" r="7" fill="#1f4b57"/>
+<circle cx="347" cy="213" r="7" fill="#1f4b57"/>
+<circle cx="316" cy="161" r="7" fill="#1f4b57"/>
+<circle cx="361" cy="223" r="7" fill="#1f4b57"/>
+<circle cx="237" cy="250" r="7" fill="#1f4b57"/>
+<circle cx="284" cy="201" r="7" fill="#1f4b57"/>
+<circle cx="400" cy="269" r="7" fill="#1f4b57"/>
+<circle cx="213" cy="248" r="7" fill="#1f4b57"/>
+<circle cx="309" cy="299" r="7" fill="#1f4b57"/>
+<circle cx="378" cy="199" r="7" fill="#1f4b57"/>
+<circle cx="272" cy="279" r="7" fill="#1f4b57"/>
+<circle cx="182" cy="233" r="7" fill="#1f4b57"/>
+<circle cx="143" cy="264" r="7" fill="#1f4b57"/>
+<circle cx="390" cy="247" r="7" fill="#1f4b57"/>
+<circle cx="428" cy="203" r="7" fill="#1f4b57"/>
+<circle cx="366" cy="251" r="7" fill="#1f4b57"/>
+<circle cx="327" cy="228" r="7" fill="#1f4b57"/>
+<circle cx="416" cy="311" r="7" fill="#1f4b57"/>
+<circle cx="291" cy="263" r="7" fill="#1f4b57"/>
+<circle cx="151" cy="269" r="7" fill="#a84b2f"/>
+<circle cx="350" cy="319" r="7" fill="#a84b2f"/>
+<circle cx="409" cy="198" r="7" fill="#a84b2f"/>
+<circle cx="261" cy="264" r="7" fill="#a84b2f"/>
+<text x="300" y="408" font-size="12" text-anchor="middle" fill="#8a8478">一片草场 · 原本刚好养 30 头，现在 34 头</text>
+<circle cx="158" cy="430" r="5.5" fill="#a84b2f"/>
+<text x="170" y="434" font-size="11.5" text-anchor="start" fill="#a84b2f">红点是多出来的 4 头：每一头都是一次「我多放一头」</text>
+<text x="600" y="118" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">一户的算盘</text>
+<rect x="600" y="148" width="390" height="42" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M601.6,156 v26" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="616" y="162.84" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">我多放一头牛</text>
+<text x="616" y="180.66" font-size="11" text-anchor="start" fill="#4a463f">+ 一头牛的收入</text>
+<rect x="600" y="200" width="390" height="42" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M601.6,208 v26" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="616" y="214.84" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">草被多吃掉一点</text>
+<text x="616" y="232.66" font-size="11" text-anchor="start" fill="#4a463f">− 一小片草 ÷ 10 户</text>
+<text x="600" y="264" font-size="12.5" text-anchor="start" fill="#4a463f" class="h">一个人赚全部，代价分成十份 → 多放划算。</text>
+<text x="600" y="288" font-size="12.5" text-anchor="start" fill="#a84b2f" class="h">十个人都这么想 → 草场毁了，十家一起亏。</text>
+<text x="600" y="336" font-size="12.5" text-anchor="start" fill="#8a8478">哈丁 1968 把它叫「公地悲剧」，但它其实是</text>
+<text x="600" y="358" font-size="12.5" text-anchor="start" fill="#8a8478">一个算术问题：收益归一个人，成本归所有人。</text>
+</svg>

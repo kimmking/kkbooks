@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 516" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="516" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">四种强化程式：奖励什么时候来，决定行为长什么样</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">同样多的食丸，换个发法，鸽子就换成另一种做法</text>
+<text x="70" y="126" font-size="14" text-anchor="start" fill="#1b1a17" class="h">固定比率</text>
+<text x="70" y="148" font-size="11.5" text-anchor="start" fill="#8a8478">做满 10 次给 1 次</text>
+<path d="M300,118 L940,118" fill="none" stroke="#d8d0bd" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M310.6666666666667,113 L310.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M332.0,113 L332.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M353.3333333333333,113 L353.3333333333333,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M374.6666666666667,113 L374.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M396.0,113 L396.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M417.33333333333337,113 L417.33333333333337,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M438.6666666666667,113 L438.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M460.0,113 L460.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M481.33333333333337,113 L481.33333333333337,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="502.6666666666667" cy="118" r="6" fill="#b8912f"/>
+<path d="M524.0,113 L524.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M545.3333333333334,113 L545.3333333333334,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M566.6666666666667,113 L566.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M588.0,113 L588.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M609.3333333333334,113 L609.3333333333334,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M630.6666666666667,113 L630.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M652.0,113 L652.0,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M673.3333333333334,113 L673.3333333333334,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M694.6666666666667,113 L694.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="716.0" cy="118" r="6" fill="#b8912f"/>
+<path d="M737.3333333333334,113 L737.3333333333334,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M758.6666666666667,113 L758.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M780.0000000000001,113 L780.0000000000001,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M801.3333333333334,113 L801.3333333333334,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M822.6666666666667,113 L822.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M844.0000000000001,113 L844.0000000000001,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M865.3333333333335,113 L865.3333333333335,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M886.6666666666667,113 L886.6666666666667,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M908.0000000000001,113 L908.0000000000001,123" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="929.3333333333335" cy="118" r="6" fill="#b8912f"/>
+<text x="956" y="122" font-size="11.5" text-anchor="start" fill="#8a8478">计件工资</text>
+<text x="70" y="204" font-size="14" text-anchor="start" fill="#1b1a17" class="h">变动比率</text>
+<text x="70" y="226" font-size="11.5" text-anchor="start" fill="#8a8478">平均 10 次给 1 次</text>
+<path d="M300,196 L940,196" fill="none" stroke="#d8d0bd" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M311.42857142857144,191 L311.42857142857144,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M334.2857142857143,191 L334.2857142857143,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M357.14285714285717,191 L357.14285714285717,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M380.0,191 L380.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M402.8571428571429,191 L402.8571428571429,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M425.7142857142857,191 L425.7142857142857,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="448.57142857142856" cy="196" r="6" fill="#b8912f"/>
+<path d="M466.15384615384613,191 L466.15384615384613,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M478.46153846153845,191 L478.46153846153845,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M490.7692307692308,191 L490.7692307692308,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M503.0769230769231,191 L503.0769230769231,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M515.3846153846154,191 L515.3846153846154,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M527.6923076923077,191 L527.6923076923077,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M540.0,191 L540.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M552.3076923076923,191 L552.3076923076923,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M564.6153846153846,191 L564.6153846153846,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M576.9230769230769,191 L576.9230769230769,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M589.2307692307693,191 L589.2307692307693,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M601.5384615384615,191 L601.5384615384615,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="613.8461538461538" cy="196" r="6" fill="#b8912f"/>
+<path d="M640.0,191 L640.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M680.0,191 L680.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M720.0,191 L720.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="760.0" cy="196" r="6" fill="#b8912f"/>
+<path d="M785.0,191 L785.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M795.0,191 L795.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M805.0,191 L805.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M815.0,191 L815.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M825.0,191 L825.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M835.0,191 L835.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M845.0,191 L845.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M855.0,191 L855.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M865.0,191 L865.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M875.0,191 L875.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M885.0,191 L885.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M895.0,191 L895.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M905.0,191 L905.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M915.0,191 L915.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M925.0,191 L925.0,201" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="935.0" cy="196" r="6" fill="#b8912f"/>
+<text x="956" y="200" font-size="11.5" text-anchor="start" fill="#8a8478">老虎机、抽卡</text>
+<text x="70" y="282" font-size="14" text-anchor="start" fill="#1b1a17" class="h">固定间隔</text>
+<text x="70" y="304" font-size="11.5" text-anchor="start" fill="#8a8478">每 5 分钟给 1 次</text>
+<path d="M300,274 L940,274" fill="none" stroke="#d8d0bd" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M313.3333333333333,269 L313.3333333333333,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M340.0,269 L340.0,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M366.6666666666667,269 L366.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M393.33333333333337,269 L393.33333333333337,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M420.0,269 L420.0,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M446.6666666666667,269 L446.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M473.33333333333337,269 L473.33333333333337,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="500.0" cy="274" r="6" fill="#b8912f"/>
+<path d="M526.6666666666667,269 L526.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M553.3333333333334,269 L553.3333333333334,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M580.0,269 L580.0,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M606.6666666666667,269 L606.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M633.3333333333334,269 L633.3333333333334,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M660.0,269 L660.0,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M686.6666666666667,269 L686.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="713.3333333333334" cy="274" r="6" fill="#b8912f"/>
+<path d="M740.0000000000001,269 L740.0000000000001,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M766.6666666666667,269 L766.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M793.3333333333334,269 L793.3333333333334,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M820.0000000000001,269 L820.0000000000001,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M846.6666666666667,269 L846.6666666666667,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M873.3333333333335,269 L873.3333333333335,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M900.0000000000001,269 L900.0000000000001,279" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="926.6666666666667" cy="274" r="6" fill="#b8912f"/>
+<text x="956" y="278" font-size="11.5" text-anchor="start" fill="#8a8478">月底发工资</text>
+<text x="70" y="360" font-size="14" text-anchor="start" fill="#1b1a17" class="h">变动间隔</text>
+<text x="70" y="382" font-size="11.5" text-anchor="start" fill="#8a8478">平均 5 分钟给 1 次</text>
+<path d="M300,352 L940,352" fill="none" stroke="#d8d0bd" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M320.0,347 L320.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M360.0,347 L360.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.0,347 L400.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="440.0" cy="352" r="6" fill="#b8912f"/>
+<path d="M467.27272727272725,347 L467.27272727272725,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M481.8181818181818,347 L481.8181818181818,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M496.3636363636364,347 L496.3636363636364,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M510.9090909090909,347 L510.9090909090909,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M525.4545454545455,347 L525.4545454545455,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M540.0,347 L540.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M554.5454545454545,347 L554.5454545454545,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M569.0909090909091,347 L569.0909090909091,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M583.6363636363636,347 L583.6363636363636,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M598.1818181818182,347 L598.1818181818182,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="612.7272727272727" cy="352" r="6" fill="#b8912f"/>
+<path d="M636.0,347 L636.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M668.0,347 L668.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M700.0,347 L700.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M732.0,347 L732.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="764.0" cy="352" r="6" fill="#b8912f"/>
+<path d="M786.6666666666666,347 L786.6666666666666,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M800.0,347 L800.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M813.3333333333334,347 L813.3333333333334,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M826.6666666666666,347 L826.6666666666666,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M840.0,347 L840.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M853.3333333333334,347 L853.3333333333334,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M866.6666666666666,347 L866.6666666666666,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M880.0,347 L880.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M893.3333333333334,347 L893.3333333333334,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M906.6666666666666,347 L906.6666666666666,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M920.0,347 L920.0,357" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="933.3333333333334" cy="352" r="6" fill="#b8912f"/>
+<text x="956" y="356" font-size="11.5" text-anchor="start" fill="#8a8478">查邮件、刷朋友圈</text>
+<text x="300" y="470" font-size="12" text-anchor="start" fill="#8a8478">横轴是次数或时间；圆点是奖励出现的位置。</text>
+<text x="300" y="492" font-size="12.5" text-anchor="start" fill="#a84b2f">下面两行最麻烦：你不知道下一次什么时候来，所以不会停。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 486" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="486" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">旁观者漏斗：五道门，一层层漏人</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">比例是示意，形状是实测——人越多，漏得越多</text>
+<path d="M120,104 h860 l-35,50 h-395 z" fill="#e8e2d2" opacity="0.35" stroke="#d8d0bd"/>
+<text x="550" y="134" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">注意到了</text>
+<text x="106.0" y="136" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">100</text>
+<path d="M200,170 h700 l-35,50 h-315 z" fill="#e8e2d2" opacity="0.47" stroke="#d8d0bd"/>
+<text x="550" y="200" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">解释成「需要帮忙」</text>
+<text x="186.0" y="202" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">78</text>
+<path d="M280,236 h540 l-35,50 h-235 z" fill="#e8e2d2" opacity="0.59" stroke="#d8d0bd"/>
+<text x="550" y="266" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">觉得「该我管」</text>
+<text x="266.0" y="268" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">55</text>
+<path d="M360,302 h380 l-35,50 h-155 z" fill="#e8e2d2" opacity="0.71" stroke="#d8d0bd"/>
+<text x="550" y="332" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">知道怎么帮</text>
+<text x="346.0" y="334" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">40</text>
+<path d="M440,368 h220 l-35,50 h-75 z" fill="#e8e2d2" opacity="0.83" stroke="#d8d0bd"/>
+<text x="550" y="398" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">决定动手</text>
+<text x="426.0" y="400" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">26</text>
+<text x="70" y="460" font-size="13" text-anchor="start" fill="#8a8478">同一个数字，可以掉在任何一层。所以「帮忙」不是善良，是每一道门都要过。</text>
+</svg>

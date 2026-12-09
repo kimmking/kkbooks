@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="430" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">三个镜头，八章就是换着看同一批事</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">同一件事，用三个镜头看，会看出三种不同的东西</text>
+<rect x="70" y="110" width="290" height="240" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,118 v224" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="225.19" font-size="26" text-anchor="middle" fill="#1b1a17" class="h">激励</text>
+<text x="215.0" y="246.25" font-size="13" text-anchor="middle" fill="#4a463f">谁得好处，谁担代价</text>
+<text x="215" y="300" font-size="12" text-anchor="middle" fill="#a84b2f" class="h">第 一 · 四 · 七 章</text>
+<rect x="390" y="110" width="290" height="240" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M391.6,118 v224" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="535.0" y="225.19" font-size="26" text-anchor="middle" fill="#1b1a17" class="h">均衡</text>
+<text x="535.0" y="246.25" font-size="13" text-anchor="middle" fill="#4a463f">各打算盘，加在一起会怎样</text>
+<text x="535" y="300" font-size="12" text-anchor="middle" fill="#1f4b57" class="h">第 二 · 三 · 六 章</text>
+<rect x="710" y="110" width="290" height="240" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M711.6,118 v224" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="225.19" font-size="26" text-anchor="middle" fill="#1b1a17" class="h">时间</text>
+<text x="855.0" y="246.25" font-size="13" text-anchor="middle" fill="#4a463f">今天划算，明天呢</text>
+<text x="855" y="300" font-size="12" text-anchor="middle" fill="#b8912f" class="h">第 五 · 八 章</text>
+<text x="70" y="404" font-size="13" text-anchor="start" fill="#8a8478">激励看规则，均衡看加总，时间看跨期。三条线不是三章，是三副眼镜。</text>
+</svg>

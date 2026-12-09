@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 436" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="436" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">两套系统：一直在跑的，和常常迟到的</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">大部分时候，是快的那套替你做决定，而你以为是「我想过了」</text>
+<rect x="60" y="110" width="180" height="74" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M61.6,118 v58" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="150.0" y="150.3" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">刺激</text>
+<rect x="60" y="240" width="180" height="74" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M61.6,248 v58" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="150.0" y="280.3" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">同一个刺激</text>
+<rect x="300" y="96" width="320" height="102" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M301.6,104 v86" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="460.0" y="140.8" font-size="16" text-anchor="middle" fill="#1b1a17" class="h">系统 1 · 快</text>
+<text x="460.0" y="160.24" font-size="12" text-anchor="middle" fill="#4a463f">自动、不费力、一直开着</text>
+<rect x="300" y="226" width="320" height="102" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M301.6,234 v86" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="460.0" y="270.79999999999995" font-size="16" text-anchor="middle" fill="#1b1a17" class="h">系统 2 · 慢</text>
+<text x="460.0" y="290.23999999999995" font-size="12" text-anchor="middle" fill="#4a463f">要集中、费力、容量小</text>
+<path d="M244,147 L296,147" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M244,277 L296,277" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="700" y="96" width="290" height="102" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M701.6,104 v86" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="845.0" y="140.58" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">直接出答案</text>
+<text x="845.0" y="160.02" font-size="12" text-anchor="middle" fill="#4a463f">「2+2」「他生气了」</text>
+<rect x="700" y="226" width="290" height="102" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M701.6,234 v86" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="845.0" y="270.58" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">复核、纠正、计算</text>
+<text x="845.0" y="290.02" font-size="12" text-anchor="middle" fill="#4a463f">17×24、比较套餐</text>
+<path d="M624,147 L696,147" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M624,277 L696,277" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M845,200 L845,222" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="852" y="214" font-size="10.5" text-anchor="start" fill="#8a8478">不对劲才上线</text>
+<text x="70" y="380" font-size="13" text-anchor="start" fill="#4a463f">系统 2 很懒：除非系统 1 报出「不对劲」，它不会主动上线。</text>
+<text x="70" y="406" font-size="13" text-anchor="start" fill="#4a463f">这就是为什么「想清楚再决定」很难——你得先把系统 2 叫醒。</text>
+</svg>

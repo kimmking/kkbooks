@@ -1,0 +1,869 @@
+{
+  "title": "你的脑子里住着谁？",
+  "sub": "心理学 140 余年 · 25 个关于「我」的问题",
+  "vol": "第二册 · 心理学卷",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "你的脑子里",
+  "coverB": "住着谁？",
+  "meta": "第二册 · 心理学卷 &nbsp;|&nbsp; 八章 · 四十八张人物卡 · 140 年",
+  "out": "psychology",
+  "footer": "<b>《你的脑子里住着谁？》</b>· 第二册 心理学卷 · 全本 · 序章至附录",
+  "lines": [
+    "teal",
+    "red",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f4f1e9",
+    "ink": "#1b1a17",
+    "ink2": "#48453e",
+    "ink3": "#878173",
+    "line": "#d9d2c0",
+    "red": "#8f4a3f",
+    "teal": "#2b4a5e",
+    "gold": "#9d852f",
+    "dark_paper": "#12141a",
+    "dark_ink": "#e8e6df",
+    "dark_ink2": "#b4b2a9",
+    "dark_ink3": "#8c8a80",
+    "dark_line": "#35363c",
+    "dark_red": "#cf8878",
+    "dark_teal": "#7fa8bd",
+    "dark_gold": "#cfa94e"
+  },
+  "people": {
+    "wundt": {
+      "nm": "冯特",
+      "en": "WILHELM WUNDT",
+      "yr": "1832 — 1920",
+      "robe": "#3f4d5c",
+      "disc": "#e9e4d4",
+      "hair": "bald",
+      "beard": "full",
+      "face": "wide",
+      "q": "心理学有它自己的实验，不必只借生理学的。",
+      "qs": "《生理心理学原理》1874 · 转述",
+      "kw": [
+        "1879 实验室",
+        "内省",
+        "构造主义"
+      ]
+    },
+    "pavlov": {
+      "nm": "巴甫洛夫",
+      "en": "IVAN PAVLOV",
+      "yr": "1849 — 1936",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "cap",
+      "beard": "full",
+      "face": "wide",
+      "q": "狗不只是在吃到东西时才分泌唾液。",
+      "qs": "《条件反射讲演集》1927 · 转述",
+      "kw": [
+        "条件反射",
+        "铃声",
+        "诺贝尔奖"
+      ]
+    },
+    "watson": {
+      "nm": "华生",
+      "en": "JOHN WATSON",
+      "yr": "1878 — 1958",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "给我一打健康的婴儿，我能把他们养成任何一种人。",
+      "qs": "《行为主义》1930 · 原话大意",
+      "kw": [
+        "行为主义",
+        "小艾伯特",
+        "环境决定"
+      ]
+    },
+    "skinner": {
+      "nm": "斯金纳",
+      "en": "B. F. SKINNER",
+      "yr": "1904 — 1990",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "行为被它的结果塑造。",
+      "qs": "《科学与人类行为》1953 · 转述",
+      "kw": [
+        "强化",
+        "斯金纳箱",
+        "程序教学"
+      ]
+    },
+    "ebbinghaus": {
+      "nm": "艾宾浩斯",
+      "en": "HERMANN EBBINGHAUS",
+      "yr": "1850 — 1909",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "bald",
+      "beard": "full",
+      "face": "narrow",
+      "q": "心理学有一个漫长的过去，却只有一段很短的历史。",
+      "qs": "《心理学原理》1908 · 原话",
+      "kw": [
+        "遗忘曲线",
+        "无意义音节",
+        "计量"
+      ]
+    },
+    "bartlett": {
+      "nm": "巴特利特",
+      "en": "FREDERIC BARTLETT",
+      "yr": "1886 — 1969",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "cap",
+      "beard": "short",
+      "face": "narrow",
+      "q": "记忆不是把录像带倒回去，是每次重新拼一遍。",
+      "qs": "《记忆：一个实验与社会心理学研究》1932 · 转述",
+      "kw": [
+        "图式",
+        "重建",
+        "鬼的战争"
+      ]
+    },
+    "loftus": {
+      "nm": "洛夫特斯",
+      "en": "ELIZABETH LOFTUS",
+      "yr": "1944 —",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "shortbob",
+      "beard": "none",
+      "face": "narrow",
+      "skin": "#f6edda",
+      "q": "提问的方式，会改写你记住的答案。",
+      "qs": "《目击者证词》1979 · 转述",
+      "kw": [
+        "错误信息",
+        "目击者",
+        "虚假记忆"
+      ]
+    },
+    "james": {
+      "nm": "威廉·詹姆斯",
+      "en": "WILLIAM JAMES",
+      "yr": "1842 — 1910",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "baldlong",
+      "beard": "full",
+      "face": "wide",
+      "q": "我们不是因为害怕才发抖，是因为发抖才害怕。",
+      "qs": "《心理学原理》1890 · 原话大意",
+      "kw": [
+        "詹姆斯-兰格",
+        "意识流",
+        "实用主义"
+      ]
+    },
+    "lange": {
+      "nm": "兰格",
+      "en": "CARL LANGE",
+      "yr": "1834 — 1900",
+      "robe": "#6b5334",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "q": "情绪就是身体这些变化的另一面。",
+      "qs": "《论情绪》1885 · 转述",
+      "kw": [
+        "血管运动",
+        "情绪理论",
+        "丹麦"
+      ]
+    },
+    "cannon": {
+      "nm": "坎农",
+      "en": "WALTER CANNON",
+      "yr": "1871 — 1945",
+      "robe": "#3f4d5c",
+      "disc": "#e9e4d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "身体的反应太慢、太笼统，装不下那么多情绪。",
+      "qs": "《身体的智慧》1932 · 转述",
+      "kw": [
+        "稳态",
+        "战或逃",
+        "批评兰格"
+      ]
+    },
+    "schachter": {
+      "nm": "沙赫特",
+      "en": "STANLEY SCHACHTER",
+      "yr": "1922 — 1997",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "glasses": true,
+      "q": "先有身体的唤醒，再给它找一个说得通的理由。",
+      "qs": "与辛格 1962 · 转述",
+      "kw": [
+        "两因素",
+        "唤醒",
+        "归因"
+      ]
+    },
+    "darwin": {
+      "nm": "达尔文",
+      "en": "CHARLES DARWIN",
+      "yr": "1809 — 1882",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "baldlong",
+      "beard": "full",
+      "face": "wide",
+      "q": "人的表情和动物的一样，是留下来的痕迹。",
+      "qs": "《人与动物的情感表达》1872 · 转述",
+      "kw": [
+        "表情",
+        "演化",
+        "跨物种"
+      ]
+    },
+    "asch": {
+      "nm": "阿希",
+      "en": "SOLOMON ASCH",
+      "yr": "1907 — 1996",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "明明看得对，七个人说错，你也会跟着说错。",
+      "qs": "1951 线段实验 · 转述",
+      "kw": [
+        "从众",
+        "线段",
+        "群体压力"
+      ]
+    },
+    "milgram": {
+      "nm": "米尔格拉姆",
+      "en": "STANLEY MILGRAM",
+      "yr": "1933 — 1984",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "cap",
+      "beard": "none",
+      "face": "narrow",
+      "q": "服从不需要恶意，只需要一个穿着白大褂的人站在旁边。",
+      "qs": "《服从的危险》1974 · 转述",
+      "kw": [
+        "服从",
+        "450 伏",
+        "耶鲁"
+      ]
+    },
+    "zimbardo": {
+      "nm": "津巴多",
+      "en": "PHILIP ZIMBARDO",
+      "yr": "1933 — 2024",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "情境的力量，常常大过我们以为的人格。",
+      "qs": "《路西法效应》2007 · 转述",
+      "kw": [
+        "斯坦福监狱",
+        "角色",
+        "去个体化"
+      ]
+    },
+    "latane": {
+      "nm": "拉塔内",
+      "en": "BIBB LATANÉ",
+      "yr": "1937 —",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "在场的人越多，每个人越觉得「不该是我」。",
+      "qs": "与达利 1968 · 转述",
+      "kw": [
+        "旁观者",
+        "责任分散",
+        "社会惰化"
+      ]
+    },
+    "darley": {
+      "nm": "达利",
+      "en": "JOHN DARLEY",
+      "yr": "1938 — 2018",
+      "robe": "#6b5334",
+      "disc": "#eae4d4",
+      "hair": "cap",
+      "beard": "short",
+      "face": "narrow",
+      "glasses": true,
+      "q": "帮忙要连过五道门，任何一道卡住就没了。",
+      "qs": "与拉塔内 1968 · 转述",
+      "kw": [
+        "五步模型",
+        "注意",
+        "解释"
+      ]
+    },
+    "festinger": {
+      "nm": "费斯汀格",
+      "en": "LEON FESTINGER",
+      "yr": "1919 — 1989",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "bald",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "人受不了自己前后不一致，会改想法来迁就做过的事。",
+      "qs": "《认知失调理论》1957 · 转述",
+      "kw": [
+        "认知失调",
+        "合理化",
+        "预言失败"
+      ]
+    },
+    "kahneman": {
+      "nm": "卡尼曼",
+      "en": "DANIEL KAHNEMAN",
+      "yr": "1934 — 2024",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "快的那个系统几乎从不缺席，慢的那个常常迟到。",
+      "qs": "《思考，快与慢》2011 · 转述",
+      "kw": [
+        "双系统",
+        "启发式",
+        "前景理论"
+      ]
+    },
+    "tversky": {
+      "nm": "特沃斯基",
+      "en": "AMOS TVERSKY",
+      "yr": "1937 — 1996",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "cap",
+      "beard": "short",
+      "face": "narrow",
+      "q": "人判断概率，靠的是「像不像」，不是「算一算」。",
+      "qs": "与卡尼曼 1974 · 转述",
+      "kw": [
+        "代表性",
+        "锚定",
+        "框架"
+      ]
+    },
+    "thaler": {
+      "nm": "塞勒",
+      "en": "RICHARD THALER",
+      "yr": "1945 —",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "人会把同一笔钱，分进不同的心理抽屉。",
+      "qs": "《助推》2008 · 转述",
+      "kw": [
+        "心理账户",
+        "助推",
+        "禀赋效应"
+      ]
+    },
+    "bowlby": {
+      "nm": "鲍尔比",
+      "en": "JOHN BOWLBY",
+      "yr": "1907 — 1990",
+      "robe": "#3f4d5c",
+      "disc": "#e9e4d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "孩子需要一个可以随时回头看见的基地。",
+      "qs": "《依恋》1969 · 转述",
+      "kw": [
+        "依恋",
+        "安全基地",
+        "分离"
+      ]
+    },
+    "ainsworth": {
+      "nm": "安斯沃思",
+      "en": "MARY AINSWORTH",
+      "yr": "1913 — 1999",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "bun",
+      "beard": "none",
+      "face": "narrow",
+      "q": "妈妈离开又回来，孩子的反应不止一种。",
+      "qs": "陌生情境实验 1978 · 转述",
+      "kw": [
+        "陌生情境",
+        "安全型",
+        "依恋类型"
+      ]
+    },
+    "piaget": {
+      "nm": "皮亚杰",
+      "en": "JEAN PIAGET",
+      "yr": "1896 — 1980",
+      "robe": "#6b5334",
+      "disc": "#eae4d4",
+      "hair": "bald",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "孩子不是小一号的大人，他有一套自己的逻辑。",
+      "qs": "《儿童的语言与思维》1923 · 转述",
+      "kw": [
+        "四阶段",
+        "客体永久性",
+        "同化"
+      ]
+    },
+    "vygotsky": {
+      "nm": "维果茨基",
+      "en": "LEV VYGOTSKY",
+      "yr": "1896 — 1934",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "先和别人一起做，再一个人做。",
+      "qs": "《思维与语言》1934 · 转述",
+      "kw": [
+        "最近发展区",
+        "脚手架",
+        "语言"
+      ]
+    },
+    "erikson": {
+      "nm": "埃里克森",
+      "en": "ERIK ERIKSON",
+      "yr": "1902 — 1994",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "long",
+      "beard": "none",
+      "face": "wide",
+      "q": "一生要过八道关，每道关都有一个必须回答的问题。",
+      "qs": "《童年与社会》1950 · 转述",
+      "kw": [
+        "八阶段",
+        "认同",
+        "青春期"
+      ]
+    },
+    "kohlberg": {
+      "nm": "科尔伯格",
+      "en": "LAWRENCE KOHLBERG",
+      "yr": "1927 — 1987",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "glasses": true,
+      "q": "同一个故事，六种讲道理的方式，一层比一层高。",
+      "qs": "道德判断研究 1958 · 转述",
+      "kw": [
+        "六阶段",
+        "两难故事",
+        "公正"
+      ]
+    },
+    "gilligan": {
+      "nm": "吉利根",
+      "en": "CAROL GILLIGAN",
+      "yr": "1936 —",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "narrow",
+      "q": "不是所有人都用「公不公平」这一把尺。",
+      "qs": "《不同的声音》1982 · 转述",
+      "kw": [
+        "关怀伦理",
+        "关系",
+        "批评科尔伯格"
+      ]
+    },
+    "maslow": {
+      "nm": "马斯洛",
+      "en": "ABRAHAM MASLOW",
+      "yr": "1908 — 1970",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "人有一串需要，下面那层没垫稳，上面那层很难长出来。",
+      "qs": "《动机与人格》1954 · 转述",
+      "kw": [
+        "需要层次",
+        "自我实现",
+        "高峰体验"
+      ]
+    },
+    "rogers": {
+      "nm": "罗杰斯",
+      "en": "CARL ROGERS",
+      "yr": "1902 — 1987",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "cap",
+      "beard": "none",
+      "face": "wide",
+      "q": "被无条件地接纳之后，人才敢变。",
+      "qs": "《个人形成论》1961 · 转述",
+      "kw": [
+        "来访者中心",
+        "无条件积极关注",
+        "共情"
+      ]
+    },
+    "seligman": {
+      "nm": "塞利格曼",
+      "en": "MARTIN SELIGMAN",
+      "yr": "1942 —",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "反复躲不开的失败，会教会一个生物「不用再试了」。",
+      "qs": "《习得性无助》1975 · 转述",
+      "kw": [
+        "习得性无助",
+        "积极心理学",
+        "解释风格"
+      ]
+    },
+    "mischel": {
+      "nm": "米舍尔",
+      "en": "WALTER MISCHEL",
+      "yr": "1930 — 2018",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "行为随情境变，但每个人有自己稳定的「如果……就……」。",
+      "qs": "《人格与评估》1968 · 转述",
+      "kw": [
+        "棉花糖",
+        "情境论",
+        "如果-就"
+      ]
+    },
+    "simon": {
+      "nm": "西蒙",
+      "en": "HERBERT SIMON",
+      "yr": "1916 — 2001",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "bald",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "人不是找最好的，是找「够好」的。",
+      "qs": "《管理行为》1947 · 转述",
+      "kw": [
+        "有限理性",
+        "满意即可",
+        "诺奖"
+      ]
+    },
+    "chomsky": {
+      "nm": "乔姆斯基",
+      "en": "NOAM CHOMSKY",
+      "yr": "1928 —",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "孩子学会语言，不可能全靠一句句被纠正。",
+      "qs": "评斯金纳《言语行为》1959 · 转述",
+      "kw": [
+        "生成语法",
+        "先天能力",
+        "认知革命"
+      ]
+    },
+    "gardner": {
+      "nm": "加德纳",
+      "en": "HOWARD GARDNER",
+      "yr": "1943 —",
+      "robe": "#6b5334",
+      "disc": "#eae4d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "glasses": true,
+      "q": "「聪明」不止一种，考试只测了其中两种。",
+      "qs": "《智能的结构》1983 · 转述",
+      "kw": [
+        "多元智能",
+        "教育",
+        "类型"
+      ]
+    },
+    "damasio": {
+      "nm": "达马西奥",
+      "en": "ANTONIO DAMASIO",
+      "yr": "1944 —",
+      "robe": "#3f4d5c",
+      "disc": "#e9e4d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "narrow",
+      "q": "没有情绪，人连中午吃什么都会决定不了。",
+      "qs": "《笛卡尔的错误》1994 · 转述",
+      "kw": [
+        "躯体标记",
+        "情绪与决策",
+        "病人菲尼亚斯"
+      ]
+    },
+    "ledoux": {
+      "nm": "勒杜",
+      "en": "JOSEPH LEDOUX",
+      "yr": "1949 —",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "cap",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "恐惧有一条不经过思考的近路。",
+      "qs": "《情绪大脑》1996 · 转述",
+      "kw": [
+        "杏仁核",
+        "低路高路",
+        "条件性恐惧"
+      ]
+    },
+    "goleman": {
+      "nm": "戈尔曼",
+      "en": "DANIEL GOLEMAN",
+      "yr": "1946 —",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "认出自己的情绪，本身是一种能力。",
+      "qs": "《情商》1995 · 转述",
+      "kw": [
+        "情绪智力",
+        "自我觉察",
+        "流行化"
+      ]
+    },
+    "selye": {
+      "nm": "塞利",
+      "en": "HANS SELYE",
+      "yr": "1907 — 1982",
+      "robe": "#5d4a33",
+      "disc": "#eae5d5",
+      "hair": "bald",
+      "beard": "none",
+      "face": "narrow",
+      "q": "压力不是事件本身，是身体对任何要求的统一反应。",
+      "qs": "《生活的压力》1956 · 转述",
+      "kw": [
+        "应激",
+        "一般适应综合征",
+        "皮质醇"
+      ]
+    },
+    "hall": {
+      "nm": "霍尔",
+      "en": "G. STANLEY HALL",
+      "yr": "1844 — 1924",
+      "robe": "#3b3a35",
+      "disc": "#e8e4d6",
+      "hair": "baldlong",
+      "beard": "full",
+      "face": "wide",
+      "q": "青春期不是长大一点，是一场风暴。",
+      "qs": "《青春期》1904 · 转述",
+      "kw": [
+        "青春期",
+        "美国心理学",
+        "问卷法"
+      ]
+    },
+    "terman": {
+      "nm": "推孟",
+      "en": "LEWIS TERMAN",
+      "yr": "1877 — 1956",
+      "robe": "#4a4058",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "高智商的孩子，后来真的都过得好吗？",
+      "qs": "《天才的发生学研究》1925 · 转述",
+      "kw": [
+        "斯坦福-比奈",
+        "天才追踪",
+        "纵向研究"
+      ]
+    },
+    "rosenthal": {
+      "nm": "罗森塔尔",
+      "en": "ROBERT ROSENTHAL",
+      "yr": "1933 —",
+      "robe": "#3d5a44",
+      "disc": "#e9e6d6",
+      "hair": "bald",
+      "beard": "short",
+      "face": "wide",
+      "q": "老师以为你行，你后来真的行了。",
+      "qs": "《教室里的皮格马利翁》1968 · 转述，效应大小有争议",
+      "kw": [
+        "期望效应",
+        "皮格马利翁",
+        "实验者偏差"
+      ]
+    },
+    "calkins": {
+      "nm": "卡尔金斯",
+      "en": "MARY WHITON CALKINS",
+      "yr": "1863 — 1930",
+      "robe": "#8a5a3a",
+      "disc": "#eee4d2",
+      "hair": "updo",
+      "beard": "none",
+      "face": "narrow",
+      "q": "自我，是心理学里最不该被删掉的那个词。",
+      "qs": "《自我心理学》1910 · 转述",
+      "kw": [
+        "配对联想",
+        "自我",
+        "哈佛未授学位"
+      ]
+    },
+    "horney": {
+      "nm": "霍妮",
+      "en": "KAREN HORNEY",
+      "yr": "1885 — 1952",
+      "robe": "#2c4a52",
+      "disc": "#e8e5d8",
+      "hair": "bun",
+      "beard": "none",
+      "face": "wide",
+      "q": "焦虑不是性压抑化装的，它来自人和人的关系。",
+      "qs": "《我们时代的神经症人格》1937 · 转述",
+      "kw": [
+        "基本焦虑",
+        "神经症",
+        "反驳弗洛伊德"
+      ]
+    },
+    "dweck": {
+      "nm": "德韦克",
+      "en": "CAROL DWECK",
+      "yr": "1946 —",
+      "robe": "#7a3b30",
+      "disc": "#e9e2d2",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "narrow",
+      "q": "相信能力能长，和相信能力天生，会走出两条路。",
+      "qs": "《终身成长》2006 · 转述，效应量有争议",
+      "kw": [
+        "成长型思维",
+        "表扬方式",
+        "教育"
+      ]
+    },
+    "freud": {
+      "nm": "弗洛伊德",
+      "en": "SIGMUND FREUD",
+      "yr": "1856 — 1939",
+      "robe": "#5d4a33",
+      "disc": "#ebe6d6",
+      "hair": "bald",
+      "beard": "full",
+      "face": "wide",
+      "q": "自我不是自己家里的主人。",
+      "qs": "《一种错觉的未来》1927 · 转述",
+      "kw": [
+        "无意识",
+        "精神分析",
+        "谈话治疗"
+      ]
+    },
+    "broadbent": {
+      "nm": "布罗德本特",
+      "en": "DONALD BROADBENT",
+      "yr": "1926 — 1993",
+      "robe": "#3f4d5c",
+      "disc": "#e9e4d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "glasses": true,
+      "q": "信息在进入意识之前，先过一道过滤器。",
+      "qs": "《知觉与通信》1958 · 转述",
+      "kw": [
+        "过滤器模型",
+        "双耳分听",
+        "注意"
+      ]
+    },
+    "simons": {
+      "nm": "西蒙斯",
+      "en": "DANIEL SIMONS",
+      "yr": "1969 —",
+      "robe": "#2e4a4a",
+      "disc": "#e7e5d6",
+      "hair": "cap",
+      "beard": "short",
+      "face": "wide",
+      "q": "你以为你看见了，其实你只看见了你在找的。",
+      "qs": "与沙布里 1999 · 转述",
+      "kw": [
+        "大猩猩实验",
+        "变化盲视",
+        "注意"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 426" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="426" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">棉花糖：一条越缩越短的线</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">同样的问题，样本越大、控制得越严，效应越小</text>
+<text x="300" y="130" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">原版（1972，几十人）</text>
+<rect x="320" y="110" width="900" height="26" rx="2" fill="#a84b2f" opacity=".9"/>
+<text x="1230.0" y="129" font-size="12" text-anchor="start" fill="#a84b2f" class="h">r ≈ 0.35</text>
+<text x="300" y="196" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">大样本重做（2018，约 900 人）</text>
+<rect x="320" y="176" width="411" height="26" rx="2" fill="#b8912f" opacity=".9"/>
+<text x="741.4285714285714" y="195" font-size="12" text-anchor="start" fill="#b8912f" class="h">r ≈ 0.16</text>
+<text x="300" y="262" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">再控制家庭收入与教育</text>
+<rect x="320" y="242" width="77" height="26" rx="2" fill="#1f4b57" opacity=".9"/>
+<text x="407.14285714285717" y="261" font-size="12" text-anchor="start" fill="#1f4b57" class="h">r ≈ 0.03</text>
+<text x="70" y="400" font-size="13" text-anchor="start" fill="#4a463f">「能等」可能不是原因，而是「家里有条件让你等」的结果。</text>
+</svg>

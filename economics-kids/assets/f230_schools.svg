@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 446" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="446" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">不是一门课，是几门：学派之争</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">同一个问题，五种回答。它们不是谁对谁错，是盯住了不同的东西</text>
+<path d="M90,132 L970,132" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<text x="90" y="116" font-size="11.5" text-anchor="start" fill="#1f4b57" class="h">更多交给市场</text>
+<text x="970" y="116" font-size="11.5" text-anchor="end" fill="#a84b2f" class="h">更多交给政府</text>
+<circle cx="120" cy="132" r="6" fill="#1f4b57"/>
+<text x="120" y="162" font-size="12.5" text-anchor="middle" fill="#1f4b57" class="h">古典 · 新古典</text>
+<text x="120" y="182" font-size="11" text-anchor="middle" fill="#8a8478">市场自己会清</text>
+<circle cx="310" cy="132" r="6" fill="#1f4b57"/>
+<text x="310" y="162" font-size="12.5" text-anchor="middle" fill="#1f4b57" class="h">货币主义</text>
+<text x="310" y="182" font-size="11" text-anchor="middle" fill="#8a8478">管住货币，别乱动</text>
+<circle cx="490" cy="132" r="6" fill="#b8912f"/>
+<text x="490" y="162" font-size="12.5" text-anchor="middle" fill="#b8912f" class="h">凯恩斯主义</text>
+<text x="490" y="182" font-size="11" text-anchor="middle" fill="#8a8478">需求不足时有人花</text>
+<circle cx="670" cy="132" r="6" fill="#b8912f"/>
+<text x="670" y="162" font-size="12.5" text-anchor="middle" fill="#b8912f" class="h">行为经济学</text>
+<text x="670" y="182" font-size="11" text-anchor="middle" fill="#8a8478">人会系统性算错</text>
+<circle cx="850" cy="132" r="6" fill="#a84b2f"/>
+<text x="850" y="162" font-size="12.5" text-anchor="middle" fill="#a84b2f" class="h">发展经济学</text>
+<text x="850" y="182" font-size="11" text-anchor="middle" fill="#8a8478">看具体摩擦，做实验</text>
+<text x="70" y="246" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">一个具体的分歧：最低工资提高，会怎样？</text>
+<rect x="70" y="264" width="300" height="122" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,272 v106" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="86" y="301.13" font-size="13" text-anchor="start" fill="#1b1a17" class="h">教科书模型</text>
+<text x="86" y="318.95" font-size="11" text-anchor="start" fill="#4a463f">劳动力也是商品</text>
+<text x="86" y="336.77" font-size="11" text-anchor="start" fill="#4a463f">价高了，买的人就少</text>
+<text x="86" y="354.59" font-size="11" text-anchor="start" fill="#4a463f">→ 就业减少</text>
+<rect x="400" y="264" width="300" height="122" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M401.6,272 v106" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="416" y="301.13" font-size="13" text-anchor="start" fill="#1b1a17" class="h">新证据</text>
+<text x="416" y="318.95" font-size="11" text-anchor="start" fill="#4a463f">雇主有一点定价权</text>
+<text x="416" y="336.77" font-size="11" text-anchor="start" fill="#4a463f">涨一点未必裁员</text>
+<text x="416" y="354.59" font-size="11" text-anchor="start" fill="#4a463f">→ 影响很小</text>
+<rect x="730" y="264" width="300" height="122" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M731.6,272 v106" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="746" y="301.13" font-size="13" text-anchor="start" fill="#1b1a17" class="h">都对的边界</text>
+<text x="746" y="318.95" font-size="11" text-anchor="start" fill="#4a463f">涨得少、涨得慢，影响小</text>
+<text x="746" y="336.77" font-size="11" text-anchor="start" fill="#4a463f">涨得猛，影响大</text>
+<text x="746" y="354.59" font-size="11" text-anchor="start" fill="#4a463f">→ 幅度决定结论</text>
+<text x="70" y="420" font-size="12.5" text-anchor="start" fill="#8a8478">分歧不是这门学科的失败。它同时给出几种解释，然后让证据去淘汰——慢，但比一个声音可靠。</text>
+</svg>

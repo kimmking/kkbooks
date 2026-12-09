@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 484" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="484" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">预测的误差带：越远越宽</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">十年后的数，不是「一个数加一点误差」，是「一大片可能」</text>
+<path d="M70,100 L112,100" fill="none" stroke="#1f4b57" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="120" y="104" font-size="11.5" text-anchor="start" fill="#8a8478">误差带（可能的范围）</text>
+<path d="M320,100 L362,100" fill="none" stroke="#a84b2f" stroke-width="2.4" stroke-linecap="round"/>
+<text x="370" y="104" font-size="11.5" text-anchor="start" fill="#8a8478">中心预测</text>
+<circle cx="470" cy="100" r="5" fill="#a84b2f" stroke="#f6f2e8" stroke-width="1.6"/>
+<text x="484" y="104" font-size="11.5" text-anchor="start" fill="#8a8478">后来真实发生的</text>
+<path d="M140,404 L980,404" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M140,404 L140,132" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<text x="130" y="128" font-size="11.5" text-anchor="end" fill="#8a8478">GDP</text>
+<path d="M140,404 L140,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="140" y="430" font-size="11" text-anchor="middle" fill="#8a8478">今年</text>
+<path d="M308,404 L308,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="308" y="430" font-size="11" text-anchor="middle" fill="#8a8478">2 年后</text>
+<path d="M476,404 L476,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="476" y="430" font-size="11" text-anchor="middle" fill="#8a8478">4 年后</text>
+<path d="M644,404 L644,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="644" y="430" font-size="11" text-anchor="middle" fill="#8a8478">6 年后</text>
+<path d="M812,404 L812,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="812" y="430" font-size="11" text-anchor="middle" fill="#8a8478">8 年后</text>
+<path d="M980,404 L980,410" fill="none" stroke="#8a8478" stroke-width="1.2" stroke-linecap="round"/>
+<text x="980" y="430" font-size="11" text-anchor="middle" fill="#8a8478">10 年后</text>
+<path d="M140,366 L980,150 L980,330 Z" fill="#1f4b57" opacity=".14"/>
+<path d="M140,366 L980,150" stroke="#1f4b57" stroke-width="1.2" stroke-dasharray="5 4" opacity=".9"/>
+<path d="M140,366 L980,330" stroke="#1f4b57" stroke-width="1.2" stroke-dasharray="5 4" opacity=".9"/>
+<path d="M140,366 L980,240" stroke="#a84b2f" stroke-width="2.4"/>
+<text x="700" y="250" font-size="11.5" text-anchor="middle" fill="#1f4b57" class="h">越往后，带子越宽</text>
+<circle cx="290" cy="350" r="5" fill="#a84b2f" stroke="#f6f2e8" stroke-width="1.6"/>
+<circle cx="450" cy="312" r="5" fill="#a84b2f" stroke="#f6f2e8" stroke-width="1.6"/>
+<circle cx="610" cy="186" r="5" fill="#a84b2f" stroke="#f6f2e8" stroke-width="1.6"/>
+<circle cx="790" cy="268" r="5" fill="#a84b2f" stroke="#f6f2e8" stroke-width="1.6"/>
+<text x="70" y="458" font-size="12.5" text-anchor="start" fill="#8a8478">真实值通常在带子里，但常常不在中间——而且几次都往同一边偏。</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 446" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="446" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">央行手里两个旋钮</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">一个管钱的价格（利率），一个管钱的数量。拧哪个，链条都往同一个方向走</text>
+<rect x="70" y="130" width="210" height="96" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,138 v80" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="175.0" y="171.985" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">利率</text>
+<text x="175.0" y="190.615" font-size="11.5" text-anchor="middle" fill="#4a463f">借钱的价格</text>
+<rect x="70" y="260" width="210" height="96" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,268 v80" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="175.0" y="301.985" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">货币量</text>
+<text x="175.0" y="320.615" font-size="11.5" text-anchor="middle" fill="#4a463f">市面上有多少钱</text>
+<rect x="420" y="176" width="200" height="130" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M421.6,184 v114" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="520.0" y="234.985" font-size="15" text-anchor="middle" fill="#1b1a17" class="h">总需求</text>
+<text x="520.0" y="253.615" font-size="11.5" text-anchor="middle" fill="#4a463f">想花、想投的钱</text>
+<path d="M284,178 L416,216" fill="none" stroke="#8a8478" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M284,308 L416,266" fill="none" stroke="#8a8478" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="350" y="158" font-size="11" text-anchor="middle" fill="#1f4b57">加息 → 变少</text>
+<text x="350" y="342" font-size="11" text-anchor="middle" fill="#b8912f">收水 → 变少</text>
+<rect x="720" y="130" width="270" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M721.6,138 v68" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="165.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">物价</text>
+<text x="855.0" y="184.285" font-size="11.5" text-anchor="middle" fill="#4a463f">需求弱 → 涨得慢</text>
+<path d="M624,241 L716,172" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="720" y="224" width="270" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M721.6,232 v68" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="259.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">就业</text>
+<text x="855.0" y="278.28499999999997" font-size="11.5" text-anchor="middle" fill="#4a463f">需求弱 → 招人少</text>
+<path d="M624,241 L716,266" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="720" y="318" width="270" height="84" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M721.6,326 v68" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="855.0" y="353.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">增长</text>
+<text x="855.0" y="372.28499999999997" font-size="11.5" text-anchor="middle" fill="#4a463f">需求弱 → 产出低</text>
+<path d="M624,241 L716,360" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="420" font-size="12.5" text-anchor="start" fill="#8a8478">反方向也一样：降息、放水，链条倒着走。麻烦在于每一步都有时滞，而且效果多大、多久，谁也说不准。</text>
+</svg>

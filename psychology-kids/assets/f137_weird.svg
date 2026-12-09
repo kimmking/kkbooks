@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="500" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">96% 的样本，来自 12% 的人</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">WEIRD：西方、受教育、工业化、富裕、民主</text>
+<text x="70" y="120" font-size="12.5" text-anchor="start" fill="#4a463f" class="h">顶级心理学期刊的样本来源</text>
+<rect x="72" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="140" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="162" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="184" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="206" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="228" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="250" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="272" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="294" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="226" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="248" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="270" y="316" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="72" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="94" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="116" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="138" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="160" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="182" y="338" width="18" height="18" rx="2" fill="#a84b2f"/>
+<rect x="204" y="338" width="18" height="18" rx="2" fill="#e8e2d2"/>
+<rect x="226" y="338" width="18" height="18" rx="2" fill="#e8e2d2"/>
+<rect x="248" y="338" width="18" height="18" rx="2" fill="#e8e2d2"/>
+<rect x="270" y="338" width="18" height="18" rx="2" fill="#e8e2d2"/>
+<text x="72" y="388" font-size="12" text-anchor="start" fill="#a84b2f" class="h">96% WEIRD　4% 其他</text>
+<rect x="400" y="140" width="250" height="200" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M401.6,148 v184" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="525.0" y="232.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">世界人口</text>
+<text x="525.0" y="253.205" font-size="12.5" text-anchor="middle" fill="#4a463f">WEIRD 社会约占 12%</text>
+<rect x="700" y="140" width="280" height="200" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M701.6,148 v184" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="840.0" y="232.955" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">结论却写成</text>
+<text x="840.0" y="253.205" font-size="12.5" text-anchor="middle" fill="#4a463f">「人类倾向于……」</text>
+<text x="70" y="452" font-size="12.5" text-anchor="start" fill="#8a8478">有些视错觉、公平观念、自我描述，在不同社会里差别很大。</text>
+<text x="70" y="476" font-size="12.5" text-anchor="start" fill="#8a8478">不是「西方人错了」，是「只有一类人被研究过」。</text>
+</svg>

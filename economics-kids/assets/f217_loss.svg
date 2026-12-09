@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 456" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="456" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">同样 100 块，丢了和捡到不是同一件事</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">卡尼曼与特沃斯基 1979：以「现在的状况」为原点，得到和失去的斜率不一样</text>
+<path d="M90,250 L820,250" fill="none" stroke="#8a8478" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M420,400 L420,100" fill="none" stroke="#8a8478" stroke-width="1.5" stroke-linecap="round"/>
+<text x="816" y="274" font-size="11.5" text-anchor="end" fill="#8a8478">得失</text>
+<text x="408" y="104" font-size="11.5" text-anchor="end" fill="#8a8478">感受强度</text>
+<text x="424" y="272" font-size="11" text-anchor="start" fill="#8a8478">0</text>
+<path d="M420,250 C510,222 620,184 760,154" fill="none" stroke="#1f4b57" stroke-width="3"/>
+<path d="M420,250 C340,302 230,354 100,382" fill="none" stroke="#a84b2f" stroke-width="3"/>
+<text x="670" y="142" font-size="12.5" text-anchor="middle" fill="#1f4b57" class="h">得到 100 块</text>
+<text x="670" y="162" font-size="11.5" text-anchor="middle" fill="#8a8478">高兴一阵</text>
+<text x="190" y="376" font-size="12.5" text-anchor="start" fill="#a84b2f" class="h">失去 100 块</text>
+<text x="190" y="396" font-size="11.5" text-anchor="start" fill="#8a8478">难受很久</text>
+<path d="M620,184 L210,184" fill="none" stroke="#b8912f" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="206" y="174" font-size="11" text-anchor="start" fill="#b8912f">如果两边对称，失去也该在这里</text>
+<path d="M220,184 L220,354" fill="none" stroke="#b8912f" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="226" y="274" font-size="11" text-anchor="start" fill="#b8912f">多出来的难受</text>
+<text x="226" y="294" font-size="10.5" text-anchor="start" fill="#b8912f">（大约多一倍）</text>
+<text x="70" y="430" font-size="13" text-anchor="start" fill="#8a8478">同额度的失去，感受大约是得到的 2 倍上下。所以人为了躲开损失，会去做明知不划算的事。</text>
+</svg>

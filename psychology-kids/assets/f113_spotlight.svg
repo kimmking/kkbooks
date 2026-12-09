@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 474" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="474" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">注意是一道门，不是一盏灯</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">大部分信息根本没被处理，不是被处理错了</text>
+<rect x="60" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="79" y="145" font-size="12" text-anchor="middle" fill="#8a8478">字</text>
+<rect x="112" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="131" y="145" font-size="12" text-anchor="middle" fill="#8a8478">声</text>
+<rect x="164" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="183" y="145" font-size="12" text-anchor="middle" fill="#8a8478">图</text>
+<rect x="216" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="235" y="145" font-size="12" text-anchor="middle" fill="#8a8478">脸</text>
+<rect x="268" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="287" y="145" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="320" y="120" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="339" y="145" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="60" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="79" y="203" font-size="12" text-anchor="middle" fill="#8a8478">味</text>
+<rect x="112" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="131" y="203" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="164" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="183" y="203" font-size="12" text-anchor="middle" fill="#8a8478">字</text>
+<rect x="216" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="235" y="203" font-size="12" text-anchor="middle" fill="#8a8478">味</text>
+<rect x="268" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="287" y="203" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="320" y="178" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="339" y="203" font-size="12" text-anchor="middle" fill="#8a8478">味</text>
+<rect x="60" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="79" y="261" font-size="12" text-anchor="middle" fill="#8a8478">声</text>
+<rect x="112" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="131" y="261" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="164" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="183" y="261" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="216" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="235" y="261" font-size="12" text-anchor="middle" fill="#8a8478">图</text>
+<rect x="268" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="287" y="261" font-size="12" text-anchor="middle" fill="#8a8478">图</text>
+<rect x="320" y="236" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="339" y="261" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="60" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="79" y="319" font-size="12" text-anchor="middle" fill="#8a8478">声</text>
+<rect x="112" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="131" y="319" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="164" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="183" y="319" font-size="12" text-anchor="middle" fill="#8a8478">味</text>
+<rect x="216" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="235" y="319" font-size="12" text-anchor="middle" fill="#8a8478">图</text>
+<rect x="268" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="287" y="319" font-size="12" text-anchor="middle" fill="#8a8478">人</text>
+<rect x="320" y="294" width="38" height="38" rx="2" fill="#fdfaf1" stroke="#d8d0bd"/>
+<text x="339" y="319" font-size="12" text-anchor="middle" fill="#8a8478">味</text>
+<text x="60" y="390" font-size="11.5" text-anchor="start" fill="#8a8478">同时涌进来的信息</text>
+<rect x="400" y="104" width="16" height="236" rx="3" fill="#e6dfcd" stroke="#8a8478"/>
+<rect x="452" y="104" width="16" height="236" rx="3" fill="#e6dfcd" stroke="#8a8478"/>
+<text x="434" y="92" font-size="13" text-anchor="middle" fill="#4a463f" class="h">门</text>
+<text x="434" y="366" font-size="11.5" text-anchor="middle" fill="#8a8478">缝很窄</text>
+<path d="M370,150 L396,150" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M370,220 L396,220" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M370,290 L396,290" fill="none" stroke="#8a8478" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="500" y="128" width="180" height="54" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M501.6,136 v38" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="590.0" y="157.97" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">自己的名字</text>
+<path d="M472,155 L496,155" fill="none" stroke="#1f4b57" stroke-width="1.6" marker-end="url(#at)" stroke-linecap="round"/>
+<rect x="500" y="204" width="180" height="54" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M501.6,212 v38" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="590.0" y="233.97" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">当前目标</text>
+<path d="M472,231 L496,231" fill="none" stroke="#1f4b57" stroke-width="1.6" marker-end="url(#at)" stroke-linecap="round"/>
+<rect x="500" y="280" width="180" height="54" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M501.6,288 v38" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="590.0" y="309.97" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">危险信号</text>
+<path d="M472,307 L496,307" fill="none" stroke="#1f4b57" stroke-width="1.6" marker-end="url(#at)" stroke-linecap="round"/>
+<rect x="730" y="120" width="260" height="240" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M731.6,128 v224" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="860.0" y="204.20000000000002" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">被挡在门外</text>
+<text x="860.0" y="223.64000000000001" font-size="12" text-anchor="middle" fill="#4a463f">走过的大猩猩</text>
+<text x="860.0" y="243.08" font-size="12" text-anchor="middle" fill="#4a463f">鞋的颜色</text>
+<text x="860.0" y="262.52000000000004" font-size="12" text-anchor="middle" fill="#4a463f">空调的声音</text>
+<text x="860.0" y="281.96000000000004" font-size="12" text-anchor="middle" fill="#4a463f">隔壁桌的对话</text>
+<text x="530" y="400" font-size="12" text-anchor="start" fill="#8a8478">放行的很少，但够用</text>
+<text x="70" y="448" font-size="13" text-anchor="start" fill="#8a8478">门窄不是缺陷——不窄的话你连路都走不了。问题在于：谁在决定开给谁。</text>
+</svg>

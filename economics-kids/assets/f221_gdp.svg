@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 454" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="454" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">GDP：从所有交易到一个人的份额</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">四道筛子。每过一道，数字变小，含义变准</text>
+<rect x="70" y="120" width="190" height="100" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v84" stroke="#8a8478" stroke-width="3.5" stroke-linecap="round"/>
+<text x="165.0" y="163.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">所有买卖</text>
+<text x="165.0" y="182.285" font-size="11.5" text-anchor="middle" fill="#4a463f">菜、房、课、理发、修车</text>
+<text x="165" y="246" font-size="11" text-anchor="middle" fill="#8a8478">第一道</text>
+<path d="M264,170 L272,170" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="280" y="120" width="190" height="100" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M281.6,128 v84" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="375.0" y="163.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">只算最终产品</text>
+<text x="375.0" y="182.285" font-size="11.5" text-anchor="middle" fill="#4a463f">面粉不算，面包算</text>
+<text x="375" y="246" font-size="11" text-anchor="middle" fill="#1f4b57">第二道</text>
+<path d="M474,170 L482,170" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="490" y="120" width="190" height="100" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M491.6,128 v84" stroke="#1f4b57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="585.0" y="163.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">只算境内生产</text>
+<text x="585.0" y="182.285" font-size="11.5" text-anchor="middle" fill="#4a463f">外国公司在国内开的厂，算</text>
+<text x="585" y="246" font-size="11" text-anchor="middle" fill="#1f4b57">第三道</text>
+<path d="M684,170 L692,170" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="700" y="120" width="190" height="100" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M701.6,128 v84" stroke="#b8912f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="795.0" y="163.655" font-size="13.5" text-anchor="middle" fill="#1b1a17" class="h">扣掉物价上涨</text>
+<text x="795.0" y="182.285" font-size="11.5" text-anchor="middle" fill="#4a463f">名义 → 实际</text>
+<text x="795" y="246" font-size="11" text-anchor="middle" fill="#b8912f">第四道</text>
+<rect x="70" y="286" width="420" height="96" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M71.6,294 v80" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="88" y="318.45" font-size="14" text-anchor="start" fill="#1b1a17" class="h">再除以人口</text>
+<text x="88" y="337.08" font-size="11.5" text-anchor="start" fill="#4a463f">同样的总量，人多就薄</text>
+<text x="88" y="355.71" font-size="11.5" text-anchor="start" fill="#4a463f">所以看「人均」比看总量有用</text>
+<path d="M560,334 L660,334" fill="none" stroke="#a84b2f" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="670" y="286" width="320" height="96" rx="3" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1.2"/>
+<path d="M671.6,294 v80" stroke="#a84b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="688" y="318.45" font-size="14" text-anchor="start" fill="#1b1a17" class="h">人均实际 GDP</text>
+<text x="688" y="337.08" font-size="11.5" text-anchor="start" fill="#4a463f">一个国家里，平均一个人</text>
+<text x="688" y="355.71" font-size="11.5" text-anchor="start" fill="#4a463f">一年产出多少东西</text>
+<text x="70" y="428" font-size="12.5" text-anchor="start" fill="#8a8478">GDP 算不到的：家里的做饭和打扫、二手买卖、黑市交易、没人付钱的照顾。</text>
+</svg>

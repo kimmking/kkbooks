@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="480" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">弹性：同样的涨价，反应不一样</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">需求曲线的斜度，表示「价格变一点，数量变多少」。必需品陡，可替代的平</text>
+<path d="M90,380 L470,380" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M90,380 L90,140" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="90" y="126" font-size="13" text-anchor="start" fill="#a84b2f" class="h">必需品 · 缺弹性</text>
+<path d="M300,160 L220,360" stroke="#a84b2f" stroke-width="2.6"/>
+<text x="280" y="406" font-size="11.5" text-anchor="middle" fill="#8a8478">涨价也得买：药、盐、上学</text>
+<path d="M610,380 L990,380" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M610,380 L610,140" fill="none" stroke="#8a8478" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="610" y="126" font-size="13" text-anchor="start" fill="#1f4b57" class="h">可替代 · 有弹性</text>
+<path d="M700,170 L950,340" stroke="#1f4b57" stroke-width="2.6"/>
+<text x="800" y="406" font-size="11.5" text-anchor="middle" fill="#8a8478">涨价就换：某个牌子的饮料</text>
+<text x="70" y="430" font-size="12.5" text-anchor="start" fill="#4a463f">弹性 = 数量变化的百分比 ÷ 价格变化的百分比。算出来大于 1 叫有弹性，小于 1 叫缺弹性。</text>
+<text x="70" y="454" font-size="12.5" text-anchor="start" fill="#8a8478">它决定一件很实际的事：涨价能不能多收钱。缺弹性的东西涨价，总收入会变多；有弹性的东西涨价，人跑光了，总收入反而变少。</text>
+</svg>

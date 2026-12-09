@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 502" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="502" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">供给与需求：两条线，一个交点</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">这条交叉图是经济学的标志。它其实就是第二章那两个水槽，换了一种画法</text>
+<path d="M150,400 L900,400" fill="none" stroke="#8a8478" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M150,400 L150,120" fill="none" stroke="#8a8478" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="136" y="126" font-size="12.5" text-anchor="end" fill="#4a463f" class="h">价格</text>
+<text x="910" y="406" font-size="12.5" text-anchor="start" fill="#4a463f" class="h">数量</text>
+<path d="M220,150 L820,370" stroke="#1f4b57" stroke-width="2.6"/>
+<text x="810" y="396" font-size="12.5" text-anchor="end" fill="#1f4b57" class="h">需求</text>
+<text x="600" y="322" font-size="11.5" text-anchor="start" fill="#1f4b57">价高就少买</text>
+<path d="M220,370 L820,150" stroke="#a84b2f" stroke-width="2.6"/>
+<text x="818" y="142" font-size="12.5" text-anchor="end" fill="#a84b2f" class="h">供给</text>
+<text x="600" y="190" font-size="11.5" text-anchor="start" fill="#a84b2f">价高就多卖</text>
+<path d="M520,260 L520,400" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<path d="M520,260 L150,260" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="520" cy="260" r="6" fill="#b8912f" stroke="#f6f2e8" stroke-width="1.6"/>
+<text x="158" y="250" font-size="12" text-anchor="start" fill="#b8912f" class="h">均衡价格 P*</text>
+<text x="520" y="424" font-size="12" text-anchor="middle" fill="#b8912f">Q</text>
+<text x="70" y="452" font-size="12.5" text-anchor="start" fill="#8a8478">交点不是「公平的价格」，是「这个价上，想买的量和想卖的量正好相等」。价格偏离，就会有人排队或者有货剩下，</text>
+<text x="70" y="476" font-size="12.5" text-anchor="start" fill="#8a8478">然后被推回来——这就是第二章说的「水位自己找平」。</text>
+</svg>

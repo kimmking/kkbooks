@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 396" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="396" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">赶时间的人，不会停下来</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">普林斯顿神学院，1973：去讲《好撒玛利亚人》的路上</text>
+<path d="M260,300 L940,300" fill="none" stroke="#d8d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="330" y="274" width="150" height="26" rx="2" fill="#a84b2f" opacity=".9"/>
+<text x="405" y="262.0" font-size="13" text-anchor="middle" fill="#a84b2f" class="h">10% 停下来帮忙</text>
+<text x="405" y="328" font-size="12" text-anchor="middle" fill="#4a463f">「你迟到了，快走」</text>
+<rect x="660" y="136" width="150" height="164" rx="2" fill="#1f4b57" opacity=".9"/>
+<text x="735" y="124.19999999999999" font-size="13" text-anchor="middle" fill="#1f4b57" class="h">63% 停下来帮忙</text>
+<text x="735" y="328" font-size="12" text-anchor="middle" fill="#4a463f">「还有时间」</text>
+<text x="70" y="370" font-size="13" text-anchor="start" fill="#4a463f">两组人都要去讲同一个寓言。真正决定行为的，是「有没有时间」。</text>
+</svg>

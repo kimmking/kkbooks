@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 434" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f4b57"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b8912f"/></marker></defs><rect width="1060" height="434" fill="#f6f2e8"/><style>
+text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.h{font-weight:600;fill:#1b1a17}
+.m{fill:#8a8478}
+.f{fill:#8a8478}
+.r{fill:#a84b2f}.t{fill:#1f4b57}.g{fill:#b8912f}
+</style>
+<text x="70" y="50" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">制针：十八道工序，十个人</text>
+<text x="70" y="72" font-size="12" text-anchor="start" fill="#8a8478">斯密举的例子。工序为简化示意，原文说十八道</text>
+<rect x="70" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="135.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">拉丝</text>
+<path d="M204,121 L222,121" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="230" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="295.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">拉直</text>
+<path d="M364,121 L382,121" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="390" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="455.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">切段</text>
+<path d="M524,121 L542,121" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="550" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="615.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">磨尖</text>
+<path d="M684,121 L702,121" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="710" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="775.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">磨头</text>
+<path d="M844,121 L862,121" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="870" y="104" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="935.0" y="125.5" font-size="12.5" text-anchor="middle" fill="#4a463f">淬火</text>
+<rect x="70" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="135.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">镀锡</text>
+<path d="M204,177 L222,177" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="230" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="295.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">抛光</text>
+<path d="M364,177 L382,177" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="390" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="455.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">检验</text>
+<path d="M524,177 L542,177" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="550" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="615.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">装盒</text>
+<path d="M684,177 L702,177" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="710" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="775.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">包装</text>
+<path d="M844,177 L862,177" fill="none" stroke="#8a8478" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="870" y="160" width="130" height="34" rx="17.0" fill="#fdfaf1" stroke="#d8d0bd" stroke-width="1"/><text x="935.0" y="181.5" font-size="12.5" text-anchor="middle" fill="#4a463f">入库</text>
+<text x="70" y="236" font-size="12.5" text-anchor="start" fill="#8a8478">每个人只做一两道，动作重复到不用想。</text>
+<text x="70" y="300" font-size="12.5" text-anchor="start" fill="#4a463f" class="h">一个人从头做到尾</text>
+<rect x="260" y="284" width="46" height="24" rx="2" fill="#8a8478"/>
+<text x="318" y="302" font-size="12" text-anchor="start" fill="#8a8478">一天大约 20 根</text>
+<text x="70" y="352" font-size="12.5" text-anchor="start" fill="#4a463f" class="h">十个人分工合作</text>
+<rect x="260" y="336" width="640" height="24" rx="2" fill="#a84b2f"/>
+<text x="318" y="354" font-size="12.5" text-anchor="start" fill="#fff" class="h">一天大约 48000 根（斯密的估计）</text>
+<text x="70" y="408" font-size="13" text-anchor="start" fill="#8a8478">差距几百倍。不是人更聪明，是工序被拆开、动作被重复、工具被专门化。</text>
+</svg>
