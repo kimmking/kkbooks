@@ -1,0 +1,546 @@
+{
+  "title": "时间为什么只朝一个方向走？",
+  "sub": "从一杯茶到一只蝴蝶 · 25 个关于「不可逆」的问题",
+  "vol": "第十册 · 物理卷中",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "时间为什么",
+  "coverB": "只朝一个方向走？",
+  "meta": "第十册 · 物理卷中 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 两百年",
+  "out": "phys2",
+  "footer": "<b>《时间为什么只朝一个方向走？》</b>· 第十册 物理卷中 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f3f0e7",
+    "ink": "#1b1a17",
+    "ink2": "#463f38",
+    "ink3": "#8a8273",
+    "line": "#d6d0bd",
+    "red": "#6b3f4a",
+    "teal": "#3f5f6b",
+    "gold": "#8a6b2f",
+    "dark_paper": "#141315",
+    "dark_ink": "#eae6da",
+    "dark_ink2": "#b6b0a2",
+    "dark_ink3": "#8c8578",
+    "dark_line": "#34302f",
+    "dark_red": "#c88a9c",
+    "dark_teal": "#82b3c2",
+    "dark_gold": "#ceb06a"
+  },
+  "people": {
+    "rumford": {
+      "nm": "伦福德",
+      "en": "BENJAMIN THOMPSON",
+      "yr": "1753 — 1814",
+      "robe": "#3a3f52",
+      "disc": "#e8e3d4",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "炮膛越钻越热，热不可能是一种被用完的东西。",
+      "qs": "1798 炮膛实验",
+      "kw": [
+        "热质说的裂口",
+        "摩擦生热",
+        "实验物理"
+      ]
+    },
+    "carnot": {
+      "nm": "卡诺",
+      "en": "SADI CARNOT",
+      "yr": "1796 — 1832",
+      "robe": "#4a3f4a",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "热机的最高效率，只由两个温度决定。",
+      "qs": "《论火的动力》1824",
+      "kw": [
+        "卡诺循环",
+        "理想热机",
+        "三十六岁"
+      ]
+    },
+    "joule": {
+      "nm": "焦耳",
+      "en": "JAMES PRESCOTT JOULE",
+      "yr": "1818 — 1889",
+      "robe": "#3d4356",
+      "disc": "#e9e4d3",
+      "hair": "full",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "机械功和热量之间，有一个固定的汇率。",
+      "qs": "1845 搅水实验",
+      "kw": [
+        "热功当量",
+        "能量守恒",
+        "啤酒商"
+      ]
+    },
+    "clausius": {
+      "nm": "克劳修斯",
+      "en": "RUDOLF CLAUSIUS",
+      "yr": "1822 — 1888",
+      "robe": "#443f52",
+      "disc": "#e8e3d4",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "热不会自己从冷的地方跑到热的地方。",
+      "qs": "1865 提出熵",
+      "kw": [
+        "熵",
+        "第二定律",
+        "热力学"
+      ]
+    },
+    "kelvin": {
+      "nm": "开尔文",
+      "en": "WILLIAM THOMSON",
+      "yr": "1824 — 1907",
+      "robe": "#4a4238",
+      "disc": "#e6e4d6",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "不可能把热全部变成功，一点都不剩。",
+      "qs": "1851 表述第二定律",
+      "kw": [
+        "绝对温标",
+        "第二定律",
+        "海底电缆"
+      ]
+    },
+    "boltzmann": {
+      "nm": "玻尔兹曼",
+      "en": "LUDWIG BOLTZMANN",
+      "yr": "1844 — 1906",
+      "robe": "#3f4a44",
+      "disc": "#e9e4d3",
+      "hair": "full",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "熵就是「有多少种排法」的对数。",
+      "qs": "1877 统计解释",
+      "kw": [
+        "统计力学",
+        "S=k log W",
+        "以死明志"
+      ]
+    },
+    "gibbs": {
+      "nm": "吉布斯",
+      "en": "JOSIAH GIBBS",
+      "yr": "1839 — 1903",
+      "robe": "#443a4a",
+      "disc": "#e8e3d4",
+      "hair": "full",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "一个系统的能量，可以写成一张能查的表。",
+      "qs": "《热力学》1873",
+      "kw": [
+        "吉布斯自由能",
+        "相律",
+        "安静的天才"
+      ]
+    },
+    "maxwell": {
+      "nm": "麦克斯韦",
+      "en": "JAMES CLERK MAXWELL",
+      "yr": "1831 — 1879",
+      "robe": "#4a4458",
+      "disc": "#e6e4d6",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "分子速度有快有慢，分布长成一个固定的形状。",
+      "qs": "1860 速度分布",
+      "kw": [
+        "麦克斯韦分布",
+        "统计物理",
+        "电磁波"
+      ]
+    },
+    "nernst": {
+      "nm": "能斯脱",
+      "en": "WALTHER NERNST",
+      "yr": "1864 — 1941",
+      "robe": "#3f4a4a",
+      "disc": "#e9e4d3",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "温度降到绝对零度附近，熵的变化会趋于零。",
+      "qs": "1906 热力学第三定律",
+      "kw": [
+        "第三定律",
+        "绝对零度",
+        "化学热力学"
+      ]
+    },
+    "einstein": {
+      "nm": "爱因斯坦",
+      "en": "ALBERT EINSTEIN",
+      "yr": "1879 — 1955",
+      "robe": "#453f50",
+      "disc": "#e8e3d4",
+      "hair": "full",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "花粉抖动的幅度，可以算出分子的大小。",
+      "qs": "1905 布朗运动论文",
+      "kw": [
+        "布朗运动",
+        "光电效应",
+        "狭义相对论"
+      ]
+    },
+    "smoluchowski": {
+      "nm": "斯莫卢霍夫斯基",
+      "en": "MARIAN SMOLUCHOWSKI",
+      "yr": "1872 — 1917",
+      "robe": "#3a3f52",
+      "disc": "#e6e4d6",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "不用看见分子，也能从抖动里算出它。",
+      "qs": "1906 布朗运动",
+      "kw": [
+        "布朗运动",
+        "统计物理",
+        "波兰"
+      ]
+    },
+    "perrin": {
+      "nm": "佩兰",
+      "en": "JEAN PERRIN",
+      "yr": "1870 — 1942",
+      "robe": "#4a3f4a",
+      "disc": "#e9e4d3",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "我数出了阿伏伽德罗数——用显微镜数沉淀。",
+      "qs": "1908 布朗运动实验",
+      "kw": [
+        "阿伏伽德罗数",
+        "实验验证",
+        "诺贝尔奖"
+      ]
+    },
+    "szilard": {
+      "nm": "西拉德",
+      "en": "LEÓ SZILÁRD",
+      "yr": "1898 — 1964",
+      "robe": "#3d4356",
+      "disc": "#e8e3d4",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "一个能分辨快慢分子的妖，也要为擦除信息付账。",
+      "qs": "1929 西拉德引擎",
+      "kw": [
+        "麦克斯韦妖",
+        "信息热力学",
+        "核链式反应"
+      ]
+    },
+    "brillouin": {
+      "nm": "布里渊",
+      "en": "LÉON BRILLOUIN",
+      "yr": "1889 — 1969",
+      "robe": "#443f52",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "信息不是免费的，测量也要代价。",
+      "qs": "1950s 信息论",
+      "kw": [
+        "信息论",
+        "量子力学",
+        "布里渊区"
+      ]
+    },
+    "shannon": {
+      "nm": "香农",
+      "en": "CLAUDE SHANNON",
+      "yr": "1916 — 2001",
+      "robe": "#4a4238",
+      "disc": "#e9e4d3",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "信息是可以量的，单位叫比特。",
+      "qs": "1948 信息论",
+      "kw": [
+        "信息熵",
+        "比特",
+        "贝尔实验室"
+      ]
+    },
+    "prigogine": {
+      "nm": "普里戈金",
+      "en": "ILYA PRIGOGINE",
+      "yr": "1917 — 2003",
+      "robe": "#3f4a44",
+      "disc": "#e8e3d4",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "远离平衡的地方，秩序会自己冒出来。",
+      "qs": "1960s 耗散结构",
+      "kw": [
+        "耗散结构",
+        "非平衡",
+        "诺贝尔奖"
+      ]
+    },
+    "onsager": {
+      "nm": "昂萨格",
+      "en": "LARS ONSAGER",
+      "yr": "1903 — 1976",
+      "robe": "#443a4a",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "不可逆过程也有它自己的对称。",
+      "qs": "1931 倒易关系",
+      "kw": [
+        "昂萨格倒易",
+        "非平衡热力学",
+        "诺贝尔奖"
+      ]
+    },
+    "landau": {
+      "nm": "朗道",
+      "en": "LEV LANDAU",
+      "yr": "1908 — 1968",
+      "robe": "#4a4458",
+      "disc": "#e9e4d3",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "相变是秩序的突然出现或消失。",
+      "qs": "1937 相变理论",
+      "kw": [
+        "相变",
+        "朗道能级",
+        "苏联物理"
+      ]
+    },
+    "poincare": {
+      "nm": "庞加莱",
+      "en": "HENRI POINCARÉ",
+      "yr": "1854 — 1912",
+      "robe": "#3f4a4a",
+      "disc": "#e8e3d4",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "初始位置差一点，最终位置可能差很多。",
+      "qs": "1890 三体问题",
+      "kw": [
+        "三体问题",
+        "混沌先声",
+        "约定论"
+      ]
+    },
+    "lorenz": {
+      "nm": "爱德华·洛伦兹",
+      "en": "EDWARD LORENZ",
+      "yr": "1917 — 2008",
+      "robe": "#453f50",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "一只蝴蝶扇翅膀，两周后可能改变一场风暴。",
+      "qs": "1963 蝴蝶效应",
+      "kw": [
+        "混沌",
+        "蝴蝶效应",
+        "气象学家"
+      ]
+    },
+    "feigenbaum": {
+      "nm": "费根鲍姆",
+      "en": "MITCHELL FEIGENBAUM",
+      "yr": "1944 — 2019",
+      "robe": "#3a3f52",
+      "disc": "#e9e4d3",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "通向混沌的路上，有一个所有人都碰到的数。",
+      "qs": "1975 费根鲍姆常数",
+      "kw": [
+        "倍周期分岔",
+        "普适常数",
+        "混沌"
+      ]
+    },
+    "mandelbrot": {
+      "nm": "曼德博",
+      "en": "BENOIT MANDELBROT",
+      "yr": "1924 — 2010",
+      "robe": "#4a3f4a",
+      "disc": "#e8e3d4",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "云不是圆的，山不是锥的——自然界有它自己的几何。",
+      "qs": "1975 分形",
+      "kw": [
+        "分形",
+        "自相似",
+        "海岸线"
+      ]
+    },
+    "jaynes": {
+      "nm": "杰恩斯",
+      "en": "EDWIN JAYNES",
+      "yr": "1922 — 1998",
+      "robe": "#3d4356",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "概率不是世界的属性，是你知道多少的度量。",
+      "qs": "1957 最大熵",
+      "kw": [
+        "最大熵",
+        "贝叶斯",
+        "统计推断"
+      ]
+    },
+    "cartwright": {
+      "nm": "卡特赖特",
+      "en": "NANCY CARTWRIGHT",
+      "yr": "1944 — ",
+      "robe": "#443f52",
+      "disc": "#e9e4d3",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "bun",
+      "q": "定律描述的是模型，不是世界本身。",
+      "qs": "《物理定律的本性》1983",
+      "kw": [
+        "科学哲学",
+        "模型与实在",
+        "牛津"
+      ]
+    },
+    "clapeyron": {
+      "nm": "克拉珀龙",
+      "en": "BENOÎT CLAPEYRON",
+      "yr": "1799 — 1864",
+      "robe": "#4a4238",
+      "disc": "#e8e3d4",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "相变时温度、压强、体积之间有一条关系。",
+      "qs": "1834 克拉珀龙方程",
+      "kw": [
+        "克拉珀龙方程",
+        "相变",
+        "工程"
+      ]
+    },
+    "wang": {
+      "nm": "王竹溪",
+      "en": "WANG ZHUXI",
+      "yr": "1912 — 1983",
+      "robe": "#3f4a44",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "热力学里的每一个符号，都要能从第一步讲起。",
+      "qs": "《热力学简程》1964",
+      "kw": [
+        "热力学",
+        "统计物理",
+        "北大"
+      ]
+    },
+    "huang": {
+      "nm": "黄昆",
+      "en": "HUANG KUN",
+      "yr": "1919 — 2005",
+      "robe": "#443a4a",
+      "disc": "#e9e4d3",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "晶体的振动，决定了它怎么吸热。",
+      "qs": "《固体物理学》1956",
+      "kw": [
+        "晶格振动",
+        "固体物理",
+        "半导体"
+      ]
+    },
+    "peng": {
+      "nm": "彭桓武",
+      "en": "PENG HUANWU",
+      "yr": "1915 — 2007",
+      "robe": "#4a4458",
+      "disc": "#e8e3d4",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "理论要能算到数，才算真的懂。",
+      "qs": "两弹理论设计",
+      "kw": [
+        "核理论",
+        "量子力学",
+        "不求名"
+      ]
+    },
+    "wu": {
+      "nm": "吴大猷",
+      "en": "WU DAYOU",
+      "yr": "1907 — 2000",
+      "robe": "#3f4a4a",
+      "disc": "#e6e4d6",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "物理的根基，要一本一本地扎。",
+      "qs": "《理论物理》七册",
+      "kw": [
+        "理论物理",
+        "教育",
+        "物理学家"
+      ]
+    },
+    "sakharov": {
+      "nm": "萨哈罗夫",
+      "en": "ANDREI SAKHAROV",
+      "yr": "1921 — 1989",
+      "robe": "#453f50",
+      "disc": "#e9e4d3",
+      "hair": "none",
+      "beard": "wide",
+      "face": "receding",
+      "q": "重子比反子多一点点，才有了我们。",
+      "qs": "1967 重子不对称",
+      "kw": [
+        "重子不对称",
+        "宇宙学",
+        "人权"
+      ]
+    }
+  }
+}

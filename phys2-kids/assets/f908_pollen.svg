@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="460" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">花粉的抖动</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">1905 年，爱因斯坦从分子的乱撞算出花粉该抖多远——看不见的原子，第一次有了可测的数。</text>
+<polyline points="140,260 152,251 176,233 152,215 164,197 152,179 128,197 152,179 140,161 164,143 140,134 116,152 92,143 68,134 80,152 68,134 80,125 56,116 68,98 44,80 32,98 56,107 80,125 92,134 80,125 68,107 80,125 92,143 104,125 80,143 68,152" fill="none" stroke="#3f5f6b" stroke-width="2"/>
+<circle cx="68" cy="152" r="7" fill="#6b3f4a"/>
+<text x="140" y="150" font-size="11" text-anchor="start" fill="#8a8273">起点</text>
+<rect x="620" y="120" width="370" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M621.6,128 v164" stroke="#6b3f4a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="634" y="177.11" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">位移 ∝ √时间</text>
+<text x="634" y="194.93" font-size="11" text-anchor="start" fill="#463f38">不是直线跑，是乱撞</text>
+<text x="634" y="212.75" font-size="11" text-anchor="start" fill="#463f38">抖得越厉害，说明分子</text>
+<text x="634" y="230.57000000000002" font-size="11" text-anchor="start" fill="#463f38">撞得越积极——</text>
+<text x="634" y="248.39000000000001" font-size="11" text-anchor="start" fill="#463f38">由此算出阿伏伽德罗数</text>
+<text x="70" y="420" font-size="12.5" text-anchor="start" fill="#463f38">佩兰 1908 年用显微镜真的数了出来，和爱因斯坦算的对上了。</text>
+</svg>

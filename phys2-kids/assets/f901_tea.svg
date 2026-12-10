@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="470" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">四件回不去的事</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">全书地图：茶凉、冰化、墨散、牌乱——它们都有同一个方向。</text>
+<rect x="70" y="120" width="225" height="110" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v94" stroke="#6b3f4a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="182.5" y="169.17000000000002" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">茶凉了</text>
+<text x="182.5" y="186.99" font-size="11" text-anchor="middle" fill="#463f38">不会自己热回去</text>
+<rect x="315" y="120" width="225" height="110" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M316.6,128 v94" stroke="#3f5f6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="427.5" y="169.17000000000002" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">冰化了</text>
+<text x="427.5" y="186.99" font-size="11" text-anchor="middle" fill="#463f38">不会自己冻回来</text>
+<rect x="560" y="120" width="225" height="110" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M561.6,128 v94" stroke="#8a6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="672.5" y="169.17000000000002" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">墨散了</text>
+<text x="672.5" y="186.99" font-size="11" text-anchor="middle" fill="#463f38">不会自己聚回去</text>
+<rect x="805" y="120" width="225" height="110" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M806.6,128 v94" stroke="#6b3f4a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="917.5" y="169.17000000000002" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">牌乱了</text>
+<text x="917.5" y="186.99" font-size="11" text-anchor="middle" fill="#463f38">不会自己洗回原样</text>
+<text x="70" y="290" font-size="14" text-anchor="start" fill="#1b1a17" class="h">这一册只追一个问题：这个「方向」从哪儿来？</text>
+<text x="80" y="326" font-size="12" text-anchor="start" fill="#463f38">· 底层定律几乎都允许倒着放——把电影倒着播，力学方程照样成立。</text>
+<text x="80" y="364" font-size="12" text-anchor="start" fill="#463f38">· 可现实里没有一件事能倒着放。</text>
+<text x="80" y="402" font-size="12" text-anchor="start" fill="#463f38">· 答案不在单条定律里，在「数有多少种排法」里。</text>
+</svg>

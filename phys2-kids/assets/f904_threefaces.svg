@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="470" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">同一条定律，三种说法</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">克劳修斯、开尔文、玻尔兹曼说的是同一件事——只是用的语言不同。</text>
+<rect x="70" y="120" width="290" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v134" stroke="#6b3f4a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="179.23000000000002" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">克劳修斯</text>
+<text x="215.0" y="197.86" font-size="11.5" text-anchor="middle" fill="#463f38">热不会自己</text>
+<text x="215.0" y="216.49" font-size="11.5" text-anchor="middle" fill="#463f38">从冷流向热</text>
+<rect x="385" y="120" width="290" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M386.6,128 v134" stroke="#3f5f6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="179.23000000000002" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">开尔文</text>
+<text x="530.0" y="197.86" font-size="11.5" text-anchor="middle" fill="#463f38">热不能全部</text>
+<text x="530.0" y="216.49" font-size="11.5" text-anchor="middle" fill="#463f38">变成功而无其他影响</text>
+<rect x="700" y="120" width="290" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M701.6,128 v134" stroke="#8a6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="845.0" y="179.23000000000002" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">玻尔兹曼</text>
+<text x="845.0" y="197.86" font-size="11.5" text-anchor="middle" fill="#463f38">排法多的状态</text>
+<text x="845.0" y="216.49" font-size="11.5" text-anchor="middle" fill="#463f38">更可能出现</text>
+<path d="M365,195 L382,195" fill="none" stroke="#8a8273" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M680,195 L697,195" fill="none" stroke="#8a8273" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="310" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">箭头是互推的：违反一种说法，就能推出违反另外两种。</text>
+<rect x="70" y="350" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,358 v84" stroke="#8a6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="384.93" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">为什么三种都要讲：</text>
+<text x="84" y="402.75" font-size="11" text-anchor="start" fill="#463f38">克劳修斯和开尔文好验（冷热、热机），玻尔兹曼好算（数排法）。</text>
+<text x="84" y="420.57" font-size="11" text-anchor="start" fill="#463f38">遇到具体问题时，挑最顺手的那一种用。</text>
+</svg>

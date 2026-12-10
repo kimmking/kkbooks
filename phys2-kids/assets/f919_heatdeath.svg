@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="500" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">温差会越来越小</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">如果一直按现在的定律外推，宇宙里的温差会越来越小——这是一个推论，不是一个观测。</text>
+<path d="M110,340 L940,340" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M110,340 L110,110" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M105,110 L115,110" fill="none" stroke="#463f38" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M105,190 L115,190" fill="none" stroke="#463f38" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M105,270 L115,270" fill="none" stroke="#463f38" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M105,340 L115,340" fill="none" stroke="#463f38" stroke-width="1.2" stroke-linecap="round"/>
+<text x="101" y="114" font-size="10.5" text-anchor="end" fill="#8a8273">大</text>
+<text x="101" y="274" font-size="10.5" text-anchor="end" fill="#8a8273">小</text>
+<text x="101" y="344" font-size="10.5" text-anchor="end" fill="#8a8273">无</text>
+<polyline points="150,130 300,180 480,240 680,290 900,330" fill="none" stroke="#6b3f4a" stroke-width="3"/>
+<text x="530" y="380" font-size="12" text-anchor="middle" fill="#8a8273">时间 →</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#8a6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">这是一条外推：基于当前定律推测极遥远的未来，不是已经被观测到的事实。</text>
+</svg>

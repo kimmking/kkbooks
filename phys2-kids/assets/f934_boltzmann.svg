@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="500" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">刻在墓碑上的公式</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">S = k · log W：熵等于「排法数」的对数再乘一个常数。</text>
+<rect x="330" y="110" width="400" height="190" rx="6" fill="#fbf8f1" stroke="#463f38" stroke-width="2"/>
+<text x="530" y="180" font-size="30" text-anchor="middle" fill="#6b3f4a" class="h">S = k · log W</text>
+<text x="530" y="240" font-size="12" text-anchor="middle" fill="#8a8273">（玻尔兹曼的墓碑）</text>
+<rect x="70" y="330" width="450" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,338 v134" stroke="#3f5f6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="381.02" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">S = 熵</text>
+<text x="84" y="398.84" font-size="11" text-anchor="start" fill="#463f38">W = 这一档背后有多少种排法</text>
+<text x="84" y="416.65999999999997" font-size="11" text-anchor="start" fill="#463f38">log = 对数：把巨大的排法数</text>
+<text x="84" y="434.47999999999996" font-size="11" text-anchor="start" fill="#463f38">压缩成能用的数</text>
+<rect x="550" y="330" width="440" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M551.6,338 v134" stroke="#8a6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="381.02" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">这条公式的意思就一句：</text>
+<text x="564" y="398.84" font-size="11" text-anchor="start" fill="#463f38">排法越多，熵越大。</text>
+<text x="564" y="416.65999999999997" font-size="11" text-anchor="start" fill="#463f38">能数排法，就能算熵——</text>
+<text x="564" y="434.47999999999996" font-size="11" text-anchor="start" fill="#463f38">不用微积分。</text>
+</svg>

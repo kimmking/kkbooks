@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="450" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">为什么「排法多」就等于「更可能」</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">如果每种微观排法机会均等，那么排在最多那种档里的系统，就最常被看到。</text>
+<rect x="70" y="120" width="450" height="170" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v154" stroke="#3f5f6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="179.91500000000002" font-size="13" text-anchor="start" fill="#1b1a17" class="h">假设</text>
+<text x="84" y="198.54500000000002" font-size="11.5" text-anchor="start" fill="#463f38">每一种微观排法</text>
+<text x="84" y="217.175" font-size="11.5" text-anchor="start" fill="#463f38">出现的机会一样大</text>
+<text x="84" y="235.80500000000004" font-size="11.5" text-anchor="start" fill="#463f38">（这是统计力学的起点）</text>
+<rect x="550" y="120" width="440" height="170" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M551.6,128 v154" stroke="#6b3f4a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="179.91500000000002" font-size="13" text-anchor="start" fill="#1b1a17" class="h">推论</text>
+<text x="564" y="198.54500000000002" font-size="11.5" text-anchor="start" fill="#463f38">排法多的宏观状态</text>
+<text x="564" y="217.175" font-size="11.5" text-anchor="start" fill="#463f38">被看到的次数多</text>
+<text x="564" y="235.80500000000004" font-size="11.5" text-anchor="start" fill="#463f38">宏观上的「必然」= 压倒性的多</text>
+<text x="70" y="340" font-size="14" text-anchor="start" fill="#1b1a17" class="h">一个数量级的例子</text>
+<text x="82" y="374" font-size="12" text-anchor="start" fill="#463f38">一屋子分子自己聚回房间角落不是不可能，只是概率小到宇宙年龄内不会碰上一次。</text>
+<text x="82" y="404" font-size="12" text-anchor="start" fill="#463f38">「不可能」在这里是「概率小到可以忽略」的意思——这一点第三章还要细讲。</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5f6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2f"/></marker></defs><rect width="1060" height="460" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#6b3f4a}.t{fill:#3f5f6b}.g{fill:#8a6b2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">时间之箭</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">四个方向都指向同一边：热、乱、记忆、宇宙膨胀。</text>
+<text x="100" y="142" font-size="13" text-anchor="start" fill="#463f38" class="h">热力学</text>
+<path d="M240,136 L700,136" fill="none" stroke="#6b3f4a" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="720" y="142" font-size="12" text-anchor="start" fill="#6b3f4a">温差变小</text>
+<text x="100" y="212" font-size="13" text-anchor="start" fill="#463f38" class="h">统计</text>
+<path d="M240,206 L700,206" fill="none" stroke="#3f5f6b" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="720" y="212" font-size="12" text-anchor="start" fill="#3f5f6b">排法变多</text>
+<text x="100" y="282" font-size="13" text-anchor="start" fill="#463f38" class="h">心理</text>
+<path d="M240,276 L700,276" fill="none" stroke="#8a6b2f" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="720" y="282" font-size="12" text-anchor="start" fill="#8a6b2f">记得过去</text>
+<text x="100" y="352" font-size="13" text-anchor="start" fill="#463f38" class="h">宇宙</text>
+<path d="M240,346 L700,346" fill="none" stroke="#6b3f4a" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="720" y="352" font-size="12" text-anchor="start" fill="#6b3f4a">一直在膨胀</text>
+<text x="70" y="430" font-size="12.5" text-anchor="start" fill="#463f38">这四支箭为什么同向？至今没有公认的统一解释。</text>
+</svg>
