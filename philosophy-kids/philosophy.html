@@ -54,6 +54,8 @@
   .chap:first-of-type{border-top:none}
   .chap-head{position:relative;margin-bottom:34px}
   .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap-no .era{letter-spacing:.12em;margin-left:16px;opacity:.78;font-size:12px;
+                padding-left:14px;border-left:1px solid var(--line)}
   .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
            line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
   .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
@@ -116,6 +118,12 @@
   .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
              border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
   .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳（与后四卷同款，灰底小字） */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
   details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
   details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
   details.deep summary::marker{color:var(--red)}
@@ -484,7 +492,7 @@
 <ol><li>这件事里，我用的词到底是什么意思？</li><li>我凭什么相信我现在的看法？</li><li>如果我是对的，会有什么后果？如果错了呢？</li></ol>
 <p>写完你会发现：<strong>大部分“想不通”，是因为第一个问题没问清。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>哲学不是一堆知识，是一个习惯：<strong>不肯把“大家都这么说”当成理由。</strong></p></aside></section>
-<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">第一章</div><h2>万物从哪来</h2><p class="q">如果把世界上所有东西一层层剥开，最后剩下什么？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">米利都不是一座安静的城市。</p>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">第一章<span class="era">前 600 — 前 450</span></div><h2>万物从哪来</h2><p class="q">如果把世界上所有东西一层层剥开，最后剩下什么？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">米利都不是一座安静的城市。</p>
 <p>它是爱奥尼亚最富的港口之一，船从埃及、腓尼基、黑海开进来，卸下粮食、铜、香料、奴隶，也卸下别人家的神。街上能听见五六种语言。码头上有人做皮革，有人放贷，有人画地图。</p>
 <p>一个天天看货、算账、看天的人，很容易生出一种不敬神的念头：<strong>这东西不管是谁造的，它总得有点规矩吧。</strong></p>
 <p>泰勒斯就在这儿说了一句话，这句话后来被当成西方哲学的第一句：</p>
@@ -496,6 +504,10 @@
 <p>关键不在答案对不对，在于<strong>他把问题换了一个问法</strong>：</p>
 <p>从“谁干的”——变成“由什么构成”。</p>
 <p>这一步换了以后，剩下的就是排队改答案的事了。</p>
+<aside class="status"><b>一个必须先说清的事实</b><p><strong>泰勒斯没有留下一个字。</strong> 我们手里关于他的一切，都是别人转述的。</p>
+<ul><li>最主要的来源是<strong>亚里士多德</strong>，隔了两百多年。他在《形而上学》里讲泰勒斯，是为了给自己的“四因说”找一个最早的先驱——<strong>转述者的目的，会影响他转述的重点。</strong></li><li>再往后是<strong>辛普里丘</strong>，六世纪的新柏拉图主义者，隔了一千年。</li><li>连“水”这个字都不一定准。有学者认为原文更接近“湿气”或“滋养的东西”；还有记载说他只说过“大地浮在水上”。</li></ul>
+<p>所以这一章讲的泰勒斯，是<strong>“亚里士多德们眼里的泰勒斯”</strong>。这不削弱他的位置——把问题从“谁干的”换成“由什么构成”，这一步确实发生了。但它提醒一件事：<strong>哲学史的第一页，就是一段二手转述。</strong></p>
+<p>读古代哲学，你永远在读“别人整理的别人”。这不是缺陷，是这门学科的材料状况——<strong>它没有实验记录，只有抄本和评论。</strong></p></aside>
 <h3 id="二-八份答卷-一个问题">二 八份答卷，一个问题</h3>
 <p>后面一百五十年，米利都周围冒出一串人，全在答同一道题。答案一个比一个抽象。</p>
 <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" role="img" aria-label="八种本原提案">
@@ -974,7 +986,7 @@
 <p>大部分人会在脑子里造出一个“黑的、空的房间”——但那还是一个房间。<strong>你没法想象“什么都没有”。</strong></p>
 <p>这不是你笨。这是巴门尼德那个论证的起点。你现在已经站在两千五百年前的那个问题上了。</p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>这一章所有人都在做同一件事：<strong>把「谁干的」换成「由什么构成」。</strong>换完这一句，神话就让位了。</p></aside></section>
-<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">第二章</div><h2>雅典街头</h2><p class="q">有没有「真的对」，还是只有「对你来说对」？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">公元前 399 年春天，雅典，五百零一人坐在审判席上。</p>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">第二章<span class="era">前 450 — 前 322</span></div><h2>雅典街头</h2><p class="q">有没有「真的对」，还是只有「对你来说对」？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">公元前 399 年春天，雅典，五百零一人坐在审判席上。</p>
 <p>被告七十岁，披着一件旧斗篷，光脚。他被控两条罪：不敬城邦的神；败坏青年。</p>
 <p>按雅典惯例，被告可以带家人上来哭，可以求情，可以把几个孩子推到台前让陪审员心软。他没有。他站在那里，做了一件在当时很反常的事：</p>
 <p><strong>他向审判他的人提了几个问题。</strong></p>
@@ -1641,7 +1653,7 @@
 <p>三轮之内，对方多半会说“这问题好烦”。</p>
 <p><strong>恭喜，你们刚刚做了一次哲学。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>这一章的三个人，分别做了一件事：<strong>苏格拉底拆，柏拉图建，亚里士多德落地。</strong>拆、建、落地，是哲学永远在循环的三个动作。</p></aside></section>
-<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">第三章</div><h2>上帝与理性</h2><p class="q">如果有一个全能的神，人还能用自己的脑子想事吗？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">公元 386 年秋天，意大利米兰。一个三十一岁的男人在朋友家的花园里哭。</p>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">第三章<span class="era">300 — 1400</span></div><h2>上帝与理性</h2><p class="q">如果有一个全能的神，人还能用自己的脑子想事吗？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">公元 386 年秋天，意大利米兰。一个三十一岁的男人在朋友家的花园里哭。</p>
 <p>他叫奥古斯丁，来自北非，在罗马帝国当过修辞学教师，靠嘴吃饭，混得不错。此刻他哭的原因很具体：他改不掉一些习惯，又觉得自己该改。他在《忏悔录》里写，那时他心里有两股力量在撕，“一股拉我往这边，一股拉我往那边”。</p>
 <p>就在这时，隔壁传来一个孩子的声音，反复唱一句话：<strong>拿起来读，拿起来读。</strong></p>
 <p>他愣住了。他抓起手边的书——保罗书信——随便翻开一页，读到一段，说不要再放纵欲望。他说，读完那一行，心里的乱突然静了。</p>
@@ -2122,7 +2134,7 @@
 <p>然后在每件事后面补一句：<strong>如果我要向一个完全不信的人解释，我第一句会说什么？</strong></p>
 <p>你会发现，有些事你其实有理由，只是没说出来；有些事你真的只有“我就是这么觉得”。这两种都行，但<strong>知道自己是哪一种，很重要。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>中世纪不是理性和信仰打仗的一千年，是<strong>它们谈判</strong>的一千年。谈判的结果有四种（理性当仆人、各管一块、互不干涉、理性只处理词），今天你跟“科学 vs 宗教”的每一次争论，用的还是这四种老方案。</p></aside></section>
-<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">第四章</div><h2>我怀疑，所以我存在</h2><p class="q">有什么东西是我绝对确定、连魔鬼都骗不了的？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1641 年冬天，荷兰。一个四十多岁的男人把自己关在火炉边，决定干一件很怪的事：把从小到大相信的一切，全部推倒重来。</p>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">第四章<span class="era">1400 — 1780</span></div><h2>我怀疑，所以我存在</h2><p class="q">有什么东西是我绝对确定、连魔鬼都骗不了的？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1641 年冬天，荷兰。一个四十多岁的男人把自己关在火炉边，决定干一件很怪的事：把从小到大相信的一切，全部推倒重来。</p>
 <p>他叫笛卡尔。他不是疯子，也不是失恋了。他是认真的。</p>
 <p>他的理由很硬：<strong>我们一生中相信的东西，绝大多数是别人塞进来的。</strong>小时候老师说的、父母说的、书上写的、街上大家都这么讲的。这些东西里，有多少是真的？没人查过。</p>
 <p>他给自己定了一条规矩：<strong>凡是有一点点可疑的，就先当成假的。</strong>不是永远不信，是暂时搁置，等找到一块绝对牢固的地基，再在上面重建。</p>
@@ -2554,7 +2566,7 @@
 <ol><li>写下三件你“确定”的事（例：我有两只手；我妈妈爱我；明天要上学）。</li><li>对每件事问一句：<strong>如果它是假的，会是什么样？我能用什么办法排除这个可能？</strong></li><li>排不掉的，圈出来。</li></ol>
 <p>你会发现：有些事你其实有证据（明天要上学，有课表），有些事只有感觉（妈妈爱我，你没有直接读到她的心）。<strong>这不是让你变冷漠，是让你知道自己在凭什么相信。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>近代哲学干的第一件事，是把“我知道”和“世界是”分开。笛卡尔用怀疑找到了最小的一块地基（我在思），休谟用经验证明了最大的一个洞（因果看不见）。两个人一个往内、一个往外，把“人到底能知道什么”这个问题，逼到了康德面前。</p></aside></section>
-<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">第五章</div><h2>康德的两层世界</h2><p class="q">为什么你看到的世界，不是世界本身？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1781 年，普鲁士东部小城柯尼斯堡。一个五十七岁的男人终于出版了一本他写了十年的书，叫《纯粹理性批判》。</p>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">第五章<span class="era">1780 — 1830</span></div><h2>康德的两层世界</h2><p class="q">为什么你看到的世界，不是世界本身？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1781 年，普鲁士东部小城柯尼斯堡。一个五十七岁的男人终于出版了一本他写了十年的书，叫《纯粹理性批判》。</p>
 <p>他叫康德，一辈子没离开过这座城市，没结婚，作息精确到邻居拿他的散步时间来对表。他讲课时喜欢盯着前排一个学生的外套看，据说是因为那个人衣服上的扣子少了一颗，让他没法集中注意力。这些细节听起来像个怪人，但他在书里干的事一点也不怪：<strong>他要把“人能不能认识世界”这个问题，重新问一遍。</strong></p>
 <p>他为什么要重问？因为他刚被一个人打醒了。</p>
 <p>那个人是休谟。康德后来说，是休谟把他“从独断论的迷梦中唤醒”（《未来形而上学导论》前言，1783）。</p>
@@ -2656,6 +2668,12 @@
 <p>这条线划下去，把很多老问题一次性判了“不可问”：</p>
 <ul><li>世界有没有开端？——这是把“时间”用在时间之外，越界。</li><li>灵魂是不是不朽？——灵魂不是时空里的对象，越界。</li><li>神存不存在？——同上。</li></ul>
 <p>这就是康德的自称：<strong>“我要限制知识，为信仰留出地盘。”</strong>（《纯粹理性批判》第二版序）他不是要消灭宗教，是要把“证明神存在”这条死路封掉，让信仰回到它该待的地方——不是知识，是实践。</p>
+<aside class="status"><b>这套体系最脆弱的一环</b><p>“物自体”是康德被攻击得最狠的地方，而且攻击来自他自己的逻辑。</p>
+<p>雅可比在 1787 年就指出了这个矛盾：<strong>你既然说物自体“存在”，那你已经把“存在”这个范畴用在它身上了。</strong> 可你同时说它不在时空里、不在范畴下、不可知。<strong>要么它受范畴管（那就可知），要么它不受管（那你就不能称它“存在”）。</strong> 两头不能都要。</p>
+<p>康德晚年试着回应过，但没给出让批评者满意的答案。后来分了两条路：</p>
+<ul><li><strong>德国观念论</strong>（费希特、谢林、黑格尔）干脆取消物自体：既然不可知，就不必假设它在。</li><li><strong>新康德主义</strong>（十九世纪末）把它读成一个<strong>界限概念</strong>，不是“一个东西”，而是“知识到此为止”的那个标记。</li></ul>
+<p>所以今天比较稳的说法是：<strong>“物自体”更像一块界碑，不像一个仓库。</strong> 它的功能是提醒你知识有边界，而不是断言边界外面堆着什么。</p>
+<p>这不是说康德错了。它说明的是<strong>一个体系里最硬的那句话，往往也是它最容易被拆的那句话</strong>——而拆它的方式，通常就是拿它自己的工具去戳它。</p></aside>
 <h3 id="三-四组二律背反">三 四组二律背反</h3>
 <p>康德最漂亮的一手，是<strong>二律背反</strong>（Antinomie）。</p>
 <p>他发现：当理性去追问“世界整体”这类问题时，会得出两组<strong>同样有说服力、又互相矛盾</strong>的结论。不是一方对一方错，是双方都能证明。</p>
@@ -2822,7 +2840,7 @@
 <ol><li>它的<strong>颜色</strong>，是在它身上，还是在你眼里？（物理学告诉你：物体反射特定波长的光，颜色是你视觉系统的翻译。）</li><li>它的<strong>边界</strong>，是它自己划的，还是你划的？（一个杯子和空气之间，原子在哪儿分开？）</li><li>如果没有人看它，它还是“杯子”吗？</li></ol>
 <p>不用回答完。<strong>感觉到“我以为我在看世界，其实我在看世界给我的版本”，这一步就到了。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>康德把世界分成了“现象”和“物自体”两层，并证明我们只能待在下面那层。这不是悲观，是一次大扫除：它把“世界有没有开端”“灵魂是否不朽”这类问题从“没答案”改判为“问错了”。黑格尔接着把这道裂缝当成发动机，说矛盾不是要消灭的，是要抬高一层收进来的。</p></aside></section>
-<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">第六章</div><h2>谁在决定你的生活</h2><p class="q">你以为你在选，真的是你在选吗？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">1889 年 1 月，意大利都灵。一个四十五岁的男人在街上看见一匹马被车夫鞭打。他冲过去，抱住马的脖子，然后倒在地下。</p>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">第六章<span class="era">1800 — 1970</span></div><h2>谁在决定你的生活</h2><p class="q">你以为你在选，真的是你在选吗？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">1889 年 1 月，意大利都灵。一个四十五岁的男人在街上看见一匹马被车夫鞭打。他冲过去，抱住马的脖子，然后倒在地下。</p>
 <p>他叫尼采。之后十一年，他再也没有恢复清醒。据说他最后写下的几封信署名“狄奥尼索斯”和“被钉在十字架上的人”。</p>
 <p>关于那一抱，故事版本很多，细节无法核实（最早的记载来自他房东的转述），所以这里只当传闻看。但有一件事是真的：<strong>在那之前十年，他已经把西方哲学的地基拆得差不多了。</strong></p>
 <p>他拆的方式很特别。他不写体系，他写格言、写诗、写寓言。他说：“<strong>我教你们超人。人是应被超越的东西。</strong>”（《查拉图斯特拉如是说》序）他还说了一句更有名、也更容易被误解的话：“<strong>上帝死了。</strong>”（《快乐的科学》§125）</p>
@@ -3212,7 +3230,7 @@
 <path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
 </svg></div><div class="b"><div class="nm">波伏娃</div><div class="en">BEAUVOIR</div><div class="yr">1908 — 1986</div><div class="q">「女人不是天生的，而是被造成的。」<small>《第二性》</small></div><div class="kw"><span>第二性</span><span>成为</span><span>他者</span></div></div></div></div>
 <aside class="aside one"><h4>如果只记一件事</h4><p>这一章的所有人都在拆同一个东西：<strong>“我”不是透明的。</strong>叔本华说底下有意志，马克思说位置决定视角，弗洛伊德说水下有冰山，海德格尔说“大家”在替你活，萨特说你会主动躲开自己的自由。他们给出的出口不一样（审美、革命、分析、本真、承担），但起点是同一个：<strong>先承认你没那么自由，才谈得上自由。</strong></p></aside></section>
-<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">第七章</div><h2>语言出了什么问题</h2><p class="q">那些吵不完的难题，会不会只是话没说清？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1911 年，剑桥。一个从维也纳来的年轻人闯进罗素的办公室，待了几个小时，几乎没停地说。罗素后来回忆：他走的时候，我心想，这人要么是疯子，要么是个天才。</p>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">第七章<span class="era">1900 — 1970</span></div><h2>语言出了什么问题</h2><p class="q">那些吵不完的难题，会不会只是话没说清？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1911 年，剑桥。一个从维也纳来的年轻人闯进罗素的办公室，待了几个小时，几乎没停地说。罗素后来回忆：他走的时候，我心想，这人要么是疯子，要么是个天才。</p>
 <p>他叫维特根斯坦。当时 22 岁，本来是学航空工程的，因为读罗素的《数学原理》读得睡不着，跑来问：我能不能不学工程，学哲学？</p>
 <p>罗素让他写一篇东西看看。他写了几行就交了，罗素看了一眼就明白，这不是学生作业。</p>
 <p>十几年后，这个人在第一次世界大战的战壕里写完了《逻辑哲学论》。书很短，七条主命题，最后一条只有一句话：</p>
@@ -3543,7 +3561,7 @@
 <ol><li>圈出里面最关键的那个词（“尊重”“自由”“公平”“努力”）。</li><li>写下你对这个词的定义，一句话。</li><li>问：<strong>对方用的，是同一个定义吗？</strong></li></ol>
 <p>多数时候不是。<strong>你们不是意见不合，是在用同一个词说不同的东西。</strong></p></aside>
 <aside class="aside one"><h4>如果只记一件事</h4><p>20 世纪哲学最大的转向，是不再问“世界是什么”，改问“你这句话是什么意思”。弗雷格分开意思和指称，罗素拆穿语法的伪装，维特根斯坦画了一条可说/不可说的线（后来又自己擦掉），波普尔给出“可证伪”，库恩说科学是换范式。这套手艺的用处很朴素：<strong>让你在开口前，先知道自己说的是什么。</strong></p></aside></section>
-<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">第八章</div><h2>今天还在吵的 5 个问题</h2><p class="q">那些两千年的老问题，跟 AI、跟气候有什么关系？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1980 年，美国哲学家约翰·塞尔发表了一篇论文，标题很朴素：《心灵、大脑与程序》。</p>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">第八章<span class="era">1970 — 今天</span></div><h2>今天还在吵的 5 个问题</h2><p class="q">那些两千年的老问题，跟 AI、跟气候有什么关系？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1980 年，美国哲学家约翰·塞尔发表了一篇论文，标题很朴素：《心灵、大脑与程序》。</p>
 <p>他描述了一个实验，后来成了这个领域最著名的思想实验之一：<strong>中文屋</strong>。</p>
 <p>假设你被关在一间屋子里，不懂一个汉字。屋里有一本厚厚的规则手册，用英文写成，告诉你：“看到这种笔画组合，就照抄那种笔画组合出来。”窗口递进来一张写着中文的纸，你按手册对照，抄出一张中文的纸递出去。</p>
 <p>外面的人看：输入中文，输出中文，答得还挺好。他们得出结论：屋里那个人懂中文。</p>
@@ -3865,6 +3883,10 @@
 <p><strong>三，分配公平：税收与基本收入。</strong> 罗尔斯和诺齐克的老架，今天打到了“机器人替代劳动之后，人靠什么活”。</p>
 <p><strong>四，动物与基因编辑。</strong> 辛格（1946— ）在《动物解放》（1975）里提了一个简单的标准：<strong>感受苦乐的能力</strong>。如果一只猪能受苦，那“它是什么物种”就不该是决定它被怎么对待的唯一理由。基因编辑把这个问题推得更远：如果能改掉痛苦，该不该改？</p>
 <p><strong>五，数据与隐私。</strong> 你的行为数据被收集、被用来预测你。这不是新问题（“你是谁”、“谁有权知道”），但规模和速度是新的。</p>
+<aside class="status"><b>这五个问题，共识程度完全不同</b><p>把它们混在一起说“哲学没有答案”，是偷懒。<strong>“有没有共识”本身是可以分级的：</strong></p>
+<table><thead><tr><th>问题</th><th>状态</th><th>卡在哪</th></tr></thead><tbody><tr><td>AI 有没有意识</td><td><strong>长期无解</strong></td><td>判据问题，不是数据问题——你要什么证据才肯承认“它有感觉”？</td></tr><tr><td>气候责任怎么分</td><td><strong>部分有共识</strong></td><td>“在变暖、主要是人为”几乎无争议；“谁该付多少”没有公式</td></tr><tr><td>分配公平</td><td><strong>长期对峙</strong></td><td>罗尔斯与诺齐克的分歧不是事实之争，是“什么算公平”的定义之争</td></tr><tr><td>动物与基因编辑</td><td><strong>在收敛</strong></td><td>伦理学界大体接受“感受苦乐的能力”是核心判据；公众态度仍分裂</td></tr><tr><td>数据与隐私</td><td><strong>技术跑在规则前</strong></td><td>各国路径不同（欧洲重权利、美国重市场、中国重安全），没有公认框架</td></tr></tbody></table>
+<p>分档本身就有用：<strong>对“长期无解”的，别指望一篇论文定论，要问“你接受哪个判据”；对“在收敛”的，值得跟数据；对“跑在规则前”的，规则会滞后，但不会不来。</strong></p>
+<p>一句话：<strong>“哲学没有答案”这句话，本身就是一句偷懒的答案。</strong></p></aside>
 <h3 id="七-为什么这些争论不会结束">七 为什么这些争论不会结束</h3>
 <p>有人会不耐烦：都吵了两千年，还没个结论，是不是哲学没本事？</p>
 <p>先看一个更具体的问题：<strong>AI 有没有意识，怎么才能有结论？</strong></p>

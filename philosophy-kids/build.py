@@ -275,6 +275,9 @@ def parse_blocks(body, heads=None):
                 out.append('<details class="deep"><summary>%s</summary><div class="in">%s</div></details>' % (inline(title), inner))
             elif typ == "one":
                 out.append('<aside class="aside one"><h4>%s</h4>%s</aside>' % (inline(title), inner))
+            elif typ == "status":
+                # 与后四卷（tools/bookkit.py）保持一致：状态标注是灰底小字，不是大卡片
+                out.append('<aside class="status"><b>%s</b>%s</aside>' % (inline(title), inner))
             else:
                 out.append('<aside class="aside %s"><h4>%s</h4>%s</aside>' % (typ, inline(title), inner))
             continue
@@ -367,9 +370,12 @@ def chapter(md_path, first=False):
     lines = ["red", "teal", "gold"]
     on = meta.get("line", "red")
     bars = "".join('<span class="%s"></span>' % ("on" if c == on else "") for c in lines)
-    cover = ('<div class="chap-head"%s><div class="chap-no">%s</div><h2>%s</h2>'
+    # kicker 是年代标签（前 600 — 前 450 之类），只对正文章节有意义。
+    # 序章 / 尾声 / 附录的 kicker 是类型标签（序章 / 今天 / 工具页），与 chap-no 重复或不表达年代，不显示。
+    kick = ('<span class="era">%s</span>' % kicker) if (kicker and no.startswith("第")) else ""
+    cover = ('<div class="chap-head"%s><div class="chap-no">%s%s</div><h2>%s</h2>'
              '<p class="q">%s</p><div class="lines3" style="color:var(--%s)">%s</div></div>'
-             % ("" if not first else ' style="margin-top:8px"', no, title, inline(q), color, bars))
+             % ("" if not first else ' style="margin-top:8px"', no, kick, title, inline(q), color, bars))
     heads = []
     html_body = parse_blocks(body, heads)
     sec = ('<section class="chap" id="%s">%s%s</section>' % (cid, cover, html_body))
