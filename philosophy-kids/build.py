@@ -3,6 +3,11 @@
 build.py — 《为什么世界是这样的？》构建脚本
 Markdown（src/*.md） + 内联 SVG（assets/*.svg） → 单文件 philosophy.html
 无第三方依赖，直接 python3 build.py
+
+src/*.md front matter 字段：id / no / title / question / era / color / line
+  era 是章节头的年代标签（如「前 600 — 前 450」），只渲染正文章节；
+  封面小字「给 12 — 15 岁」写在下面的 COVER 常量里，不占 front matter。
+  注意与后四卷 bookkit.py 的区别：那边 kicker 是 book.json 里的封面小字。
 """
 import os, re, sys, html
 
@@ -365,14 +370,16 @@ def chapter(md_path, first=False):
     no = meta.get("no", "")
     title = meta.get("title", "")
     q = meta.get("question", "")
-    kicker = meta.get("kicker", "")
+    era = meta.get("era", "")
     color = meta.get("color", "red")
     lines = ["red", "teal", "gold"]
     on = meta.get("line", "red")
     bars = "".join('<span class="%s"></span>' % ("on" if c == on else "") for c in lines)
-    # kicker 是年代标签（前 600 — 前 450 之类），只对正文章节有意义。
-    # 序章 / 尾声 / 附录的 kicker 是类型标签（序章 / 今天 / 工具页），与 chap-no 重复或不表达年代，不显示。
-    kick = ('<span class="era">%s</span>' % kicker) if (kicker and no.startswith("第")) else ""
+    # era 是年代标签（前 600 — 前 450 之类），只对正文章节有意义。
+    # 字段名用 era 而不是 kicker：kicker 在后四卷的 book.json 里是「给 12 — 15 岁」的封面小字，
+    # 同一字段两种语义容易踩坑；era 既对齐这里渲染出的 <span class="era">，也和封面 kicker 分开。
+    # 序章 / 尾声 / 附录的 era 是类型标签（序章 / 今天 / 工具页），与 chap-no 重复或不表达年代，不显示。
+    kick = ('<span class="era">%s</span>' % era) if (era and no.startswith("第")) else ""
     cover = ('<div class="chap-head"%s><div class="chap-no">%s%s</div><h2>%s</h2>'
              '<p class="q">%s</p><div class="lines3" style="color:var(--%s)">%s</div></div>'
              % ("" if not first else ' style="margin-top:8px"', no, kick, title, inline(q), color, bars))

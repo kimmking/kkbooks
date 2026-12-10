@@ -3,7 +3,7 @@ id: ch4
 no: 第四章
 title: 我怀疑，所以我存在
 question: 有什么东西是我绝对确定、连魔鬼都骗不了的？
-kicker: 1400 — 1780
+era: 1400 — 1780
 line: teal
 color: teal
 ---

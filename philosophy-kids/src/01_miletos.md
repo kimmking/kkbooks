@@ -3,7 +3,7 @@ id: ch1
 no: 第一章
 title: 万物从哪来
 question: 如果把世界上所有东西一层层剥开，最后剩下什么？
-kicker: 前 600 — 前 450
+era: 前 600 — 前 450
 line: red
 color: red
 ---

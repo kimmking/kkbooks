@@ -3,7 +3,7 @@ id: ch6
 no: 第六章
 title: 谁在决定你的生活
 question: 你以为你在选，真的是你在选吗？
-kicker: 1800 — 1970
+era: 1800 — 1970
 line: gold
 color: gold
 ---

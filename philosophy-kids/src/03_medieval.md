@@ -3,7 +3,7 @@ id: ch3
 no: 第三章
 title: 上帝与理性
 question: 如果有一个全能的神，人还能用自己的脑子想事吗？
-kicker: 300 — 1400
+era: 300 — 1400
 line: gold
 color: gold
 ---

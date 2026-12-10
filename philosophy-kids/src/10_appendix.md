@@ -3,7 +3,7 @@ id: appendix
 no: 附录
 title: 年表、术语、索引
 question: 想回头查一个人、一个词，去哪儿找？
-kicker: 工具页
+era: 工具页
 line: gold
 color: gold
 ---

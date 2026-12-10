@@ -3,7 +3,7 @@ id: ch8
 no: 第八章
 title: 今天还在吵的 5 个问题
 question: 那些两千年的老问题，跟 AI、跟气候有什么关系？
-kicker: 1970 — 今天
+era: 1970 — 今天
 line: red
 color: red
 ---

@@ -3,7 +3,7 @@ id: ch7
 no: 第七章
 title: 语言出了什么问题
 question: 那些吵不完的难题，会不会只是话没说清？
-kicker: 1900 — 1970
+era: 1900 — 1970
 line: teal
 color: teal
 ---

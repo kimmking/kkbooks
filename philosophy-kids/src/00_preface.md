@@ -3,7 +3,7 @@ id: preface
 no: 序
 title: 一群不肯闭嘴的人
 question: 什么叫「哲学问题」？它跟神话、跟科学，到底差在哪一步？
-kicker: 序章
+era: 序章
 line: gold
 color: gold
 ---

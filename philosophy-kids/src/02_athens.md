@@ -3,7 +3,7 @@ id: ch2
 no: 第二章
 title: 雅典街头
 question: 有没有「真的对」，还是只有「对你来说对」？
-kicker: 前 450 — 前 322
+era: 前 450 — 前 322
 line: teal
 color: teal
 ---

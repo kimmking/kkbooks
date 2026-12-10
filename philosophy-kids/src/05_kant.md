@@ -3,7 +3,7 @@ id: ch5
 no: 第五章
 title: 康德的两层世界
 question: 为什么你看到的世界，不是世界本身？
-kicker: 1780 — 1830
+era: 1780 — 1830
 line: teal
 color: teal
 ---

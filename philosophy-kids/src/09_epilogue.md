@@ -3,7 +3,7 @@ id: epilogue
 no: 尾声
 title: 哲学是健身房，不是药房
 question: 学这些到底有什么用？
-kicker: 今天
+era: 今天
 line: gold
 color: gold
 ---
