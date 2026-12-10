@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="470" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">四个方程，跑出一道光</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">电生磁、磁生电，两个效应轮流发生——电磁波自己就能往前跑。</text>
+<rect x="90" y="120" width="300" height="100" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M91.6,128 v84" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="240.0" y="173.08" font-size="14" text-anchor="middle" fill="#1a1a16" class="h">变化的电场</text>
+<path d="M240,226 L240,262" fill="none" stroke="#8a8273" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="90" y="268" width="300" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M91.6,276 v64" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="240.0" y="310.86" font-size="13" text-anchor="middle" fill="#1a1a16" class="h">→ 生出磁场</text>
+<rect x="490" y="120" width="300" height="100" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M491.6,128 v84" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="640.0" y="173.08" font-size="14" text-anchor="middle" fill="#1a1a16" class="h">变化的磁场</text>
+<path d="M640,226 L640,262" fill="none" stroke="#8a8273" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="490" y="268" width="300" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M491.6,276 v64" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="640.0" y="310.86" font-size="13" text-anchor="middle" fill="#1a1a16" class="h">→ 生出电场</text>
+<path d="M410,160 Q500,200 590,160" fill="none" stroke="#5a6b46" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="70,420.0 88,407.5349359962907 106,398.1217543949947 124,394.0651303482946 142,396.35826690253225 160,404.43972425329713 178,416.3308797904435 196,429.1203639199301 214,439.67686487800614 232,445.4157830592925 250,444.9320311412416 268,438.34404846483017 286,427.2648029531721 304,414.40688030971677 322,402.9183484333115 340,395.6120006038568 358,394.2766855877921 376,399.23933507178924 394,409.28491938371434 412,421.95392913200703 430,434.1445488831236 448,442.8720897592634 466,445.9997453703183 484,442.76175654189916 502,433.9508958680113 520,421.72436933113124 538,409.0756570425073 556,399.10160490965785 574,394.24420875193334 592,395.69272855635825 610,403.09251615591495 628,414.6318454696173 646,427.4854862332917 664,438.5064189015972 682,444.99633478886847 700,445.36627614217207 718,439.5256684160636 736,428.9044960802099 754,416.1031925487632 772,404.25596338729036 790,396.2634234810817 808,394.0824253487512 826,398.24695339806254 844,407.7373859195509 862,420.2301340415505 880,432.6665373239733 898,442.00173050855443 916,445.9501327274643 934,443.54503741217223 952,435.37529577649326 970,423.4411455025421 988,410.6644827954236" fill="none" stroke="#5a6b46" stroke-width="2.6"/>
+<path d="M200,420 L990,420" fill="none" stroke="#8a8273" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="388" font-size="12" text-anchor="middle" fill="#5a6b46" class="h">光就是一种电磁波（算出来的速度 = 量出来的光速）</text>
+</svg>

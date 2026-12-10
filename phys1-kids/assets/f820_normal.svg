@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="440" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">斜面上一道题</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">把重力拆成两个方向：一个沿斜面往下滑，一个垂直压住斜面。</text>
+<rect x="390" y="226" width="70" height="50" rx="4" fill="#fbf9f1" stroke="#2f4a63" stroke-width="1.8"/>
+<text x="425" y="254" font-size="11" text-anchor="middle" fill="#2f4a63" class="h">物块</text>
+<path d="M425,254 L425,374" fill="none" stroke="#2f4a63" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="425.0" y="302.0" font-size="12" text-anchor="middle" fill="#2f4a63" class="h">重力 mg</text>
+<path d="M425,254 L520,254" fill="none" stroke="#8a6b2b" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="472.5" y="242.0" font-size="12" text-anchor="middle" fill="#8a6b2b" class="h">压力分量</text>
+<path d="M425,254 L425,184" fill="none" stroke="#5a6b46" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="425.0" y="207.0" font-size="12" text-anchor="middle" fill="#5a6b46" class="h">支持力 N</text>
+<path d="M425,254 L575,354" fill="none" stroke="#2f4a63" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="500.0" y="292.0" font-size="12" text-anchor="middle" fill="#2f4a63" class="h">下滑分量</text>
+<rect x="740" y="130" width="260" height="190" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M741.6,138 v174" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="754" y="192.75799999999998" font-size="12.5" text-anchor="start" fill="#1a1a16" class="h">为什么要拆</text>
+<text x="754" y="210.254" font-size="10.8" text-anchor="start" fill="#463f38">垂直方向：N 顶住重力分量，</text>
+<text x="754" y="227.75" font-size="10.8" text-anchor="start" fill="#463f38">物块不会陷进斜面。</text>
+<text x="754" y="245.24599999999998" font-size="10.8" text-anchor="start" fill="#463f38">沿面方向：没人顶，</text>
+<text x="754" y="262.74199999999996" font-size="10.8" text-anchor="start" fill="#463f38">所以它加速下滑。</text>
+</svg>

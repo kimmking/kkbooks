@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="470" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">两个人，互相推一把</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">穿冰鞋的两个人一推，同时向相反方向退——力总是成对出现。</text>
+<path d="M160,260 L900,260" fill="none" stroke="#d6d0bf" stroke-width="3" stroke-linecap="round"/>
+<rect x="380" y="210" width="90" height="50" rx="6" fill="#fbf9f1" stroke="#463f38" stroke-width="1.8"/>
+<rect x="620" y="210" width="90" height="50" rx="6" fill="#fbf9f1" stroke="#463f38" stroke-width="1.8"/>
+<text x="425" y="240" font-size="13" text-anchor="middle" fill="#2f4a63" class="h">甲</text>
+<text x="665" y="240" font-size="13" text-anchor="middle" fill="#8a6b2b" class="h">乙</text>
+<path d="M480,235 L540,235" fill="none" stroke="#2f4a63" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="510.0" y="223.0" font-size="11.5" text-anchor="middle" fill="#2f4a63" class="h">F 甲乙</text>
+<path d="M610,235 L550,235" fill="none" stroke="#8a6b2b" stroke-width="3" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="580.0" y="223.0" font-size="11.5" text-anchor="middle" fill="#8a6b2b" class="h">F 乙甲</text>
+<path d="M400,300 L280,300" fill="none" stroke="#2f4a63" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="340.0" y="288.0" font-size="11.5" text-anchor="middle" fill="#2f4a63" class="h">甲退</text>
+<path d="M690,300 L810,300" fill="none" stroke="#8a6b2b" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="750.0" y="288.0" font-size="11.5" text-anchor="middle" fill="#8a6b2b" class="h">乙退</text>
+<rect x="70" y="350" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M71.6,358 v84" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.545" font-size="13" text-anchor="start" fill="#1a1a16" class="h">三个字都不能少：同时、反向、等大。</text>
+<text x="84" y="412.175" font-size="11.5" text-anchor="start" fill="#463f38">作用力和反作用力作用在不同物体上——所以它们不会互相抵消。</text>
+</svg>

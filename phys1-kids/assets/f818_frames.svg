@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="440" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">换个地方看，方程还成立吗</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">惯性系：在第一定律成立的地方做实验，力学定律长得一模一样。</text>
+<rect x="70" y="120" width="440" height="160" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M71.6,128 v144" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="173.81" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">车厢匀速</text>
+<text x="84" y="193.25" font-size="12" text-anchor="start" fill="#463f38">桌上的球安静待着</text>
+<text x="84" y="212.69" font-size="12" text-anchor="start" fill="#463f38">和地面上一样</text>
+<text x="84" y="232.13" font-size="12" text-anchor="start" fill="#463f38">这是个惯性系</text>
+<rect x="550" y="120" width="440" height="160" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M551.6,128 v144" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="173.81" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">车厢突然刹车</text>
+<text x="564" y="193.25" font-size="12" text-anchor="start" fill="#463f38">球自己向前滚</text>
+<text x="564" y="212.69" font-size="12" text-anchor="start" fill="#463f38">没碰它，它却动了</text>
+<text x="564" y="232.13" font-size="12" text-anchor="start" fill="#463f38">这不是惯性系</text>
+<text x="70" y="330" font-size="14" text-anchor="start" fill="#1a1a16" class="h">这一条后来长成了相对论的第一块砖</text>
+<text x="82" y="364" font-size="12" text-anchor="start" fill="#463f38">如果所有惯性系里物理定律都一样，那么「谁真的在动」就问错了——</text>
+<text x="82" y="394" font-size="12" text-anchor="start" fill="#463f38">能问的只有：相对于谁在动。第八章会把它推到底。</text>
+</svg>

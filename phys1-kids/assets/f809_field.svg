@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="460" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">隔着一张纸</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">磁铁没碰铁屑，铁屑却排出了花纹——中间那个「什么」，我们叫它场。</text>
+<rect x="70" y="120" width="460" height="260" rx="4" fill="#fbf9f1" stroke="#d6d0bf" stroke-width="1.2"/>
+<rect x="250" y="224" width="100" height="44" rx="4" fill="#b8ae94" stroke="#463f38" stroke-width="1.2"/>
+<text x="300" y="252" font-size="11" text-anchor="middle" fill="#463f38" class="h">磁铁</text>
+<path d="M300,246 Q246.0,217.2 216.0,195.2" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q354.0,217.2 384.0,195.2" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q215.39999999999998,200.88 185.39999999999998,178.88" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q384.6,200.88 414.6,178.88" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q184.8,184.56 154.8,162.56" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q415.2,184.56 445.2,162.56" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q154.2,168.24 124.19999999999999,146.24" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q445.8,168.24 475.8,146.24" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q246.0,274.8 216.0,296.8" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q354.0,274.8 384.0,296.8" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q215.39999999999998,291.12 185.39999999999998,313.12" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q384.6,291.12 414.6,313.12" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q184.8,307.44 154.8,329.44" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q415.2,307.44 445.2,329.44" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q154.2,323.76 124.19999999999999,345.76" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M300,246 Q445.8,323.76 475.8,345.76" fill="none" stroke="#8a8273" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="300" y="400" font-size="11.5" text-anchor="middle" fill="#8a8273">铁屑自己排成线</text>
+<rect x="570" y="120" width="420" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M571.6,128 v164" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="184.91500000000002" font-size="13" text-anchor="start" fill="#1a1a16" class="h">名字放在最后</text>
+<text x="584" y="203.54500000000002" font-size="11.5" text-anchor="start" fill="#463f38">① 铁屑排出了花纹</text>
+<text x="584" y="222.175" font-size="11.5" text-anchor="start" fill="#463f38">② 不需要碰，力就传过去了</text>
+<text x="584" y="240.80500000000004" font-size="11.5" text-anchor="start" fill="#463f38">③ 给中间这个东西起名：场</text>
+<rect x="570" y="320" width="420" height="110" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M571.6,328 v94" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="359.93" font-size="12.5" text-anchor="start" fill="#1a1a16" class="h">场不是比喻，是能算的：</text>
+<text x="584" y="377.75" font-size="11" text-anchor="start" fill="#463f38">每一点写下一个数（或箭头），</text>
+<text x="584" y="395.57" font-size="11" text-anchor="start" fill="#463f38">别的东西到了这里，按这个数受力。</text>
+</svg>

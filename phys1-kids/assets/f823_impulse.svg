@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="500" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">力乘时间，才决定撞得狠不狠</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">同样把球接住，手往后收一点，力就小很多——延长时间，动量变化不变。</text>
+<rect x="70" y="120" width="450" height="160" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M71.6,128 v144" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="175.025" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">硬接（时间短）</text>
+<text x="84" y="193.655" font-size="11.5" text-anchor="start" fill="#463f38">动量在 0.01 秒内归零</text>
+<text x="84" y="212.28500000000003" font-size="11.5" text-anchor="start" fill="#463f38">力 = 变化 ÷ 时间 → 很大</text>
+<text x="84" y="230.91500000000002" font-size="11.5" text-anchor="start" fill="#463f38">手疼</text>
+<rect x="550" y="120" width="440" height="160" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M551.6,128 v144" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="175.025" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">收手（时间长）</text>
+<text x="564" y="193.655" font-size="11.5" text-anchor="start" fill="#463f38">同样的动量变化</text>
+<text x="564" y="212.28500000000003" font-size="11.5" text-anchor="start" fill="#463f38">摊到 0.2 秒 → 力小二十倍</text>
+<text x="564" y="230.91500000000002" font-size="11.5" text-anchor="start" fill="#463f38">不疼</text>
+<text x="70" y="330" font-size="14" text-anchor="start" fill="#1a1a16" class="h">两个都对的装置</text>
+<circle cx="90" cy="372" r="13" fill="#2f4a63" opacity=".12"/><circle cx="90" cy="372" r="13" fill="none" stroke="#2f4a63" stroke-width="1.4"/><text x="90" y="376.32" font-size="12" text-anchor="middle" fill="#2f4a63" class="h">1</text>
+<text x="125" y="368" font-size="12.5" text-anchor="start" fill="#1a1a16" class="h">汽车安全气囊</text>
+<text x="125" y="390" font-size="11" text-anchor="start" fill="#463f38">把人停下来的时间拉长</text>
+<circle cx="90" cy="416" r="13" fill="#8a6b2b" opacity=".12"/><circle cx="90" cy="416" r="13" fill="none" stroke="#8a6b2b" stroke-width="1.4"/><text x="90" y="420.32" font-size="12" text-anchor="middle" fill="#8a6b2b" class="h">2</text>
+<text x="125" y="412" font-size="12.5" text-anchor="start" fill="#1a1a16" class="h">跳远落地屈膝</text>
+<text x="125" y="434" font-size="11" text-anchor="start" fill="#463f38">别让腿在 0.02 秒里停住</text>
+<circle cx="90" cy="460" r="13" fill="#5a6b46" opacity=".12"/><circle cx="90" cy="460" r="13" fill="none" stroke="#5a6b46" stroke-width="1.4"/><text x="90" y="464.32" font-size="12" text-anchor="middle" fill="#5a6b46" class="h">3</text>
+<text x="125" y="456" font-size="12.5" text-anchor="start" fill="#1a1a16" class="h">包装里的气泡膜</text>
+<text x="125" y="478" font-size="11" text-anchor="start" fill="#463f38">让冲击持续得久一点</text>
+</svg>

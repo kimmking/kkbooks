@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="520" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">从一根羽毛到一台 GPS</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">全书地图：先学会量，再发现定律，再找到不变的东西，最后走到这套办法的边界。</text>
+<rect x="90" y="120" width="150" height="96" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M91.6,128 v80" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="165.0" y="161.985" font-size="15" text-anchor="middle" fill="#1a1a16" class="h">量</text>
+<text x="165.0" y="180.615" font-size="11.5" text-anchor="middle" fill="#463f38">斜面
+水钟</text>
+<path d="M242,168 L268,168" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="270" y="120" width="150" height="96" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M271.6,128 v80" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="345.0" y="161.985" font-size="15" text-anchor="middle" fill="#1a1a16" class="h">定律</text>
+<text x="345.0" y="180.615" font-size="11.5" text-anchor="middle" fill="#463f38">惯性
+牛三</text>
+<path d="M422,168 L448,168" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="450" y="120" width="150" height="96" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M451.6,128 v80" stroke="#5a6b46" stroke-width="3.5" stroke-linecap="round"/>
+<text x="525.0" y="161.985" font-size="15" text-anchor="middle" fill="#1a1a16" class="h">守恒</text>
+<text x="525.0" y="180.615" font-size="11.5" text-anchor="middle" fill="#463f38">动量
+能量</text>
+<path d="M602,168 L628,168" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="630" y="120" width="150" height="96" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M631.6,128 v80" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="705.0" y="161.985" font-size="15" text-anchor="middle" fill="#1a1a16" class="h">对称</text>
+<text x="705.0" y="180.615" font-size="11.5" text-anchor="middle" fill="#463f38">诺特
+场</text>
+<path d="M782,168 L808,168" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="810" y="120" width="150" height="96" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M811.6,128 v80" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="885.0" y="161.985" font-size="15" text-anchor="middle" fill="#1a1a16" class="h">边界</text>
+<text x="885.0" y="180.615" font-size="11.5" text-anchor="middle" fill="#463f38">相对论</text>
+<path d="M70,250 L990,250" fill="none" stroke="#d6d0bf" stroke-width="1.2" stroke-linecap="round"/>
+<text x="70" y="286" font-size="14" text-anchor="start" fill="#1a1a16" class="h">这一册只回答三件事</text>
+<circle cx="88" cy="328" r="14" fill="#2f4a63" opacity=".12"/><circle cx="88" cy="328" r="14" fill="none" stroke="#2f4a63" stroke-width="1.4"/><text x="88" y="332.32" font-size="12" text-anchor="middle" fill="#2f4a63" class="h">1</text>
+<text x="120" y="324" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">世界可以被算吗？</text>
+<text x="120" y="346" font-size="11.5" text-anchor="start" fill="#463f38">可以——但要先把「多少」量出来。</text>
+<circle cx="88" cy="386" r="14" fill="#8a6b2b" opacity=".12"/><circle cx="88" cy="386" r="14" fill="none" stroke="#8a6b2b" stroke-width="1.4"/><text x="88" y="390.32" font-size="12" text-anchor="middle" fill="#8a6b2b" class="h">2</text>
+<text x="120" y="382" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">算的时候什么不变？</text>
+<text x="120" y="404" font-size="11.5" text-anchor="start" fill="#463f38">动量、能量；它们来自对称。</text>
+<circle cx="88" cy="444" r="14" fill="#5a6b46" opacity=".12"/><circle cx="88" cy="444" r="14" fill="none" stroke="#5a6b46" stroke-width="1.4"/><text x="88" y="448.32" font-size="12" text-anchor="middle" fill="#5a6b46" class="h">3</text>
+<text x="120" y="440" font-size="13.5" text-anchor="start" fill="#1a1a16" class="h">这套算法到哪儿为止？</text>
+<text x="120" y="462" font-size="11.5" text-anchor="start" fill="#463f38">到速度接近光速、尺度接近水星轨道的那一点点误差。</text>
+</svg>

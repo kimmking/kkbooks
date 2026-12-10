@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="480" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">三种「以为」</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">同一块滑块，三个人给出三种说法；只有第三种经得起把摩擦拿掉。</text>
+<rect x="70" y="120" width="300" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M71.6,128 v134" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="220.0" y="188.76500000000001" font-size="14" text-anchor="middle" fill="#1a1a16" class="h">① 推着才走</text>
+<text x="220.0" y="207.395" font-size="11.5" text-anchor="middle" fill="#463f38">亚里士多德：力维持运动</text>
+<rect x="110" y="300" width="220" height="10" rx="2" fill="#e7e2d0" stroke="#d6d0bf" stroke-width="1.2"/>
+<rect x="170" y="276" width="40" height="24" rx="3" fill="#fbf9f1" stroke="#463f38" stroke-width="1.2"/>
+<path d="M215,288 L275,288" fill="none" stroke="#2f4a63" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="220" y="340" font-size="10.5" text-anchor="middle" fill="#8a8273">一停就说是「没有力」</text>
+<rect x="400" y="120" width="300" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M401.6,128 v134" stroke="#8a6b2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="550.0" y="188.76500000000001" font-size="14" text-anchor="middle" fill="#1a1a16" class="h">② 松手就停</text>
+<text x="550.0" y="207.395" font-size="11.5" text-anchor="middle" fill="#463f38">日常经验：地面有摩擦</text>
+<rect x="440" y="300" width="220" height="10" rx="2" fill="#e7e2d0" stroke="#d6d0bf" stroke-width="1.2"/>
+<rect x="520" y="276" width="40" height="24" rx="3" fill="#fbf9f1" stroke="#463f38" stroke-width="1.2"/>
+<path d="M545,288 L605,288" fill="none" stroke="#2f4a63" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="550" y="340" font-size="10.5" text-anchor="middle" fill="#8a8273">看到了摩擦，但当成规律</text>
+<rect x="730" y="120" width="300" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M731.6,128 v134" stroke="#5a6b46" stroke-width="3.5" stroke-linecap="round"/>
+<text x="880.0" y="188.76500000000001" font-size="14" text-anchor="middle" fill="#1a1a16" class="h">③ 一直走</text>
+<text x="880.0" y="207.395" font-size="11.5" text-anchor="middle" fill="#463f38">伽利略—牛顿：力改变运动</text>
+<rect x="770" y="300" width="220" height="10" rx="2" fill="#e7e2d0" stroke="#d6d0bf" stroke-width="1.2"/>
+<rect x="870" y="276" width="40" height="24" rx="3" fill="#fbf9f1" stroke="#463f38" stroke-width="1.2"/>
+<path d="M885,288 L1005,288" fill="none" stroke="#5a6b46" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="880" y="340" font-size="10.5" text-anchor="middle" fill="#8a8273">把摩擦当干扰，拿掉它</text>
+<rect x="70" y="380" width="920" height="76" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M71.6,388 v60" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="420.86" font-size="13" text-anchor="start" fill="#1a1a16" class="h">牛顿第一定律不是「物体会动」，是「不需要力来维持匀速直线运动」——这句话重新定义了力。</text>
+</svg>

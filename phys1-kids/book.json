@@ -1,0 +1,610 @@
+{
+  "title": "重的先落地，还是轻的？",
+  "sub": "从斜面到 GPS · 25 个关于「世界可以被算」的问题",
+  "vol": "第九册 · 物理卷上",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "重的先落地，",
+  "coverB": "还是轻的？",
+  "meta": "第九册 · 物理卷上 &nbsp;|&nbsp; 八章 · 三十二张人物卡 · 三十六张图 · 三百年",
+  "out": "phys1",
+  "footer": "<b>《重的先落地，还是轻的？》</b>· 第九册 物理卷上 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f2f1e9",
+    "ink": "#1a1a16",
+    "ink2": "#463f38",
+    "ink3": "#8a8273",
+    "line": "#d6d0bf",
+    "red": "#2f4a63",
+    "teal": "#8a6b2b",
+    "gold": "#5a6b46",
+    "dark_paper": "#121416",
+    "dark_ink": "#e9e6da",
+    "dark_ink2": "#b6b0a2",
+    "dark_ink3": "#8c8578",
+    "dark_line": "#33352f",
+    "dark_red": "#82a9c7",
+    "dark_teal": "#d0ad68",
+    "dark_gold": "#9ab184"
+  },
+  "people": {
+    "aristotle": {
+      "nm": "亚里士多德",
+      "en": "ARISTOTLE",
+      "yr": "前 384 — 前 322",
+      "robe": "#3f4458",
+      "disc": "#e8e3d4",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "q": "重的落得快，是因为它更想回到自己的位置。",
+      "qs": "《物理学》",
+      "kw": [
+        "自然位置",
+        "目的论",
+        "被错两千年"
+      ],
+      "haircol": "#8d8578",
+      "beardcol": "#b5b0a6"
+    },
+    "galileo": {
+      "nm": "伽利略",
+      "en": "GALILEO GALILEI",
+      "yr": "1564 — 1642",
+      "robe": "#4a3f4a",
+      "disc": "#e6e4d6",
+      "hair": "cap",
+      "beard": "short",
+      "face": "narrow",
+      "q": "把斜面垫高一点，结论不会变，只是慢下来让你看清。",
+      "qs": "《两门新科学》1638",
+      "kw": [
+        "斜面",
+        "水钟",
+        "匀速是自然状态"
+      ]
+    },
+    "newton": {
+      "nm": "牛顿",
+      "en": "ISAAC NEWTON",
+      "yr": "1642 — 1727",
+      "robe": "#3d4356",
+      "disc": "#e9e4d3",
+      "hair": "long",
+      "beard": "none",
+      "face": "narrow",
+      "q": "我只从现象推出能算的那部分，不编假说。",
+      "qs": "《自然哲学的数学原理》1687",
+      "kw": [
+        "三定律",
+        "万有引力",
+        "站在巨人肩上"
+      ],
+      "haircol": "#8a8271"
+    },
+    "hooke": {
+      "nm": "胡克",
+      "en": "ROBERT HOOKE",
+      "yr": "1635 — 1703",
+      "robe": "#443f52",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "每一个用途都能还原成一根弹簧的形变。",
+      "qs": "《显微图谱》1665",
+      "kw": [
+        "弹性定律",
+        "显微镜",
+        "优先权之争"
+      ]
+    },
+    "huygens": {
+      "nm": "惠更斯",
+      "en": "CHRISTIAAN HUYGENS",
+      "yr": "1629 — 1695",
+      "robe": "#4a4238",
+      "disc": "#e6e4d6",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "wide",
+      "q": "摆的周期和摆长有关，和摆动幅度几乎无关。",
+      "qs": "《摆钟论》1673",
+      "kw": [
+        "摆钟",
+        "向心力",
+        "光的波动说"
+      ],
+      "haircol": "#5a4a33"
+    },
+    "cavendish": {
+      "nm": "卡文迪什",
+      "en": "HENRY CAVENDISH",
+      "yr": "1731 — 1810",
+      "robe": "#3f4a44",
+      "disc": "#e9e4d3",
+      "hair": "cap",
+      "beard": "none",
+      "face": "narrow",
+      "q": "用一根扭秤，把地球的重量称出来。",
+      "qs": "1798 扭秤实验",
+      "kw": [
+        "扭秤",
+        "引力常数",
+        "沉默的贵族"
+      ]
+    },
+    "coulomb": {
+      "nm": "库仑",
+      "en": "CHARLES COULOMB",
+      "yr": "1736 — 1806",
+      "robe": "#443a4a",
+      "disc": "#e8e3d4",
+      "hair": "cap",
+      "beard": "short",
+      "face": "wide",
+      "q": "电力随距离的平方减弱，和引力一个形状。",
+      "qs": "1785 扭秤实验",
+      "kw": [
+        "库仑定律",
+        "扭秤",
+        "摩擦起电"
+      ]
+    },
+    "oersted": {
+      "nm": "奥斯特",
+      "en": "HANS CHRISTIAN ØRSTED",
+      "yr": "1777 — 1851",
+      "robe": "#4a4458",
+      "disc": "#e6e4d6",
+      "hair": "wavy",
+      "beard": "short",
+      "face": "wide",
+      "q": "我把导线靠近指南针，针动了一下。",
+      "qs": "1820 实验",
+      "kw": [
+        "电流的磁效应",
+        "偶然观察",
+        "电磁学起点"
+      ]
+    },
+    "ampere": {
+      "nm": "安培",
+      "en": "ANDRÉ-MARIE AMPÈRE",
+      "yr": "1775 — 1836",
+      "robe": "#3f4458",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "两根通电导线会互相推拉，磁力是电流的作为。",
+      "qs": "1820—1825",
+      "kw": [
+        "安培定律",
+        "电流元",
+        "电动力学"
+      ]
+    },
+    "faraday": {
+      "nm": "法拉第",
+      "en": "MICHAEL FARADAY",
+      "yr": "1791 — 1867",
+      "robe": "#4a3f4a",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "让磁场变起来，线圈里就出现了电。",
+      "qs": "1831 电磁感应",
+      "kw": [
+        "电磁感应",
+        "场的思想",
+        "自学出身"
+      ]
+    },
+    "maxwell": {
+      "nm": "麦克斯韦",
+      "en": "JAMES CLERK MAXWELL",
+      "yr": "1831 — 1879",
+      "robe": "#3d4356",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "把电和磁写成四个方程，光就自己跑出来了。",
+      "qs": "《电磁通论》1873",
+      "kw": [
+        "麦克斯韦方程",
+        "光是电磁波",
+        "剑桥"
+      ],
+      "beardcol": "#7a6b54"
+    },
+    "hertz": {
+      "nm": "赫兹",
+      "en": "HEINRICH HERTZ",
+      "yr": "1857 — 1894",
+      "robe": "#443f52",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "我在实验室里造出了那种波，它真的存在。",
+      "qs": "1887 电磁波实验",
+      "kw": [
+        "电磁波验证",
+        "光电效应",
+        "三十七岁"
+      ],
+      "beardcol": "#8d8578"
+    },
+    "joule": {
+      "nm": "焦耳",
+      "en": "JAMES PRESCOTT JOULE",
+      "yr": "1818 — 1889",
+      "robe": "#4a4238",
+      "disc": "#e8e3d4",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "q": "让砝码下落搅动水，水温真的升了。",
+      "qs": "1845 搅水实验",
+      "kw": [
+        "热功当量",
+        "能量守恒",
+        "啤酒商"
+      ],
+      "beardcol": "#8a8271"
+    },
+    "mayer": {
+      "nm": "迈尔",
+      "en": "JULIUS ROBERT MAYER",
+      "yr": "1814 — 1878",
+      "robe": "#3f4a44",
+      "disc": "#e6e4d6",
+      "hair": "cap",
+      "beard": "full",
+      "face": "wide",
+      "q": "人体吃进去、呼出去、动起来，是一本完整的账。",
+      "qs": "1842",
+      "kw": [
+        "能量守恒",
+        "医生",
+        "独立发现"
+      ],
+      "beardcol": "#8d8578"
+    },
+    "helmholtz": {
+      "nm": "亥姆霍兹",
+      "en": "HERMANN VON HELMHOLTZ",
+      "yr": "1821 — 1894",
+      "robe": "#443a4a",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "能量不会凭空多出来，也不会凭空消失。",
+      "qs": "1847《论力的守恒》",
+      "kw": [
+        "能量守恒",
+        "生理学",
+        "军医"
+      ],
+      "glasses": true,
+      "beardcol": "#9a9284"
+    },
+    "noether": {
+      "nm": "诺特",
+      "en": "EMMY NOETHER",
+      "yr": "1882 — 1935",
+      "robe": "#4a4458",
+      "disc": "#e8e3d4",
+      "hair": "bun",
+      "beard": "none",
+      "face": "narrow",
+      "q": "每一次对称，都对应一个守恒量。",
+      "qs": "1918 诺特定理",
+      "kw": [
+        "诺特定理",
+        "对称与守恒",
+        "哥廷根"
+      ],
+      "glasses": true
+    },
+    "einstein": {
+      "nm": "爱因斯坦",
+      "en": "ALBERT EINSTEIN",
+      "yr": "1879 — 1955",
+      "robe": "#3f4458",
+      "disc": "#e6e4d6",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "narrow",
+      "q": "光走的路，在有大质量的地方会拐一点点。",
+      "qs": "1915 广义相对论",
+      "kw": [
+        "相对论",
+        "光电效应",
+        "物理学家"
+      ],
+      "haircol": "#6b6154",
+      "beardcol": "#8d8578"
+    },
+    "minkowski": {
+      "nm": "闵可夫斯基",
+      "en": "HERMANN MINKOWSKI",
+      "yr": "1864 — 1909",
+      "robe": "#4a3f4a",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "空间和时间不能分开谈，它们是一个东西的两面。",
+      "qs": "1908 演讲",
+      "kw": [
+        "四维时空",
+        "数学物理",
+        "苏黎世"
+      ],
+      "glasses": true
+    },
+    "lorentz": {
+      "nm": "洛伦兹",
+      "en": "HENDRIK LORENTZ",
+      "yr": "1853 — 1928",
+      "robe": "#3d4356",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "让方程在两种惯性系里长得一样，得这样变换。",
+      "qs": "1904 洛伦兹变换",
+      "kw": [
+        "洛伦兹变换",
+        "电子论",
+        "荷兰"
+      ],
+      "beardcol": "#b5b0a6"
+    },
+    "mach": {
+      "nm": "马赫",
+      "en": "ERNST MACH",
+      "yr": "1838 — 1916",
+      "robe": "#443f52",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "惯性也许不是空间给的，是宇宙里别的物质给的。",
+      "qs": "《力学史评》1883",
+      "kw": [
+        "马赫原理",
+        "批判力学",
+        "维也纳"
+      ],
+      "glasses": true,
+      "beardcol": "#9a9284"
+    },
+    "poincare": {
+      "nm": "庞加莱",
+      "en": "HENRI POINCARÉ",
+      "yr": "1854 — 1912",
+      "robe": "#4a4238",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "换一套几何，物理定律照样能写。",
+      "qs": "《科学与假设》1902",
+      "kw": [
+        "约定论",
+        "三体问题",
+        "直觉"
+      ],
+      "glasses": true,
+      "beardcol": "#9a9284"
+    },
+    "ayrton": {
+      "nm": "赫莎·艾尔顿",
+      "en": "HERTHA AYRTON",
+      "yr": "1854 — 1923",
+      "robe": "#3f4a44",
+      "disc": "#e8e3d4",
+      "hair": "bun",
+      "beard": "none",
+      "face": "narrow",
+      "q": "电弧为什么嘶嘶响？我测出来是炭点在跳动。",
+      "qs": "1899 电弧研究",
+      "kw": [
+        "电弧",
+        "实验物理",
+        "电气工程奖第一人"
+      ]
+    },
+    "qian": {
+      "nm": "钱学森",
+      "en": "QIAN XUESEN",
+      "yr": "1911 — 2009",
+      "robe": "#443a4a",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "力学要算得住，才算得上工程。",
+      "qs": "《工程控制论》1954",
+      "kw": [
+        "工程控制论",
+        "空气动力学",
+        "回国"
+      ],
+      "glasses": true
+    },
+    "zhou": {
+      "nm": "周培源",
+      "en": "ZHOU PEIYUAN",
+      "yr": "1902 — 1993",
+      "robe": "#4a4458",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "湍流算不清，但方程可以先摆对。",
+      "qs": "1940s 湍流理论",
+      "kw": [
+        "湍流",
+        "相对论",
+        "北大校长"
+      ],
+      "glasses": true
+    },
+    "wu": {
+      "nm": "吴有训",
+      "en": "WU YOUXUN",
+      "yr": "1897 — 1977",
+      "robe": "#3f4458",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "X 射线被散射后波长会变，这是康普顿对的。",
+      "qs": "1920s X 射线散射",
+      "kw": [
+        "康普顿效应",
+        "X 射线",
+        "中国物理学会"
+      ],
+      "glasses": true
+    },
+    "ye": {
+      "nm": "叶企孙",
+      "en": "YE QISUN",
+      "yr": "1898 — 1977",
+      "robe": "#4a3f4a",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "narrow",
+      "q": "测普朗克常数时，误差要一项一项查。",
+      "qs": "1921 普朗克常数测量",
+      "kw": [
+        "普朗克常数",
+        "清华物理系",
+        "伯乐"
+      ],
+      "glasses": true
+    },
+    "wang": {
+      "nm": "王竹溪",
+      "en": "WANG ZHUXI",
+      "yr": "1912 — 1983",
+      "robe": "#3d4356",
+      "disc": "#e9e4d3",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "热力学里那些符号，得从第一个字讲起。",
+      "qs": "《热力学简程》1964",
+      "kw": [
+        "热力学",
+        "统计物理",
+        "北大"
+      ],
+      "glasses": true
+    },
+    "peng": {
+      "nm": "彭桓武",
+      "en": "PENG HUANWU",
+      "yr": "1915 — 2007",
+      "robe": "#443f52",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "理论要能算到数，才算真的懂。",
+      "qs": "两弹理论设计",
+      "kw": [
+        "量子力学",
+        "核理论",
+        "不求名"
+      ],
+      "glasses": true
+    },
+    "huang": {
+      "nm": "黄昆",
+      "en": "HUANG KUN",
+      "yr": "1919 — 2005",
+      "robe": "#4a4238",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "q": "晶体里的原子不是死的，它们会一起振动。",
+      "qs": "《固体物理学》1956",
+      "kw": [
+        "晶格振动",
+        "固体物理",
+        "半导体"
+      ],
+      "glasses": true
+    },
+    "langevin": {
+      "nm": "朗之万",
+      "en": "PAUL LANGEVIN",
+      "yr": "1872 — 1946",
+      "robe": "#3f4a44",
+      "disc": "#e9e4d3",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "q": "布朗运动可以用概率算出来，不必看见分子。",
+      "qs": "1908 布朗运动",
+      "kw": [
+        "布朗运动",
+        "朗之万方程",
+        "反法西斯"
+      ],
+      "glasses": true,
+      "beardcol": "#8d8578"
+    },
+    "bridgman": {
+      "nm": "布里奇曼",
+      "en": "PERCY BRIDGMAN",
+      "yr": "1882 — 1961",
+      "robe": "#443a4a",
+      "disc": "#e8e3d4",
+      "hair": "receding",
+      "beard": "short",
+      "face": "wide",
+      "q": "概念的意义，就是你拿它做的那套操作。",
+      "qs": "《现代物理学的逻辑》1927",
+      "kw": [
+        "操作主义",
+        "高压物理",
+        "诺贝尔奖"
+      ],
+      "glasses": true
+    },
+    "kapitza": {
+      "nm": "卡皮察",
+      "en": "PYOTR KAPITZA",
+      "yr": "1894 — 1984",
+      "robe": "#4a4458",
+      "disc": "#e6e4d6",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "q": "把条件做极端，新的现象自己会冒出来。",
+      "qs": "超流氦实验",
+      "kw": [
+        "超流",
+        "强磁场",
+        "苏联物理"
+      ],
+      "beardcol": "#8d8578"
+    }
+  }
+}

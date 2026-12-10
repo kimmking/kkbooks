@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a6b2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5a6b46"/></marker></defs><rect width="1060" height="470" fill="#f2f1e9"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1a16}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#2f4a63}.t{fill:#8a6b2b}.g{fill:#5a6b46}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1a16" class="h serif">把摩擦压到几乎为零</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">气垫导轨上喷出薄薄一层气，滑块几乎不受摩擦——牛顿第一定律可以直接看。</text>
+<rect x="80" y="200" width="900" height="70" rx="6" fill="none" stroke="#463f38" stroke-width="2"/>
+<path d="M120,274 L120,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M160,274 L160,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M200,274 L200,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M240,274 L240,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M280,274 L280,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M320,274 L320,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M360,274 L360,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M400,274 L400,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M440,274 L440,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M480,274 L480,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M520,274 L520,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M560,274 L560,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M600,274 L600,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M640,274 L640,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M680,274 L680,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M720,274 L720,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M760,274 L760,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M800,274 L800,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M840,274 L840,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M880,274 L880,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M920,274 L920,296" fill="none" stroke="#8a6b2b" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="320" font-size="11.5" text-anchor="middle" fill="#8a6b2b">小孔向上喷气，滑块浮在气垫上</text>
+<rect x="180" y="170" width="70" height="30" rx="4" fill="#fbf9f1" stroke="#463f38" stroke-width="1.6"/>
+<text x="215" y="158" font-size="10.5" text-anchor="middle" fill="#8a8273">t = 0</text>
+<rect x="380" y="170" width="70" height="30" rx="4" fill="#fbf9f1" stroke="#463f38" stroke-width="1.6"/>
+<text x="415" y="158" font-size="10.5" text-anchor="middle" fill="#8a8273">t = 1</text>
+<rect x="620" y="170" width="70" height="30" rx="4" fill="#fbf9f1" stroke="#463f38" stroke-width="1.6"/>
+<text x="655" y="158" font-size="10.5" text-anchor="middle" fill="#8a8273">t = 2</text>
+<rect x="860" y="170" width="70" height="30" rx="4" fill="#fbf9f1" stroke="#463f38" stroke-width="1.6"/>
+<text x="895" y="158" font-size="10.5" text-anchor="middle" fill="#8a8273">t = 3</text>
+<path d="M215,185 L300,185" fill="none" stroke="#2f4a63" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="257.5" y="173.0" font-size="11.5" text-anchor="middle" fill="#2f4a63" class="h">v 不变</text>
+<path d="M655,185 L740,185" fill="none" stroke="#2f4a63" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="697.5" y="173.0" font-size="11.5" text-anchor="middle" fill="#2f4a63" class="h">v 不变</text>
+<rect x="80" y="360" width="900" height="90" rx="3" fill="#fdfaf1" stroke="#d6d0bf" stroke-width="1.2"/>
+<path d="M81.6,368 v74" stroke="#2f4a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="94" y="398.545" font-size="13" text-anchor="start" fill="#1a1a16" class="h">滑块撞到导轨尽头才减速——那是另一股力。</text>
+<text x="94" y="417.175" font-size="11.5" text-anchor="start" fill="#463f38">在没撞上之前，它不需要任何推力就一直匀速走下去。</text>
+</svg>
