@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">频率的门槛</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">再强的红光也打不出电子；换成紫光，弱一点也行——关键不是强度，是频率。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">强度加倍</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">光子数量加倍</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">但每个光子的能量没变</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">红光：怎么照都不出电子</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">频率提高</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">每个光子能量变大</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">越过门槛那一下</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">电子立刻被打出来</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">1902 年赫兹的装置上，紫外一照就有火花，可见光却没用——门槛就在那里。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">爱因斯坦 1905 年解释：一个光子撞一个电子，能量 E = h × 频率。</text>
+</svg>

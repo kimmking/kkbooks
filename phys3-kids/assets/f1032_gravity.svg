@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="450" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">两个理论都想要它</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">黑洞表面这样的地方，量子力学和广义相对论都说话，却对不上。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">量子力学</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">管得很小、很快</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">概率、一份一份</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——擅长微观</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">广义相对论</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">管得很重、很大</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">时空弯曲、决定论</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——擅长引力</text>
+<ellipse cx="530" cy="370" rx="110" ry="34" fill="none" stroke="#4c4f57" stroke-width="2.4"/>
+<text x="530" y="415" font-size="12" text-anchor="middle" fill="#454a58">黑洞表面 / 宇宙大爆炸：两边都想要，还没接上</text>
+</svg>

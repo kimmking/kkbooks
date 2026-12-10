@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="490" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">墙那边</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">经典粒子翻不过的墙，量子粒子有一定概率直接穿过去——隧穿。</text>
+<polyline points="120,300 120,150 380,150 380,300" fill="none" stroke="#454a58" stroke-width="3"/>
+<text x="250" y="135" font-size="12" text-anchor="middle" fill="#454a58">势垒（它「不该」进去）</text>
+<path d="M80,260 L150,260" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="85" y="240" font-size="11" text-anchor="start" fill="#9a5327">入射粒子</text>
+<path d="M350,260 L430,260" fill="none" stroke="#22364d" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="395" y="240" font-size="11" text-anchor="start" fill="#22364d">穿透出去</text>
+<rect x="70" y="350" width="920" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,358 v114" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="408.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">穿墙概率随「墙有多高、多厚」指数下降——墙越厚，概率小得越快。</text>
+<text x="84" y="427.065" font-size="11.5" text-anchor="start" fill="#454a58">这不是科幻：太阳发光、闪存存储，都靠它。</text>
+</svg>

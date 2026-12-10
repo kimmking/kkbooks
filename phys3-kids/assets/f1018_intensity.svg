@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">强度不是频率</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">两个旋钮别拧混：强度管「多少个光子」，频率管「每个光子多强」。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">旋钮一：强度</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">调的是光子数量</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">亮一点 = 光子多</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——但每个还是老样子</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">旋钮二：频率</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">调的是每个光子的能量</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">紫光光子比红光「贵」</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——决定能不能打出电子</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">经典物理以为强度管一切；光电效应说：不对，得看频率。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">这条区别后来贯穿整册：光、电子、原子，全是「一份一份」的账。</text>
+</svg>

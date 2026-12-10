@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="510" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">一对粒子，一件事</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">两个粒子纠缠后，无论分多远，测一个的结果和另一个严格相关。</text>
+<circle cx="300" cy="220" r="18" fill="#22364d"/>
+<circle cx="760" cy="220" r="18" fill="#9a5327"/>
+<path d="M320,220 L720,220" fill="none" stroke="#8a8d99" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="300" y="265" font-size="11" text-anchor="middle" fill="#22364d" class="h">粒子 A</text>
+<text x="760" y="205" font-size="11" text-anchor="middle" fill="#9a5327" class="h">粒子 B</text>
+<rect x="70" y="300" width="450" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,308 v84" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="343.325" font-size="12" text-anchor="start" fill="#1a1c27" class="h">测 A：竖直偏振</text>
+<text x="84" y="361.955" font-size="11.5" text-anchor="start" fill="#454a58">B 立刻也是竖直</text>
+<rect x="550" y="300" width="440" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,308 v84" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="343.325" font-size="12" text-anchor="start" fill="#1a1c27" class="h">测 A：水平偏振</text>
+<text x="564" y="361.955" font-size="11.5" text-anchor="start" fill="#454a58">B 立刻也是水平</text>
+<rect x="70" y="430" width="920" height="70" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,438 v54" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="458.72999999999996" font-size="12" text-anchor="start" fill="#1a1c27" class="h">爱因斯坦叫它「鬼魅般的超距作用」，觉得这只是「还没发现的隐变量」。</text>
+<text x="84" y="476.54999999999995" font-size="11" text-anchor="start" fill="#454a58">贝尔后来给出了判别办法。</text>
+</svg>

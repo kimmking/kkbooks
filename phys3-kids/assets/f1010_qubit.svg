@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">一个开关，一个叠加</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">经典位只能是 0 或 1；量子位可以是两者的叠加——但读出时只给一个答案。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">经典位</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">开关：断 / 通</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">要么是 0，要么是 1</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">一排位 = 一个确定的数</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">量子位</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">态：a|0⟩ + b|1⟩</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">读出时按 |a|²、|b|² 概率</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">n 个位能同时表示 2ⁿ 种态</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">别吹过头：叠加不是「同时算完 2ⁿ 个答案」。</text>
+<text x="84" y="411.65999999999997" font-size="11" text-anchor="start" fill="#454a58">要设计巧妙的算法，让错误答案互相抵消、正确答案留下——只有少数问题有这种算法。</text>
+</svg>

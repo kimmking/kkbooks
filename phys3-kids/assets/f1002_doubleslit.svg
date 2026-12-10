@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">一颗一颗打过去</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">把光子一个一个发射，屏幕上一个个亮点慢慢攒出干涉条纹——粒子自己和自己干涉。</text>
+<rect x="120" y="170" width="24" height="180" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="170" y="150" width="22" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="170" y="265" width="22" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<text x="181" y="140" font-size="11" text-anchor="middle" fill="#8a8d99">双缝</text>
+<path d="M200,177 L560,177" fill="none" stroke="#9a5327" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M200,292 L560,292" fill="none" stroke="#9a5327" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="600" y="140" width="16" height="220" rx="2" fill="#454a58" stroke="#454a58" stroke-width="1.2"/>
+<text x="608" y="130" font-size="11" text-anchor="middle" fill="#8a8d99">屏幕</text>
+<circle cx="660" cy="150" r="14.0" fill="#22364d"/>
+<circle cx="660" cy="170" r="10.216099682706645" fill="#22364d"/>
+<circle cx="660" cy="190" r="6.272020946930871" fill="#22364d"/>
+<circle cx="660" cy="210" r="13.040721420170613" fill="#22364d"/>
+<circle cx="660" cy="230" r="12.96758416334147" fill="#22364d"/>
+<circle cx="660" cy="250" r="6.107957994307797" fill="#22364d"/>
+<circle cx="660" cy="270" r="10.346928759426348" fill="#22364d"/>
+<circle cx="660" cy="290" r="13.998586363834152" fill="#22364d"/>
+<circle cx="660" cy="310" r="10.083513145322545" fill="#22364d"/>
+<circle cx="660" cy="330" r="6.435441537357911" fill="#22364d"/>
+<circle cx="660" cy="350" r="13.11130261884677" fill="#22364d"/>
+<text x="660" y="400" font-size="12" text-anchor="middle" fill="#454a58">亮点一颗颗来，条纹慢慢显出来</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="510" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1c27}.m{fill:#8a8d99}.f{fill:#8a8d99}.r{fill:#22364d}.t{fill:#9a5327}.g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="h serif">一只猫，两支笔</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">薛定谔 1935 年写信编的猫，本是想指出问题——叠加态在说概率，不是说猫真的一半死一半活。</text>
+<rect x="390" y="170" width="280" height="150" rx="4" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<ellipse cx="530" cy="220" rx="60" ry="34" fill="none" stroke="#454a58" stroke-width="2"/>
+<text x="530" y="270" font-size="12" text-anchor="middle" fill="#8a8d99">（一只猫）</text>
+<text x="200" y="180" font-size="13" text-anchor="middle" fill="#9a5327" class="h">叠加态</text>
+<path d="M300,190 L395,210" fill="none" stroke="#9a5327" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="850" y="180" font-size="13" text-anchor="middle" fill="#22364d" class="h">测量后</text>
+<path d="M680,210 L790,190" fill="none" stroke="#22364d" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="700" y="120" width="300" height="60" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M701.6,128 v44" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="850.0" y="152.64" font-size="12" text-anchor="middle" fill="#1a1c27" class="h">概率幅：活 + 死</text>
+<rect x="700" y="230" width="300" height="60" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M701.6,238 v44" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="850.0" y="262.64" font-size="12" text-anchor="middle" fill="#1a1c27" class="h">只剩一支笔落下</text>
+<rect x="70" y="410" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="448.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="h">这是思想实验，不是真的猫。</text>
+<text x="84" y="467.065" font-size="11.5" text-anchor="start" fill="#454a58">它逼出的问题是：什么时候「概率」变成「一个结果」——这就是测量问题。</text>
+</svg>

@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看一眼，它就变了？</title>
+<style>
+  :root{--paper:#eeeff2;--ink:#1a1c27;--ink2:#454a58;--ink3:#8a8d99;--line:#d3d6de;--red:#22364d;--teal:#9a5327;--gold:#4c4f57}
+  @media (prefers-color-scheme:dark){:root{--paper:#121418;--ink:#e8e9ee;--ink2:#b4b8c4;--ink3:#888c98;--line:#30333a;--red:#82a9c7;--teal:#d0ad68;--gold:#a7adb8}}
+  :root{
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.reply{border-left:3px solid var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent)} .aside.reply h4{color:var(--ink2)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳 */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px;
+          font-size:13px;line-height:1.8;color:var(--ink3)}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
+
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
+  @media print{
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
+    .chap{page-break-before:always}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,.status,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
+    details.deep{display:block}
+    details.deep summary{list-style:none}
+    details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">看一眼，它就变了？<small>给 12 — 15 岁 · 第十一册 · 物理卷下</small></div>
+  <ol><li><a href="#preface"><span class="n">序</span>一炉烧红的铁</a></li><li><a class="sub" href="#一-这本书要讲什么">一 这本书要讲什么</a></li><li><a class="sub" href="#二-量子已经在你口袋里">二 量子已经在你口袋里</a></li><li><a class="sub" href="#三-这本书的四个不许">三 这本书的四个不许</a></li><li><a class="sub" href="#四-一路上的八章">四 一路上的八章</a></li><li><a class="sub" href="#五-一句先放在这里的话">五 一句先放在这里的话</a></li><li><a href="#ch1"><span class="n">一</span>光是一份一份的</a></li><li><a class="sub" href="#一-先把顺序摆对">一 先把顺序摆对</a></li><li><a class="sub" href="#二-普朗克的孤注一掷">二 普朗克的孤注一掷</a></li><li><a class="sub" href="#三-爱因斯坦把它当真了">三 爱因斯坦把它当真了</a></li><li><a class="sub" href="#四-强度管多少-频率管多强">四 强度管多少，频率管多强</a></li><li><a class="sub" href="#五-光子撞上电子">五 光子撞上电子</a></li><li><a class="sub" href="#六-原子里的台阶">六 原子里的台阶</a></li><li><a class="sub" href="#七-这一章留下的东西">七 这一章留下的东西</a></li><li><a href="#ch2"><span class="n">二</span>电子也是波</a></li><li><a class="sub" href="#一-一次意外-一句大胆的话">一 一次意外，一句大胆的话</a></li><li><a class="sub" href="#二-为什么平时看不见棒球是波">二 为什么平时看不见棒球是波</a></li><li><a class="sub" href="#三-一颗一颗打过去">三 一颗一颗打过去</a></li><li><a class="sub" href="#四-别急着喊-意识">四 别急着喊「意识」</a></li><li><a class="sub" href="#五-自己和自己干涉">五 自己和自己干涉</a></li><li><a class="sub" href="#六-这一章留下的东西">六 这一章留下的东西</a></li><li><a href="#ch3"><span class="n">三</span>你不能同时知道它在哪儿、多快</a></li><li><a class="sub" href="#一-先说清楚-同时-是什么意思">一 先说清楚：「同时」是什么意思</a></li><li><a class="sub" href="#二-看一眼就撞一下-的讲法">二 「看一眼就撞一下」的讲法</a></li><li><a class="sub" href="#三-为什么现代物理说-本来就没有">三 为什么现代物理说「本来就没有」</a></li><li><a class="sub" href="#四-这不是-什么都测不准">四 这不是「什么都测不准」</a></li><li><a class="sub" href="#五-一台能自己做的实验吗">五 一台能自己做的实验吗</a></li><li><a class="sub" href="#六-这一章留下的东西">六 这一章留下的东西</a></li><li><a href="#ch4"><span class="n">四</span>既死又活的那只猫，是个误读</a></li><li><a class="sub" href="#一-叠加态到底在说什么">一 叠加态到底在说什么</a></li><li><a class="sub" href="#二-叠加不是-同时在两个地方">二 叠加不是「同时在两个地方」</a></li><li><a class="sub" href="#三-信息一记录-干涉就没了">三 信息一记录，干涉就没了</a></li><li><a class="sub" href="#四-三种诠释-都不是定理">四 三种诠释，都不是定理</a></li><li><a class="sub" href="#五-被误读的-纠缠-留到第六章">五 被误读的「纠缠」留到第六章</a></li><li><a class="sub" href="#六-叠加真的有用-原子钟和干涉仪">六 叠加真的有用：原子钟和干涉仪</a></li><li><a class="sub" href="#七-这一章留下的东西">七 这一章留下的东西</a></li><li><a href="#ch5"><span class="n">五</span>穿不过去的墙，它穿过去了</a></li><li><a class="sub" href="#一-概率有多小-指数下降">一 概率有多小：指数下降</a></li><li><a class="sub" href="#二-太阳为什么还没烧完">二 太阳为什么还没烧完</a></li><li><a class="sub" href="#三-你手里的闪存">三 你手里的闪存</a></li><li><a class="sub" href="#四-这不是-穿墙术">四 这不是「穿墙术」</a></li><li><a class="sub" href="#五-隧穿还是放射性衰变的原因">五 隧穿还是放射性衰变的原因</a></li><li><a class="sub" href="#六-这一章留下的东西">六 这一章留下的东西</a></li><li><a href="#ch6"><span class="n">六</span>两个粒子，一件事</a></li><li><a class="sub" href="#一-纠缠是什么">一 纠缠是什么</a></li><li><a class="sub" href="#二-贝尔把哲学变成了实验">二 贝尔把哲学变成了实验</a></li><li><a class="sub" href="#三-实验一步步做干净">三 实验一步步做干净</a></li><li><a class="sub" href="#四-那到底放弃了什么">四 那到底放弃了什么</a></li><li><a class="sub" href="#五-但传不了信息">五 但传不了信息</a></li><li><a class="sub" href="#六-纠缠变成了资源">六 纠缠变成了资源</a></li><li><a class="sub" href="#七-这一章留下的东西">七 这一章留下的东西</a></li><li><a href="#ch7"><span class="n">七</span>你手机里的量子力学</a></li><li><a class="sub" href="#一-一切从-能带-开始">一 一切从「能带」开始</a></li><li><a class="sub" href="#二-LED-和激光-电子跳级的副产品">二 LED 和激光：电子跳级的副产品</a></li><li><a class="sub" href="#三-原子钟-用跃迁当摆">三 原子钟：用跃迁当摆</a></li><li><a class="sub" href="#四-量子计算-能做什么-不能做什么">四 量子计算：能做什么，不能做什么</a></li><li><a class="sub" href="#五-量子密钥-防偷看的通信">五 量子密钥：防偷看的通信</a></li><li><a class="sub" href="#六-你身上就有量子力学">六 你身上就有量子力学</a></li><li><a class="sub" href="#七-这一章留下的东西">七 这一章留下的东西</a></li><li><a href="#ch8"><span class="n">八</span>还没接上的那一截</a></li><li><a class="sub" href="#一-两套理论-两种脾气">一 两套理论，两种脾气</a></li><li><a class="sub" href="#二-哪里会撞上">二 哪里会撞上</a></li><li><a class="sub" href="#三-一个更日常的地方也需要-接">三 一个更日常的地方也需要「接」</a></li><li><a class="sub" href="#四-拆一个被用坏的招牌-量子">四 拆一个被用坏的招牌：「量子」</a></li><li><a class="sub" href="#五-这一册到底讲了什么">五 这一册到底讲了什么</a></li><li><a class="sub" href="#六-这一章留下的东西">六 这一章留下的东西</a></li><li><a href="#epilogue"><span class="n">尾</span>物理不负责告诉你「世界本来是什么」</a></li><li><a class="sub" href="#一-它承诺什么-不承诺什么">一 它承诺什么，不承诺什么</a></li><li><a class="sub" href="#二-三个可以带走的东西">二 三个可以带走的东西</a></li><li><a class="sub" href="#三-一件真实的教训">三 一件真实的教训</a></li><li><a class="sub" href="#四-请记得这册的规矩">四 请记得这册的规矩</a></li><li><a href="#appendix"><span class="n">附</span>附录</a></li><li><a class="sub" href="#一-年表-一百年的一条线">一 年表：一百年的一条线</a></li><li><a class="sub" href="#二-25-问索引">二 25 问索引</a></li><li><a class="sub" href="#三-25-个词">三 25 个词</a></li><li><a class="sub" href="#四-读完以后读什么">四 读完以后读什么</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>看一眼，<br><em>它就变了？</em></h1><div class="sub">从一炉铁到一台量子计算机 · 25 个关于「量子」的问题</div><div class="meta">第十一册 · 物理卷下 &nbsp;|&nbsp; 八章 · 三十一张人物卡 · 三十六张图 · 一百年</div></div><section class="chap" id="preface"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>一炉烧红的铁</h2><p class="q">一个越算越大的公式，怎么逼出了量子？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1900 年，柏林。物理学家面对一道很实际的难题：一块烧红的铁，到底辐射出多少光？</p>
+<p>他们有公式，有实验曲线。可公式算出来的数，在紫光那一头越跑越大，大到无穷——而实验曲线在紫光那一头是掉头向下的。</p>
+<p>一个说「无穷」，一个说「有限」。没法糊弄过去。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1001-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1001-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1001-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1001-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1001-h{font-weight:600;fill:#1a1c27}.gf1001-m{fill:#8a8d99}.gf1001-f{fill:#8a8d99}.gf1001-r{fill:#22364d}.gf1001-t{fill:#9a5327}.gf1001-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1001-h gf1001-serif">越算越大</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">全书地图：经典公式在紫端发散，普朗克曲线把它收住——量子从这里被逼出来。</text>
+<path d="M120,340 L900,340" fill="none" stroke="#454a58" stroke-width="1.5" marker-end="url(#gf1001-ar)" stroke-linecap="round"/>
+<path d="M120,340 L120,110" fill="none" stroke="#454a58" stroke-width="1.5" marker-end="url(#gf1001-ar)" stroke-linecap="round"/>
+<polyline points="140,330 220,320 320,290 420,235 520,160 620,80 700,40" fill="none" stroke="#22364d" stroke-width="2.6"/>
+<text x="700" y="55" font-size="11.5" text-anchor="start" fill="#22364d" class="gf1001-h">经典：越算越大 ↑</text>
+<polyline points="140,330 220,300 300,225 400,165 500,190 600,265 700,315 820,332" fill="none" stroke="#9a5327" stroke-width="3"/>
+<text x="560" y="150" font-size="12" text-anchor="start" fill="#9a5327" class="gf1001-h">普朗克：收住</text>
+<text x="500" y="375" font-size="12" text-anchor="middle" fill="#8a8d99">波长：红 → 紫</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="443.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1001-h">1900 年，一个公式必须对上整条曲线；</text>
+<text x="84" y="462.065" font-size="11.5" text-anchor="start" fill="#454a58">为了对上紫端，普朗克不得不假设能量是一小块一小块的。</text>
+</svg><figcaption>全书地图：经典公式在紫端发散，普朗克曲线把它收住——量子从这里被逼出来。</figcaption></figure>
+<h3 id="一-这本书要讲什么">一 这本书要讲什么</h3>
+<p>物理上那一册讲「世界可以被算」；物理中那一册讲「方向从哪儿来」。这一册讲一件更奇怪的事：</p>
+<blockquote><p><strong>世界是由一份一份组成的，而且你只能算「可能性」。</strong></p></blockquote>
+<p>听起来像玄学。但这本书会一直守一条纪律：</p>
+<p><strong>每一个反直觉，都要落在一个能测的数上，或者一个能装的器件上。</strong></p>
+<ul><li>光是一份一份的？落在光电效应的频率门槛上。</li><li>电子是波？落在镍片上的一圈衍射环上。</li><li>位置测不准？落在一个能画的「两个饼图」上。</li><li>穿墙？落在你手里的闪存芯片上。</li><li>纠缠？落在一次偏振片的测量上。</li></ul>
+<p><strong>这本书不讲哲学，讲器件。先让它有用，再让它奇怪。</strong></p>
+<h3 id="二-量子已经在你口袋里">二 量子已经在你口袋里</h3>
+<p>很多人以为量子力学是「物理学家在黑板上想出来的怪东西」。不是。</p>
+<p>你手机里的芯片、闪存、屏幕、摄像头、GPS、激光，全靠量子力学才能造出来。没有量子力学，就没有智能手机。</p>
+<p>所以这本书的后半本不讲「世界到底是什么」，讲<strong>器件</strong>：晶体管怎么开关、闪存怎么记一位、激光怎么发光、原子钟怎么计时、量子密钥怎么防偷看。</p>
+<p><strong>量子力学最了不起的地方，不是它奇怪，是它好用。</strong></p>
+<h3 id="三-这本书的四个不许">三 这本书的四个不许</h3>
+<p><strong>第一，不写薛定谔方程。</strong></p>
+<p>你会听到「有一个方程，它的解告诉你在各处找到粒子的概率」——就这一句，加一张图。这本书不要求你解微分方程。</p>
+<p><strong>第二，不许把双缝实验讲成「一睁眼条纹就消失」。</strong></p>
+<p>那种戏剧版本是讲烂了的。这本书只讲两件确凿的事：一颗一颗发射，条纹照样长出来；一旦「哪条缝」的信息原则上可知，条纹就没了。<strong>关键词是「信息」，不是「意识」。</strong></p>
+<p><strong>第三，不许说「量子力学证明了意识参与现实」。</strong></p>
+<p>没有这回事。测量问题有几种诠释——哥本哈根、多世界、退相干——<strong>都是诠释，不是定理</strong>。书里会明确标出来。</p>
+<p><strong>第四，不许滥用「量子」两个字。</strong></p>
+<p>量子养生、量子波动速读——第八章专门拆这个。辨别方法很简单：<strong>让他给出测到了什么数、误差多少。给不出，就不是物理。</strong></p>
+<aside class="status"><b>一个诚实的位置</b><p>量子力学有一句常被误引的话：「没人真正懂量子力学。」这话的意思不是「它是骗人的」，而是「它没有一个人人满意的直观图像」。但它有一套极其精确的算法——<strong>算出来的数，和实验对得上许多位小数。</strong> 这本书教你的是这套算法在说什么，不是替你回答「世界本来是什么」。</p></aside>
+<h3 id="四-一路上的八章">四 一路上的八章</h3>
+<ul><li>第一章：光是一份一份的（光电效应）。</li><li>第二章：电子也是波（双缝、衍射）。</li><li>第三章：位置和速度不能同时问准（不确定性）。</li><li>第四章：那只猫是个误读（叠加与测量）。</li><li>第五章：墙那边（隧穿，以及太阳和闪存）。</li><li>第六章：两个粒子，一件事（纠缠与贝尔）。</li><li>第七章：你手机里的量子力学（器件）。</li><li>第八章：还没接上的那一截（量子与引力、滥用辨别）。</li></ul>
+<h3 id="五-一句先放在这里的话">五 一句先放在这里的话</h3>
+<aside class="aside one"><h4>一句话</h4><p>量子不是「玄」，是「小到一定程度，世界开始按份结算」——每一份都小到日常看不见，但你能用仪器把它数出来、用器件把它用起来。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="普朗克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4356"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">普朗克</div><div class="en">MAX PLANCK</div><div class="yr">1858 — 1947</div><div class="q">「能量不是连续的，是一小块一小块交换的——我自己也不太信。」<small>1900 黑体公式</small></div><div class="kw"><span>量子假说</span><span>普朗克常数</span><span>不情愿的革命</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="爱因斯坦 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a3f4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">爱因斯坦</div><div class="en">ALBERT EINSTEIN</div><div class="yr">1879 — 1955</div><div class="q">「光电效应说明：光的能量按频率成份，不按强度。」<small>1905 光电效应论文</small></div><div class="kw"><span>光量子</span><span>诺贝尔奖</span><span>布朗运动</span></div></div></div></div>
+<p>下一章从一炉铁开始。你会看到一个公式怎么把一位保守的物理学家，逼成量子理论的创始人——而他自己一辈子都不太情愿。</p></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">一</div><h2>光是一份一份的</h2><p class="q">波的强度可以随便调，为什么光的「一份」不能？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1902 年，赫兹当年做实验的那套装置还在：紫外灯照在一块金属上，会跳出电火花。有意思的是——换成再强的可见光，火花就是不出现。</p>
+<p>按经典物理的想法，光是波，波越强能量越大，照久了总能打出电子。可实验说：不管多强、照多久，可见光就是不行；紫外光再弱，一照就有。</p>
+<p><strong>门槛不在强度上，在颜色（频率）上。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1003-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1003-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1003-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1003-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1003-h{font-weight:600;fill:#1a1c27}.gf1003-m{fill:#8a8d99}.gf1003-f{fill:#8a8d99}.gf1003-r{fill:#22364d}.gf1003-t{fill:#9a5327}.gf1003-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1003-h gf1003-serif">频率的门槛</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">再强的红光也打不出电子；换成紫光，弱一点也行——关键不是强度，是频率。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1003-h">强度加倍</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">光子数量加倍</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">但每个光子的能量没变</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">红光：怎么照都不出电子</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1003-h">频率提高</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">每个光子能量变大</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">越过门槛那一下</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">电子立刻被打出来</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">1902 年赫兹的装置上，紫外一照就有火花，可见光却没用——门槛就在那里。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">爱因斯坦 1905 年解释：一个光子撞一个电子，能量 E = h × 频率。</text>
+</svg><figcaption>频率的门槛：再强的红光也打不出电子，换成紫光弱一点也行——关键不是强度，是频率。</figcaption></figure>
+<h3 id="一-先把顺序摆对">一 先把顺序摆对</h3>
+<p>这一章最容易讲成一个「天才灵光一现」的故事。真实顺序不是那样。真实顺序是：</p>
+<ol><li><strong>先有实验对不上</strong>——紫外灾难、光电效应，经典公式解释不了。</li><li><strong>再有公式</strong>——普朗克为了凑黑体曲线，把能量切成小块。</li><li><strong>最后才有人不情愿地承认</strong>——哦，光本身可能真是一份一份的。</li></ol>
+<p>这个顺序很重要。<strong>不是有人先想出「量子」这个好点子，再去解释世界；是世界先把经典物理逼到墙角，才有人被迫写出那个公式。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1012-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1012-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1012-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1012-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1012-h{font-weight:600;fill:#1a1c27}.gf1012-m{fill:#8a8d99}.gf1012-f{fill:#8a8d99}.gf1012-r{fill:#22364d}.gf1012-t{fill:#9a5327}.gf1012-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1012-h gf1012-serif">紫外灾难</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">经典公式预言：波长越短，辐射能量越大，趋于无穷——可实验曲线在紫端掉头向下。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="184.91500000000002" font-size="13" text-anchor="start" fill="#1a1c27" class="gf1012-h">经典公式说</text>
+<text x="84" y="203.54500000000002" font-size="11.5" text-anchor="start" fill="#454a58">短波辐射越来越强</text>
+<text x="84" y="222.175" font-size="11.5" text-anchor="start" fill="#454a58">强到无穷大</text>
+<text x="84" y="240.80500000000004" font-size="11.5" text-anchor="start" fill="#454a58">——可炉子没炸</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="184.91500000000002" font-size="13" text-anchor="start" fill="#1a1c27" class="gf1012-h">实验曲线说</text>
+<text x="564" y="203.54500000000002" font-size="11.5" text-anchor="start" fill="#454a58">到某个波长最强</text>
+<text x="564" y="222.175" font-size="11.5" text-anchor="start" fill="#454a58">再短反而变弱</text>
+<text x="564" y="240.80500000000004" font-size="11.5" text-anchor="start" fill="#454a58">曲线是座小山</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">一个公式如果和实验只差一点，可能是测量误差；如果整条曲线都不对，那就是地基有问题。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">普朗克要修的，是整条曲线——不是一个小补丁。</text>
+</svg><figcaption>紫外灾难：经典公式说短波辐射趋于无穷，实验曲线却掉头向下——地基出了问题。</figcaption></figure>
+<h3 id="二-普朗克的孤注一掷">二 普朗克的孤注一掷</h3>
+<p>1900 年，普朗克要凑出那条黑体曲线。他试了很多办法，最后靠一个「绝望的举动」（他自己后来的用词）：<strong>假设振子的能量不能连续变化，只能取一份一份的值。</strong></p>
+<p>每一份的大小，和频率成正比：</p>
+<blockquote><p>一份能量 = h × 频率</p></blockquote>
+<p>这个 h，就是普朗克常数。它小到吓人：<strong>6.63 × 10⁻³⁴ 焦耳·秒</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1013-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1013-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1013-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1013-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1013-h{font-weight:600;fill:#1a1c27}.gf1013-m{fill:#8a8d99}.gf1013-f{fill:#8a8d99}.gf1013-r{fill:#22364d}.gf1013-t{fill:#9a5327}.gf1013-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1013-h gf1013-serif">把能量切成小块</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">普朗克的孤注一掷：能量不能随便连续变化，只能一份一份地交换。</text>
+<text x="100" y="140" font-size="13" text-anchor="start" fill="#454a58" class="gf1013-h">连续：想要多少给多少</text>
+<path d="M100,190 L960,190" fill="none" stroke="#22364d" stroke-width="3" stroke-linecap="round"/>
+<text x="100" y="240" font-size="13" text-anchor="start" fill="#454a58" class="gf1013-h">一份一份：只能整块拿</text>
+<rect x="110" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="182" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="254" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="326" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="398" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="470" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="542" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="614" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="686" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="758" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="830" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<rect x="902" y="268" width="52" height="34" rx="3" fill="#9a5327" stroke="#454a58" stroke-width="1.2"/>
+<text x="100" y="340" font-size="14" text-anchor="start" fill="#22364d" class="gf1013-h">每一小块的大小 = h × 频率</text>
+<rect x="70" y="382" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,390 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="420.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1013-h">频率越高，每一块越大；</text>
+<text x="84" y="439.065" font-size="11.5" text-anchor="start" fill="#454a58">高频要凑齐一大块能量太难，于是紫端被压住——曲线收住了。</text>
+</svg><figcaption>把能量切成小块：频率越高，每一块越大——高频要凑齐一大块太难，紫端就被压住了。</figcaption></figure>
+<p>这个假设的效果立竿见影：经典公式在紫端越算越大，普朗克的公式在紫端自动收住，整条曲线严丝合缝。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1014-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1014-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1014-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1014-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1014-h{font-weight:600;fill:#1a1c27}.gf1014-m{fill:#8a8d99}.gf1014-f{fill:#8a8d99}.gf1014-r{fill:#22364d}.gf1014-t{fill:#9a5327}.gf1014-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1014-h gf1014-serif">h 有多小</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">普朗克常数 h ≈ 6.63 × 10⁻³⁴ 焦耳·秒——小到日常看不见，所以世界看起来是连续的。</text>
+<rect x="70" y="120" width="920" height="110" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v94" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="178.74" font-size="17" text-anchor="middle" fill="#1a1c27" class="gf1014-h">h = 6.626 × 10⁻³⁴ J·s　（一个极小的数）</text>
+<rect x="70" y="270" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,278 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="327.11" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1014-h">为什么平时看不出</text>
+<text x="84" y="344.93" font-size="11" text-anchor="start" fill="#454a58">一份能量太小</text>
+<text x="84" y="362.75" font-size="11" text-anchor="start" fill="#454a58">大到一勺水里</text>
+<text x="84" y="380.57" font-size="11" text-anchor="start" fill="#454a58">台阶密得像斜坡</text>
+<text x="84" y="398.39" font-size="11" text-anchor="start" fill="#454a58">——所以经典物理够用</text>
+<rect x="550" y="270" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,278 v164" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="327.11" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1014-h">什么时候藏不住</text>
+<text x="564" y="344.93" font-size="11" text-anchor="start" fill="#454a58">频率高（紫外、X 光）</text>
+<text x="564" y="362.75" font-size="11" text-anchor="start" fill="#454a58">或者在原子尺度</text>
+<text x="564" y="380.57" font-size="11" text-anchor="start" fill="#454a58">一份就变得可观</text>
+<text x="564" y="398.39" font-size="11" text-anchor="start" fill="#454a58">——量子效应冒出来</text>
+</svg><figcaption>h 有多小：小到日常看不见，所以世界看起来是连续的——但在原子尺度，一份就变得可观。</figcaption></figure>
+<aside class="aside shadow"><h4>反方：普朗克自己信吗</h4><p>不太信。他后来反复说，这个「能量量子化」只是一个为了方便计算引入的假设，他不认为光本身真的是一份一份的。他甚至说过，为了凑出公式，他「什么手段都用上了」。</p>
+<p><strong>这个细节必须留着。</strong> 它说明科学突破常常不是「我想通了」，而是「我先凑出一个能对上实验的东西，管它物理意义呢」。意义的澄清，往往要等下一代人。</p></aside>
+<h3 id="三-爱因斯坦把它当真了">三 爱因斯坦把它当真了</h3>
+<p>1905 年，爱因斯坦做了一件普朗克不肯做的事：<strong>如果能量的交换是一份一份的，那光本身就是由一份一份组成的。</strong></p>
+<p>这些「份」后来叫光子。一个光子的能量，就是 h × 频率。</p>
+<p>这下光电效应说通了：</p>
+<ul><li>一个光子撞一个电子，把整份能量交给它。</li><li>红光光子能量小——不够把电子打出来，来多少个都不行（一次一个，不叠加）。</li><li>紫外光子能量大——一个就够，所以再弱也能打出电子。</li></ul>
+<aside class="aside do"><h4>一个能自己做的观察</h4><p>拿一块太阳能计算器，用手遮住一部分电池板，看屏幕怎么变暗；再换个光源（手机闪光灯、台灯）照它。你会看到输出随光变。但光电效应里那个关键的「频率门槛」需要紫外灯和不同金属才看得清——这也是为什么它当年是个难题：得有精细的真空管和单色光才做得出来。</p></aside>
+<h3 id="四-强度管多少-频率管多强">四 强度管多少，频率管多强</h3>
+<p>这里有一对特别容易混的旋钮，务必分开：</p>
+<p><strong>强度（亮不亮）</strong>：管的是光子的<strong>数量</strong>。强度加倍，光子数加倍。</p>
+<p><strong>频率（什么颜色）</strong>：管的是每个光子的<strong>能量</strong>。紫光光子比红光光子「贵」。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1016-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1016-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1016-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1016-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1016-h{font-weight:600;fill:#1a1c27}.gf1016-m{fill:#8a8d99}.gf1016-f{fill:#8a8d99}.gf1016-r{fill:#22364d}.gf1016-t{fill:#9a5327}.gf1016-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1016-h gf1016-serif">一个光子有多少钱</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">光子的能量只由频率定：E = hν。颜色变了，钱包就变了。</text>
+<rect x="70" y="120" width="300" height="150" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v134" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="178.42000000000002" font-size="13" text-anchor="start" fill="#1a1c27" class="gf1016-h">红光</text>
+<text x="84" y="197.86" font-size="12" text-anchor="start" fill="#454a58">频率低</text>
+<text x="84" y="217.3" font-size="12" text-anchor="start" fill="#454a58">能量小</text>
+<text x="385" y="190" font-size="26" text-anchor="middle" fill="#1a1c27" class="gf1016-h">&lt;</text>
+<rect x="430" y="120" width="300" height="150" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M431.6,128 v134" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="444" y="178.42000000000002" font-size="13" text-anchor="start" fill="#1a1c27" class="gf1016-h">蓝光</text>
+<text x="444" y="197.86" font-size="12" text-anchor="start" fill="#454a58">频率高</text>
+<text x="444" y="217.3" font-size="12" text-anchor="start" fill="#454a58">能量大</text>
+<text x="745" y="190" font-size="26" text-anchor="middle" fill="#1a1c27" class="gf1016-h">&lt;</text>
+<rect x="790" y="120" width="200" height="150" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M791.6,128 v134" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="804" y="188.14" font-size="13" text-anchor="start" fill="#1a1c27" class="gf1016-h">X 光</text>
+<text x="804" y="207.57999999999998" font-size="12" text-anchor="start" fill="#454a58">能量更大</text>
+<text x="70" y="330" font-size="18" text-anchor="start" fill="#22364d" class="gf1016-h">E = h × ν　（ν 是频率）</text>
+<rect x="70" y="382" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,390 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="429.75" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1016-h">这条式子小得只有四个符号，却解释了光电效应、谱线，后来还解释了激光和太阳电池。</text>
+</svg><figcaption>一个光子有多少钱：E = h × 频率——红光便宜，蓝光贵，X 光更贵。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1018-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1018-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1018-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1018-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1018-h{font-weight:600;fill:#1a1c27}.gf1018-m{fill:#8a8d99}.gf1018-f{fill:#8a8d99}.gf1018-r{fill:#22364d}.gf1018-t{fill:#9a5327}.gf1018-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1018-h gf1018-serif">强度不是频率</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">两个旋钮别拧混：强度管「多少个光子」，频率管「每个光子多强」。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1018-h">旋钮一：强度</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">调的是光子数量</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">亮一点 = 光子多</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——但每个还是老样子</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1018-h">旋钮二：频率</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">调的是每个光子的能量</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">紫光光子比红光「贵」</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——决定能不能打出电子</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">经典物理以为强度管一切；光电效应说：不对，得看频率。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">这条区别后来贯穿整册：光、电子、原子，全是「一份一份」的账。</text>
+</svg><figcaption>强度不是频率：一个管「多少个」，一个管「每个多强」——拧混了，光电效应就说不通。</figcaption></figure>
+<p>经典物理以为强度管一切；光电效应说：不对，得看频率。这条区别贯穿整本书。</p>
+<h3 id="五-光子撞上电子">五 光子撞上电子</h3>
+<p>如果光是一颗一颗的粒子，它该有动量吗？康普顿 1923 年给了答案。</p>
+<p>他让 X 光照在物质上，发现散射出来的光<strong>波长变长了</strong>——而且变多少只和散射角度有关。这个现象用「波」解释不了，用「一颗光子撞一颗电子、像台球对撞」就解释得通。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1017-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1017-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1017-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1017-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1017-h{font-weight:600;fill:#1a1c27}.gf1017-m{fill:#8a8d99}.gf1017-f{fill:#8a8d99}.gf1017-r{fill:#22364d}.gf1017-t{fill:#9a5327}.gf1017-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1017-h gf1017-serif">光子撞上电子</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">康普顿散射：X 光撞电子后波长变长——像台球对撞，说明光子有动量。</text>
+<path d="M120,230 L430,230" fill="none" stroke="#9a5327" stroke-width="3" stroke-linecap="round"/>
+<path d="M300,230 L400,230" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1017-ar)" stroke-linecap="round"/>
+<text x="140" y="210" font-size="12" text-anchor="start" fill="#9a5327">入射 X 光</text>
+<circle cx="470" cy="230" r="16" fill="#22364d"/>
+<text x="470" y="272" font-size="11" text-anchor="middle" fill="#22364d" class="gf1017-h">电子</text>
+<path d="M500,230 L700,150" fill="none" stroke="#22364d" stroke-width="2.6" marker-end="url(#gf1017-ar)" stroke-linecap="round"/>
+<text x="650" y="135" font-size="11" text-anchor="start" fill="#22364d">散射光（波长变长）</text>
+<path d="M500,250 L660,320" fill="none" stroke="#4c4f57" stroke-width="2.4" marker-end="url(#gf1017-ar)" stroke-linecap="round"/>
+<text x="560" y="345" font-size="11" text-anchor="start" fill="#4c4f57">电子被撞飞</text>
+<rect x="70" y="400" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,408 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="438.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1017-h">如果光只是波，不该出现这种「碰撞」式的波长变化。</text>
+<text x="84" y="457.065" font-size="11.5" text-anchor="start" fill="#454a58">光子有能量也有动量——它的粒子性，这里第一次露出来。</text>
+</svg><figcaption>光子撞上电子：散射后波长变长，像台球对撞——光子不但有能量，还有动量。</figcaption></figure>
+<p><strong>光子有能量，也有动量。</strong> 它绝不是「假想出来的波包」，它是一次一次能数出来的碰撞。</p>
+<h3 id="六-原子里的台阶">六 原子里的台阶</h3>
+<p>顺着「一份一份」往下走，玻尔 1913 年提出：原子里的电子也只能待在特定的能级上，不能随便停在中间。电子从高能级跳到低能级，就放出一个光子，光子的频率由「跨了多大一级」决定。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1015-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1015-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1015-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1015-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1015-h{font-weight:600;fill:#1a1c27}.gf1015-m{fill:#8a8d99}.gf1015-f{fill:#8a8d99}.gf1015-r{fill:#22364d}.gf1015-t{fill:#9a5327}.gf1015-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1015-h gf1015-serif">原子里的台阶</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">玻尔接着说：原子里的电子也只能待在特定的能级上，跳级才发光。</text>
+<path d="M200,380 L200,110" fill="none" stroke="#454a58" stroke-width="1.5" marker-end="url(#gf1015-ar)" stroke-linecap="round"/>
+<path d="M200,340 L760,340" fill="none" stroke="#22364d" stroke-width="3" stroke-linecap="round"/>
+<text x="775" y="344" font-size="11" text-anchor="start" fill="#8a8d99">能级 1</text>
+<path d="M200,285 L760,285" fill="none" stroke="#9a5327" stroke-width="3" stroke-linecap="round"/>
+<text x="775" y="289" font-size="11" text-anchor="start" fill="#8a8d99">能级 2</text>
+<path d="M200,225 L760,225" fill="none" stroke="#4c4f57" stroke-width="3" stroke-linecap="round"/>
+<text x="775" y="229" font-size="11" text-anchor="start" fill="#8a8d99">能级 3</text>
+<path d="M200,160 L760,160" fill="none" stroke="#22364d" stroke-width="3" stroke-linecap="round"/>
+<text x="775" y="164" font-size="11" text-anchor="start" fill="#8a8d99">能级 4</text>
+<path d="M200,110 L760,110" fill="none" stroke="#9a5327" stroke-width="3" stroke-linecap="round"/>
+<text x="775" y="114" font-size="11" text-anchor="start" fill="#8a8d99">能级 5</text>
+<path d="M420,340 L420,285" fill="none" stroke="#4c4f57" stroke-width="2.2" marker-end="url(#gf1015-ar)" stroke-linecap="round"/>
+<text x="440" y="320" font-size="11.5" text-anchor="start" fill="#4c4f57">向下跳 → 放出一个光子</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.75" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1015-h">光的频率由「跨了多大一级」决定——这就是为什么原子发光是一根根谱线，不是连续的一片。</text>
+</svg><figcaption>原子里的台阶：电子跳级才发光——这就是为什么原子发光是一根根谱线，不是连续一片。</figcaption></figure>
+<p>这一天文学里早有线索：把恒星的光用棱镜分开，会看到一根根明暗的谱线，像条形码。每一种元素有自己独特的「条码」。玻尔的模型第一次解释了这些条码从哪来。</p>
+<details class="deep"><summary>想深一点：为什么是「一根根」</summary><div class="in"><p>如果电子的能量可以连续变化，它发光就该是所有颜色连成一片。可实验看到的是一根根分开的线——说明电子只能在几个固定的能级之间跳，每次跳的落差是固定的，于是发出的光子频率也是固定的。<strong>「谱线分立」就是「能级分立」的指纹。</strong> 这也是为什么这门学问一开始叫「量子」（本意就是「一份」）——它就是在数这些台阶。</p></div></details>
+<h3 id="七-这一章留下的东西">七 这一章留下的东西</h3>
+<p>第一章把顺序摆正了：实验先出问题，公式才被逼出来，意义最后才清楚。核心结论是——<strong>光是一份一份的，每份能量 = h × 频率</strong>；强度管数量，频率管单份的能量。</p>
+<aside class="aside one"><h4>一句话</h4><p>光不是可以无限细分的波流，而是一颗颗光子：颜色决定每颗的价钱（E = hν），亮度只决定颗数——门槛在颜色上，不在亮度上。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="普朗克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4356"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">普朗克</div><div class="en">MAX PLANCK</div><div class="yr">1858 — 1947</div><div class="q">「能量不是连续的，是一小块一小块交换的——我自己也不太信。」<small>1900 黑体公式</small></div><div class="kw"><span>量子假说</span><span>普朗克常数</span><span>不情愿的革命</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="爱因斯坦 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a3f4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">爱因斯坦</div><div class="en">ALBERT EINSTEIN</div><div class="yr">1879 — 1955</div><div class="q">「光电效应说明：光的能量按频率成份，不按强度。」<small>1905 光电效应论文</small></div><div class="kw"><span>光量子</span><span>诺贝尔奖</span><span>布朗运动</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="密立根 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4238"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">密立根</div><div class="en">ROBERT MILLIKAN</div><div class="yr">1868 — 1953</div><div class="q">「电荷是一份一份的，最小的那份我量出来了。」<small>1909 油滴实验</small></div><div class="kw"><span>基本电荷 e</span><span>油滴实验</span><span>精确测量</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="康普顿 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#443a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">康普顿</div><div class="en">ARTHUR COMPTON</div><div class="yr">1892 — 1962</div><div class="q">「X 光撞上电子会改变波长，像两颗台球对撞。」<small>1923 康普顿散射</small></div><div class="kw"><span>光子有动量</span><span>波粒二象</span><span>康普顿效应</span></div></div></div></div>
+<p>下一章反过来问：既然光（本来以为的波）是粒子，那电子（本来以为的粒子）会不会是波？1927 年一块被意外加热的镍片，给出了答案。</p></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">二</div><h2>电子也是波</h2><p class="q">一个「粒子」怎么会自己和自己干涉？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1927 年，贝尔实验室。戴维孙和革末本来在研究电子打在镍片上会怎么反弹。实验中途出了一次事故：镍片被加热了，表面慢慢结晶。</p>
+<p>再测的时候，屏幕上出现了一圈一圈的环——<strong>衍射环</strong>。那是波才有的花样。可打出这些环的，是电子，人人以为的「粒子」。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1004-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1004-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1004-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1004-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1004-h{font-weight:600;fill:#1a1c27}.gf1004-m{fill:#8a8d99}.gf1004-f{fill:#8a8d99}.gf1004-r{fill:#22364d}.gf1004-t{fill:#9a5327}.gf1004-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1004-h gf1004-serif">镍片上的环</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">1927 年，镍片被意外加热，电子打出一圈圈衍射环——电子居然是波。</text>
+<path d="M140,250 L420,250" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1004-ar)" stroke-linecap="round"/>
+<text x="150" y="230" font-size="12" text-anchor="start" fill="#9a5327">电子束</text>
+<ellipse cx="470" cy="250" rx="40" ry="90" fill="none" stroke="#454a58" stroke-width="2"/>
+<text x="470" y="370" font-size="11" text-anchor="middle" fill="#8a8d99">镍晶体</text>
+<ellipse cx="740" cy="250" rx="50" ry="50" fill="none" stroke="#22364d" stroke-width="2"/>
+<ellipse cx="740" cy="250" rx="88" ry="88" fill="none" stroke="#9a5327" stroke-width="2"/>
+<ellipse cx="740" cy="250" rx="126" ry="126" fill="none" stroke="#4c4f57" stroke-width="2"/>
+<ellipse cx="740" cy="250" rx="164" ry="164" fill="none" stroke="#8a8d99" stroke-width="2"/>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.75" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1004-h">衍射环是波的特征。电子有波长，λ = h / 动量——德布罗意那篇「一页纸」的猜想，被实验证实了。</text>
+</svg><figcaption>镍片上的环：电子打出衍射环——那是波的特征，电子居然是波。</figcaption></figure>
+<h3 id="一-一次意外-一句大胆的话">一 一次意外，一句大胆的话</h3>
+<p>衍射环的意思很具体：电子有波长。波长和动量成反比——<strong>动得越快，波长越短</strong>。</p>
+<blockquote><p>电子的波长 = h / 动量</p></blockquote>
+<p>这条关系是德布罗意 1924 年在博士论文里提出的。论文短得据说只有一页多一点，想法却极大胆：</p>
+<p><strong>如果光（一直被当作波）可以是粒子，那电子（一直被当作粒子）为什么不能是波？</strong></p>
+<aside class="aside shadow"><h4>反方：这不就是对称地猜一把吗</h4><p>是，但猜得对不对要靠实验。德布罗意的导师都拿不准这篇论文该不该通过。真正让它站住的是 1927 年：戴维孙的镍片意外结晶，打出了德布罗意预言的那种衍射环；同时另有实验用电子直接做了双缝。</p>
+<p><strong>一个大胆的对称猜想 + 一个意外的实验 + 一个精确的数——三者对上，才算数。</strong> 光有想法不够。</p></aside>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" role="img">
+<defs><marker id="gf1019-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1019-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1019-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="450" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1019-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1019-h{font-weight:600;fill:#1a1c27}.gf1019-m{fill:#8a8d99}.gf1019-f{fill:#8a8d99}.gf1019-r{fill:#22364d}.gf1019-t{fill:#9a5327}.gf1019-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1019-h gf1019-serif">万物都有波长</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">德布罗意的大胆推广：不只是光，所有运动的东西都带一个波长。</text>
+<rect x="70" y="120" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v84" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="173.52" font-size="16" text-anchor="middle" fill="#1a1c27" class="gf1019-h">λ = h / p　（p 是动量：东西越重、越快，波长越短）</text>
+<rect x="70" y="250" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,258 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="316.02" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1019-h">电子</text>
+<text x="84" y="333.84" font-size="11" text-anchor="start" fill="#454a58">质量极小</text>
+<text x="84" y="351.65999999999997" font-size="11" text-anchor="start" fill="#454a58">波长和原子间距差不多</text>
+<text x="84" y="369.47999999999996" font-size="11" text-anchor="start" fill="#454a58">——所以能被晶体衍射出来</text>
+<rect x="550" y="250" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,258 v164" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="316.02" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1019-h">棒球</text>
+<text x="564" y="333.84" font-size="11" text-anchor="start" fill="#454a58">质量太大</text>
+<text x="564" y="351.65999999999997" font-size="11" text-anchor="start" fill="#454a58">波长短到无法测量</text>
+<text x="564" y="369.47999999999996" font-size="11" text-anchor="start" fill="#454a58">——所以看不见它的波动</text>
+</svg><figcaption>万物都有波长：λ = h / 动量——电子波长能被晶体衍射出来，棒球波长短到测不着。</figcaption></figure>
+<h3 id="二-为什么平时看不见棒球是波">二 为什么平时看不见棒球是波</h3>
+<p>既然万物都有波长，为什么抛出去的棒球不显示波动？</p>
+<p>因为波长 = h / 动量。h 极小（10⁻³⁴ 那一档），棒球又重又快，动量极大——算出来的波长短到比原子核还小无数倍，根本没有任何缝隙能让它显出衍射。</p>
+<p>电子就不一样：质量极小，动量小，波长恰好和原子间距差不多——<strong>而晶体里的原子排布，正好就是一台天然的衍射光栅。</strong></p>
+<p>所以戴维孙的镍片能看见电子的波，肉眼却永远看不见棒球的波。<strong>不是棒球没有波，是它的波藏得太深。</strong></p>
+<h3 id="三-一颗一颗打过去">三 一颗一颗打过去</h3>
+<p>真正把「波粒」这件事讲透的，是双缝实验。</p>
+<p>装置很简单：一道挡板开两条缝，后面放一块能记录粒子落点的屏幕。如果光（或电子）是波，两条缝出来的波会互相干涉，屏幕上出现明暗相间的条纹；如果是粒子，就该是两道亮痕。</p>
+<p>实验结果是<strong>条纹</strong>——支持波。</p>
+<p>可接下来这一步才是关键：<strong>把光源调到极弱，一次只发射一个光子（或一个电子）。</strong></p>
+<p>屏幕上出现一个个孤立的亮点——像粒子。可随着亮点越积越多，它们慢慢排成了干涉条纹——<strong>像波</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1002-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1002-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1002-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1002-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1002-h{font-weight:600;fill:#1a1c27}.gf1002-m{fill:#8a8d99}.gf1002-f{fill:#8a8d99}.gf1002-r{fill:#22364d}.gf1002-t{fill:#9a5327}.gf1002-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1002-h gf1002-serif">一颗一颗打过去</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">把光子一个一个发射，屏幕上一个个亮点慢慢攒出干涉条纹——粒子自己和自己干涉。</text>
+<rect x="120" y="170" width="24" height="180" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="170" y="150" width="22" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="170" y="265" width="22" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<text x="181" y="140" font-size="11" text-anchor="middle" fill="#8a8d99">双缝</text>
+<path d="M200,177 L560,177" fill="none" stroke="#9a5327" stroke-width="1.8" marker-end="url(#gf1002-ar)" stroke-linecap="round"/>
+<path d="M200,292 L560,292" fill="none" stroke="#9a5327" stroke-width="1.8" marker-end="url(#gf1002-ar)" stroke-linecap="round"/>
+<rect x="600" y="140" width="16" height="220" rx="2" fill="#454a58" stroke="#454a58" stroke-width="1.2"/>
+<text x="608" y="130" font-size="11" text-anchor="middle" fill="#8a8d99">屏幕</text>
+<circle cx="660" cy="150" r="14.0" fill="#22364d"/>
+<circle cx="660" cy="170" r="10.216099682706645" fill="#22364d"/>
+<circle cx="660" cy="190" r="6.272020946930871" fill="#22364d"/>
+<circle cx="660" cy="210" r="13.040721420170613" fill="#22364d"/>
+<circle cx="660" cy="230" r="12.96758416334147" fill="#22364d"/>
+<circle cx="660" cy="250" r="6.107957994307797" fill="#22364d"/>
+<circle cx="660" cy="270" r="10.346928759426348" fill="#22364d"/>
+<circle cx="660" cy="290" r="13.998586363834152" fill="#22364d"/>
+<circle cx="660" cy="310" r="10.083513145322545" fill="#22364d"/>
+<circle cx="660" cy="330" r="6.435441537357911" fill="#22364d"/>
+<circle cx="660" cy="350" r="13.11130261884677" fill="#22364d"/>
+<text x="660" y="400" font-size="12" text-anchor="middle" fill="#454a58">亮点一颗颗来，条纹慢慢显出来</text>
+</svg><figcaption>一颗一颗打过去：光子一个个发射，亮点慢慢攒出干涉条纹——粒子自己和自己干涉。</figcaption></figure>
+<p>这怎么可能？一个粒子，一次只走一条路，它和谁干涉？</p>
+<h3 id="四-别急着喊-意识">四 别急着喊「意识」</h3>
+<p>双缝实验是被讲烂得最厉害的一个实验。最常见的戏剧版本是：「科学家一睁眼观察，条纹就消失了；不看，条纹就在——所以意识决定现实。」</p>
+<p><strong>这个版本是错的，至少是严重误导。</strong> 这本书只讲两件确凿的事：</p>
+<ol><li><strong>一颗一颗发射，条纹照样长出来。</strong> 这说明单个粒子身上就有波动性——它会「同时经过两条路」的那种波动性（更准确地说，是描述它的态在空间展开，两条路都包括）。</li></ol>
+<ol><li><strong>一旦「哪条缝」的信息原则上可知，条纹就没了。</strong> 注意是「信息可知」，不是「有人在看」。你在缝上装个探测器，哪怕探测器没人读、记录存在硬盘里从没人打开，条纹照样消失。</li></ol>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1020-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1020-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1020-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1020-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1020-h{font-weight:600;fill:#1a1c27}.gf1020-m{fill:#8a8d99}.gf1020-f{fill:#8a8d99}.gf1020-r{fill:#22364d}.gf1020-t{fill:#9a5327}.gf1020-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1020-h gf1020-serif">电子也走双缝</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">电子一颗颗过双缝，也攒出干涉条纹——这次连「粒子」都要重新想。</text>
+<rect x="130" y="170" width="22" height="180" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="180" y="150" width="20" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<rect x="180" y="265" width="20" height="55" rx="2" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<path d="M210,177 L580,177" fill="none" stroke="#22364d" stroke-width="1.8" marker-end="url(#gf1020-ar)" stroke-linecap="round"/>
+<path d="M210,292 L580,292" fill="none" stroke="#22364d" stroke-width="1.8" marker-end="url(#gf1020-ar)" stroke-linecap="round"/>
+<rect x="620" y="140" width="16" height="220" rx="2" fill="#454a58" stroke="#454a58" stroke-width="1.2"/>
+<circle cx="680" cy="150" r="14.0" fill="#9a5327"/>
+<circle cx="680" cy="170" r="10.216099682706645" fill="#9a5327"/>
+<circle cx="680" cy="190" r="6.272020946930871" fill="#9a5327"/>
+<circle cx="680" cy="210" r="13.040721420170613" fill="#9a5327"/>
+<circle cx="680" cy="230" r="12.96758416334147" fill="#9a5327"/>
+<circle cx="680" cy="250" r="6.107957994307797" fill="#9a5327"/>
+<circle cx="680" cy="270" r="10.346928759426348" fill="#9a5327"/>
+<circle cx="680" cy="290" r="13.998586363834152" fill="#9a5327"/>
+<circle cx="680" cy="310" r="10.083513145322545" fill="#9a5327"/>
+<circle cx="680" cy="330" r="6.435441537357911" fill="#9a5327"/>
+<circle cx="680" cy="350" r="13.11130261884677" fill="#9a5327"/>
+<rect x="70" y="400" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,408 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="438.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1020-h">注意：这里没有任何「观察者睁眼」的戏码。</text>
+<text x="84" y="457.065" font-size="11.5" text-anchor="start" fill="#454a58">条纹来自波动；一旦你去查它走了哪条缝，条纹就没了——那是「信息」的事。</text>
+</svg><figcaption>电子也走双缝：一颗颗攒出条纹；一旦去查它走哪条缝，条纹就没了——关键是信息，不是意识。</figcaption></figure>
+<aside class="status"><b>关于「观察者」这个词</b><p>物理里说「观察」，指的是「测量」——让被测系统和测量仪器发生相互作用，从而留下记录。它<strong>不涉及人的意识</strong>。把「观察」讲成「睁眼看」、再推出「意识改变现实」，是跨了好几步的偷换。书里会一直用「测量」「信息记录」这类说得清的词，不用「观察者在看」那种含混说法。</p></aside>
+<h3 id="五-自己和自己干涉">五 自己和自己干涉</h3>
+<p>回到那个问题：一个粒子和谁干涉？</p>
+<details class="deep"><summary>想深一点：「两条路都走」到底是什么意思</summary><div class="in"><p>不是「一个小球劈成两半」。更准确的说法是：在没测「哪条缝」之前，描述粒子的那个态里同时包含「走左缝」和「走右缝」两种可能，而且这两部分会像两列波一样叠加、干涉。一旦你去测它走哪条缝，这个叠加就被破坏，只剩一种可能，条纹就没了。</p>
+<p>第四章会用「概率幅」和「叠加态」把这件事说得更准。这里先记住现象：<strong>不看路线 → 条纹在；能查出路线 → 条纹没。</strong> 中间没有任何「意识」的位置。</p></div></details>
+<h3 id="六-这一章留下的东西">六 这一章留下的东西</h3>
+<p>第二章把波粒二象翻转过来了：光（波）是粒子，电子（粒子）是波。核心公式是 λ = h / 动量；核心实验是双缝——一颗一颗打，条纹照样出；查了路线，条纹就没。</p>
+<aside class="aside one"><h4>一句话</h4><p>电子会自己在双缝上打出干涉条纹——不是因为它「劈成两半」，是因为没测路线前，「走哪条」这件事还没有答案；而一旦答案原则上可知，干涉就消失。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="汤姆孙 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f52"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">汤姆孙</div><div class="en">J. J. THOMSON</div><div class="yr">1856 — 1940</div><div class="q">「原子里有一种带负电的小东西——电子。」<small>1897 阴极射线</small></div><div class="kw"><span>电子的发现</span><span>葡萄干布丁模型</span><span>卡文迪什实验室</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="卢瑟福 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">卢瑟福</div><div class="en">ERNEST RUTHERFORD</div><div class="yr">1871 — 1937</div><div class="q">「原子大部分是空的，正电荷挤在一个小小的核里。」<small>1911 金箔实验</small></div><div class="kw"><span>原子核</span><span>α 散射</span><span>行星模型</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="德布罗意 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#453f50"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">德布罗意</div><div class="en">LOUIS DE BROGLIE</div><div class="yr">1892 — 1987</div><div class="q">「如果光是粒子，那粒子为什么不能是波？」<small>1924 博士论文</small></div><div class="kw"><span>物质波</span><span>λ = h/p</span><span>一页纸的博士论文</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="戴维孙 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">戴维孙</div><div class="en">CLINTON DAVISSON</div><div class="yr">1881 — 1958</div><div class="q">「镍片被意外加热后，电子竟然打出了一圈一圈的衍射环。」<small>1927 电子衍射</small></div><div class="kw"><span>电子衍射</span><span>电子确实是波</span><span>一次意外</span></div></div></div></div>
+<p>下一章顺着「问不出答案」往下走：不只是走哪条缝，连「在哪儿、多快」这对老朋友，也没法同时问准。</p></section>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>你不能同时知道它在哪儿、多快</h2><p class="q">是「测不准」，还是「本来就没有」？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一个电子飞过去。你想问两个问题：它现在在哪儿？它跑得多快？</p>
+<p>日常里这俩问题一起问毫无问题——一辆车的位置和车速，你都能知道。可到了电子这里，你问得越准一个，另一个就越模糊。不是仪器不够好，是这两个数<strong>不能同时很精确</strong>。</p>
+<p>这不是技术难题，是世界的一条规矩。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1005-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1005-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1005-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1005-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1005-h{font-weight:600;fill:#1a1c27}.gf1005-m{fill:#8a8d99}.gf1005-f{fill:#8a8d99}.gf1005-r{fill:#22364d}.gf1005-t{fill:#9a5327}.gf1005-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1005-h gf1005-serif">两个饼图</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">位置越窄，动量越宽；此消彼长——不是尺子不够好，是它俩本来就不能同时很窄。</text>
+<text x="120" y="120" font-size="13" text-anchor="middle" fill="#22364d" class="gf1005-h">位置很确定</text>
+<ellipse cx="220" cy="210" rx="26" ry="80" fill="none" stroke="#22364d" stroke-width="2.4"/>
+<text x="120" y="320" font-size="12" text-anchor="middle" fill="#8a8d99">动量很分散</text>
+<ellipse cx="220" cy="250" rx="100" ry="30" fill="none" stroke="#9a5327" stroke-width="2.4"/>
+<text x="700" y="120" font-size="13" text-anchor="middle" fill="#9a5327" class="gf1005-h">动量很确定</text>
+<ellipse cx="800" cy="210" rx="100" ry="26" fill="none" stroke="#9a5327" stroke-width="2.4"/>
+<text x="700" y="320" font-size="12" text-anchor="middle" fill="#8a8d99">位置很分散</text>
+<ellipse cx="800" cy="250" rx="30" ry="80" fill="none" stroke="#22364d" stroke-width="2.4"/>
+<text x="510" y="230" font-size="15" text-anchor="middle" fill="#1a1c27" class="gf1005-h">此消彼长</text>
+<path d="M380,230 L450,230" fill="none" stroke="#8a8d99" stroke-width="2" marker-end="url(#gf1005-ar)" stroke-linecap="round"/>
+<path d="M640,230 L570,230" fill="none" stroke="#8a8d99" stroke-width="2" marker-end="url(#gf1005-ar)" stroke-linecap="round"/>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="443.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1005-h">位置的不确定 × 动量的不确定 ≥ 一个下限（h 那一档）。</text>
+<text x="84" y="462.065" font-size="11.5" text-anchor="start" fill="#454a58">两个都不是零——粒子没有「又在哪儿、又多快」的精确答案。</text>
+</svg><figcaption>两个饼图：位置越窄，动量越宽，此消彼长——它俩不能同时很窄。</figcaption></figure>
+<h3 id="一-先说清楚-同时-是什么意思">一 先说清楚：「同时」是什么意思</h3>
+<p>不确定性原理说的是<strong>同一时刻</strong>的一对量：位置 x 和动量 p（动量约等于质量 × 速度）。</p>
+<p>它给了一个下限：</p>
+<blockquote><p>位置的不确定 × 动量的不确定 ≥ 一个很小的量（h 那一档）</p></blockquote>
+<p>这个式子的意思很朴素：两个「不确定」的乘积有个下界。所以一个变小，另一个必须变大；<strong>你想把位置钉死（不确定 → 0），动量的不确定就得冲到无穷大。</strong></p>
+<aside class="status"><b>别误解成「测量会打扰它」</b><p>最常见的讲法是：「你用光去照电子，光子撞了它，把它撞飞了，所以测不准。」这个讲法对了一半——海森堡最早就是这么想的。但它容易让人以为：电子本来有精确的位置和速度，只是我们笨手笨脚测不准。</p>
+<p><strong>更深的现代理解是：电子本来就不同时具有精确的位置和动量。</strong> 这不是测量的毛病，是它本身的属性。下一节讲为什么物理学家最后选了后面这个说法。</p></aside>
+<h3 id="二-看一眼就撞一下-的讲法">二 「看一眼就撞一下」的讲法</h3>
+<p>先说那个容易懂的版本。</p>
+<p>你想知道电子在哪儿，就得用什么东西去「看」它。最直接的：打一束光过去，光反射回来被你接收。可光是由光子组成的——一个光子撞在电子上，会把它撞得动量和方向都变了。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1021-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1021-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1021-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1021-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1021-h{font-weight:600;fill:#1a1c27}.gf1021-m{fill:#8a8d99}.gf1021-f{fill:#8a8d99}.gf1021-r{fill:#22364d}.gf1021-t{fill:#9a5327}.gf1021-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1021-h gf1021-serif">看一眼，就撞了一下</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">想看清电子在哪儿，就得用光去照——光子撞上去，动量被搅乱了。</text>
+<circle cx="300" cy="240" r="18" fill="#22364d"/>
+<text x="300" y="285" font-size="11" text-anchor="middle" fill="#22364d" class="gf1021-h">电子</text>
+<path d="M120,240 L270,240" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1021-ar)" stroke-linecap="round"/>
+<text x="130" y="220" font-size="12" text-anchor="start" fill="#9a5327">用光照它</text>
+<path d="M330,240 L520,190" fill="none" stroke="#4c4f57" stroke-width="2.4" marker-end="url(#gf1021-ar)" stroke-linecap="round"/>
+<text x="470" y="175" font-size="11" text-anchor="start" fill="#4c4f57">撞完动量变了</text>
+<rect x="70" y="330" width="920" height="140" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,338 v124" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="384.12" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1021-h">海森堡最早的讲法：测量会扰动。</text>
+<text x="84" y="402.75" font-size="11.5" text-anchor="start" fill="#454a58">但更深的讲法是：就算不测，粒子也没有同时精确的位置和动量——</text>
+<text x="84" y="421.38" font-size="11.5" text-anchor="start" fill="#454a58">这不是「测不准」，是「本来就没有」。后者是现代的理解。</text>
+</svg><figcaption>看一眼，就撞了一下：用光照电子定位，光子撞上去，动量被搅乱——位置清楚了，速度乱了。</figcaption></figure>
+<p>于是：光波长越短（位置定得越准），光子能量越大（撞得越狠，动量搅得越乱）。你想两者兼得，顾此失彼。</p>
+<p>这个讲法直观，但它暗示「测之前电子是有确定位置的，只是你一撞就毁了」。这正是需要修正的地方。</p>
+<h3 id="三-为什么现代物理说-本来就没有">三 为什么现代物理说「本来就没有」</h3>
+<p>真正让物理学家改口的，是两条线：</p>
+<p><strong>第一条是理论。</strong> 在量子力学的数学框架里，位置和动量不是两个能同时取确定值的数——它们对应的操作「不对易」。这不是哲学，是可以从方程算出来的结构。</p>
+<p><strong>第二条是实验。</strong> 如果电子「本来就有」隐藏的精确位置和速度，只是我们看不见，那就该能用某种实验把这种「隐藏变量」检出来。贝尔不等式和后来的贝尔实验（第六章）做了这件事——<strong>结果站在「没有隐藏的确定值」这一边。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1022-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1022-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1022-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1022-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1022-h{font-weight:600;fill:#1a1c27}.gf1022-m{fill:#8a8d99}.gf1022-f{fill:#8a8d99}.gf1022-r{fill:#22364d}.gf1022-t{fill:#9a5327}.gf1022-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1022-h gf1022-serif">不是测不准，是本来就没有</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">不确定性不是仪器的毛病，是量子世界的一条规矩。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1022-h">旧说法：测不准</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">粒子本来有精确值</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">只是我们测不出来</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——像戴了坏眼镜</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1022-h">新说法：本来没有</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">粒子不同时具有</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">精确位置与动量</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——不是眼镜坏了</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">怎么判断谁对？贝尔不等式和后来的实验给出了答案（第六章）。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">实验结果站在「本来就没有」这一边——这是量子力学最反直觉的一处。</text>
+</svg><figcaption>不是测不准，是本来就没有：旧说法像「戴了坏眼镜」，新说法是「它本来就不同时有这两个精确值」。</figcaption></figure>
+<details class="deep"><summary>想深一点：不对易是什么意思</summary><div class="in"><p>你可以把它想成两个「提问顺序」不能交换的问题。先问「在哪儿」再问「多快」，和先问「多快」再问「在哪儿」，答案不一样——不是因为你手抖，是这两件事在这套规则里本来就排不了序。日常里的量（比如车的位置、车速）没有这个问题：先量哪个后量哪个都一样。电子的这两个量不一样。这个「顺序换不得」的结构，直接给出了那个乘积下限。</p></div></details>
+<h3 id="四-这不是-什么都测不准">四 这不是「什么都测不准」</h3>
+<p>要特别防止一个过度推广：<strong>不确定性原理不是说「什么都测不准」。</strong></p>
+<ul><li>它针对的是<strong>成对</strong>的、特定的量：位置/动量、能量/时间这类「互补对」。</li><li>别的量可以测得很准。电子的电荷，你能测到许多位小数。</li><li>宏观物体完全不受影响：棒球的位置和速度，你能同时测得足够准——因为 h 太小，那个下限对大物体毫无意义。</li></ul>
+<p><strong>量子效应只在「h 那一档」的量级上冒出来。</strong> 这就是为什么你平时感觉不到它。</p>
+<h3 id="五-一台能自己做的实验吗">五 一台能自己做的实验吗</h3>
+<p>严格的不确定性实验需要单电子设备，家里做不了。但有个能体会「越想看清、越搅得乱」的日常版本：</p>
+<aside class="aside do"><h4>一个能体会的观察</h4><p>在暗室里用手电照一张白纸上的小字：把光调得很亮（很多光子），字看得清，但如果你照的是一张薄纸，强光会让它发烫、甚至变形——你「看」这个动作真的改变了被看的东西。当然这不是量子效应（光子数太多），但它帮你建立一个直觉：<strong>测量不是白拿信息，它常常有代价。</strong> 量子世界把这个代价推到了原理层面。</p></aside>
+<h3 id="六-这一章留下的东西">六 这一章留下的东西</h3>
+<p>第三章区分了两种说法：「测量打扰它」是直观版，「本来就没有」是现代版。后者被贝尔实验支持。核心结论：<strong>位置和动量不能同时精确，这是世界的结构，不是仪器的缺陷</strong>；但它只在微观尺度显著。</p>
+<aside class="aside one"><h4>一句话</h4><p>电子不是「有精确位置和速度、只是我们测不准」，而是它本来就不同时具有这两个精确值——这条不是仪器的毛病，是世界的规矩，而且只在 h 那一档的量级上才看得出来。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="海森堡 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f52"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">海森堡</div><div class="en">WERNER HEISENBERG</div><div class="yr">1901 — 1976</div><div class="q">「位置和动量，你没法同时把它们都问得很准。」<small>1927 不确定性原理</small></div><div class="kw"><span>不确定性</span><span>矩阵力学</span><span>哥本哈根</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="玻恩 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">玻恩</div><div class="en">MAX BORN</div><div class="yr">1882 — 1970</div><div class="q">「波函数的平方，就是找到粒子的概率。」<small>1926 概率诠释</small></div><div class="kw"><span>概率诠释</span><span>诺贝尔奖</span><span>哥廷根学派</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="薛定谔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4458"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">薛定谔</div><div class="en">ERWIN SCHRÖDINGER</div><div class="yr">1887 — 1961</div><div class="q">「有一个方程，它的解告诉你各处找到粒子的概率。」<small>1926 波动力学</small></div><div class="kw"><span>波函数</span><span>薛定谔方程</span><span>那只猫</span></div></div></div></div>
+<p>下一章拆一只被讲坏了的猫：薛定谔当年编它，本来是想指出这套理论「荒唐」，结果它成了量子力学最出名的标志——也成了被误读最深的一个比喻。</p></section>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">四</div><h2>既死又活的那只猫，是个误读</h2><p class="q">叠加态到底在说什么？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1935 年，薛定谔给爱因斯坦写了一封信。信里他编了一只猫：关在箱子里，旁边放一瓶毒药，毒药由一个「量子事件」触发——比如一个放射性原子是否衰变。</p>
+<p>按量子力学的说法，没测量之前，原子处于「衰变 + 没衰变」的叠加。薛定谔把这条逻辑推到极端：那猫不就处于「死 + 活」的叠加？</p>
+<p><strong>他本是想指出这很荒唐。结果这只猫成了量子力学最出名的标志，也被误读得最深。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="gf1006-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1006-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1006-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="510" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1006-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1006-h{font-weight:600;fill:#1a1c27}.gf1006-m{fill:#8a8d99}.gf1006-f{fill:#8a8d99}.gf1006-r{fill:#22364d}.gf1006-t{fill:#9a5327}.gf1006-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1006-h gf1006-serif">一只猫，两支笔</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">薛定谔 1935 年写信编的猫，本是想指出问题——叠加态在说概率，不是说猫真的一半死一半活。</text>
+<rect x="390" y="170" width="280" height="150" rx="4" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<ellipse cx="530" cy="220" rx="60" ry="34" fill="none" stroke="#454a58" stroke-width="2"/>
+<text x="530" y="270" font-size="12" text-anchor="middle" fill="#8a8d99">（一只猫）</text>
+<text x="200" y="180" font-size="13" text-anchor="middle" fill="#9a5327" class="gf1006-h">叠加态</text>
+<path d="M300,190 L395,210" fill="none" stroke="#9a5327" stroke-width="2" marker-end="url(#gf1006-ar)" stroke-linecap="round"/>
+<text x="850" y="180" font-size="13" text-anchor="middle" fill="#22364d" class="gf1006-h">测量后</text>
+<path d="M680,210 L790,190" fill="none" stroke="#22364d" stroke-width="2" marker-end="url(#gf1006-ar)" stroke-linecap="round"/>
+<rect x="700" y="120" width="300" height="60" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M701.6,128 v44" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="850.0" y="152.64" font-size="12" text-anchor="middle" fill="#1a1c27" class="gf1006-h">概率幅：活 + 死</text>
+<rect x="700" y="230" width="300" height="60" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M701.6,238 v44" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="850.0" y="262.64" font-size="12" text-anchor="middle" fill="#1a1c27" class="gf1006-h">只剩一支笔落下</text>
+<rect x="70" y="410" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,418 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="448.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1006-h">这是思想实验，不是真的猫。</text>
+<text x="84" y="467.065" font-size="11.5" text-anchor="start" fill="#454a58">它逼出的问题是：什么时候「概率」变成「一个结果」——这就是测量问题。</text>
+</svg><figcaption>一只猫，两支笔：叠加态在说概率，不是说猫真的一半死一半活——这是思想实验，不是真的猫。</figcaption></figure>
+<h3 id="一-叠加态到底在说什么">一 叠加态到底在说什么</h3>
+<p>先把误读剥掉。叠加态说的不是「一个东西同时处在两个位置」，也不是「一半死一半活」。</p>
+<p>它说的是：<strong>在测量之前，系统由一个「包含多种可能」的态描述；每种可能带一个叫「概率幅」的数；测量时，按概率幅的大小给出其中一个结果。</strong></p>
+<p>概率幅不是普通的概率——它可以是负的，可以互相抵消。正是这种「能抵消」的性质，让两条路径能干涉（第二章双缝里的条纹）。</p>
+<aside class="status"><b>关于那只猫</b><p><strong>这是思想实验，不是真养了一只量子猫。</strong> 薛定谔是在用夸张的方式问：如果量子规则对原子成立，凭什么不对猫成立？这个提问本身极有价值——它逼出了「测量问题」：<strong>从「多种可能的叠加」到「一个确定结果」，中间到底发生了什么？</strong> 这个问题到今天还在争论。</p></aside>
+<h3 id="二-叠加不是-同时在两个地方">二 叠加不是「同时在两个地方」</h3>
+<p>流行说法里，叠加态被讲成「粒子同时穿过两条缝」「物体同时在两个位置」。这话作为比喻能帮忙，但作为定义是错的。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1023-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1023-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1023-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1023-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1023-h{font-weight:600;fill:#1a1c27}.gf1023-m{fill:#8a8d99}.gf1023-f{fill:#8a8d99}.gf1023-r{fill:#22364d}.gf1023-t{fill:#9a5327}.gf1023-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1023-h gf1023-serif">叠加不是「同时在两个地方」</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">叠加态是一组概率幅；它能干涉，但你不测量时不能说它在哪个位置。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1023-h">常被误传成</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">粒子同时穿过两条缝</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">一半在这、一半在那</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——像把一个人劈成两半</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="177.11" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1023-h">更准确的说法</text>
+<text x="564" y="194.93" font-size="11" text-anchor="start" fill="#454a58">态里含两种可能</text>
+<text x="564" y="212.75" font-size="11" text-anchor="start" fill="#454a58">它们会互相干涉</text>
+<text x="564" y="230.57000000000002" font-size="11" text-anchor="start" fill="#454a58">但「在哪儿」这个问题</text>
+<text x="564" y="248.39000000000001" font-size="11" text-anchor="start" fill="#454a58">此时没有答案</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">语言不够用，就用数学：态是向量，位置是问它的一种方式。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">这不是文字游戏——不同的说法会给出不同的实验预言（见贝尔）。</text>
+</svg><figcaption>叠加不是「同时在两个地方」：态里含两种可能，它们会干涉——但「在哪儿」此时没有答案。</figcaption></figure>
+<p>更准确的说法：</p>
+<ul><li>测量之前，你不能问「它到底在哪条缝」——因为这个问题在这个状态下<strong>没有答案</strong>，不是答案藏起来不告诉你。</li><li>态里同时包含两条路的信息，它们像波一样叠加，产生干涉。</li><li>一旦你测了「哪条缝」，态就变了，只剩一条路，干涉消失。</li></ul>
+<p>差别很微妙但很重要：<strong>「不知道它在哪条缝」≠「它在某条缝、只是我不知道」。</strong> 后者是经典的无知，前者是量子的叠加。</p>
+<h3 id="三-信息一记录-干涉就没了">三 信息一记录，干涉就没了</h3>
+<p>把第二章那条结论再说精确一点。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1024-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1024-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1024-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1024-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1024-h{font-weight:600;fill:#1a1c27}.gf1024-m{fill:#8a8d99}.gf1024-f{fill:#8a8d99}.gf1024-r{fill:#22364d}.gf1024-t{fill:#9a5327}.gf1024-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1024-h gf1024-serif">知道走了哪条缝，条纹就没了</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">只要「哪条缝」的信息原则上可知，干涉条纹就消失——关键是信息，不是意识。</text>
+<rect x="70" y="120" width="450" height="170" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v154" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="179.805" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1024-h">不查路线</text>
+<text x="84" y="198.435" font-size="11.5" text-anchor="start" fill="#454a58">两条路都开着</text>
+<text x="84" y="217.065" font-size="11.5" text-anchor="start" fill="#454a58">分不清走哪条</text>
+<text x="84" y="235.69500000000002" font-size="11.5" text-anchor="start" fill="#454a58">→ 干涉条纹出现</text>
+<rect x="550" y="120" width="440" height="170" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v154" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="179.805" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1024-h">装个探测器</text>
+<text x="564" y="198.435" font-size="11.5" text-anchor="start" fill="#454a58">哪条缝被记下来</text>
+<text x="564" y="217.065" font-size="11.5" text-anchor="start" fill="#454a58">哪怕没人去看记录</text>
+<text x="564" y="235.69500000000002" font-size="11.5" text-anchor="start" fill="#454a58">→ 条纹消失</text>
+<rect x="70" y="330" width="920" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,338 v114" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="379.93" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1024-h">注意两件事：</text>
+<text x="84" y="397.75" font-size="11" text-anchor="start" fill="#454a58">① 起作用的不是「有人睁眼看」，是「信息被记录」——插上探测器、没人读，条纹照样没。</text>
+<text x="84" y="415.57" font-size="11" text-anchor="start" fill="#454a58">② 也不会有「一睁眼条纹消失」的戏剧场景。把意识拉进来，是讲烂了的版本。</text>
+</svg><figcaption>知道走了哪条缝，条纹就没了：起作用的是「信息被记录」，不是「有人睁眼看」。</figcaption></figure>
+<ul><li>不查路线：两条路都开，分不清走哪条 → 干涉条纹出现。</li><li>装探测器：哪条缝被记下来，哪怕没人读记录 → 条纹消失。</li></ul>
+<aside class="status"><b>不是「一睁眼条纹就消失」</b><p>再强调一次，因为这是被讲烂的版本：起作用的是「哪条缝的信息原则上可知」，<strong>跟有没有人、有没有意识无关</strong>。探测器读了没人看，条纹照样没。把意识拉进来解释，是把一个物理问题换成了哲学猜想。量子力学里没有「意识导致塌缩」这回事——至少没有实验要求你这么解释。</p></aside>
+<h3 id="四-三种诠释-都不是定理">四 三种诠释，都不是定理</h3>
+<p>到这里必须回答：从「叠加」到「一个结果」，中间发生了什么？</p>
+<p>物理量学家给出了几种说法，它们的<strong>实验预言完全相同</strong>——你不能靠实验判定谁对。这些叫<strong>诠释</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1025-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1025-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1025-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1025-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1025-h{font-weight:600;fill:#1a1c27}.gf1025-m{fill:#8a8d99}.gf1025-f{fill:#8a8d99}.gf1025-r{fill:#22364d}.gf1025-t{fill:#9a5327}.gf1025-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1025-h gf1025-serif">三种诠释，都不是定理</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">哥本哈根、多世界、退相干——都是解释框架，实验预言一样，谁也没被证明。</text>
+<rect x="70" y="120" width="290" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="186.01999999999998" font-size="12.5" text-anchor="middle" fill="#1a1c27" class="gf1025-h">哥本哈根</text>
+<text x="215.0" y="203.83999999999997" font-size="11" text-anchor="middle" fill="#454a58">测量时概率</text>
+<text x="215.0" y="221.65999999999997" font-size="11" text-anchor="middle" fill="#454a58">「塌缩」成结果</text>
+<text x="215.0" y="239.48" font-size="11" text-anchor="middle" fill="#454a58">（主流课本说法）</text>
+<rect x="385" y="120" width="290" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M386.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="186.01999999999998" font-size="12.5" text-anchor="middle" fill="#1a1c27" class="gf1025-h">多世界</text>
+<text x="530.0" y="203.83999999999997" font-size="11" text-anchor="middle" fill="#454a58">所有结果都发生</text>
+<text x="530.0" y="221.65999999999997" font-size="11" text-anchor="middle" fill="#454a58">我们只在其中一个分支</text>
+<text x="530.0" y="239.48" font-size="11" text-anchor="middle" fill="#454a58">（分支互不通信）</text>
+<rect x="700" y="120" width="290" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M701.6,128 v164" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="845.0" y="186.01999999999998" font-size="12.5" text-anchor="middle" fill="#1a1c27" class="gf1025-h">退相干</text>
+<text x="845.0" y="203.83999999999997" font-size="11" text-anchor="middle" fill="#454a58">和环境纠缠</text>
+<text x="845.0" y="221.65999999999997" font-size="11" text-anchor="middle" fill="#454a58">干涉迅速消失</text>
+<text x="845.0" y="239.48" font-size="11" text-anchor="middle" fill="#454a58">解释「为何看不到叠加」</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1025-h">必须标清：这些是诠释，不是定理。</text>
+<text x="84" y="412.065" font-size="11.5" text-anchor="start" fill="#454a58">量子力学不许说「证明了意识参与现实」——那不是物理结论。</text>
+</svg><figcaption>三种诠释，都不是定理：哥本哈根、多世界、退相干——实验预言一样，谁也没被证明。</figcaption></figure>
+<ul><li><strong>哥本哈根诠释</strong>：测量时波函数「塌缩」到一个结果。这是课本里最常见的说法，但它没说清「测量」到底指什么。</li><li><strong>多世界诠释</strong>：所有结果都发生了，宇宙分成不同分支，我们在其中一个分支里。不需要塌缩，代价是承认无穷多分支。</li><li><strong>退相干</strong>：系统和环境纠缠在一起，干涉效应迅速消失，于是你看到的是「经典的样子」。它解释的是「为什么看不到叠加」，但不完全等于「结果怎么选定」。</li></ul>
+<aside class="status"><b>必须标清的一条</b><p><strong>这些都是诠释，不是定理。</strong> 量子力学的核心是可计算的规则和实验预言；怎么「理解」它，没有公认答案。任何说「量子力学证明了意识参与现实」「证明了有平行宇宙」的话，都是把某一种诠释当成了定理。<strong>这本书不站队</strong>，只告诉你：算法是共同的，故事有好几个版本。</p></aside>
+<h3 id="五-被误读的-纠缠-留到第六章">五 被误读的「纠缠」留到第六章</h3>
+<p>叠加态的一个延伸是纠缠——两个粒子的叠加绑在一起，测一个就立刻知道另一个。爱因斯坦把它叫「鬼魅般的超距作用」。那是第六章的主角，这里先埋下伏笔。</p>
+<h3 id="六-叠加真的有用-原子钟和干涉仪">六 叠加真的有用：原子钟和干涉仪</h3>
+<p>别以为叠加只是哲学。它是实打实的技术：</p>
+<p><strong>原子钟</strong>：让原子处于两个能级的叠加，用它们的相位差计时——目前最准的钟，几千万年才差一秒。</p>
+<p><strong>原子干涉仪</strong>：让原子走「两条路」再干涉，能测出极微弱的重力变化，用来探矿、测地下水、做精密导航。</p>
+<p><strong>这些器件直接用到「叠加态会干涉」这一点。</strong> 没有叠加，它们造不出来。</p>
+<h3 id="七-这一章留下的东西">七 这一章留下的东西</h3>
+<p>第四章把猫的误读剥掉了：叠加态是「含多种可能、能互相干涉的态」，不是「一半死一半活」。从叠加到结果的「测量问题」有几种诠释，但都是诠释不是定理。而叠加早就走出了黑板——原子钟、干涉仪都在用它。</p>
+<aside class="aside one"><h4>一句话</h4><p>那只猫从没真的一半死一半活——薛定谔是想指出问题；叠加态说的是「测量前没有确定答案，概率幅还能互相干涉」，至于怎么变成「一个结果」，有几种诠释，谁也没被证明。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="薛定谔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4458"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">薛定谔</div><div class="en">ERWIN SCHRÖDINGER</div><div class="yr">1887 — 1961</div><div class="q">「有一个方程，它的解告诉你各处找到粒子的概率。」<small>1926 波动力学</small></div><div class="kw"><span>波函数</span><span>薛定谔方程</span><span>那只猫</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="玻尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">玻尔</div><div class="en">NIELS BOHR</div><div class="yr">1885 — 1962</div><div class="q">「电子只在特定的轨道上待着，跳轨道才发光。」<small>1913 氢原子模型</small></div><div class="kw"><span>定态</span><span>能级跃迁</span><span>互补性</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="费曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">费曼</div><div class="en">RICHARD FEYNMAN</div><div class="yr">1918 — 1988</div><div class="q">「没人真正懂量子力学——但你照着规则算，数都对。」<small>1960s 路径积分</small></div><div class="kw"><span>路径积分</span><span>费曼图</span><span>量子计算先声</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="泡利 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4238"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">泡利</div><div class="en">WOLFGANG PAULI</div><div class="yr">1900 — 1958</div><div class="q">「两个电子不能处于完全相同的状态。」<small>1925 不相容原理</small></div><div class="kw"><span>不相容原理</span><span>自旋</span><span>中微子假说</span></div></div></div></div>
+<p>下一章讲一堵墙。按经典物理，粒子能量不够就绝对翻不过去；可量子粒子有一定概率直接穿过去——而你手里的闪存，正是靠这件事记住每一位数据的。</p></section>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">五</div><h2>穿不过去的墙，它穿过去了</h2><p class="q">太阳为什么还没烧完？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">想象一个球，面前一堵墙。球的能量不够高，翻不过去——它只能撞上墙、弹回来。这是经典物理毫无争议的结论。</p>
+<p>可把球换成电子，把墙换成一道「势垒」，事情就变了：<strong>电子有一定概率直接出现在墙那边</strong>，好像穿过去了一样。</p>
+<p>这不是科幻。太阳还在发光，你U盘还能存东西，都靠这件事。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img">
+<defs><marker id="gf1007-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1007-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1007-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="490" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1007-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1007-h{font-weight:600;fill:#1a1c27}.gf1007-m{fill:#8a8d99}.gf1007-f{fill:#8a8d99}.gf1007-r{fill:#22364d}.gf1007-t{fill:#9a5327}.gf1007-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1007-h gf1007-serif">墙那边</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">经典粒子翻不过的墙，量子粒子有一定概率直接穿过去——隧穿。</text>
+<polyline points="120,300 120,150 380,150 380,300" fill="none" stroke="#454a58" stroke-width="3"/>
+<text x="250" y="135" font-size="12" text-anchor="middle" fill="#454a58">势垒（它「不该」进去）</text>
+<path d="M80,260 L150,260" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1007-ar)" stroke-linecap="round"/>
+<text x="85" y="240" font-size="11" text-anchor="start" fill="#9a5327">入射粒子</text>
+<path d="M350,260 L430,260" fill="none" stroke="#22364d" stroke-width="2.6" marker-end="url(#gf1007-ar)" stroke-linecap="round"/>
+<text x="395" y="240" font-size="11" text-anchor="start" fill="#22364d">穿透出去</text>
+<rect x="70" y="350" width="920" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,358 v114" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="408.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1007-h">穿墙概率随「墙有多高、多厚」指数下降——墙越厚，概率小得越快。</text>
+<text x="84" y="427.065" font-size="11.5" text-anchor="start" fill="#454a58">这不是科幻：太阳发光、闪存存储，都靠它。</text>
+</svg><figcaption>墙那边：经典粒子翻不过的墙，量子粒子有一定概率直接穿过去——隧穿。</figcaption></figure>
+<h3 id="一-概率有多小-指数下降">一 概率有多小：指数下降</h3>
+<p>隧穿不是「想穿就穿」。穿过去的概率由两个东西决定：<strong>墙有多高、有多厚</strong>。</p>
+<p>规律是：<strong>墙越厚，概率按指数下降</strong>——厚度每增加一点点，概率就乘一个小因子，掉得飞快。</p>
+<details class="deep"><summary>想深一点：为什么墙越厚掉得越快</summary><div class="in"><p>描述粒子的波，在墙里面不是立刻变成零，而是「指数衰减」——越往里走，强度按 e 的负指数变小。等它穿过整堵墙到另一边，剩下的强度就决定了穿透概率。墙厚一倍，衰减的指数翻倍，剩下的强度不是减半，而是<strong>平方级地变小</strong>。所以隧穿只在墙「很薄」时才有可观的概率——纳米尺度正好是这个量级，而这恰恰是芯片的尺度。</p></div></details>
+<p>所以:</p>
+<ul><li>宏观世界里，墙是实心的，人穿不过去——概率小到比宇宙年龄还不可想象。</li><li>微观世界里，势垒常常只有几个原子厚，隧穿概率就大到能用了。</li></ul>
+<h3 id="二-太阳为什么还没烧完">二 太阳为什么还没烧完</h3>
+<p>太阳核心的质子带正电，互相排斥——想让两个质子靠近到发生核聚变，得越过一道很强的库仑排斥「墙」。</p>
+<p>按经典物理，太阳核心的温度还不够高，质子没有足够能量翻过这道墙。<strong>照经典算法，太阳根本点不着。</strong></p>
+<p>可太阳明明烧了 46 亿年。答案就是隧穿：质子有一点点概率「漏」过排斥墙，靠得足够近、发生聚变。单个质子的概率极小，可太阳里的质子多到 10⁵⁶ 个量级——<strong>再小的概率，乘上这么大的基数，也够撑起太阳的发光。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1026-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1026-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1026-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1026-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1026-h{font-weight:600;fill:#1a1c27}.gf1026-m{fill:#8a8d99}.gf1026-f{fill:#8a8d99}.gf1026-r{fill:#22364d}.gf1026-t{fill:#9a5327}.gf1026-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1026-h gf1026-serif">太阳为什么还没烧完</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">太阳核心的质子互相排斥，靠经典物理根本靠不到一起——隧穿让它们「漏」过去。</text>
+<circle cx="200" cy="230" r="20" fill="#22364d"/>
+<circle cx="820" cy="230" r="20" fill="#9a5327"/>
+<text x="200" y="275" font-size="11" text-anchor="middle" fill="#22364d" class="gf1026-h">质子</text>
+<text x="820" y="275" font-size="11" text-anchor="middle" fill="#9a5327" class="gf1026-h">质子</text>
+<text x="510" y="180" font-size="12" text-anchor="middle" fill="#454a58">库仑排斥这道墙</text>
+<path d="M240,230 L360,230" fill="none" stroke="#4c4f57" stroke-width="2.2" marker-end="url(#gf1026-ar)" stroke-linecap="round"/>
+<text x="300" y="210" font-size="11" text-anchor="middle" fill="#4c4f57">偶尔穿过去</text>
+<rect x="70" y="330" width="920" height="140" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,338 v124" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="384.12" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1026-h">按经典算法，太阳核心温度还不够点燃聚变。</text>
+<text x="84" y="402.75" font-size="11.5" text-anchor="start" fill="#454a58">正是隧穿让质子能越过排斥，太阳才稳定地烧了几十亿年、还会继续烧。</text>
+<text x="84" y="421.38" font-size="11.5" text-anchor="start" fill="#454a58">你手上的计算器、手机里的闪存，用的是同一条规矩。</text>
+</svg><figcaption>太阳为什么还没烧完：质子靠隧穿「漏」过库仑排斥墙——经典物理点不着的火，量子给它点着了。</figcaption></figure>
+<p><strong>没有隧穿，就没有太阳的稳定燃烧，也就没有地球上的生命。</strong></p>
+<h3 id="三-你手里的闪存">三 你手里的闪存</h3>
+<p>隧穿最贴近生活的用处，是闪存——U 盘、固态硬盘里存数据的东西。</p>
+<p>闪存里有一个叫「浮栅」的结构，被一层很薄的绝缘体包着。想写入一位数据，就用电压把电子「赶」过那层绝缘体，关进浮栅里；电子一旦进去，断电也跑不掉，于是记住了一位。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1027-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1027-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1027-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1027-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1027-h{font-weight:600;fill:#1a1c27}.gf1027-m{fill:#8a8d99}.gf1027-f{fill:#8a8d99}.gf1027-r{fill:#22364d}.gf1027-t{fill:#9a5327}.gf1027-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1027-h gf1027-serif">闪存怎么记住一位</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">U 盘和固态硬盘靠隧穿把电子关进「浮栅」——关进去，就记住一位 1。</text>
+<rect x="300" y="140" width="460" height="60" rx="3" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<text x="530" y="176" font-size="12" text-anchor="middle" fill="#454a58" class="gf1027-h">控制栅</text>
+<rect x="360" y="220" width="340" height="50" rx="4" fill="none" stroke="#9a5327" stroke-width="2.4"/>
+<text x="530" y="252" font-size="12" text-anchor="middle" fill="#9a5327">浮栅（关住电子）</text>
+<rect x="300" y="300" width="460" height="60" rx="3" fill="#fbfbfd" stroke="#454a58" stroke-width="1.2"/>
+<text x="530" y="336" font-size="12" text-anchor="middle" fill="#454a58" class="gf1027-h">硅衬底</text>
+<path d="M600,300 L600,270" fill="none" stroke="#22364d" stroke-width="2.4" marker-end="url(#gf1027-ar)" stroke-linecap="round"/>
+<text x="640" y="286" font-size="11" text-anchor="start" fill="#22364d">隧穿：电子漏进浮栅</text>
+<rect x="70" y="400" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,408 v74" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="438.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1027-h">断电后电子还在浮栅里——数据就存住了。</text>
+<text x="84" y="457.065" font-size="11.5" text-anchor="start" fill="#454a58">你每存一次文件，都在用量子力学。</text>
+</svg><figcaption>闪存怎么记住一位：电子靠隧穿漏进浮栅，断电还在——你每存一次文件，都在用量子力学。</figcaption></figure>
+<p>擦除时反过来，再把电子赶出来。这层绝缘体必须<strong>薄到电子能隧穿、又厚到电子不会自己漏走</strong>——一个精妙的平衡，正好卡在纳米尺度。</p>
+<aside class="aside do"><h4>一个能「看见」的观察</h4><p>找一支节能灯或 LED 灯，想想它们：LED 发光靠的是电子越过半导体里的「带隙」，隧道二极管更是直接靠隧穿工作。这些你家里就有的东西，全是量子器件。至于闪存，你每次拍照、存文件都在用它——<strong>量子力学早就不是实验室里的稀罕物。</strong></p></aside>
+<h3 id="四-这不是-穿墙术">四 这不是「穿墙术」</h3>
+<p>要防止一个浪漫的误读：量子隧穿不是「物质穿墙」的魔法。</p>
+<ul><li>它穿的是<strong>势垒</strong>——一个用能量画的「墙」，不是砖墙。</li><li>它是<strong>概率性的</strong>：大量粒子里有一定比例穿过去，不是每个都穿。</li><li>它要求墙<strong>足够薄</strong>：宏观厚度的墙，概率小到等于零。</li></ul>
+<aside class="aside shadow"><h4>反方：那能不能让人也隧穿一堵墙</h4><p>原则上不行。人的质量巨大，德布罗意波长短到无法想象，隧穿一堵宏观墙的概率小到「宇宙年龄内发生一次」都远远不够——实际上等于零。<strong>物理不禁止的事，不等于现实中会发生。</strong> 这也是科学诚实的一部分：给出概率，也给出「小到可以忽略」的判断。</p></aside>
+<h3 id="五-隧穿还是放射性衰变的原因">五 隧穿还是放射性衰变的原因</h3>
+<p>α 衰变——某些重原子核放出一个 α 粒子——也是隧穿。α 粒子被核力「关」在核里，能量不够翻过核势垒，靠隧穿慢慢漏出来。</p>
+<p>这解释了放射性衰变为什么是<strong>随机的</strong>：每个 α 粒子什么时候漏出来，纯粹是个概率事件。你无法预言某一个核何时衰变，只能说「半衰期多长」——大量原子核的统计规律。</p>
+<h3 id="六-这一章留下的东西">六 这一章留下的东西</h3>
+<p>第五章把隧穿落到了三个能核对的地方：太阳的燃烧、闪存的存储、放射性衰变。核心规律：<strong>穿透概率随势垒厚度指数下降</strong>；宏观世界的墙穿不过，是因为概率小到等于零。</p>
+<aside class="aside one"><h4>一句话</h4><p>电子能「漏」过经典上绝对翻不过的墙，概率随墙厚指数下降——太阳靠它点燃，闪存靠它记位，放射性靠它衰变；你存一次文件，就用了一次量子力学。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="费米 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4356"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">费米</div><div class="en">ENRICO FERMI</div><div class="yr">1901 — 1954</div><div class="q">「电子们排队占格子，谁也不肯和别人站同一格。」<small>1926 费米统计</small></div><div class="kw"><span>费米子</span><span>费米能级</span><span>链式反应</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="玻色 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#443a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">玻色</div><div class="en">SATYENDRA BOSE</div><div class="yr">1894 — 1974</div><div class="q">「光子可以挤在同一个状态里——它们不挑座位。」<small>1924 玻色统计</small></div><div class="kw"><span>玻色子</span><span>玻色—爱因斯坦凝聚</span><span>投稿被拒</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="迈特纳 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#453f50"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,86 q-4,-48 44,-48 q48,0 44,48 q-8,-18 -23,-24 q-21,10 -42,0 q-15,6 -23,24 z" fill="#5a4a33"/>
+<circle cx="146" cy="70" r="15" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">迈特纳</div><div class="en">LISE MEITNER</div><div class="yr">1878 — 1968</div><div class="q">「原子裂开了，质量少了一点，变成能量——我们把它算了出来。」<small>1938 核裂变解释</small></div><div class="kw"><span>核裂变</span><span>与哈恩的合作</span><span>被遗漏的诺贝尔奖</span></div></div></div></div>
+<p>下一章是全册最反直觉的一章：两个粒子纠缠后，无论分多远，测一个就立刻知道另一个。爱因斯坦说这是「鬼魅般的超距作用」，贝尔给出了判别办法——而实验，做出了选择。</p></section>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">六</div><h2>两个粒子，一件事</h2><p class="q">爱因斯坦说的「鬼魅」到底是什么？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1982 年，巴黎。阿斯佩把一对纠缠的光子分别射向两个探测器，在光子飞行途中随机改变偏振片的设置。</p>
+<p>无论相隔多远，测到一个是「竖直偏振」，另一个必定也是竖直——<strong>相关性瞬间成立，没有任何信号来得及在两者之间跑一趟。</strong></p>
+<p>爱因斯坦当年把这叫「鬼魅般的超距作用」，觉得它说明量子力学还不完备。他错了，但错得很有价值——因为他逼出了一场能判胜负的实验。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="gf1008-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1008-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1008-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="510" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1008-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1008-h{font-weight:600;fill:#1a1c27}.gf1008-m{fill:#8a8d99}.gf1008-f{fill:#8a8d99}.gf1008-r{fill:#22364d}.gf1008-t{fill:#9a5327}.gf1008-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1008-h gf1008-serif">一对粒子，一件事</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">两个粒子纠缠后，无论分多远，测一个的结果和另一个严格相关。</text>
+<circle cx="300" cy="220" r="18" fill="#22364d"/>
+<circle cx="760" cy="220" r="18" fill="#9a5327"/>
+<path d="M320,220 L720,220" fill="none" stroke="#8a8d99" stroke-width="1.6" marker-end="url(#gf1008-ar)" stroke-linecap="round"/>
+<text x="300" y="265" font-size="11" text-anchor="middle" fill="#22364d" class="gf1008-h">粒子 A</text>
+<text x="760" y="205" font-size="11" text-anchor="middle" fill="#9a5327" class="gf1008-h">粒子 B</text>
+<rect x="70" y="300" width="450" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,308 v84" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="343.325" font-size="12" text-anchor="start" fill="#1a1c27" class="gf1008-h">测 A：竖直偏振</text>
+<text x="84" y="361.955" font-size="11.5" text-anchor="start" fill="#454a58">B 立刻也是竖直</text>
+<rect x="550" y="300" width="440" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,308 v84" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="343.325" font-size="12" text-anchor="start" fill="#1a1c27" class="gf1008-h">测 A：水平偏振</text>
+<text x="564" y="361.955" font-size="11.5" text-anchor="start" fill="#454a58">B 立刻也是水平</text>
+<rect x="70" y="430" width="920" height="70" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,438 v54" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="458.72999999999996" font-size="12" text-anchor="start" fill="#1a1c27" class="gf1008-h">爱因斯坦叫它「鬼魅般的超距作用」，觉得这只是「还没发现的隐变量」。</text>
+<text x="84" y="476.54999999999995" font-size="11" text-anchor="start" fill="#454a58">贝尔后来给出了判别办法。</text>
+</svg><figcaption>一对粒子：纠缠后无论分多远，测一个的结果和另一个严格相关。</figcaption></figure>
+<h3 id="一-纠缠是什么">一 纠缠是什么</h3>
+<p>两个粒子如果曾经相互作用过，它们可以进入一种「绑在一起」的状态：单独看每一个，结果都是随机的；但两个结果之间有严格的相关性。</p>
+<p>关键在于：<strong>这种相关性比经典物理允许的更强。</strong></p>
+<p>打个不完全贴切但好懂的比方：一双鞋，一只装进盒子寄到北京，一只寄到广州。北京打开是左脚，广州那只必定是右脚。这没什么神秘——<strong>鞋在寄出时就已经定了左右。</strong></p>
+<p>爱因斯坦的「隐变量」想法就是这样：粒子在分开时，就各自带着一份「说明书」，测的时候按说明书给出结果，不需要超距传递。</p>
+<h3 id="二-贝尔把哲学变成了实验">二 贝尔把哲学变成了实验</h3>
+<p>问题在 1964 年被约翰·贝尔解决了。他证明：如果世界服从「定域实在论」——</p>
+<ul><li><strong>定域</strong>：一个地方的操作不能瞬间影响远处。</li><li><strong>实在</strong>：测量前粒子就带着确定的属性（那份说明书）。</li></ul>
+<p>——那么，某些测量的相关性有一个<strong>上限</strong>，叫贝尔不等式。写成一种常用形式，这个上限是 <strong>2</strong>。</p>
+<p>而量子力学预言：纠缠粒子能达到 <strong>2√2 ≈ 2.83</strong>，超过 2。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1009-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1009-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1009-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1009-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1009-h{font-weight:600;fill:#1a1c27}.gf1009-m{fill:#8a8d99}.gf1009-f{fill:#8a8d99}.gf1009-r{fill:#22364d}.gf1009-t{fill:#9a5327}.gf1009-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1009-h gf1009-serif">2 和 2.83</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">贝尔不等式给隐变量世界划了上限 2；量子力学预言 2√2 ≈ 2.83——实验站在哪边？</text>
+<path d="M160,360 L160,120" fill="none" stroke="#454a58" stroke-width="1.5" marker-end="url(#gf1009-ar)" stroke-linecap="round"/>
+<path d="M155,120 L165,120" fill="none" stroke="#454a58" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M155,200 L165,200" fill="none" stroke="#454a58" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M155,280 L165,280" fill="none" stroke="#454a58" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M155,360 L165,360" fill="none" stroke="#454a58" stroke-width="1.2" stroke-linecap="round"/>
+<text x="151" y="124" font-size="10.5" text-anchor="end" fill="#8a8d99">3</text>
+<text x="151" y="204" font-size="10.5" text-anchor="end" fill="#8a8d99">2</text>
+<text x="151" y="284" font-size="10.5" text-anchor="end" fill="#8a8d99">1</text>
+<text x="151" y="364" font-size="10.5" text-anchor="end" fill="#8a8d99">0</text>
+<rect x="240" y="120" width="150" height="240" rx="2" fill="#e3e8ef" stroke="#d3d6de" stroke-width="1.2"/>
+<text x="315" y="110" font-size="11" text-anchor="middle" fill="#9a5327">量子上限 2.83</text>
+<rect x="470" y="200" width="150" height="160" rx="2" fill="#e8d9d3" stroke="#d3d6de" stroke-width="1.2"/>
+<text x="545" y="190" font-size="11" text-anchor="middle" fill="#22364d">经典上限 2</text>
+<circle cx="700" cy="140" r="9" fill="#4c4f57"/>
+<text x="715" y="140" font-size="12" text-anchor="start" fill="#4c4f57">实验点 ≈ 2.8</text>
+<rect x="70" y="390" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,398 v84" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="433.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1009-h">实验结果突破 2，逼近 2.83——定域隐变量被排除。</text>
+<text x="84" y="452.065" font-size="11.5" text-anchor="start" fill="#454a58">世界要么不「定域」，要么不「实在」，至少得放弃一个。</text>
+</svg><figcaption>2 和 2.83：经典上限 2，量子上限约 2.83——实验点落在 2.8 附近，突破经典。</figcaption></figure>
+<aside class="status"><b>这个数很关键</b><p><strong>经典上限 2，量子预言 2.83，实验值落在 2.8 附近。</strong> 这不是一个模糊的「好像更强」，是一个可以拿仪器判的硬数。实验结果突破 2、逼近 2.83——<strong>定域实在论被排除了。</strong> 这正是贝尔定理厉害的地方：它把一场听起来像哲学的争论，变成了一次能读数、能分胜负的测量。</p></aside>
+<h3 id="三-实验一步步做干净">三 实验一步步做干净</h3>
+<p>最先实测贝尔不等式的是克劳泽（1972 年）。但早期实验有漏洞——比如两个探测器的设置可能在光子出发前就「串通」好了。</p>
+<p>阿斯佩 1982 年在巴黎把实验做到了新高度：<strong>在光子飞行途中，才随机决定偏振片的设置。</strong> 这样两边来不及互通消息，「事先串通」的漏洞被堵住了。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="gf1028-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1028-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1028-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="500" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1028-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1028-h{font-weight:600;fill:#1a1c27}.gf1028-m{fill:#8a8d99}.gf1028-f{fill:#8a8d99}.gf1028-r{fill:#22364d}.gf1028-t{fill:#9a5327}.gf1028-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1028-h gf1028-serif">把实验做到没有漏洞</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">1982 年巴黎，阿斯佩在粒子飞行途中随机改偏振片方向——堵住「事先串通」的漏洞。</text>
+<circle cx="200" cy="230" r="16" fill="#22364d"/>
+<text x="200" y="270" font-size="11" text-anchor="middle" fill="#22364d" class="gf1028-h">纠缠源</text>
+<path d="M230,215 L470,150" fill="none" stroke="#9a5327" stroke-width="2" marker-end="url(#gf1028-ar)" stroke-linecap="round"/>
+<path d="M230,245 L470,310" fill="none" stroke="#9a5327" stroke-width="2" marker-end="url(#gf1028-ar)" stroke-linecap="round"/>
+<rect x="470" y="120" width="120" height="50" rx="3" fill="none" stroke="#9a5327" stroke-width="1.2"/>
+<text x="530" y="152" font-size="10.5" text-anchor="middle" fill="#9a5327">随机偏振片 A</text>
+<rect x="470" y="290" width="120" height="50" rx="3" fill="none" stroke="#9a5327" stroke-width="1.2"/>
+<text x="530" y="322" font-size="10.5" text-anchor="middle" fill="#9a5327">随机偏振片 B</text>
+<rect x="70" y="390" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,398 v84" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="433.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1028-h">测量设置「临时随机」决定，两个粒子来不及互通消息。</text>
+<text x="84" y="452.065" font-size="11.5" text-anchor="start" fill="#454a58">结果仍突破经典上限——这是贝尔实验最干净的一版。</text>
+</svg><figcaption>把实验做到没有漏洞：飞行途中随机改测量设置——堵住「事先串通」这条路。</figcaption></figure>
+<p>后来还有更严格的「无漏洞贝尔实验」（2015 年前后），把剩下的漏洞也堵上了。结论没变：<strong>自然界的相关性强度，超过定域实在论的上限。</strong></p>
+<h3 id="四-那到底放弃了什么">四 那到底放弃了什么</h3>
+<p>贝尔实验说：定域实在论不成立。但你得放弃哪一个？</p>
+<ul><li>放弃<strong>定域</strong>：允许某种超距的关联（但不传递信息，见下）。</li><li>放弃<strong>实在</strong>：测量前粒子不带确定属性，结果在测量时才确定。</li><li>有人两个都放弃，有人换别的框架。</li></ul>
+<details class="deep"><summary>想深一点：这里的「放弃」不是随便选</summary><div class="in"><p>不同的诠释对「放弃什么」有不同回答，但它们的实验预言一样。量子力学本身只保证「算出来的相关性和实验对得上」，它不强制你接受某个故事。<strong>贝尔实验排除的是「定域 + 实在 + 测量前就有确定值」这一整套组合</strong>，至于替换成哪一个，属于诠释层面（第四章说过：诠释不是定理）。</p></div></details>
+<h3 id="五-但传不了信息">五 但传不了信息</h3>
+<p>这是最常被误用的一点：纠缠<strong>不能用来超光速通信</strong>。</p>
+<p>为什么？因为单独看任何一边的结果，都是随机的抛硬币——A 看到一串 + − + −，B 看到另一串，各自都看不出规律。<strong>只有把两份记录放在一起比对时，才发现它们严格相关。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1029-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1029-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1029-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1029-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1029-h{font-weight:600;fill:#1a1c27}.gf1029-m{fill:#8a8d99}.gf1029-f{fill:#8a8d99}.gf1029-r{fill:#22364d}.gf1029-t{fill:#9a5327}.gf1029-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1029-h gf1029-serif">纠缠不能用来超光速传信</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">两边的结果各自都像抛硬币——只有事后对照，才看出相关。所以传不了消息。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1029-h">A 这边看到</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">一串随机的 + − + −</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">看不出任何规律</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——没法编码成消息</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1029-h">B 那边看到</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">也是一串随机的 + − − +</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">单独看也是随机</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——同样传不了信</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="384.93" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1029-h">只有把两份记录放到一起比，才发现它们严格相关。</text>
+<text x="84" y="402.75" font-size="11" text-anchor="start" fill="#454a58">比记录得靠普通通信——受光速限制。</text>
+<text x="84" y="420.57" font-size="11" text-anchor="start" fill="#454a58">所以「鬼魅作用」不违反相对论：相关性超距，信号不超距。</text>
+</svg><figcaption>纠缠不能超光速传信：两边各自都是随机的，只有事后对照才看出相关——比记录要靠普通通信，受光速限制。</figcaption></figure>
+<p>而要比对记录，就得用普通的通信方式（电话、光纤）——<strong>受光速限制</strong>。所以「鬼魅作用」不违反相对论：相关性可以是超距的，<strong>信号不能超距</strong>。爱因斯坦的「鬼魅」是真的，但它不送信。</p>
+<h3 id="六-纠缠变成了资源">六 纠缠变成了资源</h3>
+<p>最近几十年，人们的态度变了：既然纠缠这么特别，能不能当<strong>资源</strong>用？</p>
+<p><strong>量子密钥分发</strong>：有人中途偷看量子态，就会扰动它、留下痕迹。通信双方一比对错误率，就知道有没有人偷看。中国的「墨子号」卫星（2017 年）把纠缠分发到了上千公里。</p>
+<p><strong>量子隐形传态</strong>：借助纠缠和一条普通信道，把一个粒子的量子态「传」到远处。注意传的是<strong>状态</strong>，不是物质本身，而且离不开普通通信。</p>
+<p><strong>量子计算</strong>：纠缠是量子比特之间关联的基础（下一章讲）。</p>
+<aside class="aside shadow"><h4>反方：「传态」是不是科幻里的传送门</h4><p>不是。量子隐形传态传送的是一个粒子的<strong>状态信息</strong>，接收端还得事先有一个粒子准备好，并且要靠经典信道传测量结果。它不能传送物质，也不能超光速。<strong>名字里的「传态」有严格的技术含义</strong>，和科幻里的「传送人」完全是两回事。这也是为什么分辨一个科学概念，得看它给不给得出可测的数和明确的步骤。</p></aside>
+<h3 id="七-这一章留下的东西">七 这一章留下的东西</h3>
+<p>第六章把纠缠讲成了一个能判胜负的科学问题：贝尔不等式经典上限 2、量子 2.83、实验落在 2.8 附近，定域实在论被排除。但纠缠不传信息——<strong>相关性能超距，信号不能</strong>。它如今是一种资源：量子密钥、传态、计算。</p>
+<aside class="aside one"><h4>一句话</h4><p>纠缠的两个粒子相关性超过经典上限（2 vs 2.83），实验判了量子赢——它看起来「超距」，但两边各自都是随机的，不送任何信息，所以不违反相对论；如今它被当资源用来做密钥和传态。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="贝尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4458"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">贝尔</div><div class="en">JOHN BELL</div><div class="yr">1928 — 1990</div><div class="q">「如果世界是定域实在的，有个不等式不能被突破——实验能判。」<small>1964 贝尔定理</small></div><div class="kw"><span>贝尔不等式</span><span>定域性</span><span>隐变量</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="克劳泽 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4238"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">克劳泽</div><div class="en">JOHN CLAUSER</div><div class="yr">1942 — </div><div class="q">「第一个真正去测贝尔不等式的实验，是我们做的。」<small>1972 贝尔不等式实测</small></div><div class="kw"><span>首次贝尔实验</span><span>量子光学</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="阿斯佩 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#453f50"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">阿斯佩</div><div class="en">ALAIN ASPECT</div><div class="yr">1947 — </div><div class="q">「我们把贝尔实验做成了没有漏洞的样子。」<small>1982 巴黎实验</small></div><div class="kw"><span>贝尔实验</span><span>纠缠光源</span><span>无漏洞检验</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="蔡林格 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f52"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">蔡林格</div><div class="en">ANTON ZEILINGER</div><div class="yr">1945 — </div><div class="q">「纠缠能被当作资源，传给远处——这就是量子隐形传态。」<small>1997 量子隐形传态</small></div><div class="kw"><span>量子信息</span><span>传态</span><span>墨子号合作</span></div></div></div></div>
+<p>下一章把前面所有「奇怪」收进一件你天天用的东西：手机。晶体管、闪存、激光、原子钟——量子力学早就从黑板走到了你口袋里。</p></section>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">七</div><h2>你手机里的量子力学</h2><p class="q">从晶体管到量子计算机，用的是哪一条？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">一块指甲盖大小的手机芯片上，有几十亿个开关。它们一秒翻转几十亿次，把你的聊天、照片、视频，全变成 0 和 1。</p>
+<p>这些开关小到什么程度？最先进的已经做到 3 纳米——几十个原子宽。在这个尺度上，电子不再乖乖听经典物理的话。<strong>没有量子力学，这些开关根本造不出来。</strong></p>
+<p>这一章不讲哲学，讲器件。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1011-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1011-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1011-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1011-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1011-h{font-weight:600;fill:#1a1c27}.gf1011-m{fill:#8a8d99}.gf1011-f{fill:#8a8d99}.gf1011-r{fill:#22364d}.gf1011-t{fill:#9a5327}.gf1011-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1011-h gf1011-serif">几十亿个开关</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">从真空管到 3 纳米：手机芯片里几十亿个晶体管，每个都靠量子力学才能工作。</text>
+<rect x="70" y="130" width="230" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,138 v114" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="189.245" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1011-h">真空管 · 1940s</text>
+<text x="84" y="206.255" font-size="10.5" text-anchor="start" fill="#454a58">一个房间一台机器</text>
+<path d="M302,195 L317,195" fill="none" stroke="#8a8d99" stroke-width="1.6" marker-end="url(#gf1011-ar)" stroke-linecap="round"/>
+<rect x="320" y="130" width="230" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M321.6,138 v114" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="334" y="189.245" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1011-h">晶体管 · 1947</text>
+<text x="334" y="206.255" font-size="10.5" text-anchor="start" fill="#454a58">指甲盖大小</text>
+<path d="M552,195 L567,195" fill="none" stroke="#8a8d99" stroke-width="1.6" marker-end="url(#gf1011-ar)" stroke-linecap="round"/>
+<rect x="570" y="130" width="230" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M571.6,138 v114" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="189.245" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1011-h">集成电路 · 1959</text>
+<text x="584" y="206.255" font-size="10.5" text-anchor="start" fill="#454a58">几百个元件</text>
+<path d="M802,195 L817,195" fill="none" stroke="#8a8d99" stroke-width="1.6" marker-end="url(#gf1011-ar)" stroke-linecap="round"/>
+<rect x="820" y="130" width="230" height="130" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M821.6,138 v114" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="834" y="189.245" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1011-h">现代芯片 · 今天</text>
+<text x="834" y="206.255" font-size="10.5" text-anchor="start" fill="#454a58">几十亿个开关</text>
+<rect x="70" y="310" width="920" height="150" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,318 v134" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="378.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1011-h">这些开关能这么小，是因为电子「穿得过」某些很薄的势垒，也因为能带结构来自量子力学。</text>
+<text x="84" y="397.065" font-size="11.5" text-anchor="start" fill="#454a58">没有量子力学，就没有手机、电脑、LED、激光——它早就在你口袋里了。</text>
+</svg><figcaption>几十亿个开关：从真空管到 3 纳米——手机芯片里每个晶体管都靠量子力学才能工作。</figcaption></figure>
+<h3 id="一-一切从-能带-开始">一 一切从「能带」开始</h3>
+<p>为什么有的东西导电、有的不导电？经典物理说不清。量子力学说：电子在固体里不能随便取任何能量，只能待在一些「能带」里。</p>
+<ul><li><strong>能带被填满、和空带之间隔着一个大缝隙</strong>：电子动不了——绝缘体。</li><li><strong>能带只填了一半</strong>：电子能自由移动——导体。</li><li><strong>缝隙不大不小</strong>：有时能、有时不能——半导体。</li></ul>
+<p><strong>半导体是这条缝能被「手动控制」的材料。</strong> 一连上电压，就能把电子从一条带推到另一条带——开关就是这么来的。</p>
+<p>晶体管，本质是一个用电压控制的量子开关。几十亿个这样的开关集成在一起，就是你的手机芯片。</p>
+<h3 id="二-LED-和激光-电子跳级的副产品">二 LED 和激光：电子跳级的副产品</h3>
+<p>第一章讲过：电子从高能级跳到低能级，放出一个光子，频率由落差决定。LED 和激光用的就是这一条。</p>
+<p><strong>LED</strong>：在半导体里让电子和「空穴」复合，跳级放光。光的颜色由材料的带隙决定——换材料就换颜色。</p>
+<p><strong>激光</strong>：让大量原子处在同样的状态，一个光子触发一群原子一起放光，出来的光子频率、方向、相位高度一致。这种「整齐」的光才能用来切钢材、读光盘、做光纤通信。</p>
+<h3 id="三-原子钟-用跃迁当摆">三 原子钟：用跃迁当摆</h3>
+<p>钟要准，得有一个稳定的周期。老式的摆钟用摆的摆动，石英钟用晶体的振动。最准的钟用的是<strong>原子的跃迁频率</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1030-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1030-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1030-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1030-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1030-h{font-weight:600;fill:#1a1c27}.gf1030-m{fill:#8a8d99}.gf1030-f{fill:#8a8d99}.gf1030-r{fill:#22364d}.gf1030-t{fill:#9a5327}.gf1030-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1030-h gf1030-serif">最准的钟靠原子</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">原子钟用原子跃迁的固定频率计时——GPS 导航背后就是它。</text>
+<rect x="70" y="120" width="450" height="170" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v154" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="181.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1030-h">原子跃迁</text>
+<text x="84" y="198.83999999999997" font-size="11" text-anchor="start" fill="#454a58">两个能级之间</text>
+<text x="84" y="216.65999999999997" font-size="11" text-anchor="start" fill="#454a58">跳一次的频率</text>
+<text x="84" y="234.48" font-size="11" text-anchor="start" fill="#454a58">极其稳定、不受环境影响</text>
+<rect x="550" y="120" width="440" height="170" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v154" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="181.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1030-h">拿它当摆</text>
+<text x="564" y="198.83999999999997" font-size="11" text-anchor="start" fill="#454a58">数跃迁次数 = 数秒</text>
+<text x="564" y="216.65999999999997" font-size="11" text-anchor="start" fill="#454a58">几千万年才差一秒</text>
+<text x="564" y="234.48" font-size="11" text-anchor="start" fill="#454a58">——目前最准的钟</text>
+<rect x="70" y="330" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,338 v104" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="383.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1030-h">叠加态还被用来做更准的原子钟和干涉仪。</text>
+<text x="84" y="402.065" font-size="11.5" text-anchor="start" fill="#454a58">量子力学不只是「奇怪」，它是当代测量技术的地基。</text>
+</svg><figcaption>最准的钟靠原子：原子在两个能级之间跳的频率极其稳定——GPS 导航背后就是它。</figcaption></figure>
+<p>原子在两个能级之间跳，吸收或放出的光频率极其稳定，而且几乎不受外界影响。数这个频率的周期，就是在数时间——<strong>目前最准的原子钟，几千万年才差一秒。</strong></p>
+<aside class="status"><b>接上物理上的一条线</b><p>物理上那一册讲过：GPS 卫星上的钟，因为相对论效应每天要差 38 微秒，不校正就每天偏 11 公里。那个「钟」就是原子钟。所以导航这件事，同时用到了相对论（上卷）和量子力学（这一册）——<strong>两套理论在一个日常器件里一起上班。</strong></p></aside>
+<h3 id="四-量子计算-能做什么-不能做什么">四 量子计算：能做什么，不能做什么</h3>
+<p>量子计算机用「量子位」。经典位只能是 0 或 1；量子位可以是两者的叠加，多个量子位之间还能纠缠。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1010-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1010-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1010-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1010-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1010-h{font-weight:600;fill:#1a1c27}.gf1010-m{fill:#8a8d99}.gf1010-f{fill:#8a8d99}.gf1010-r{fill:#22364d}.gf1010-t{fill:#9a5327}.gf1010-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1010-h gf1010-serif">一个开关，一个叠加</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">经典位只能是 0 或 1；量子位可以是两者的叠加——但读出时只给一个答案。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1010-h">经典位</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">开关：断 / 通</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">要么是 0，要么是 1</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">一排位 = 一个确定的数</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1010-h">量子位</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">态：a|0⟩ + b|1⟩</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">读出时按 |a|²、|b|² 概率</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">n 个位能同时表示 2ⁿ 种态</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1010-h">别吹过头：叠加不是「同时算完 2ⁿ 个答案」。</text>
+<text x="84" y="411.65999999999997" font-size="11" text-anchor="start" fill="#454a58">要设计巧妙的算法，让错误答案互相抵消、正确答案留下——只有少数问题有这种算法。</text>
+</svg><figcaption>一个开关，一个叠加：经典位是 0 或 1，量子位是叠加态——但读出时只给一个答案。</figcaption></figure>
+<p><strong>它能做什么</strong>（有明确算法、真的有优势的）：</p>
+<ul><li><strong>因数分解</strong>：秀尔算法能把大数分解从「天文数字年」降到「多项式时间」——这会动摇现有密码体系。</li><li><strong>模拟分子和材料</strong>：费曼当年就指出，模拟量子系统得用量子计算机——这是它最自然的应用场景，可能带来新药、新材料。</li><li><strong>某些搜索和优化问题</strong>：有平方级的加速。</li></ul>
+<p><strong>它不能做什么</strong>（别被吹昏头）：</p>
+<ul><li><strong>不是「同时算完所有答案」</strong>。n 个量子位能表示 2ⁿ 种态，但你一读出只能得到一个结果。要设计巧妙的算法让错误答案互相抵消、正确答案留下——<strong>只有少数问题有这种算法</strong>。</li><li><strong>不能加速所有问题</strong>。对大多数日常计算（打开网页、看视频），量子计算机没优势，甚至更慢。</li><li><strong>现在还很脆弱</strong>。量子位极易出错。</li></ul>
+<aside class="status"><b>给几个数，别停在口号</b><p>当前的量子计算机，物理量子位数量级在几百到上千；错误率仍然显著，需要大量物理量子位来纠出一个「逻辑量子位」。业界估计，要实现有实用价值的容错量子计算，可能需要<strong>成千上万个物理量子位来构成一个可靠逻辑位</strong>。<strong>这些都是还在快速变化的数</strong>——这里给量级，不是给精确值；目的是让你有个尺度感：它离「破解现有密码」还有距离。</p></aside>
+<h3 id="五-量子密钥-防偷看的通信">五 量子密钥：防偷看的通信</h3>
+<p>第六章说过：偷看量子态会留下痕迹。量子密钥分发把这个变成了产品。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1031-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1031-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1031-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1031-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1031-h{font-weight:600;fill:#1a1c27}.gf1031-m{fill:#8a8d99}.gf1031-f{fill:#8a8d99}.gf1031-r{fill:#22364d}.gf1031-t{fill:#9a5327}.gf1031-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1031-h gf1031-serif">量子密钥</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">窃听会扰动量子态，留下痕迹——这是量子通信的本事。</text>
+<path d="M120,230 L360,230" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1031-ar)" stroke-linecap="round"/>
+<text x="150" y="210" font-size="11.5" text-anchor="start" fill="#9a5327">发一串偏振光子</text>
+<path d="M400,230 L620,230" fill="none" stroke="#22364d" stroke-width="2.6" marker-end="url(#gf1031-ar)" stroke-linecap="round"/>
+<text x="430" y="210" font-size="11.5" text-anchor="start" fill="#22364d">有人偷看？</text>
+<path d="M660,230 L900,230" fill="none" stroke="#9a5327" stroke-width="2.6" marker-end="url(#gf1031-ar)" stroke-linecap="round"/>
+<text x="700" y="210" font-size="11.5" text-anchor="start" fill="#9a5327">收到密钥</text>
+<circle cx="510" cy="230" r="14" fill="#22364d"/>
+<rect x="70" y="320" width="920" height="140" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,328 v124" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="374.12" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1031-h">原理：测量会改变被测的态。</text>
+<text x="84" y="392.75" font-size="11.5" text-anchor="start" fill="#454a58">有人中途偷看，接收端的错误率就会升高——双方一比对，发现异常就丢掉这把钥匙。</text>
+<text x="84" y="411.38" font-size="11.5" text-anchor="start" fill="#454a58">潘建伟团队用「墨子号」卫星把纠缠分发到上千公里。</text>
+</svg><figcaption>量子密钥：窃听会扰动量子态、留下痕迹——双方一比对错误率就知道有没有人偷看。</figcaption></figure>
+<p>它不传送消息本身，只传送一把<strong>密钥</strong>。一旦确认没人偷看，就用这把密钥按经典方式加密通信。中国的「墨子号」卫星已经把纠缠分发做到了上千公里。</p>
+<h3 id="六-你身上就有量子力学">六 你身上就有量子力学</h3>
+<p>数一数你今天用到多少量子器件：</p>
+<ul><li>手机芯片（晶体管、能带、隧穿）</li><li>屏幕（LED / 液晶背后的半导体）</li><li>摄像头（光电效应——第一章那条）</li><li>U 盘 / 固态硬盘（闪存、隧穿——第五章）</li><li>GPS（原子钟 + 相对论）</li><li>激光（超市扫码、光纤）</li></ul>
+<p><strong>量子力学不是「未来的技术」，是「现在的技术」。</strong> 它早就在你口袋里了。</p>
+<h3 id="七-这一章留下的东西">七 这一章留下的东西</h3>
+<p>第七章把前面所有原理收进器件：能带 → 晶体管；跳级 → LED 和激光；跃迁频率 → 原子钟；叠加纠缠 → 量子计算；测量扰动 → 量子密钥。同时给量子计算划了边界——能做什么、不能做什么、现在到哪一步。</p>
+<aside class="aside one"><h4>一句话</h4><p>手机里的晶体管、闪存、屏幕、GPS 原子钟，全靠量子力学——它早在口袋里了；量子计算确实能分解大数、模拟分子，但别信「同时算完所有答案」，它现在还很脆弱。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="吴健雄 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4458"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,86 q-4,-48 44,-48 q48,0 44,48 q-8,-18 -23,-24 q-21,10 -42,0 q-15,6 -23,24 z" fill="#5a4a33"/>
+<circle cx="146" cy="70" r="15" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">吴健雄</div><div class="en">CHIEN-SHIUNG WU</div><div class="yr">1912 — 1997</div><div class="q">「我用 β 衰变实验测出了宇称不守恒——不是谁的助手。」<small>1956 宇称不守恒实验</small></div><div class="kw"><span>华裔物理学家</span><span>β 衰变</span><span>宇称不守恒</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="潘建伟 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f52"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">潘建伟</div><div class="en">JIAN-WEI PAN</div><div class="yr">1970 — </div><div class="q">「纠缠可以传很远——从地面到卫星。」<small>2017 墨子号量子卫星</small></div><div class="kw"><span>量子通信</span><span>量子纠缠</span><span>墨子号</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="赵忠贤 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">赵忠贤</div><div class="en">ZHONGXIAN ZHAO</div><div class="yr">1941 — </div><div class="q">「超导转变温度，还能再往上推。」<small>1980s 高温超导</small></div><div class="kw"><span>高温超导</span><span>材料物理</span></div></div></div></div>
+<p>下一章，也是最后一章，走到还没接上的地方：量子力学和广义相对论为什么合不起来？顺便拆一个被用坏的招牌——「量子」两个字。</p></section>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">八</div><h2>还没接上的那一截</h2><p class="q">量子力学和引力为什么合不起来？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">到这一册为止，我们手上有两套极其成功的理论。</p>
+<p>量子力学管很小、很快的世界：原子、粒子、芯片。广义相对论管很重、很大的世界：引力、时空、黑洞、宇宙。</p>
+<p>各自领域里，它们都准得吓人。麻烦是：<strong>有些地方两套都要管，可它们对不上。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" role="img">
+<defs><marker id="gf1032-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1032-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1032-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="450" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1032-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1032-h{font-weight:600;fill:#1a1c27}.gf1032-m{fill:#8a8d99}.gf1032-f{fill:#8a8d99}.gf1032-r{fill:#22364d}.gf1032-t{fill:#9a5327}.gf1032-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1032-h gf1032-serif">两个理论都想要它</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">黑洞表面这样的地方，量子力学和广义相对论都说话，却对不上。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1032-h">量子力学</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">管得很小、很快</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">概率、一份一份</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——擅长微观</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1032-h">广义相对论</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">管得很重、很大</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">时空弯曲、决定论</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——擅长引力</text>
+<ellipse cx="530" cy="370" rx="110" ry="34" fill="none" stroke="#4c4f57" stroke-width="2.4"/>
+<text x="530" y="415" font-size="12" text-anchor="middle" fill="#454a58">黑洞表面 / 宇宙大爆炸：两边都想要，还没接上</text>
+</svg><figcaption>两个理论都想要它：黑洞表面、宇宙大爆炸——量子力学和广义相对论都说话，却对不上。</figcaption></figure>
+<h3 id="一-两套理论-两种脾气">一 两套理论，两种脾气</h3>
+<p>先看清它们为什么合不来。</p>
+<p><strong>量子力学</strong>：世界是概率的、一份一份的、涨落不停的。时间是个背景参数，均匀流淌。</p>
+<p><strong>广义相对论</strong>：世界是决定论的、连续的、平滑弯曲的。时间和空间本身是动态的——物质告诉时空怎么弯，时空告诉物质怎么走。</p>
+<p>一个说时间均匀流淌，一个说时间参与弯曲；一个说一切在涨落，一个说时空平滑。<strong>连「时间是什么」这件最基本的事，它们的说法都不一样。</strong></p>
+<p>在绝大多数地方，这不相干：原子太小，引力弱到可以忽略；天体太大，量子效应小到看不出来。<strong>各管各的，相安无事。</strong></p>
+<h3 id="二-哪里会撞上">二 哪里会撞上</h3>
+<p>麻烦出现在「又小又重」的地方：</p>
+<ul><li><strong>黑洞中心</strong>：巨大的质量挤在极小的体积里——引力极强（要广义相对论），尺度极小（要量子力学）。</li><li><strong>宇宙大爆炸的起点</strong>：整个宇宙曾挤在一个极小的状态——同样又小又重。</li></ul>
+<p>这些地方两套理论都必须用，可把它们硬凑在一起，算出来的数经常是<strong>无穷大</strong>——物理上无穷大通常意味着「理论在这里失效了」。</p>
+<aside class="status"><b>一个诚实的位置</b><p>物理学家不知道在黑洞中心、大爆炸起点真正发生了什么。有候选理论——弦论、圈量子引力等——各有各的想法，但<strong>都还没有决定性的实验验证</strong>。这本书不替它们站队，只把这个「还没接上的一截」指给你看：<strong>科学不是什么都懂，它清楚自己在哪里停下来。</strong> 承认边界，正是科学强过口号的地方。</p></aside>
+<h3 id="三-一个更日常的地方也需要-接">三 一个更日常的地方也需要「接」</h3>
+<p>其实不用跑到黑洞。你脚下的每一件东西，量子力学和引力都在同时起作用，只是引力太弱，我们通常分开设。</p>
+<p>物理学家一直在找「统一」——把量子力学和引力写进同一个框架。这不是审美偏好，而是：<strong>只要有两套理论，就得说清它们各自在哪用、怎么衔接。</strong> 现在它们在极端条件下说不清，这就是真正未完成的问题。</p>
+<h3 id="四-拆一个被用坏的招牌-量子">四 拆一个被用坏的招牌：「量子」</h3>
+<p>讲完了正经的量子力学，必须回过头拆一个被用烂的词。</p>
+<p>你大概见过这些：<strong>量子养生、量子波动速读、量子算命、量子护肤品</strong>……它们都挂着「量子」两个字，跟真正的量子力学没有一点关系。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="gf1033-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1033-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1033-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="430" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1033-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1033-h{font-weight:600;fill:#1a1c27}.gf1033-m{fill:#8a8d99}.gf1033-f{fill:#8a8d99}.gf1033-r{fill:#22364d}.gf1033-t{fill:#9a5327}.gf1033-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1033-h gf1033-serif">「量子」两个字被用坏了</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">量子养生、量子波动速读——把「量子」当形容词，就是拿术语当招牌。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1033-h">正经的量子</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">有可测的效应</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">有能核对的数</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">能用实验判对错</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1033-h">滥用版量子</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">说不出测了什么</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">给不出数</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——只是个好听的前缀</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#454a58">一个实用的辨别法：让他给出「测到了什么数、误差多少」。给不出，就不是物理。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#454a58">这本书的每一反直觉都配了数或器件——那正是防忽悠的办法。</text>
+</svg><figcaption>「量子」被用坏了：正经量子有可测的数、能核对的效应；滥用版只有个好听的前缀。</figcaption></figure>
+<p>怎么一眼分辨？给一个实用的辨别法：</p>
+<blockquote><p><strong>问他：测到了什么数？误差多少？拿什么仪器测的？</strong></p></blockquote>
+<ul><li>正经的量子力学：能给出数（普朗克常数、能级、贝尔值 2.83），能用实验核对，错了能认。</li><li>滥用版：只有「量子」这个前缀，说不出测了什么，给不出数，也设计不出一个能判错的实验。</li></ul>
+<p><strong>一个不能错的说法，不是科学。</strong> 科学理论的力量，恰恰在于它明确说了「什么结果会证明我错」。</p>
+<aside class="aside shadow"><h4>反方：会不会是人家真有高深道理，只是我没懂</h4><p>有可能——但举证责任在提出说法的人那边。如果一个东西真有可测的效应，就该能拿仪器测、能给出数、能让别人重复。这跟「懂不懂」无关：<strong>物理不靠权威，靠能重复的数。</strong> 拿不出这些，无论包装成「量子」还是「能量」还是「频率」，都先打个问号。这一册从头到尾的纪律——每个反直觉都配一个数或一个器件——在这里正好成了防忽悠的工具。</p></aside>
+<h3 id="五-这一册到底讲了什么">五 这一册到底讲了什么</h3>
+<p>回头看这一整册，有一条很清楚的路：</p>
+<ol><li><strong>实验先出问题</strong>：黑体曲线的紫端、光电效应的门槛——经典物理解释不了。</li><li><strong>被迫一份一份</strong>：普朗克切能量，爱因斯坦把光变成光子。</li><li><strong>波粒反过来</strong>：电子也是波，双缝一颗颗打出条纹。</li><li><strong>问不出精确答案</strong>：位置和动量不能同时问准，猫没有「一半死一半活」。</li><li><strong>能穿墙、能纠缠</strong>：隧穿点亮太阳、写进闪存；纠缠突破贝尔上限，但不传信息。</li><li><strong>走进口袋</strong>：晶体管、LED、激光、原子钟、量子密钥。</li><li><strong>停在边界</strong>：和引力还没接上；「量子」两个字被滥用。</li></ol>
+<p><strong>整本书没有一句话是靠「因为量子力学很神奇」撑过去的。</strong> 每一处都落在一个能测的数或一个能装的器件上。</p>
+<h3 id="六-这一章留下的东西">六 这一章留下的东西</h3>
+<p>第八章做了两件事：指出量子力学和广义相对论在极端条件下合不起来、那里有真正的未知；给出辨别「量子」招牌的实用方法——<strong>要数、要误差、要能判错的实验</strong>。</p>
+<aside class="aside one"><h4>一句话</h4><p>两套理论在黑洞中心和大爆炸起点对不上，那里是真正还没接上的一截；而凡是把「量子」当前缀用、却给不出可测数的说法，先问一句「测到什么数、误差多少」——答不出的，就不是物理。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="盖尔曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a3f4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">盖尔曼</div><div class="en">MURRAY GELL-MANN</div><div class="yr">1929 — 2019</div><div class="q">「把粒子排成八重态，规律自己就冒出来了。」<small>1961 八重法</small></div><div class="kw"><span>夸克</span><span>八重法</span><span>对称性</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="希格斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#443a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">希格斯</div><div class="en">PETER HIGGS</div><div class="yr">1929 — 2024</div><div class="q">「粒子为什么有质量？因为它们在一种场里穿行。」<small>1964 希格斯机制</small></div><div class="kw"><span>希格斯玻色子</span><span>质量起源</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="温伯格 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4356"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">温伯格</div><div class="en">STEVEN WEINBERG</div><div class="yr">1933 — 2021</div><div class="q">「电磁和弱相互作用，可以写进同一个理论里。」<small>1967 电弱统一</small></div><div class="kw"><span>电弱统一</span><span>标准模型</span><span> unifying</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="杨振宁 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">杨振宁</div><div class="en">CHEN-NING YANG</div><div class="yr">1922 — </div><div class="q">「弱相互作用里宇称不守恒——这个想法值得一试。」<small>1956 宇称不守恒假说</small></div><div class="kw"><span>宇称不守恒</span><span>规范场</span><span>杨—米尔斯</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="李政道 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a4238"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">李政道</div><div class="en">TSUNG-DAO LEE</div><div class="yr">1926 — 2018</div><div class="q">「左右不对称这件事，也许在弱相互作用里成立。」<small>1956 宇称不守恒假说</small></div><div class="kw"><span>宇称不守恒</span><span>弱相互作用</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="王淦昌 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#443a4a"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">王淦昌</div><div class="en">GANGCHANG WANG</div><div class="yr">1907 — 1998</div><div class="q">「中微子难以捉获，但可以用反冲间接把它找出来。」<small>1940s 中微子探测方案</small></div><div class="kw"><span>实验物理</span><span>中微子</span><span>核物理</span></div></div></div></div>
+<p>全书到这里结束。尾声回答一个总问题：量子力学不告诉你「世界本来是什么」，它只保证算出来的数对得上测量——这够吗？</p></section>
+<section class="chap" id="epilogue"><div class="chap-head"><div class="chap-no">尾</div><h2>物理不负责告诉你「世界本来是什么」</h2><p class="q">它只保证算出来的数对得上测量，这够吗？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">这一册从头到尾，你见到一件又一件奇怪的事：光是一份一份的，电子会自己干涉，位置问不准，猫没真死也没真活，粒子能穿墙，两个粒子隔多远都相关。</p>
+<p>可你也要注意：这本书从没说过「世界本来就是这样」。它说的始终是——<strong>照这套规则算，数和实验对得上。</strong></p>
+<h3 id="一-它承诺什么-不承诺什么">一 它承诺什么，不承诺什么</h3>
+<p>量子力学的承诺非常克制：</p>
+<ul><li><strong>它保证</strong>：给定初始条件和规则，算出某件事发生的概率；大量重复测量的统计结果，和算出来的一致——精确到许多位小数。</li><li><strong>它不保证</strong>：告诉你「不看的时候粒子到底是什么」。</li></ul>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="gf1036-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1036-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1036-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="470" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1036-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1036-h{font-weight:600;fill:#1a1c27}.gf1036-m{fill:#8a8d99}.gf1036-f{fill:#8a8d99}.gf1036-r{fill:#22364d}.gf1036-t{fill:#9a5327}.gf1036-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1036-h gf1036-serif">算得对，够不够</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">量子力学不告诉你「世界本来是什么」；它保证算出来的数对得上测量。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1036-h">它保证的</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">每次测量的概率</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">和实验统计对得上</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——精确到许多位小数</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1036-h">它不保证的</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#454a58">「不看时它到底是什么」</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#454a58">一个统一的直观图像</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#454a58">——诠释仍在争</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.435" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1036-h">有人觉得这不够，有人觉得这正是成熟理论的样子的。</text>
+<text x="84" y="412.065" font-size="11.5" text-anchor="start" fill="#454a58">物理的承诺一直很克制：把能核对的数算对，并说清算不出的地方在哪。</text>
+</svg><figcaption>算得对，够不够：它保证概率和实验对得上，不保证给你一个「世界本来是什么」的直观图像。</figcaption></figure>
+<p>这不是敷衍。这是科学理论给自己划的界限。</p>
+<aside class="status"><b>一个诚实的边界</b><p>有人觉得这不够——「连世界本来是什么都不告诉我，算得再准有什么用？」有人觉得这恰恰是成熟理论的模样：问能问的，答能答的，答不了的承认答不了。</p>
+<p><strong>这本书不替你选。</strong> 它只提醒你：那些说「量子力学证明了意识参与现实」「证明了平行宇宙一定存在」的话，都是把某一种诠释当成了定理。量子力学本身不负责这些。</p></aside>
+<h3 id="二-三个可以带走的东西">二 三个可以带走的东西</h3>
+<p>如果只带走三样，我会选这些：</p>
+<p><strong>第一，反直觉要落在数或器件上。</strong> 光是一份一份的——落在频率门槛上；纠缠——落在贝尔值 2.83 上；隧穿——落在闪存和太阳上。<strong>没有数、没有器件的「神奇」，先打个问号。</strong> 这一条既是学习方法，也是防忽悠的工具。</p>
+<p><strong>第二，分清「算得出」和「讲得清」。</strong> 量子力学算得出极准的数，但「怎么理解它」有好几种诠释，谁也没被证明。<strong>能算不等于懂了它的「真相」</strong>——把这两件事分开，你会少很多困惑。</p>
+<p><strong>第三，知道理论的边界。</strong> 牛顿在低速弱引力处够用（物理上）；第二定律对孤立系统、大量粒子成立（物理中）；量子力学在微观尺度管用，但和引力还没接上（这一册）。<strong>一个理论在哪失效，和它在哪有效一样重要。</strong></p>
+<h3 id="三-一件真实的教训">三 一件真实的教训</h3>
+<p>这一册里最值得记住的故事，不是薛定谔的猫，是普朗克的「不情愿」。</p>
+<p>他为了凑一条曲线，引入了能量一份一份的假设，可他一辈子都不太相信光真是一份一份的。<strong>他算出对的数，却不肯接受那个数背后的世界图像</strong>——直到爱因斯坦把它当真、实验一步步把它坐实。</p>
+<aside class="aside one"><h4>一句话</h4><p>科学的推进，常常不是谁先「想通了」，而是有人先凑出一个能对上实验的数，再由后来人慢慢搞清它到底在说什么——先有对的数，再有对的理解。</p></aside>
+<h3 id="四-请记得这册的规矩">四 请记得这册的规矩</h3>
+<p>这三本物理，一条线贯穿：</p>
+<ul><li><strong>物理上</strong>：世界可以被算（量、算、核对）。</li><li><strong>物理中</strong>：过程有方向（排法、熵、长期）。</li><li><strong>物理下</strong>：世界按份结算（量子、概率、测量）。</li></ul>
+<p>一本比一本反直觉，但<strong>规矩一次都没变</strong>：每个反直觉，都要落在一个能测的数或一个能装的器件上。</p>
+<aside class="status"><b>最后一件事</b><p>狄拉克当年说过一句很有名的话：物理定律的数学形式里，藏着比我们的直觉更深的美。这句话常被拿来给各种玄学背书。但狄拉克的本意恰恰相反——<strong>他相信的是数学结构能被实验检验，不是任何一个好听的故事。</strong> 记住这个分别，你就带走了这一册最重要的东西。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="狄拉克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#443f52"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">狄拉克</div><div class="en">PAUL DIRAC</div><div class="yr">1902 — 1984</div><div class="q">「方程里有负能量解——那不是麻烦，是反物质。」<small>1928 狄拉克方程</small></div><div class="kw"><span>反物质</span><span>自旋</span><span>量子电动力学</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="费曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e6e5dc"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">费曼</div><div class="en">RICHARD FEYNMAN</div><div class="yr">1918 — 1988</div><div class="q">「没人真正懂量子力学——但你照着规则算，数都对。」<small>1960s 路径积分</small></div><div class="kw"><span>路径积分</span><span>费曼图</span><span>量子计算先声</span></div></div></div></div>
+<p>附录里有一百年年表、25 问索引、25 词术语、八本延伸读物。想回头查什么，去那里找。</p></section>
+<section class="chap" id="appendix"><div class="chap-head"><div class="chap-no">附</div><h2>附录</h2><p class="q">年表、问题索引、术语、以及读下去的路</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">附录不是装饰。一本书读完，留在脑子里的常常不是正文，是那张年表和那几条术语——因为它们能查。</p>
+<p>这里放四样东西：一条年表、一份 25 问索引、一张 25 词术语表、八本延伸读物。</p>
+<h3 id="一-年表-一百年的一条线">一 年表：一百年的一条线</h3>
+<p>只标那些「从此以后不一样了」的节点。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1034-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1034-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1034-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1034-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1034-h{font-weight:600;fill:#1a1c27}.gf1034-m{fill:#8a8d99}.gf1034-f{fill:#8a8d99}.gf1034-r{fill:#22364d}.gf1034-t{fill:#9a5327}.gf1034-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1034-h gf1034-serif">一百年的一条线</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">从一炉烧红的铁，到一台量子计算机——「奇怪」是怎么变成「有用」的。</text>
+<circle cx="95" cy="220" r="5" fill="#22364d"/>
+<text x="95" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1900</text>
+<text x="95" y="252" font-size="9" text-anchor="middle" fill="#22364d">普朗克切能量</text>
+<circle cx="200" cy="220" r="5" fill="#9a5327"/>
+<text x="200" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1905</text>
+<text x="200" y="252" font-size="9" text-anchor="middle" fill="#9a5327">光电效应</text>
+<circle cx="305" cy="220" r="5" fill="#4c4f57"/>
+<text x="305" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1911</text>
+<text x="305" y="252" font-size="9" text-anchor="middle" fill="#4c4f57">发现原子核</text>
+<circle cx="410" cy="220" r="5" fill="#22364d"/>
+<text x="410" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1927</text>
+<text x="410" y="252" font-size="9" text-anchor="middle" fill="#22364d">电子衍射 +</text>
+<circle cx="515" cy="220" r="5" fill="#9a5327"/>
+<text x="515" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1935</text>
+<text x="515" y="252" font-size="9" text-anchor="middle" fill="#9a5327">那只猫</text>
+<circle cx="620" cy="220" r="5" fill="#4c4f57"/>
+<text x="620" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1964</text>
+<text x="620" y="252" font-size="9" text-anchor="middle" fill="#4c4f57">贝尔不等式</text>
+<circle cx="725" cy="220" r="5" fill="#22364d"/>
+<text x="725" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1982</text>
+<text x="725" y="252" font-size="9" text-anchor="middle" fill="#22364d">阿斯佩实验</text>
+<circle cx="830" cy="220" r="5" fill="#9a5327"/>
+<text x="830" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">1997</text>
+<text x="830" y="252" font-size="9" text-anchor="middle" fill="#9a5327">量子传态</text>
+<circle cx="935" cy="220" r="5" fill="#4c4f57"/>
+<text x="935" y="192" font-size="9.5" text-anchor="middle" fill="#8a8d99">2017</text>
+<text x="935" y="252" font-size="9" text-anchor="middle" fill="#4c4f57">墨子号卫星</text>
+<rect x="70" y="320" width="920" height="150" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,328 v134" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="369.805" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1034-h">一条贯穿的线：</text>
+<text x="84" y="388.435" font-size="11.5" text-anchor="start" fill="#454a58">先是实验对不上 → 再逼出「一份一份」 → 接着发现概率是根本 →</text>
+<text x="84" y="407.065" font-size="11.5" text-anchor="start" fill="#454a58">最后把「奇怪」做成器件：闪存、激光、原子钟、量子通信。</text>
+<text x="84" y="425.695" font-size="11.5" text-anchor="start" fill="#454a58">先让它有用，再让它奇怪——这是这本书讲量子的顺序。</text>
+</svg><figcaption>一百年一条线：从一炉烧红的铁，到一台量子计算机——「奇怪」是怎么变成「有用」的。</figcaption></figure>
+<table><thead><tr><th>年</th><th>节点</th></tr></thead><tbody><tr><td>1900</td><td>普朗克凑黑体曲线，被迫把能量切成小块</td></tr><tr><td>1902—1905</td><td>光电效应之谜；爱因斯坦提出光量子</td></tr><tr><td>1911</td><td>卢瑟福由金箔实验提出原子核</td></tr><tr><td>1913</td><td>玻尔氢原子模型，解释光谱线</td></tr><tr><td>1924</td><td>德布罗意提出物质波</td></tr><tr><td>1925</td><td>海森堡矩阵力学；泡利不相容原理</td></tr><tr><td>1926</td><td>薛定谔波动力学；玻恩概率诠释</td></tr><tr><td>1927</td><td>戴维孙电子衍射；海森堡不确定性原理</td></tr><tr><td>1935</td><td>薛定谔的猫，爱因斯坦—波多尔斯基—罗森佯谬</td></tr><tr><td>1947</td><td>晶体管诞生；贝尔不等式 1964 年才来</td></tr><tr><td>1964</td><td>贝尔提出可判胜负的不等式（上限 2）</td></tr><tr><td>1972</td><td>克劳泽首次实测贝尔不等式</td></tr><tr><td>1982</td><td>阿斯佩堵住漏洞的无漏洞贝尔实验</td></tr><tr><td>1994</td><td>秀尔算法：量子计算能分解大数</td></tr><tr><td>1997</td><td>量子隐形传态实现</td></tr><tr><td>2017</td><td>墨子号卫星把纠缠分发到上千公里</td></tr></tbody></table>
+<h3 id="二-25-问索引">二 25 问索引</h3>
+<p>每个问题后面的「→」指回哪一章。</p>
+<table><thead><tr><th>#</th><th>问题</th><th>章</th></tr></thead><tbody><tr><td>1</td><td>一个越算越大的公式怎么逼出量子？</td><td>序</td></tr><tr><td>2</td><td>为什么再强的红光也打不出电子？</td><td>一</td></tr><tr><td>3</td><td>强度和频率有什么区别？</td><td>一</td></tr><tr><td>4</td><td>普朗克自己相信光是一份一份的吗？</td><td>一</td></tr><tr><td>5</td><td>光子有动量吗？</td><td>一</td></tr><tr><td>6</td><td>原子发光为什么是一根根谱线？</td><td>一</td></tr><tr><td>7</td><td>电子怎么会是波？</td><td>二</td></tr><tr><td>8</td><td>为什么看不见棒球的波动？</td><td>二</td></tr><tr><td>9</td><td>一颗一颗发射为什么也有条纹？</td><td>二</td></tr><tr><td>10</td><td>「一睁眼条纹就消失」错在哪？</td><td>二</td></tr><tr><td>11</td><td>位置和动量为什么不能同时问准？</td><td>三</td></tr><tr><td>12</td><td>是「测不准」还是「本来就没有」？</td><td>三</td></tr><tr><td>13</td><td>不确定性说什么都测不准吗？</td><td>三</td></tr><tr><td>14</td><td>既死又活的猫是个误读吗？</td><td>四</td></tr><tr><td>15</td><td>叠加态到底在说什么？</td><td>四</td></tr><tr><td>16</td><td>三种诠释都是定理吗？</td><td>四</td></tr><tr><td>17</td><td>电子为什么能穿过墙？</td><td>五</td></tr><tr><td>18</td><td>太阳靠什么点燃？</td><td>五</td></tr><tr><td>19</td><td>闪存怎么记住一位？</td><td>五</td></tr><tr><td>20</td><td>纠缠为什么「鬼魅」？</td><td>六</td></tr><tr><td>21</td><td>贝尔不等式给的数是多少？</td><td>六</td></tr><tr><td>22</td><td>纠缠为什么不能超光速传信？</td><td>六</td></tr><tr><td>23</td><td>晶体管为什么靠量子力学？</td><td>七</td></tr><tr><td>24</td><td>量子计算能做什么、不能做什么？</td><td>七</td></tr><tr><td>25</td><td>量子力学和引力为什么合不起来？</td><td>八</td></tr></tbody></table>
+<h3 id="三-25-个词">三 25 个词</h3>
+<table><thead><tr><th>词</th><th>一句话</th></tr></thead><tbody><tr><td>量子</td><td>一份：能量、光、甚至运动的东西都有最小单位</td></tr><tr><td>普朗克常数 h</td><td>一份的大小，约 6.63 × 10⁻³⁴ J·s</td></tr><tr><td>光子</td><td>光的一份，能量 E = hν</td></tr><tr><td>光电效应</td><td>光打出电子；门槛在频率不在强度</td></tr><tr><td>波粒二象</td><td>光和电子既是波又是粒子，看你怎么测</td></tr><tr><td>物质波</td><td>运动的粒子带的波，λ = h / 动量</td></tr><tr><td>双缝实验</td><td>一颗颗打出干涉条纹；查了路线条纹就没</td></tr><tr><td>概率幅</td><td>叠加态里每个可能的「权重」，可正可负能抵消</td></tr><tr><td>叠加态</td><td>测量前含多种可能的态，能互相干涉</td></tr><tr><td>干涉</td><td>两列波叠加变强或抵消的现象</td></tr><tr><td>不确定性原理</td><td>位置不确定 × 动量不确定 ≥ 一个下限</td></tr><tr><td>不对易</td><td>两个量的提问顺序换不得，导致不能同时确定</td></tr><tr><td>测量问题</td><td>从叠加到一个确定结果，中间发生了什么</td></tr><tr><td>诠释</td><td>对理论的理解框架，实验预言相同，不是定理</td></tr><tr><td>哥本哈根</td><td>主流诠释：测量时概率「塌缩」成结果</td></tr><tr><td>多世界</td><td>所有结果都发生，宇宙分支互不通信</td></tr><tr><td>退相干</td><td>和环境纠缠使干涉迅速消失</td></tr><tr><td>隧穿</td><td>粒子有概率穿过经典上翻不过的势垒</td></tr><tr><td>势垒</td><td>用能量画的「墙」，不是砖墙</td></tr><tr><td>纠缠</td><td>两个粒子的态绑在一起，测量结果严格相关</td></tr><tr><td>贝尔不等式</td><td>定域实在论的相关性上限 2，量子预言 2.83</td></tr><tr><td>定域实在论</td><td>测量前有确定属性，且远处操作不瞬间影响</td></tr><tr><td>量子位</td><td>可处于 0、1 叠加的信息单位</td></tr><tr><td>量子密钥</td><td>用测量扰动发现窃听的通信方式</td></tr><tr><td>能带</td><td>固体里电子能取的能域，决定导体/绝缘体</td></tr></tbody></table>
+<h3 id="四-读完以后读什么">四 读完以后读什么</h3>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="gf1035-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8d99"/></marker><marker id="gf1035-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9a5327"/></marker><marker id="gf1035-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4c4f57"/></marker></defs><rect width="1060" height="480" fill="#eeeff2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a58}.gf1035-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf1035-h{font-weight:600;fill:#1a1c27}.gf1035-m{fill:#8a8d99}.gf1035-f{fill:#8a8d99}.gf1035-r{fill:#22364d}.gf1035-t{fill:#9a5327}.gf1035-g{fill:#4c4f57}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1c27" class="gf1035-h gf1035-serif">读完以后读什么</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8d99">八本延伸读物：两本随手翻，几本要动笔，最后两本讲「怎么用」。</text>
+<rect x="70" y="112" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,120 v56" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="141.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《上帝掷骰子吗》 · 曹天元</text>
+<text x="84" y="159.66" font-size="11" text-anchor="start" fill="#454a58">故事最好读</text>
+<rect x="570" y="112" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M571.6,120 v56" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="141.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《量子物理史话》</text>
+<text x="584" y="159.66" font-size="11" text-anchor="start" fill="#454a58">挑着读</text>
+<rect x="70" y="196" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,204 v56" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="225.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《费曼物理学讲义》第三卷 · 费曼</text>
+<text x="84" y="243.66" font-size="11" text-anchor="start" fill="#454a58">讲量子最会</text>
+<rect x="570" y="196" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M571.6,204 v56" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="225.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《量子力学概论》 · 格里菲斯</text>
+<text x="584" y="243.66" font-size="11" text-anchor="start" fill="#454a58">正式教材</text>
+<rect x="70" y="280" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,288 v56" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="309.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《量子计算与量子信息》</text>
+<text x="84" y="327.65999999999997" font-size="11" text-anchor="start" fill="#454a58">要动笔</text>
+<rect x="570" y="280" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M571.6,288 v56" stroke="#4c4f57" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="309.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《物理学中的数学方法》</text>
+<text x="584" y="327.65999999999997" font-size="11" text-anchor="start" fill="#454a58">补数学</text>
+<rect x="70" y="364" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M71.6,372 v56" stroke="#22364d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《新量子世界》</text>
+<text x="84" y="411.65999999999997" font-size="11" text-anchor="start" fill="#454a58">概念清</text>
+<rect x="570" y="364" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d3d6de" stroke-width="1.2"/>
+<path d="M571.6,372 v56" stroke="#9a5327" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="393.84" font-size="12.5" text-anchor="start" fill="#1a1c27" class="gf1035-h">《量子传》</text>
+<text x="584" y="411.65999999999997" font-size="11" text-anchor="start" fill="#454a58">人物与现场</text>
+</svg><figcaption>读完以后读什么：八本延伸读物，两本随手翻，几本要动笔，最后两本讲「怎么用」。</figcaption></figure>
+<table><thead><tr><th>书</th><th>作者</th><th>怎么读</th></tr></thead><tbody><tr><td>《上帝掷骰子吗》</td><td>曹天元</td><td>故事最好读，先建立大图景</td></tr><tr><td>《新量子世界》</td><td>（挑一本科普）</td><td>概念讲得清</td></tr><tr><td>《费曼物理学讲义》第三卷</td><td>费曼</td><td>讲量子直觉最会</td></tr><tr><td>《量子物理史话》</td><td>（挑一本）</td><td>历史线索</td></tr><tr><td>《量子力学概论》</td><td>格里菲斯</td><td>正式教材，要动笔</td></tr><tr><td>《量子计算与量子信息》</td><td>Nielsen & Chuang</td><td>进阶，要数学</td></tr><tr><td>《量子传》</td><td>（人物类）</td><td>人物与现场</td></tr><tr><td>《物理学中的数学方法》</td><td>（挑一本）</td><td>补数学底子</td></tr></tbody></table>
+<aside class="status"><b>一个选书提醒</b><p>前两本偏「随手翻」，先把兴趣养起来；中间几本讲直觉；后几本要动笔算，配合高中以上的数学更顺。读不下去就换一本——<strong>书是工具，不是任务。</strong></p></aside></section>
+<div class="footer">
+  <p><b>《看一眼，它就变了？》</b>· 第十一册 物理卷下 · 全本 · 序章至附录</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>tools/bookkit.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

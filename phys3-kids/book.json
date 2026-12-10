@@ -1,0 +1,559 @@
+{
+  "title": "看一眼，它就变了？",
+  "sub": "从一炉铁到一台量子计算机 · 25 个关于「量子」的问题",
+  "vol": "第十一册 · 物理卷下",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "看一眼，",
+  "coverB": "它就变了？",
+  "meta": "第十一册 · 物理卷下 &nbsp;|&nbsp; 八章 · 三十一张人物卡 · 三十六张图 · 一百年",
+  "out": "phys3",
+  "footer": "<b>《看一眼，它就变了？》</b>· 第十一册 物理卷下 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#eeeff2",
+    "ink": "#1a1c27",
+    "ink2": "#454a58",
+    "ink3": "#8a8d99",
+    "line": "#d3d6de",
+    "red": "#22364d",
+    "teal": "#9a5327",
+    "gold": "#4c4f57",
+    "dark_paper": "#121418",
+    "dark_ink": "#e8e9ee",
+    "dark_ink2": "#b4b8c4",
+    "dark_ink3": "#888c98",
+    "dark_line": "#30333a",
+    "dark_red": "#82a9c7",
+    "dark_teal": "#d0ad68",
+    "dark_gold": "#a7adb8"
+  },
+  "people": {
+    "thomson": {
+      "nm": "汤姆孙",
+      "en": "J. J. THOMSON",
+      "yr": "1856 — 1940",
+      "robe": "#3a3f52",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "原子里有一种带负电的小东西——电子。",
+      "qs": "1897 阴极射线",
+      "kw": [
+        "电子的发现",
+        "葡萄干布丁模型",
+        "卡文迪什实验室"
+      ]
+    },
+    "rutherford": {
+      "nm": "卢瑟福",
+      "en": "ERNEST RUTHERFORD",
+      "yr": "1871 — 1937",
+      "robe": "#3f4a44",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "原子大部分是空的，正电荷挤在一个小小的核里。",
+      "qs": "1911 金箔实验",
+      "kw": [
+        "原子核",
+        "α 散射",
+        "行星模型"
+      ]
+    },
+    "millikan": {
+      "nm": "密立根",
+      "en": "ROBERT MILLIKAN",
+      "yr": "1868 — 1953",
+      "robe": "#4a4238",
+      "disc": "#e6e5dc",
+      "hair": "none",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "电荷是一份一份的，最小的那份我量出来了。",
+      "qs": "1909 油滴实验",
+      "kw": [
+        "基本电荷 e",
+        "油滴实验",
+        "精确测量"
+      ]
+    },
+    "planck": {
+      "nm": "普朗克",
+      "en": "MAX PLANCK",
+      "yr": "1858 — 1947",
+      "robe": "#3d4356",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "能量不是连续的，是一小块一小块交换的——我自己也不太信。",
+      "qs": "1900 黑体公式",
+      "kw": [
+        "量子假说",
+        "普朗克常数",
+        "不情愿的革命"
+      ]
+    },
+    "compton": {
+      "nm": "康普顿",
+      "en": "ARTHUR COMPTON",
+      "yr": "1892 — 1962",
+      "robe": "#443a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "X 光撞上电子会改变波长，像两颗台球对撞。",
+      "qs": "1923 康普顿散射",
+      "kw": [
+        "光子有动量",
+        "波粒二象",
+        "康普顿效应"
+      ]
+    },
+    "einstein": {
+      "nm": "爱因斯坦",
+      "en": "ALBERT EINSTEIN",
+      "yr": "1879 — 1955",
+      "robe": "#4a3f4a",
+      "disc": "#e6e5dc",
+      "hair": "full",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "光电效应说明：光的能量按频率成份，不按强度。",
+      "qs": "1905 光电效应论文",
+      "kw": [
+        "光量子",
+        "诺贝尔奖",
+        "布朗运动"
+      ]
+    },
+    "bohr": {
+      "nm": "玻尔",
+      "en": "NIELS BOHR",
+      "yr": "1885 — 1962",
+      "robe": "#3f4a4a",
+      "disc": "#e6e5dc",
+      "hair": "full",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "电子只在特定的轨道上待着，跳轨道才发光。",
+      "qs": "1913 氢原子模型",
+      "kw": [
+        "定态",
+        "能级跃迁",
+        "互补性"
+      ]
+    },
+    "debroglie": {
+      "nm": "德布罗意",
+      "en": "LOUIS DE BROGLIE",
+      "yr": "1892 — 1987",
+      "robe": "#453f50",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "如果光是粒子，那粒子为什么不能是波？",
+      "qs": "1924 博士论文",
+      "kw": [
+        "物质波",
+        "λ = h/p",
+        "一页纸的博士论文"
+      ]
+    },
+    "schrodinger": {
+      "nm": "薛定谔",
+      "en": "ERWIN SCHRÖDINGER",
+      "yr": "1887 — 1961",
+      "robe": "#4a4458",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "有一个方程，它的解告诉你各处找到粒子的概率。",
+      "qs": "1926 波动力学",
+      "kw": [
+        "波函数",
+        "薛定谔方程",
+        "那只猫"
+      ]
+    },
+    "heisenberg": {
+      "nm": "海森堡",
+      "en": "WERNER HEISENBERG",
+      "yr": "1901 — 1976",
+      "robe": "#3a3f52",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "位置和动量，你没法同时把它们都问得很准。",
+      "qs": "1927 不确定性原理",
+      "kw": [
+        "不确定性",
+        "矩阵力学",
+        "哥本哈根"
+      ]
+    },
+    "born": {
+      "nm": "玻恩",
+      "en": "MAX BORN",
+      "yr": "1882 — 1970",
+      "robe": "#3f4a44",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "波函数的平方，就是找到粒子的概率。",
+      "qs": "1926 概率诠释",
+      "kw": [
+        "概率诠释",
+        "诺贝尔奖",
+        "哥廷根学派"
+      ]
+    },
+    "dirac": {
+      "nm": "狄拉克",
+      "en": "PAUL DIRAC",
+      "yr": "1902 — 1984",
+      "robe": "#443f52",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "方程里有负能量解——那不是麻烦，是反物质。",
+      "qs": "1928 狄拉克方程",
+      "kw": [
+        "反物质",
+        "自旋",
+        "量子电动力学"
+      ]
+    },
+    "pauli": {
+      "nm": "泡利",
+      "en": "WOLFGANG PAULI",
+      "yr": "1900 — 1958",
+      "robe": "#4a4238",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "两个电子不能处于完全相同的状态。",
+      "qs": "1925 不相容原理",
+      "kw": [
+        "不相容原理",
+        "自旋",
+        "中微子假说"
+      ]
+    },
+    "fermi": {
+      "nm": "费米",
+      "en": "ENRICO FERMI",
+      "yr": "1901 — 1954",
+      "robe": "#3d4356",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "电子们排队占格子，谁也不肯和别人站同一格。",
+      "qs": "1926 费米统计",
+      "kw": [
+        "费米子",
+        "费米能级",
+        "链式反应"
+      ]
+    },
+    "bose": {
+      "nm": "玻色",
+      "en": "SATYENDRA BOSE",
+      "yr": "1894 — 1974",
+      "robe": "#443a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "光子可以挤在同一个状态里——它们不挑座位。",
+      "qs": "1924 玻色统计",
+      "kw": [
+        "玻色子",
+        "玻色—爱因斯坦凝聚",
+        "投稿被拒"
+      ]
+    },
+    "davisson": {
+      "nm": "戴维孙",
+      "en": "CLINTON DAVISSON",
+      "yr": "1881 — 1958",
+      "robe": "#3f4a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "镍片被意外加热后，电子竟然打出了一圈一圈的衍射环。",
+      "qs": "1927 电子衍射",
+      "kw": [
+        "电子衍射",
+        "电子确实是波",
+        "一次意外"
+      ]
+    },
+    "bell": {
+      "nm": "贝尔",
+      "en": "JOHN BELL",
+      "yr": "1928 — 1990",
+      "robe": "#4a4458",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "如果世界是定域实在的，有个不等式不能被突破——实验能判。",
+      "qs": "1964 贝尔定理",
+      "kw": [
+        "贝尔不等式",
+        "定域性",
+        "隐变量"
+      ]
+    },
+    "aspect": {
+      "nm": "阿斯佩",
+      "en": "ALAIN ASPECT",
+      "yr": "1947 — ",
+      "robe": "#453f50",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "我们把贝尔实验做成了没有漏洞的样子。",
+      "qs": "1982 巴黎实验",
+      "kw": [
+        "贝尔实验",
+        "纠缠光源",
+        "无漏洞检验"
+      ]
+    },
+    "clauser": {
+      "nm": "克劳泽",
+      "en": "JOHN CLAUSER",
+      "yr": "1942 — ",
+      "robe": "#4a4238",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "第一个真正去测贝尔不等式的实验，是我们做的。",
+      "qs": "1972 贝尔不等式实测",
+      "kw": [
+        "首次贝尔实验",
+        "量子光学"
+      ]
+    },
+    "zeilinger": {
+      "nm": "蔡林格",
+      "en": "ANTON ZEILINGER",
+      "yr": "1945 — ",
+      "robe": "#3a3f52",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "纠缠能被当作资源，传给远处——这就是量子隐形传态。",
+      "qs": "1997 量子隐形传态",
+      "kw": [
+        "量子信息",
+        "传态",
+        "墨子号合作"
+      ]
+    },
+    "feynman": {
+      "nm": "费曼",
+      "en": "RICHARD FEYNMAN",
+      "yr": "1918 — 1988",
+      "robe": "#3f4a44",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "没人真正懂量子力学——但你照着规则算，数都对。",
+      "qs": "1960s 路径积分",
+      "kw": [
+        "路径积分",
+        "费曼图",
+        "量子计算先声"
+      ]
+    },
+    "gellmann": {
+      "nm": "盖尔曼",
+      "en": "MURRAY GELL-MANN",
+      "yr": "1929 — 2019",
+      "robe": "#4a3f4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "把粒子排成八重态，规律自己就冒出来了。",
+      "qs": "1961 八重法",
+      "kw": [
+        "夸克",
+        "八重法",
+        "对称性"
+      ]
+    },
+    "higgs": {
+      "nm": "希格斯",
+      "en": "PETER HIGGS",
+      "yr": "1929 — 2024",
+      "robe": "#443a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "粒子为什么有质量？因为它们在一种场里穿行。",
+      "qs": "1964 希格斯机制",
+      "kw": [
+        "希格斯玻色子",
+        "质量起源"
+      ]
+    },
+    "weinberg": {
+      "nm": "温伯格",
+      "en": "STEVEN WEINBERG",
+      "yr": "1933 — 2021",
+      "robe": "#3d4356",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "电磁和弱相互作用，可以写进同一个理论里。",
+      "qs": "1967 电弱统一",
+      "kw": [
+        "电弱统一",
+        "标准模型",
+        " unifying"
+      ]
+    },
+    "wu": {
+      "nm": "吴健雄",
+      "en": "CHIEN-SHIUNG WU",
+      "yr": "1912 — 1997",
+      "robe": "#4a4458",
+      "disc": "#e6e5dc",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "我用 β 衰变实验测出了宇称不守恒——不是谁的助手。",
+      "qs": "1956 宇称不守恒实验",
+      "kw": [
+        "华裔物理学家",
+        "β 衰变",
+        "宇称不守恒"
+      ]
+    },
+    "meitner": {
+      "nm": "迈特纳",
+      "en": "LISE MEITNER",
+      "yr": "1878 — 1968",
+      "robe": "#453f50",
+      "disc": "#e6e5dc",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "原子裂开了，质量少了一点，变成能量——我们把它算了出来。",
+      "qs": "1938 核裂变解释",
+      "kw": [
+        "核裂变",
+        "与哈恩的合作",
+        "被遗漏的诺贝尔奖"
+      ]
+    },
+    "yang": {
+      "nm": "杨振宁",
+      "en": "CHEN-NING YANG",
+      "yr": "1922 — ",
+      "robe": "#3f4a44",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "弱相互作用里宇称不守恒——这个想法值得一试。",
+      "qs": "1956 宇称不守恒假说",
+      "kw": [
+        "宇称不守恒",
+        "规范场",
+        "杨—米尔斯"
+      ]
+    },
+    "lee": {
+      "nm": "李政道",
+      "en": "TSUNG-DAO LEE",
+      "yr": "1926 — 2018",
+      "robe": "#4a4238",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "左右不对称这件事，也许在弱相互作用里成立。",
+      "qs": "1956 宇称不守恒假说",
+      "kw": [
+        "宇称不守恒",
+        "弱相互作用"
+      ]
+    },
+    "wang": {
+      "nm": "王淦昌",
+      "en": "GANGCHANG WANG",
+      "yr": "1907 — 1998",
+      "robe": "#443a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "中微子难以捉获，但可以用反冲间接把它找出来。",
+      "qs": "1940s 中微子探测方案",
+      "kw": [
+        "实验物理",
+        "中微子",
+        "核物理"
+      ]
+    },
+    "pan": {
+      "nm": "潘建伟",
+      "en": "JIAN-WEI PAN",
+      "yr": "1970 — ",
+      "robe": "#3a3f52",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "纠缠可以传很远——从地面到卫星。",
+      "qs": "2017 墨子号量子卫星",
+      "kw": [
+        "量子通信",
+        "量子纠缠",
+        "墨子号"
+      ]
+    },
+    "zhao": {
+      "nm": "赵忠贤",
+      "en": "ZHONGXIAN ZHAO",
+      "yr": "1941 — ",
+      "robe": "#3f4a4a",
+      "disc": "#e6e5dc",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "超导转变温度，还能再往上推。",
+      "qs": "1980s 高温超导",
+      "kw": [
+        "高温超导",
+        "材料物理"
+      ]
+    }
+  }
+}
