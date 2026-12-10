@@ -160,6 +160,10 @@
 **字数/页数/图/卡/围栏五项口径的可复算代码**、校验结果、八项体检台账、
 以及「已完成 / 未完成 / 风险」三张清单。
 
+**一页海报**在 [`design/poster.svg`](design/poster.svg)（另给 [`html`](design/poster.html) /
+[`pdf`](design/poster.pdf) / [`png`](design/poster.png)）：A3 竖版，整张手写内联 SVG，
+五卷终值 + 三条线索 + 每卷收束句一页看完。`python3 design/build_poster.py --pdf` 可重出。
+
 ## 目录结构
 
 ```text
@@ -185,6 +189,9 @@ design/                  设计文档与交付文档
   五卷交付清单.md/html     交付验收：五卷终值、逐章字数、口径、校验、台账
   build_design.py          设计方案 md → html
   build_deliver.py         交付清单 md → html（复用前者的渲染器）
+  build_poster.py          一页海报：数据驱动生成 poster.svg / html / pdf / png
+  poster.svg / .html       海报源：A3 竖版，手写内联 SVG，零外链零 JS
+  poster.pdf / .png        海报成品：单页 PDF + 预览图
 ```
 
 每卷的 `build.py` 只有六行：把 `../tools` 插进 `sys.path`，然后调 `bookkit.build()`。
