@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>kkbooks 五卷交付清单</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+  :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a453b;--ink3:#8a8478;--line:#d8d0bd;
+        --red:#a84b2f;--teal:#1f4b57;--gold:#b8912f;
+        --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+        --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;}
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#14130f;--ink:#ece7db;--ink2:#b8b2a5;--ink3:#918a7c;--line:#3a362e;
+          --red:#d4765a;--teal:#5da3b0;--gold:#d9b455;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+  .shell{display:grid;grid-template-columns:250px 1fr;max-width:1320px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 26px;
+        border-right:1px solid var(--line);font-size:12.5px}
+  aside .bk{font-family:var(--serif);font-size:14.5px;line-height:1.5;letter-spacing:.04em}
+  aside .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:5px}
+  aside ol{list-style:none;margin-top:20px}
+  aside li{margin-bottom:7px}
+  aside a{color:var(--ink2);text-decoration:none;display:block;padding-left:11px;
+          border-left:2px solid transparent;line-height:1.5}
+  aside a:hover{color:var(--ink)}
+  aside a.sub{padding-left:22px;font-size:11.5px;color:var(--ink3);letter-spacing:-.01em}
+  main{padding:0 34px}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 0 90px}
+  h1{font-family:var(--serif);font-size:31px;line-height:1.35;letter-spacing:-.01em;
+     margin:8px 0 22px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+  h2{font-family:var(--serif);font-size:23px;line-height:1.4;margin:52px 0 16px;
+     padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-family:var(--serif);font-size:18px;line-height:1.5;margin:30px 0 12px;color:var(--ink)}
+  h3::before{content:"·";color:var(--red);margin-right:8px;font-weight:700}
+  p{margin-bottom:14px;max-width:840px}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em}
+  strong{font-weight:600}
+  em{font-style:normal;border-bottom:1px solid var(--red);padding-bottom:1px}
+  ul,ol{margin:8px 0 18px;padding-left:1.4em;max-width:840px}
+  li{margin-bottom:6px}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:13px;background:rgba(120,110,90,.14);
+       padding:1px 5px;border-radius:3px}
+  hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:14.5px;border-bottom:2px solid var(--ink);
+     white-space:nowrap}
+  td:first-child{white-space:nowrap;font-weight:600}
+  blockquote{margin:20px 0;padding:12px 18px;border-left:3px solid var(--gold);
+             background:rgba(184,145,47,.07);color:var(--ink2);font-size:14.5px}
+  blockquote p:last-child{margin-bottom:0}
+  .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:2px;
+      vertical-align:1px}
+  .sw.r{background:#a84b2f}.sw.b{background:#1f4b57}.sw.y{background:#b8912f}
+  figure.plate{margin:28px 0;background:#f6f2e8;border:1px solid var(--line)}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px 11px;line-height:1.7;
+             border-top:1px solid var(--line);background:rgba(246,242,232,.02)}
+  @media (max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;
+    border-right:0;border-bottom:1px solid var(--line)}main{padding:0 20px}}
+  @media print{aside{display:none}.shell{display:block}main{padding:0}.wrap{padding:0}}
+
+  pre.code{margin:18px 0 22px;padding:14px 18px;background:rgba(120,110,90,.10);
+           border-left:3px solid var(--teal);border-radius:0 4px 4px 0;overflow-x:auto;
+           max-width:900px}
+  pre.code code{background:none;padding:0;font-size:12.8px;line-height:1.85;
+                color:var(--ink2);white-space:pre}
+  td code,li code{white-space:nowrap}
+
+</style></head>
+<body><div class="shell">
+<aside><div class="bk">交付清单 · 五卷全本<small>168,454 字 · 742 页 · 187 图 · 190 卡</small></div>
+<ol><li><a class="" href="#s22">一 五卷总表</a></li><li><a class="" href="#s40">二 逐章字数</a></li><li><a class="sub" href="#s44">卷一 哲学 ·《为什么世界是这样的？》</a></li><li><a class="sub" href="#s61">卷二 心理学 ·《你的脑子里住着谁？》</a></li><li><a class="sub" href="#s78">卷三 经济学 ·《为什么东西不白给？》</a></li><li><a class="sub" href="#s95">卷四 生物学 ·《一克牙垢里有多少种生命？》</a></li><li><a class="sub" href="#s112">卷五 天文学 ·《我们在宇宙的哪个角落？》</a></li><li><a class="" href="#s132">三 三件套产物</a></li><li><a class="" href="#s171">四 块类型分布</a></li><li><a class="" href="#s196">五 口径说明</a></li><li><a class="sub" href="#s200">5.1 字数</a></li><li><a class="sub" href="#s221">5.2 PDF 页数</a></li><li><a class="sub" href="#s227">5.3 图版数</a></li><li><a class="sub" href="#s231">5.4 人物卡数</a></li><li><a class="sub" href="#s236">5.5 围栏配平</a></li><li><a class="sub" href="#s249">5.6 嵌套围栏不支持</a></li><li><a class="" href="#s254">六 校验清单</a></li><li><a class="" href="#s279">七 体检与修复台账</a></li><li><a class="sub" href="#s283">第一轮（P0 + P1）</a></li><li><a class="sub" href="#s292">第二轮（P0b + P2）</a></li><li><a class="sub" href="#s301">顺手修掉的两个错</a></li><li><a class="sub" href="#s308">三轮沉淀的方法论（写下来免得重新踩）</a></li><li><a class="" href="#s318">八 已完成 / 未完成 / 风险</a></li><li><a class="sub" href="#s320">已完成</a></li><li><a class="sub" href="#s330">未完成（都是可选项，不影响交付）</a></li><li><a class="sub" href="#s338">风险</a></li><li><a class="sub" href="#s348">一句话交付状态</a></li></ol></aside>
+<main><div class="wrap">
+<h1>kkbooks 五卷交付清单</h1>
+<hr>
+<p>title: kkbooks 五卷交付清单 sub: 168,454 字 · 742 页 · 187 图 · 190 卡 date: 2026-12-11</p>
+<hr>
+<h1>kkbooks 五卷交付清单</h1>
+<p>给 12—15 岁读者写的五卷通识图文绘本。全部图版手写内联 SVG、单文件自包含 HTML、零外链、零 JS。</p>
+<p><strong>交付状态：五卷全本完成，八项体检项全部清零。</strong></p>
+<table><thead><tr><th>指标</th><th>值</th></tr></thead><tbody><tr><td>正文字数</td><td><strong>168,454</strong> 字（平均 33,691）</td></tr><tr><td>PDF 页数</td><td><strong>742</strong> 页（A4 横版）</td></tr><tr><td>图版</td><td><strong>187</strong> 张，全部手写内联 SVG</td></tr><tr><td>人物卡</td><td><strong>190</strong> 张，五卷 100% 被正文引用</td></tr><tr><td>交付形态</td><td>每卷三件套：单文件 html · 合并 md · A4 横版 pdf</td></tr><tr><td>校验</td><td>五卷 ALL PASS（字数 / 页数 / FIG / 卡 / 围栏 五项对齐）</td></tr><tr><td>版本</td><td><code>main</code> @ <code>6d355c1</code>，已 push 至 <code>origin/main</code></td></tr></tbody></table>
+<h2 id="s22">一 五卷总表</h2>
+<table><thead><tr><th>卷</th><th>书名</th><th>三线索</th><th>字数</th><th>章</th><th>节</th><th>图</th><th>卡</th><th>页</th></tr></thead><tbody><tr><td>一</td><td>哲学 ·《为什么世界是这样的？》</td><td><span class="sw r" title="赭红"></span>本体 / <span class="sw b" title="青"></span>认识 / <span class="sw y" title="金"></span>伦理</td><td>39,441</td><td>11</td><td>71</td><td>39</td><td>45</td><td>170</td></tr><tr><td>二</td><td>心理学 ·《你的脑子里住着谁？》</td><td><span class="sw b" title="青"></span>脑 / <span class="sw r" title="赭红"></span>行为 / <span class="sw y" title="金"></span>关系</td><td>33,555</td><td>11</td><td>110</td><td>38</td><td>48</td><td>147</td></tr><tr><td>三</td><td>经济学 ·《为什么东西不白给？》</td><td><span class="sw r" title="赭红"></span>激励 / <span class="sw b" title="青"></span>均衡 / <span class="sw y" title="金"></span>时间</td><td>31,611</td><td>11</td><td>104</td><td>36</td><td>31</td><td>138</td></tr><tr><td>四</td><td>生物学 ·《一克牙垢里有多少种生命？》</td><td><span class="sw b" title="青"></span>机制 / <span class="sw r" title="赭红"></span>演化 / <span class="sw y" title="金"></span>生态</td><td><strong>29,242</strong></td><td>11</td><td>96</td><td>38</td><td>35</td><td>134</td></tr><tr><td>五</td><td>天文学 ·《我们在宇宙的哪个角落？》</td><td><span class="sw r" title="赭红"></span>尺度 / <span class="sw b" title="青"></span>机制 / <span class="sw y" title="金"></span>未知</td><td><strong>34,605</strong></td><td>11</td><td>80</td><td>36</td><td>31</td><td>153</td></tr><tr><td>—</td><td><strong>合计</strong></td><td>—</td><td><strong>168,454</strong></td><td>55</td><td>461</td><td><strong>187</strong></td><td><strong>190</strong></td><td><strong>742</strong></td></tr></tbody></table>
+<p>「章 11」= 序章 + 八章正文 + 尾声 + 附录。最薄卷是生物学（29,242），最厚卷是哲学（39,441）， 极差 10,199 字，五卷全部落在 <strong>2.9—4.0 万</strong>区间，无偏薄项。</p>
+<p><strong>每卷的固定动作</strong>：序章交代「这本书怎么用」，八章正文各答一个核心问题，尾声统一回答 <strong>「这门学科不能给你什么」</strong>（哲学：健身房不是药房 / 心理：不是读心术 / 经济：不是算命 / 生物：不给意义 / 天文：不负责安慰），附录固定四张表（年表 · 25 问索引 · 术语表 · 延伸阅读）。</p>
+<h2 id="s40">二 逐章字数</h2>
+<p>字数口径见 §5。加粗行是每卷的正文最薄章。</p>
+<h3 id="s44">卷一 哲学 ·《为什么世界是这样的？》</h3>
+<table><thead><tr><th>章</th><th>题目</th><th>字数</th></tr></thead><tbody><tr><td>序</td><td>一群不肯闭嘴的人</td><td>1,836</td></tr><tr><td>一</td><td>万物从哪来</td><td>4,623</td></tr><tr><td>二</td><td>雅典街头</td><td>4,753</td></tr><tr><td>三</td><td>上帝与理性</td><td>5,209</td></tr><tr><td>四</td><td>我怀疑，所以我存在</td><td>4,313</td></tr><tr><td>五</td><td>康德的两层世界</td><td>4,383</td></tr><tr><td><strong>六</strong></td><td><strong>谁在决定你的生活</strong></td><td><strong>3,526</strong></td></tr><tr><td>七</td><td>语言出了什么问题</td><td>3,614</td></tr><tr><td>八</td><td>今天还在吵的 5 个问题</td><td>3,807</td></tr><tr><td>尾声</td><td>哲学是健身房，不是药房</td><td>1,094</td></tr><tr><td>附录</td><td>年表、术语、索引</td><td>2,283</td></tr><tr><td>—</td><td><strong>合计</strong></td><td><strong>39,441</strong></td></tr></tbody></table>
+<h3 id="s61">卷二 心理学 ·《你的脑子里住着谁？》</h3>
+<table><thead><tr><th>章</th><th>题目</th><th>字数</th></tr></thead><tbody><tr><td>序</td><td>你最不认识的一个人</td><td>1,750</td></tr><tr><td>一</td><td>一只狗和一只箱子</td><td>3,818</td></tr><tr><td>二</td><td>记忆不是录像</td><td>3,670</td></tr><tr><td><strong>三</strong></td><td><strong>你没看见的那只猩猩</strong></td><td><strong>2,892</strong></td></tr><tr><td>四</td><td>心跳先于害怕</td><td>3,521</td></tr><tr><td>五</td><td>一屋子人都在看你</td><td>3,544</td></tr><tr><td>六</td><td>你会帮人，也会伤人</td><td>2,901</td></tr><tr><td>七</td><td>从第一声哭到最后一句话</td><td>4,229</td></tr><tr><td>八</td><td>一半的实验重复不出来</td><td>3,376</td></tr><tr><td>尾声</td><td>心理学不是读心术</td><td>952</td></tr><tr><td>附录</td><td>年表 · 问题 · 术语</td><td>2,902</td></tr><tr><td>—</td><td><strong>合计</strong></td><td><strong>33,555</strong></td></tr></tbody></table>
+<h3 id="s78">卷三 经济学 ·《为什么东西不白给？》</h3>
+<table><thead><tr><th>章</th><th>题目</th><th>字数</th></tr></thead><tbody><tr><td>序</td><td>天下没有免费午餐</td><td>1,750</td></tr><tr><td>一</td><td>一只看不见的手</td><td>3,157</td></tr><tr><td><strong>二</strong></td><td><strong>价格是吵出来的</strong></td><td><strong>2,844</strong></td></tr><tr><td>三</td><td>成本不在账本上</td><td>3,056</td></tr><tr><td>四</td><td>好事怎么办成了坏事</td><td>3,270</td></tr><tr><td>五</td><td>你其实不会算</td><td>3,282</td></tr><tr><td>六</td><td>钱多了就更好吗</td><td>3,358</td></tr><tr><td>七</td><td>国家该不该伸手</td><td>3,065</td></tr><tr><td>八</td><td>经济学家算错过什么</td><td>3,117</td></tr><tr><td>尾声</td><td>经济学不是算命</td><td>858</td></tr><tr><td>附录</td><td>年表 · 问题 · 术语</td><td>3,854</td></tr><tr><td>—</td><td><strong>合计</strong></td><td><strong>31,611</strong></td></tr></tbody></table>
+<h3 id="s95">卷四 生物学 ·《一克牙垢里有多少种生命？》</h3>
+<table><thead><tr><th>章</th><th>题目</th><th>字数</th></tr></thead><tbody><tr><td>序</td><td>你身上一半不是「你」</td><td>2,476</td></tr><tr><td>一</td><td>一条界线</td><td>2,637</td></tr><tr><td>二</td><td>说明书与执行者</td><td>2,510</td></tr><tr><td>三</td><td>你会长成什么样</td><td>2,901</td></tr><tr><td><strong>四</strong></td><td><strong>不倒的房子</strong></td><td><strong>2,183</strong></td></tr><tr><td>五</td><td>演化不是进步</td><td>2,257</td></tr><tr><td>六</td><td>合作与自私</td><td>2,376</td></tr><tr><td>七</td><td>一张网</td><td>2,671</td></tr><tr><td>八</td><td>我们能改到什么程度</td><td>2,704</td></tr><tr><td>尾声</td><td>生物学不给意义</td><td>2,416</td></tr><tr><td>附录</td><td>年表 · 问题 · 术语</td><td>4,111</td></tr><tr><td>—</td><td><strong>合计</strong></td><td><strong>29,242</strong></td></tr></tbody></table>
+<h3 id="s112">卷五 天文学 ·《我们在宇宙的哪个角落？》</h3>
+<table><thead><tr><th>章</th><th>题目</th><th>字数</th></tr></thead><tbody><tr><td>序</td><td>抬头看到的不是「上面」</td><td>2,382</td></tr><tr><td>一</td><td>地球不是中心</td><td>3,094</td></tr><tr><td><strong>二</strong></td><td><strong>太阳只是普通一颗</strong></td><td><strong>2,485</strong></td></tr><tr><td>三</td><td>银河只是普通一个</td><td>2,860</td></tr><tr><td>四</td><td>宇宙在膨胀</td><td>3,561</td></tr><tr><td>五</td><td>看不见的比看得见的多</td><td>4,242</td></tr><tr><td>六</td><td>我们从星尘里来</td><td>2,875</td></tr><tr><td>七</td><td>时间也是尺度</td><td>3,425</td></tr><tr><td>八</td><td>我们在找什么</td><td>3,134</td></tr><tr><td>尾声</td><td>天文学不负责安慰</td><td>2,118</td></tr><tr><td>附录</td><td>年表 · 问题 · 术语</td><td>4,429</td></tr><tr><td>—</td><td><strong>合计</strong></td><td><strong>34,605</strong></td></tr></tbody></table>
+<p><strong>正文八章的最薄值</strong>：哲学 3,526 / 心理 2,892 / 经济 2,844 / 生物 2,183 / 天文 2,485—— 最薄的一章也超过 2,100 字，不存在「一页纸撑一章」的情况。</p>
+<h2 id="s132">三 三件套产物</h2>
+<p>每卷三个文件同源同文：<code>src/*.md</code>（源）→ 构建脚本 → <code>html</code> + <code>md</code> + <code>pdf</code>。</p>
+<table><thead><tr><th>卷</th><th>html</th><th>md</th><th>pdf</th><th>页</th></tr></thead><tbody><tr><td>一 哲学</td><td><code>philosophy-kids/philosophy.html</code> 432.8 KB</td><td>167.8 KB</td><td>7,865.1 KB</td><td>170</td></tr><tr><td>二 心理学</td><td><code>psychology-kids/psychology.html</code> 425.0 KB</td><td>144.5 KB</td><td>6,917.8 KB</td><td>147</td></tr><tr><td>三 经济学</td><td><code>economics-kids/economics.html</code> 361.2 KB</td><td>135.6 KB</td><td>6,876.3 KB</td><td>138</td></tr><tr><td>四 生物学</td><td><code>biology-kids/biology.html</code> 370.6 KB</td><td>132.8 KB</td><td>7,121.0 KB</td><td>134</td></tr><tr><td>五 天文学</td><td><code>astronomy-kids/astronomy.html</code> 434.0 KB</td><td>157.2 KB</td><td>8,100.6 KB</td><td>153</td></tr></tbody></table>
+<p>合计 html <strong>2.0 MB</strong>、md <strong>0.7 MB</strong>、pdf <strong>35.9 MB</strong>（单卷均 7.0 MB）。</p>
+<p><strong>三件套的分工</strong>：</p>
+<ul><li><strong>html</strong> 是主交付物——单文件自包含，图版是内联 SVG，双击就开，不需要任何依赖。</li><li><strong>md</strong> 是合并版源，用于 diff、检索、二次编辑。</li><li><strong>pdf</strong> 是 A4 横版打印版，由本机 Chrome 无头模式走 html 里的 <code>@media print</code> 规则出图。</li></ul>
+<p><strong>构建命令</strong>（每卷约 1 分钟，含 PDF 约 1.5 分钟）：</p>
+<pre class="code"><code>cd philosophy-kids &amp;&amp; python3 build.py --pdf     # 卷一：旧版单体构建，无 book.json
+cd psychology-kids &amp;&amp; python3 build.py --pdf     # 卷二至卷五：走 tools/bookkit.py
+cd economics-kids  &amp;&amp; python3 build.py --pdf
+cd biology-kids    &amp;&amp; python3 build.py --pdf
+cd astronomy-kids  &amp;&amp; python3 build.py --pdf
+
+cd design &amp;&amp; python3 build_design.py             # 设计文档 md → html</code></pre>
+<p><strong>两条构建链的差别</strong>（改构建链前必看）：</p>
+<table><thead><tr><th></th><th>卷一 哲学</th><th>卷二至卷五</th></tr></thead><tbody><tr><td>脚本</td><td><code>philosophy-kids/build.py</code>（单体，528 行）</td><td><code>tools/bookkit.py</code>（共用）</td></tr><tr><td>人物卡</td><td>内联 <code>PEOPLE</code> dict（45 张）</td><td><code>book.json</code> 的 <code>people</code></td></tr><tr><td>模板</td><td>本地 <code>template.html</code></td><td><code>bookkit.py</code> 内置</td></tr><tr><td><code>kicker</code> 字段</td><td><strong>章节头年代标签</strong>（前 600 — 前 450）</td><td><strong>封面小字</strong>（给 12 — 15 岁）</td></tr><tr><td>年代字段</td><td><code>era</code></td><td>无（章头不显示年代）</td></tr></tbody></table>
+<p>卷一的 <code>kicker</code> 在收尾轮改名 <code>era</code>，就是为了消掉最后一行那个语义分裂—— 同一个字段名在两条链里指两件不同的事，读源码时必踩。</p>
+<h2 id="s171">四 块类型分布</h2>
+<p>每章内部有六种速度，读者可以按需要跳读。块类型计数（<code>src/*.md</code> 里的 <code>:::类型</code> 围栏）：</p>
+<table><thead><tr><th>块</th><th>作用</th><th>哲学</th><th>心理</th><th>经济</th><th>生物</th><th>天文</th><th>合计</th></tr></thead><tbody><tr><td><code>:::do</code></td><td>一个可以试 / 算 / 观察的</td><td>9</td><td>11</td><td>9</td><td>37</td><td>51</td><td>117</td></tr><tr><td><code>:::deep</code></td><td>深水区：追证据、看实验</td><td>16</td><td>5</td><td>9</td><td>17</td><td>23</td><td>70</td></tr><tr><td><code>:::status</code></td><td>这条结论现在站得稳不稳</td><td>3</td><td>18</td><td>23</td><td>15</td><td>19</td><td>78</td></tr><tr><td><code>:::shadow</code></td><td>反方的反方</td><td>7</td><td>8</td><td>1</td><td>0</td><td>1</td><td>17</td></tr><tr><td><code>:::cn</code></td><td>中文语境对照</td><td>11</td><td>0</td><td>0</td><td>0</td><td>0</td><td>11</td></tr><tr><td><code>:::one</code></td><td>一句话收束</td><td>11</td><td>9</td><td>2</td><td>2</td><td>1</td><td>25</td></tr></tbody></table>
+<p><strong>读法</strong>：只读正文是完整的；<code>:::deep</code> 是「想追证据时读」；<code>:::status</code> 是灰底小字旁注，可跳过。</p>
+<p><strong>两个值得注意的分布</strong>：</p>
+<ul><li><strong>生物 / 天文的 <code>:::do</code> 密度最高</strong>（37 / 51），因为这两卷最容易做出「拿张纸就能试」的动作。</li></ul>
+<p>收尾轮把同节内相邻的 do 合并了（天文 7 处、生物 4 处），判断标准是「只隔一个空行才算相邻」。</p>
+<ul><li><strong><code>:::status</code> 是五卷里最不均的一项</strong>：哲学卷原先 <strong>0 处</strong>（早于这项制度），收尾轮补齐 3 处；</li></ul>
+<p>经济卷最多，23 处——经济学的结论最常被推翻，所以状态标注最密。</p>
+<p><strong>节数分布</strong>（<code>## </code> 二级标题总数）：哲学 71 / 心理 110 / 经济 104 / 生物 96 / 天文 80， 合计 461 节，平均每章 8.4 节。心理卷节数最多，因为它每章讲 2—3 个经典实验。</p>
+<h2 id="s196">五 口径说明</h2>
+<p>跨文件对数字时最容易出事的地方。以下五条是全部指标的<strong>唯一口径</strong>，改任何一个都必须五卷同步。</p>
+<h3 id="s200">5.1 字数</h3>
+<pre class="code"><code>t = re.sub(r'\{\{FIG:[^}|]+\|([^}]*)\}\}', '', t)   # 先剥掉图注
+t = re.sub(r'^---.*?---', '', t, count=1, flags=re.M|re.S)   # 再剥 front matter
+len(re.findall(r'[一-鿿]', t))                       # 只数汉字</code></pre>
+<p><strong>逐文件算，不要拼起来再算。</strong> 拼起来算会因为 front matter 只剥了第一个文件而虚高 （实测拼算法五卷各虚高 188—271 字，合计差 1,082 字）。</p>
+<p><strong>含什么、不含什么</strong>：</p>
+<table><thead><tr><th>含</th><th>不含</th></tr></thead><tbody><tr><td>正文段落、列表、表格内的汉字</td><td><code>FIG</code> 指令里竖线之后的图注部分</td></tr><tr><td><code>:::do</code> / <code>:::deep</code> / <code>:::status</code> 等块内文字</td><td>front matter（id / no / title / question / era / color / line）</td></tr><tr><td>小节标题 <code>## </code></td><td>目录、页脚、页眉</td></tr><tr><td>—</td><td>人物卡引语（在 <code>book.json</code> 或 <code>build.py</code> 里）</td></tr></tbody></table>
+<p><strong>历史口径</strong>：哲学卷早期报的 38,120 用了更严的尺子（把表格也算作非正文）。 现在五卷统一用上面这把，<strong>不要拿 38,120 和 39,441 混着比</strong>。</p>
+<h3 id="s221">5.2 PDF 页数</h3>
+<pre class="code"><code>b = open(path,'rb').read()
+len(re.findall(rb'/Type\s*/Page[^s]', b))    # [^s] 排掉 /Pages 树节点</code></pre>
+<h3 id="s227">5.3 图版数</h3>
+<p><code>FIG 引用数 = 唯一图数 = assets/*.svg 数</code>，三者必须相等。五卷均满足：39 / 38 / 36 / 38 / 36 = 187。</p>
+<h3 id="s231">5.4 人物卡数</h3>
+<p>取<strong>定义数</strong>（哲学卷是 <code>build.py</code> 内联的 <code>PEOPLE</code> dict，其余四卷在 <code>book.json</code>）， 且 <code>{{PEOPLE}}</code> 的引用集合必须等于定义集合——五卷均 100% 引用、无重复引用。</p>
+<h3 id="s236">5.5 围栏配平</h3>
+<pre class="code"><code>o = len(re.findall(r'^:::[ \t]*\w+', t, re.M))    # 开栏：:::do / :::deep …
+c = len(re.findall(r'^:::[ \t]*$', t, re.M))      # 闭栏：单独一行 :::
+t.count('{{') == t.count('}}')</code></pre>
+<p><strong>两个坑</strong>：</p>
+<ol><li>开栏正则**必须用 <code>[ \t]<em></code> 不能用 <code>\s</em></code>**——<code>\s*</code> 会跨行匹配，把单独一行 <code>:::</code> 和下一行首词</li></ol>
+<p>连起来，导致开栏数虚高（心理卷曾误报 4 个文件不平衡）。</p>
+<ol><li>花括号配平<strong>必须用 <code>count()</code> 计数法</strong>，别用正则找未闭合——图注里含 <code>}</code> 会让正则误判</li></ol>
+<p>（曾误报 28 个文件）。</p>
+<h3 id="s249">5.6 嵌套围栏不支持</h3>
+<p><code>parse_blocks</code> 的内层递归遇到第一个 <code>:::</code> 就停，所以 <code>:::deep</code> 里套 <code>:::cn</code> 会<strong>截断外层</strong>。 块内要分小节，用 <code><strong>标题</strong></code> 独立成段。</p>
+<h2 id="s254">六 校验清单</h2>
+<p>五卷终检脚本一次跑完，五项断言全过：</p>
+<table><thead><tr><th>卷</th><th>字数</th><th>页数</th><th>FIG 引用 = svg 数</th><th>卡 def = ref</th><th>围栏 + 花括号</th><th>checkfigs</th></tr></thead><tbody><tr><td>一 哲学</td><td>39,441 ✓</td><td>170 ✓</td><td>39 = 39 ✓</td><td>45 = 45 ✓</td><td>✓</td><td>39 张 0 处可疑</td></tr><tr><td>二 心理学</td><td>33,555 ✓</td><td>147 ✓</td><td>38 = 38 ✓</td><td>48 = 48 ✓</td><td>✓</td><td>38 张 0 处可疑</td></tr><tr><td>三 经济学</td><td>31,611 ✓</td><td>138 ✓</td><td>36 = 36 ✓</td><td>31 = 31 ✓</td><td>✓</td><td>36 张 0 处可疑</td></tr><tr><td>四 生物学</td><td>29,242 ✓</td><td>134 ✓</td><td>38 = 38 ✓</td><td>35 = 35 ✓</td><td>✓</td><td>38 张 0 处可疑</td></tr><tr><td>五 天文学</td><td>34,605 ✓</td><td>153 ✓</td><td>36 = 36 ✓</td><td>31 = 31 ✓</td><td>✓</td><td>36 张 0 处可疑</td></tr><tr><td>—</td><td><strong>ALL PASS</strong></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p><strong>三条常用命令</strong>：</p>
+<pre class="code"><code>python3 tools/checkfigs.py biology-kids/assets    # 图版几何体检（越界、重叠、文字溢出）
+cd biology-kids &amp;&amp; python3 build.py --pdf          # 三件套（约 1.5 分钟，Chrome headless）
+python3 design/build_design.py                     # 设计方案 md → html</code></pre>
+<p><strong>跨文件一致性自查</strong>（改完任何数字都要跑一遍）：</p>
+<ul><li>README 的五卷表 vs 设计方案的 §1.1 总表 vs §6 对比表 vs §8 实际字数段 —— 四处必须是同一组值。</li><li>本文件的 §1 总表 vs §2 逐章合计 —— 逐章相加必须等于总表。</li><li>设计方案 §1.1b 进度台账的「已完成两轮」记录 —— 扩写历史不能丢。</li></ul>
+<h2 id="s279">七 体检与修复台账</h2>
+<p>两轮全量体检，八项偏差全部清零。</p>
+<h3 id="s283">第一轮（P0 + P1）</h3>
+<table><thead><tr><th>#</th><th>问题</th><th>处置</th><th>结果</th></tr></thead><tbody><tr><td>P0</td><td>哲学卷 11 个章节 <code>kicker:</code>（年代标签）<strong>从未渲染</strong>——<code>build.py</code> 取了值但模板没引用</td><td><code>chapter()</code> 把值拼进章节头，仅前八章显示；<code>template.html</code> 加 <code>.chap-no .era</code> 样式</td><td>8 个年代标签上线</td></tr><tr><td>P1-2</td><td>生物卷 <code>03_nature</code> 1,469 字，全卷最薄</td><td>在 PKU 病例后插两节：「三条路：改说明书、改读法、还是不干预」（含三行对照表）+「为什么最贵的那条路，反而最先被想到」</td><td>1,469 → <strong>2,901</strong> 字</td></tr><tr><td>P1-3</td><td>心理卷 <code>:::deep</code> 只有 2 个，其余四卷 9—23 个</td><td>补三处：记忆章「再巩固」（Nader 2000 + 三条限定）、从众章「三种机制能测出来吗」（Berns 2005 fMRI + 2015 复现危机）、发展章「敏感期 ≠ 关键期」</td><td>2 → <strong>5</strong> 个</td></tr><tr><td>P1-4</td><td>哲学卷 <code>:::status</code> 为 0，与制度不符</td><td>补三处：泰勒斯「没有留下一个字」、康德「物自体是体系最脆弱一环」、当代五问「共识程度分级表」；同时给 <code>build.py</code> 加 <code>status</code> 分支 + CSS</td><td>0 → <strong>3</strong> 个</td></tr></tbody></table>
+<h3 id="s292">第二轮（P0b + P2）</h3>
+<table><thead><tr><th>#</th><th>问题</th><th>处置</th><th>结果</th></tr></thead><tbody><tr><td>P0b</td><td><code>kicker</code> 一字段两义（哲学卷是年代、后四卷是封面小字）</td><td>哲学卷 11 个文件 <code>kicker:</code> → <code>era:</code>，<code>build.py</code> 改读 <code>era</code></td><td>语义分裂消除</td></tr><tr><td>P2-5</td><td>「每节一个 do」模板化，11 处同节内相邻 do</td><td>逐处判断：夹着 FIG 或正文的属正常节奏（保留），真相邻的合并</td><td>相邻 do <strong>归零</strong></td></tr><tr><td>P2-6</td><td>天文序章用「〇」起头，其余四卷从「一」</td><td>改「一」，后七节顺移二…八</td><td>五卷序章号统一</td></tr><tr><td>P2-7</td><td>五卷缺统一前置导航</td><td>README 顶部加「五分钟导读」：情况→卷对照表 + 四种读法 + 结构说明</td><td>纯新增，不触发重建</td></tr></tbody></table>
+<h3 id="s301">顺手修掉的两个错</h3>
+<ul><li><strong>合并 do 时的算术错误</strong>：<code>04_expand</code> 第一节合并后，「挪了 50 纳米，红移 10%」误写成</li></ul>
+<p>「光速的十分之一——<strong>每秒三万公里</strong>」，与上一句 1% 对应值重复。正确值 <strong>三十万公里</strong>。</p>
+<ul><li><strong><code>:::do</code> 少一个闭合围栏</strong>：<code>03_nature.md</code> 的「:::do 一个能归类的」只有开、没有闭，</li></ul>
+<p>导致 <code>## 十</code> 被吸进块里。补一个 <code>:::</code> 修掉。</p>
+<h3 id="s308">三轮沉淀的方法论（写下来免得重新踩）</h3>
+<ol><li><strong>死字段</strong>：<code>meta.get()</code> 取了值不代表渲染了。要 grep 产物 html 里的<strong>值</strong>（如 <code>前 600</code>），不是 grep 字段名。</li><li><strong>块类型落到 <code>else</code> 是静默失败</strong>：HTML 里有 <code>class="aside status"</code> 但没有 <code>.status</code> 规则，</li></ol>
+<p>就只显示成普通灰框。<strong>验证块渲染要查 CSS 规则，不只查 class 名。</strong></p>
+<ol><li>**<code>re</code> 的 <code>\s*</code> 会跨行**：<code>^:::\s*\w+</code> 导致围栏计数虚高。正确写法 <code>^:::[ \t]*\w+</code>。</li><li><strong>嵌套围栏不支持</strong>：<code>parse_blocks</code> 内层遇第一个 <code>:::</code> 就停。块内分小节用 <code><strong>标题</strong></code>。</li><li><strong>版式一改页数会动</strong>：<code>status</code> 从大卡片改成灰底小字，哲学卷 173 → 170 页。改版式后必须重算页数。</li><li><strong>配平校验用计数法</strong>：<code>count('{{') == count('}}')</code>，别用正则找未闭合。</li></ol>
+<h2 id="s318">八 已完成 / 未完成 / 风险</h2>
+<h3 id="s320">已完成</h3>
+<ul><li><strong>五卷全本</strong>：55 章、461 节、168,454 字、742 页、187 图、190 卡。</li><li><strong>三件套 × 5</strong>：每卷 html + md + pdf，同源同文，共 15 个交付文件。</li><li><strong>八项体检项清零</strong>：P0（kicker 渲染）、P0b（kicker 语义）、P1-2（生物最薄章）、</li></ul>
+<p>P1-3（心理 deep）、P1-4（哲学 status）、P2-5（相邻 do）、P2-6（序章号）、P2-7（README 导读）。</p>
+<ul><li><strong>五卷终检 ALL PASS</strong>：字数 / 页数 / FIG / 卡 / 围栏五项全对齐，<code>checkfigs</code> 五卷 0 处可疑。</li><li><strong>文档同步</strong>：README 五卷表 + 设计方案 §1.1 / §1.1b / §1.1c / §1.1d / §1.1e / §6 / §8 七处。</li><li><strong>版本</strong>：<code>main</code> @ <code>6d355c1</code>，已 push 至 <code>origin/main</code>，工作区干净。</li></ul>
+<h3 id="s330">未完成（都是可选项，不影响交付）</h3>
+<table><thead><tr><th>项</th><th>说明</th><th>建议</th></tr></thead><tbody><tr><td>坑位沉淀进 README</td><td>§5.5 / §7 的六条方法论目前只在设计方案和本文件里，README 的「审计口径」段还只写了三行</td><td>低优先。README 是给读者和贡献者看的，方法论细节放设计方案更合适</td></tr><tr><td>天文卷 <code>era</code> 字段</td><td>卷一改用 <code>era</code> 后，卷二至卷五的章头仍不显示年代。字段名对齐了，但只有卷一有这个信息</td><td>可做可不做。天文的章头年代（前 1543 / 1929 …）价值不如哲学高</td></tr><tr><td>PDF 导出脚本化</td><td>目前每卷手动跑 <code>build.py --pdf</code>，没有一键跑五卷的入口</td><td>加一个 <code>tools/build_all.sh</code> 即可，十几行</td></tr></tbody></table>
+<h3 id="s338">风险</h3>
+<table><thead><tr><th>风险</th><th>影响面</th><th>缓解</th></tr></thead><tbody><tr><td><strong>字数口径漂移</strong></td><td>任何人改一个字都要重算，五卷四处文档同步</td><td>口径写在 §5.1，附可复算代码。<strong>逐文件算，不要拼起来算</strong></td></tr><tr><td><strong>两条构建链不同步</strong></td><td>卷一用单体 <code>build.py</code>，改 <code>bookkit.py</code> 的功能不会自动到卷一</td><td>改共用逻辑时先查卷一有没有对应实现。本轮 <code>status</code> 分支就是卷一漏了</td></tr><tr><td><strong>改版式后页数变动</strong></td><td>文档里写了七处页数</td><td>重建后立刻重算页数，grep 全部旧值</td></tr><tr><td><strong>PDF 依赖本机 Chrome</strong></td><td>换机器出 PDF 会失败（脚本会打印「跳过 PDF」而不是报错）</td><td>已在 <code>export_pdf()</code> 里做路径检查，失败是静默跳过、不是崩</td></tr><tr><td><strong>PDF 体积 35.9 MB</strong></td><td>单卷均 7 MB，全部走 git 仓库</td><td>已入库。若将来嫌大，可考虑 git-lfs 或只留 html/md</td></tr></tbody></table>
+<h3 id="s348">一句话交付状态</h3>
+<blockquote><p>五卷 168,454 字、742 页、187 张手写 SVG、190 张人物卡，</p><p>每卷三件套（html / md / pdf）共 15 个文件，五项校验全过，</p><p>八项体检偏差清零，<code>main</code> @ <code>6d355c1</code> 已推送。<strong>可以交付。</strong></p></blockquote>
+</div></main></div></body></html>
