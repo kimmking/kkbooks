@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="480" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">读完以后读什么</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">八本延伸读物：两本随手翻，几本要动笔，最后两本补结构。</text>
+<rect x="70" y="112" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,120 v56" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="141.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《元素的故事》</text>
+<text x="84" y="159.66" font-size="11" text-anchor="start" fill="#47414f">故事最好读</text>
+<rect x="570" y="112" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M571.6,120 v56" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="141.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《化学的秘密》</text>
+<text x="584" y="159.66" font-size="11" text-anchor="start" fill="#47414f">挑着读</text>
+<rect x="70" y="196" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,204 v56" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="225.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《普通化学原理》 · 华彤文</text>
+<text x="84" y="243.66" font-size="11" text-anchor="start" fill="#47414f">正式教材</text>
+<rect x="570" y="196" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M571.6,204 v56" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="225.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《结构化学基础》 · 周公度</text>
+<text x="584" y="243.66" font-size="11" text-anchor="start" fill="#47414f">要动笔</text>
+<rect x="70" y="280" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,288 v56" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="309.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《有机化学》</text>
+<text x="84" y="327.65999999999997" font-size="11" text-anchor="start" fill="#47414f">连法那一套</text>
+<rect x="570" y="280" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M571.6,288 v56" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="309.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《无机化学》</text>
+<text x="584" y="327.65999999999997" font-size="11" text-anchor="start" fill="#47414f">周期表往下</text>
+<rect x="70" y="364" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,372 v56" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《可视化有机化学》</text>
+<text x="84" y="411.65999999999997" font-size="11" text-anchor="start" fill="#47414f">看图入门</text>
+<rect x="570" y="364" width="470" height="72" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M571.6,372 v56" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="584" y="393.84" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">《材料化学导论》</text>
+<text x="584" y="411.65999999999997" font-size="11" text-anchor="start" fill="#47414f">连法到材料</text>
+</svg>

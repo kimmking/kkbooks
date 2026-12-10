@@ -1,0 +1,563 @@
+{
+  "title": "钻石为什么能划玻璃？",
+  "sub": "从一块碳到一层石墨烯 · 25 个关于「东西为什么长这样」的问题",
+  "vol": "第十二册 · 化学卷上",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "钻石为什么",
+  "coverB": "能划玻璃？",
+  "meta": "第十二册 · 化学卷上 &nbsp;|&nbsp; 八章 · 三十二张人物卡 · 三十六张图 · 两百年",
+  "out": "chem1",
+  "footer": "<b>《钻石为什么能划玻璃？》</b>· 第十二册 化学卷上 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f4f1ea",
+    "ink": "#1c1a22",
+    "ink2": "#47414f",
+    "ink3": "#8a8490",
+    "line": "#d8d2c4",
+    "red": "#4b3a63",
+    "teal": "#2f6357",
+    "gold": "#a8781f",
+    "dark_paper": "#141318",
+    "dark_ink": "#eae6de",
+    "dark_ink2": "#b8b0bd",
+    "dark_ink3": "#8c8592",
+    "dark_line": "#35313a",
+    "dark_red": "#b79ad4",
+    "dark_teal": "#82beb0",
+    "dark_gold": "#d5b468"
+  },
+  "people": {
+    "democritus": {
+      "nm": "德谟克利特",
+      "en": "DEMOCRITUS",
+      "yr": "前460 — 前370",
+      "robe": "#3f4458",
+      "disc": "#e8e5d5",
+      "hair": "full",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "万物由不可再分的原子组成——只是个猜，没有实验。",
+      "qs": "古希腊",
+      "kw": [
+        "原子说的起点",
+        "哲学不是化学"
+      ]
+    },
+    "dalton": {
+      "nm": "道尔顿",
+      "en": "JOHN DALTON",
+      "yr": "1766 — 1844",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "元素由原子组成，同一种元素的原子一模一样。",
+      "qs": "1808 原子论",
+      "kw": [
+        "近代原子论",
+        "倍比定律",
+        "颜色盲研究"
+      ]
+    },
+    "avogadro": {
+      "nm": "阿伏伽德罗",
+      "en": "AMEDEO AVOGADRO",
+      "yr": "1776 — 1856",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "同温同压同体积的气体，含一样多的分子。",
+      "qs": "1811 分子假说",
+      "kw": [
+        "分子假说",
+        "那个巨大的数"
+      ]
+    },
+    "cannizzaro": {
+      "nm": "坎尼扎罗",
+      "en": "STANISLAO CANNIZZARO",
+      "yr": "1826 — 1910",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "用气体密度就能定出原子量——别再各说各话了。",
+      "qs": "1858 原子量测定",
+      "kw": [
+        "原子量标准",
+        "卡尔斯鲁厄会议"
+      ]
+    },
+    "mendeleev": {
+      "nm": "门捷列夫",
+      "en": "DMITRI MENDELEEV",
+      "yr": "1834 — 1907",
+      "robe": "#443a4a",
+      "disc": "#e8e5d5",
+      "hair": "full",
+      "beard": "wide",
+      "face": "receding",
+      "q": "按原子量排元素，性质会周期性重复——我还留了三个空位。",
+      "qs": "1869 周期表",
+      "kw": [
+        "周期律",
+        "预言未知元素",
+        "留空格"
+      ]
+    },
+    "meyer": {
+      "nm": "迈耶",
+      "en": "JULIUS LOTHAR MEYER",
+      "yr": "1830 — 1895",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "原子体积也随原子量周期变化——我画出曲线了。",
+      "qs": "1869 周期律",
+      "kw": [
+        "周期律独立发现",
+        "原子体积曲线"
+      ]
+    },
+    "moseley": {
+      "nm": "莫塞莱",
+      "en": "HENRY MOSELEY",
+      "yr": "1887 — 1915",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "周期表该按核电荷数排，不是原子量——X 射线说了算。",
+      "qs": "1913 X 射线谱",
+      "kw": [
+        "原子序数",
+        "X 射线谱",
+        "29 岁死于战场"
+      ]
+    },
+    "rutherford": {
+      "nm": "卢瑟福",
+      "en": "ERNEST RUTHERFORD",
+      "yr": "1871 — 1937",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "我打碎了原子，发现中间有个带正电的小核。",
+      "qs": "1911 金箔实验",
+      "kw": [
+        "原子核",
+        "人工核反应"
+      ]
+    },
+    "bohr": {
+      "nm": "玻尔",
+      "en": "NIELS BOHR",
+      "yr": "1885 — 1962",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "full",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "电子在固定的壳层上，壳层决定了它怎么跟别人连。",
+      "qs": "1913 原子结构",
+      "kw": [
+        "电子层",
+        "化学性质来自最外层"
+      ]
+    },
+    "lewis": {
+      "nm": "路易斯",
+      "en": "GILBERT NEWTON LEWIS",
+      "yr": "1875 — 1946",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "化学键就是两个原子共用一对电子。",
+      "qs": "1916 共价键",
+      "kw": [
+        "共价键",
+        "电子对",
+        "酸碱电子论"
+      ]
+    },
+    "langmuir": {
+      "nm": "朗缪尔",
+      "en": "IRVING LANGMUIR",
+      "yr": "1881 — 1957",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "我把这种共用叫「共价键」，还想办法让单分子排成一层。",
+      "qs": "1919 共价键",
+      "kw": [
+        "共价键命名",
+        "单分子膜"
+      ]
+    },
+    "kekule": {
+      "nm": "凯库勒",
+      "en": "AUGUST KEKULÉ",
+      "yr": "1829 — 1896",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "苯是六个碳围成的环——据他自己说，是梦见蛇咬住尾巴想到的。",
+      "qs": "1865 苯环结构",
+      "kw": [
+        "苯环",
+        "「据他自己说」的梦",
+        "不是可靠史料"
+      ]
+    },
+    "vanthoff": {
+      "nm": "范特霍夫",
+      "en": "JACOBUS VAN'T HOFF",
+      "yr": "1852 — 1911",
+      "robe": "#443a4a",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "碳的四个键指向四面体的四个角——分子是立体的。",
+      "qs": "1874 立体化学",
+      "kw": [
+        "四面体碳",
+        "立体化学",
+        "渗透压"
+      ]
+    },
+    "lebel": {
+      "nm": "勒贝尔",
+      "en": "JOSEPH LE BEL",
+      "yr": "1847 — 1930",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "四面体的碳有手性——镜像可能不是同一个东西。",
+      "qs": "1874 手性",
+      "kw": [
+        "手性",
+        "立体化学独立发现"
+      ]
+    },
+    "pauling": {
+      "nm": "鲍林",
+      "en": "LINUS PAULING",
+      "yr": "1901 — 1994",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "用电负性就能判断谁抢电子、谁让电子。",
+      "qs": "1932 电负性",
+      "kw": [
+        "电负性",
+        "杂化",
+        "两种诺贝尔奖"
+      ]
+    },
+    "vanderwaals": {
+      "nm": "范德华",
+      "en": "JOHANNES VAN DER WAALS",
+      "yr": "1837 — 1923",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "分子之间有微弱的吸引力——气体才不完全理想。",
+      "qs": "1873 分子间力",
+      "kw": [
+        "范德华力",
+        "真实气体"
+      ]
+    },
+    "seaborg": {
+      "nm": "西博格",
+      "en": "GLENN SEABORG",
+      "yr": "1912 — 1999",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "我造出了周期表里没有的元素，于是把它们另排一行。",
+      "qs": "1940s 超铀元素",
+      "kw": [
+        "锕系",
+        "人造元素",
+        "周期表重排"
+      ]
+    },
+    "curie": {
+      "nm": "居里夫人",
+      "en": "MARIE CURIE",
+      "yr": "1867 — 1934",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "我从几吨矿石里，分离出一点点新元素。",
+      "qs": "1898 钋和镭",
+      "kw": [
+        "放射性",
+        "钋和镭",
+        "两获诺贝尔奖"
+      ]
+    },
+    "hodgkin": {
+      "nm": "多萝西·霍奇金",
+      "en": "DOROTHY HODGKIN",
+      "yr": "1910 — 1994",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "用 X 射线，我能把复杂分子的立体形状算出来。",
+      "qs": "1940s X 射线晶体学",
+      "kw": [
+        "青霉素、维生素 B12 结构",
+        "X 射线晶体学"
+      ]
+    },
+    "lonsdale": {
+      "nm": "凯瑟琳·朗斯代尔",
+      "en": "KATHLEEN LONSDALE",
+      "yr": "1903 — 1971",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "1929 年我用 X 射线证明：六氯乙烷里的碳是平面的。",
+      "qs": "1929 平面碳证据",
+      "kw": [
+        "证据先于理论",
+        "支持苯环平面六边形"
+      ]
+    },
+    "franklin": {
+      "nm": "罗莎琳德·富兰克林",
+      "en": "ROSALIND FRANKLIN",
+      "yr": "1920 — 1958",
+      "robe": "#443a4a",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "我拍的那张 X 射线照片，藏着 DNA 的形状。",
+      "qs": "1952 照片 51",
+      "kw": [
+        "DNA 结构的关键数据",
+        "未被充分署名"
+      ]
+    },
+    "hou": {
+      "nm": "侯德榜",
+      "en": "HOU DEBANG",
+      "yr": "1890 — 1974",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "纯碱不该只靠进口——我把制碱法写出来，让所有人都学。",
+      "qs": "1920s 侯氏制碱",
+      "kw": [
+        "侯氏制碱法",
+        "公开配方",
+        "民族工业"
+      ]
+    },
+    "xu": {
+      "nm": "徐光宪",
+      "en": "XU GUANGXIAN",
+      "yr": "1920 — 2015",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "稀土元素难分，我找出了把它们一个个分开的办法。",
+      "qs": "1950s 稀土分离",
+      "kw": [
+        "稀土分离",
+        "串级萃取理论"
+      ]
+    },
+    "lu": {
+      "nm": "卢嘉锡",
+      "en": "LU JIAXI",
+      "yr": "1915 — 2001",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "结构化学要建成一套能算的体系。",
+      "qs": "1950s 结构化学",
+      "kw": [
+        "结构化学",
+        "中国晶体学"
+      ]
+    },
+    "tang": {
+      "nm": "唐敖庆",
+      "en": "TANG AOQING",
+      "yr": "1915 — 2008",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "配位场理论，我把它做成一套完整的数学。",
+      "qs": "1960s 配位场",
+      "kw": [
+        "配位场理论",
+        "理论化学"
+      ]
+    },
+    "zhang": {
+      "nm": "张青莲",
+      "en": "ZHANG QINGLIAN",
+      "yr": "1908 — 2006",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "原子量不该只能用外国数——我重新精确测了好几种。",
+      "qs": "1980s 原子量测定",
+      "kw": [
+        "同位素质谱测原子量",
+        "国际标准"
+      ]
+    },
+    "woodward": {
+      "nm": "伍德沃德",
+      "en": "ROBERT BURNS WOODWARD",
+      "yr": "1917 — 1979",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "复杂分子也能一步步造出来——有机合成是门艺术。",
+      "qs": "1940s 合成",
+      "kw": [
+        "有机合成",
+        "维生素 B12",
+        "规则"
+      ]
+    },
+    "zewail": {
+      "nm": "泽维尔",
+      "en": "AHMED ZEWAIL",
+      "yr": "1946 — 2016",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "用超短激光脉冲，我能拍下化学键断裂的瞬间。",
+      "qs": "1980s 飞秒化学",
+      "kw": [
+        "飞秒化学",
+        "过渡态",
+        "诺贝尔奖"
+      ]
+    },
+    "kroto": {
+      "nm": "克鲁托",
+      "en": "HAROLD KROTO",
+      "yr": "1939 — 2016",
+      "robe": "#443a4a",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "六十个碳拼成一个足球——这是碳的新活法。",
+      "qs": "1985 富勒烯",
+      "kw": [
+        "富勒烯",
+        "C60",
+        "足球"
+      ]
+    },
+    "geim": {
+      "nm": "盖姆",
+      "en": "ANDRE GEIM",
+      "yr": "1958 — ",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "用胶带从石墨上撕下一层，只有原子那么厚。",
+      "qs": "2004 石墨烯",
+      "kw": [
+        "石墨烯",
+        "机械剥离",
+        "胶带"
+      ]
+    },
+    "novoselov": {
+      "nm": "诺沃肖洛夫",
+      "en": "KONSTANTIN NOVOSELOV",
+      "yr": "1974 — ",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "那一层石墨烯，导电、结实、还透明。",
+      "qs": "2004 石墨烯",
+      "kw": [
+        "石墨烯",
+        "二维材料"
+      ]
+    },
+    "berzelius": {
+      "nm": "贝采利乌斯",
+      "en": "JÖNS JACOB BERZELIUS",
+      "yr": "1779 — 1848",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "我给元素定了符号——一个字母或两个字母，写起来方便。",
+      "qs": "1813 元素符号",
+      "kw": [
+        "元素符号",
+        "化学术语",
+        "催化概念"
+      ]
+    }
+  }
+}

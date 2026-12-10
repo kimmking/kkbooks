@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="430" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">原子量怎么定</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">坎尼扎罗用气体密度，把各家吵成一团的原子量定了下来。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">之前：各说各话</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#47414f">同一元素有好几个原子量</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#47414f">公式写不出来</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#47414f">——会议吵成一团</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">他的办法</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#47414f">同温同压同体积气体</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#47414f">分子数一样（阿伏伽德罗）</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#47414f">比密度就比出了分子量</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#47414f">一条简单的规则，把混乱变成秩序——这是化学第一次统一了度量衡。</text>
+<text x="70" y="384" font-size="12.5" text-anchor="start" fill="#47414f">后来莫塞莱发现，周期表该按核电荷数（原子序数）排，比原子量更准。</text>
+</svg>

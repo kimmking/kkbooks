@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="470" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">分子之间也有点力</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">范德华力：分子间微弱的吸引——气体不完全理想，靠它解释。</text>
+<ellipse cx="300" cy="230" rx="50" ry="36" fill="none" stroke="#4b3a63" stroke-width="2"/>
+<text x="300" y="236" font-size="11" text-anchor="middle" fill="#4b3a63" class="h">分子 A</text>
+<ellipse cx="760" cy="230" rx="50" ry="36" fill="none" stroke="#2f6357" stroke-width="2"/>
+<text x="760" y="236" font-size="11" text-anchor="middle" fill="#2f6357" class="h">分子 B</text>
+<path d="M360,230 L690,230" fill="none" stroke="#a8781f" stroke-width="2.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="525.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#a8781f" class="h">微弱的吸引</text>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.435" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">它比化学键弱得多，但足以让气体分子「互相拉一把」，于是真实气体和理想气体有偏差。</text>
+<text x="84" y="412.065" font-size="11.5" text-anchor="start" fill="#47414f">也是它让很多分子能凝成液体、固体。</text>
+</svg>

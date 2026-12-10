@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="490" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">锁和钥匙</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">酶只认一种反应：形状匹配 + 化学基团匹配，两道关都过才行。</text>
+<polygon points="200,140 360,140 360,300 200,300" fill="none" stroke="#4b3a63" stroke-width="3"/>
+<polygon points="250,190 310,190 310,250 250,250" fill="none" stroke="#4b3a63" stroke-width="2"/>
+<text x="280" y="330" font-size="12" text-anchor="middle" fill="#4b3a63" class="h">酶（锁）</text>
+<polygon points="640,190 700,190 700,250 640,250" fill="#e6eef0" stroke="#2f6357" stroke-width="2.4"/>
+<text x="670" y="330" font-size="12" text-anchor="middle" fill="#2f6357" class="h">底物（钥匙）</text>
+<path d="M700,220 L390,220" fill="none" stroke="#a8781f" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="380" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,388 v84" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="423.435" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">第一关：形状能不能对上。第二关：表面的基团能不能互相抓住。</text>
+<text x="84" y="442.065" font-size="11.5" text-anchor="start" fill="#47414f">两关都过，反应才发生——这就是酶「专一」的秘密。</text>
+</svg>

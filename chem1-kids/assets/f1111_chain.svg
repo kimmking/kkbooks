@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="470" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">长链与支链</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">聚乙烯：链排得整齐就硬，支链多、排不整齐就软。</text>
+<text x="290" y="120" font-size="12" text-anchor="middle" fill="#4b3a63" class="h">直链：排得整齐</text>
+<circle cx="150" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="205" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="260" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="315" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="370" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="425" cy="160" r="6" fill="#4b3a63"/>
+<circle cx="150" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="205" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="260" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="315" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="370" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="425" cy="190" r="6" fill="#4b3a63"/>
+<circle cx="150" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="205" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="260" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="315" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="370" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="425" cy="220" r="6" fill="#4b3a63"/>
+<circle cx="150" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="205" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="260" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="315" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="370" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="425" cy="250" r="6" fill="#4b3a63"/>
+<circle cx="150" cy="280" r="6" fill="#4b3a63"/>
+<circle cx="205" cy="280" r="6" fill="#4b3a63"/>
+<circle cx="260" cy="280" r="6" fill="#4b3a63"/>
+<circle cx="315" cy="280" r="6" fill="#4b3a63"/>
+<circle cx="370" cy="280" r="6" fill="#4b3a63"/>
+<circle cx="425" cy="280" r="6" fill="#4b3a63"/>
+<text x="770" y="120" font-size="12" text-anchor="middle" fill="#2f6357" class="h">支链：排不整齐</text>
+<circle cx="630" cy="160" r="6" fill="#2f6357"/>
+<path d="M630,160 L630,142" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="630" cy="142" r="4" fill="#2f6357"/>
+<circle cx="680" cy="160" r="6" fill="#2f6357"/>
+<circle cx="730" cy="160" r="6" fill="#2f6357"/>
+<path d="M730,160 L730,142" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="730" cy="142" r="4" fill="#2f6357"/>
+<circle cx="780" cy="160" r="6" fill="#2f6357"/>
+<circle cx="830" cy="160" r="6" fill="#2f6357"/>
+<path d="M830,160 L830,142" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="830" cy="142" r="4" fill="#2f6357"/>
+<circle cx="880" cy="160" r="6" fill="#2f6357"/>
+<circle cx="630" cy="190" r="6" fill="#2f6357"/>
+<path d="M630,190 L630,172" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="630" cy="172" r="4" fill="#2f6357"/>
+<circle cx="680" cy="190" r="6" fill="#2f6357"/>
+<circle cx="730" cy="190" r="6" fill="#2f6357"/>
+<path d="M730,190 L730,172" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="730" cy="172" r="4" fill="#2f6357"/>
+<circle cx="780" cy="190" r="6" fill="#2f6357"/>
+<circle cx="830" cy="190" r="6" fill="#2f6357"/>
+<path d="M830,190 L830,172" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="830" cy="172" r="4" fill="#2f6357"/>
+<circle cx="880" cy="190" r="6" fill="#2f6357"/>
+<circle cx="630" cy="220" r="6" fill="#2f6357"/>
+<path d="M630,220 L630,202" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="630" cy="202" r="4" fill="#2f6357"/>
+<circle cx="680" cy="220" r="6" fill="#2f6357"/>
+<circle cx="730" cy="220" r="6" fill="#2f6357"/>
+<path d="M730,220 L730,202" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="730" cy="202" r="4" fill="#2f6357"/>
+<circle cx="780" cy="220" r="6" fill="#2f6357"/>
+<circle cx="830" cy="220" r="6" fill="#2f6357"/>
+<path d="M830,220 L830,202" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="830" cy="202" r="4" fill="#2f6357"/>
+<circle cx="880" cy="220" r="6" fill="#2f6357"/>
+<circle cx="630" cy="250" r="6" fill="#2f6357"/>
+<path d="M630,250 L630,232" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="630" cy="232" r="4" fill="#2f6357"/>
+<circle cx="680" cy="250" r="6" fill="#2f6357"/>
+<circle cx="730" cy="250" r="6" fill="#2f6357"/>
+<path d="M730,250 L730,232" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="730" cy="232" r="4" fill="#2f6357"/>
+<circle cx="780" cy="250" r="6" fill="#2f6357"/>
+<circle cx="830" cy="250" r="6" fill="#2f6357"/>
+<path d="M830,250 L830,232" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="830" cy="232" r="4" fill="#2f6357"/>
+<circle cx="880" cy="250" r="6" fill="#2f6357"/>
+<circle cx="630" cy="280" r="6" fill="#2f6357"/>
+<path d="M630,280 L630,262" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="630" cy="262" r="4" fill="#2f6357"/>
+<circle cx="680" cy="280" r="6" fill="#2f6357"/>
+<circle cx="730" cy="280" r="6" fill="#2f6357"/>
+<path d="M730,280 L730,262" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="730" cy="262" r="4" fill="#2f6357"/>
+<circle cx="780" cy="280" r="6" fill="#2f6357"/>
+<circle cx="830" cy="280" r="6" fill="#2f6357"/>
+<path d="M830,280 L830,262" fill="none" stroke="#2f6357" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="830" cy="262" r="4" fill="#2f6357"/>
+<circle cx="880" cy="280" r="6" fill="#2f6357"/>
+<rect x="70" y="340" width="920" height="120" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,348 v104" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="393.435" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">同一种分子式，链的形状不同，材料的软硬就不同。</text>
+<text x="84" y="412.065" font-size="11.5" text-anchor="start" fill="#47414f">塑料、橡胶、纤维的差别，很大一部分就在「链怎么排」。</text>
+</svg>

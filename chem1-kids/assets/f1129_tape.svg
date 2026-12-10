@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="510" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">一层原子</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">胶带撕石墨：一次撕下一层，薄到只有一个原子——三维变二维。</text>
+<rect x="200" y="140" width="660" height="90" rx="3" fill="#d9d4c8" stroke="#47414f" stroke-width="1.2"/>
+<path d="M230,160 L830,160" fill="none" stroke="#8a8490" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M230,185 L830,185" fill="none" stroke="#8a8490" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M230,210 L830,210" fill="none" stroke="#8a8490" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M520,250 L520,320" fill="none" stroke="#a8781f" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="380" y="340" width="300" height="12" rx="2" fill="#2f6357" stroke="#47414f" stroke-width="1.2"/>
+<text x="530" y="390" font-size="12" text-anchor="middle" fill="#2f6357" class="h">单层石墨烯（一个原子厚）</text>
+<rect x="70" y="430" width="920" height="70" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,438 v54" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="467.75" font-size="12.5" text-anchor="start" fill="#1c1a22" class="h">2004 年的这个「笨办法」，打开了二维材料的大门——有时最简单的工具最有效。</text>
+</svg>

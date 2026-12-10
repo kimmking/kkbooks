@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8490"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="500" fill="#f4f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#47414f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a22}.m{fill:#8a8490}.f{fill:#8a8490}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a22" class="h serif">同一个原子，两种连法</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8490">全书图腾：钻石和铅笔芯都是碳——一个能划玻璃，一擦就掉。差别不在成分，在连法。</text>
+<text x="290" y="110" font-size="13" text-anchor="middle" fill="#4b3a63" class="h">钻石：每个碳连四个</text>
+<circle cx="290" cy="160" r="10" fill="#4b3a63"/>
+<circle cx="230" cy="235" r="10" fill="#4b3a63"/>
+<circle cx="350" cy="235" r="10" fill="#4b3a63"/>
+<circle cx="290" cy="310" r="10" fill="#4b3a63"/>
+<path d="M290,160 L230,235" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<path d="M290,160 L350,235" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<path d="M290,160 L290,310" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<path d="M230,235 L350,235" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<path d="M230,235 L290,310" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<path d="M350,235 L290,310" fill="none" stroke="#4b3a63" stroke-width="2" stroke-linecap="round"/>
+<text x="290" y="350" font-size="12" text-anchor="middle" fill="#4b3a63">立体网状 → 最硬</text>
+<text x="770" y="110" font-size="13" text-anchor="middle" fill="#2f6357" class="h">石墨：每个碳连三个，成层</text>
+<circle cx="650" cy="160" r="9" fill="#2f6357"/>
+<path d="M650,160 L730,160" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="730" cy="160" r="9" fill="#2f6357"/>
+<path d="M730,160 L810,160" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="810" cy="160" r="9" fill="#2f6357"/>
+<path d="M810,160 L890,160" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="890" cy="160" r="9" fill="#2f6357"/>
+<circle cx="650" cy="240" r="9" fill="#2f6357"/>
+<path d="M650,240 L730,240" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="730" cy="240" r="9" fill="#2f6357"/>
+<path d="M730,240 L810,240" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="810" cy="240" r="9" fill="#2f6357"/>
+<path d="M810,240 L890,240" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="890" cy="240" r="9" fill="#2f6357"/>
+<circle cx="650" cy="320" r="9" fill="#2f6357"/>
+<path d="M650,320 L730,320" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="730" cy="320" r="9" fill="#2f6357"/>
+<path d="M730,320 L810,320" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="810" cy="320" r="9" fill="#2f6357"/>
+<path d="M810,320 L890,320" fill="none" stroke="#2f6357" stroke-width="2" stroke-linecap="round"/>
+<circle cx="890" cy="320" r="9" fill="#2f6357"/>
+<text x="770" y="375" font-size="12" text-anchor="middle" fill="#2f6357">层间易滑 → 很软</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d8d2c4" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.86" font-size="13" text-anchor="start" fill="#1c1a22" class="h">同一种原子，连法不同，性质天差地别——这本书讲的就是「连法」。</text>
+</svg>
