@@ -1,0 +1,529 @@
+{
+  "title": "铁锈是从哪儿长出来的？",
+  "sub": "从一根铁钉到一座反应塔 · 25 个关于「东西会变成什么」的问题",
+  "vol": "第十三册 · 化学卷下",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "铁锈是从哪儿",
+  "coverB": "长出来的？",
+  "meta": "第十三册 · 化学卷下 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 两百五十年",
+  "out": "chem2",
+  "footer": "<b>《铁锈是从哪儿长出来的？》</b>· 第十三册 化学卷下 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f3f0e7",
+    "ink": "#1b1a17",
+    "ink2": "#463f38",
+    "ink3": "#8a8273",
+    "line": "#d6d0bd",
+    "red": "#4b3a63",
+    "teal": "#2f6357",
+    "gold": "#a8781f",
+    "dark_paper": "#141318",
+    "dark_ink": "#eae6de",
+    "dark_ink2": "#b8b0a2",
+    "dark_ink3": "#8c8578",
+    "dark_line": "#34302f",
+    "dark_red": "#b79ad4",
+    "dark_teal": "#82beb0",
+    "dark_gold": "#d5b468"
+  },
+  "people": {
+    "scheele": {
+      "nm": "舍勒",
+      "en": "CARL WILHELM SCHEELE",
+      "yr": "1742 — 1786",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "我制出了好几种气体，可我还是信燃素说。",
+      "qs": "1770s 气体实验",
+      "kw": [
+        "氧气发现者之一",
+        "燃素说的困境"
+      ]
+    },
+    "priestley": {
+      "nm": "普里斯特利",
+      "en": "JOSEPH PRIESTLEY",
+      "yr": "1733 — 1804",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "我把老鼠和植物放在密封瓶里——它们竟然能互换「坏空气」。",
+      "qs": "1774 脱燃素空气",
+      "kw": [
+        "氧气发现者之一",
+        "坚信燃素说"
+      ]
+    },
+    "lavoisier": {
+      "nm": "拉瓦锡",
+      "en": "ANTOINE LAVOISIER",
+      "yr": "1743 — 1794",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "在密封瓶里烧锡，总重一点没变——火不是什么「燃素」跑掉。",
+      "qs": "1774 锡的燃烧",
+      "kw": [
+        "质量守恒",
+        "推翻燃素说",
+        "化学命名"
+      ]
+    },
+    "berzelius": {
+      "nm": "贝采利乌斯",
+      "en": "JÖNS JACOB BERZELIUS",
+      "yr": "1779 — 1848",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "我给反应起了「催化」这个名字——有些东西帮忙却不消耗。",
+      "qs": "1835 催化概念",
+      "kw": [
+        "催化概念",
+        "元素符号",
+        "化学术语"
+      ]
+    },
+    "davy": {
+      "nm": "戴维",
+      "en": "HUMPHRY DAVY",
+      "yr": "1778 — 1829",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "电流能把化合物拆开——钠、钾，从来没人见过的金属。",
+      "qs": "1807 电解",
+      "kw": [
+        "电解发现元素",
+        " miners 安全灯"
+      ]
+    },
+    "wöhler": {
+      "nm": "维勒",
+      "en": "FRIEDRICH WÖHLER",
+      "yr": "1800 — 1882",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "我用无机物合成了尿素——「生命力」那道界线，被凿了个洞。",
+      "qs": "1828 合成尿素",
+      "kw": [
+        "尿素合成",
+        "打破生命力论",
+        "化学与生物的分界"
+      ]
+    },
+    "liebig": {
+      "nm": "李比希",
+      "en": "JUSTUS VON LIEBIG",
+      "yr": "1803 — 1873",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "植物的养分是具体的化学物质——农业也能用化学算。",
+      "qs": "1840 农业化学",
+      "kw": [
+        "农业化学",
+        "有机基团理论"
+      ]
+    },
+    "daniel": {
+      "nm": "丹尼尔",
+      "en": "JOHN FREDERIC DANIELL",
+      "yr": "1790 — 1845",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "用两种金属和溶液，我能造出一股稳定的电流。",
+      "qs": "1836 丹尼尔电池",
+      "kw": [
+        "稳定电池",
+        "原电池"
+      ]
+    },
+    "faraday": {
+      "nm": "法拉第",
+      "en": "MICHAEL FARADAY",
+      "yr": "1791 — 1867",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "电和化学是同一件事的两面——电解定律说得清清楚楚。",
+      "qs": "1830s 电解定律",
+      "kw": [
+        "电解定律",
+        "电化学",
+        "电场概念"
+      ]
+    },
+    "arrhenius": {
+      "nm": "阿伦尼乌斯",
+      "en": "SVANTE ARRHENIUS",
+      "yr": "1859 — 1927",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "酸在水里给出氢离子，碱给出氢氧根——我这样定义酸碱。",
+      "qs": "1884 电离理论",
+      "kw": [
+        "电离理论",
+        "酸碱性",
+        "活化能"
+      ]
+    },
+    "ostwald": {
+      "nm": "奥斯特瓦尔德",
+      "en": "WILHELM OSTWALD",
+      "yr": "1853 — 1932",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "催化剂不改变量，只改变速度——我把催化说清了。",
+      "qs": "1890s 催化理论",
+      "kw": [
+        "催化理论",
+        "物理化学",
+        "胶体"
+      ]
+    },
+    "lechatelier": {
+      "nm": "勒夏特列",
+      "en": "HENRY LOUIS LE CHÂTELIER",
+      "yr": "1850 — 1936",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "你扰动平衡，平衡就往抵消扰动的方向挪——就这一条。",
+      "qs": "1884 平衡原理",
+      "kw": [
+        "勒夏特列原理",
+        "平衡移动"
+      ]
+    },
+    "nernst": {
+      "nm": "能斯特",
+      "en": "WALTHER NERNST",
+      "yr": "1864 — 1941",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "电池的电压，能从反应物的浓度算出来。",
+      "qs": "1889 能斯特方程",
+      "kw": [
+        "电化学热力学",
+        "第三定律"
+      ]
+    },
+    "haber": {
+      "nm": "哈伯",
+      "en": "FRITZ HABER",
+      "yr": "1868 — 1934",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "用氮气和氢气，我在高压下把它们变成了氨——能养活几十亿人。",
+      "qs": "1909 合成氨",
+      "kw": [
+        "合成氨",
+        "高压催化",
+        "功过并存"
+      ]
+    },
+    "bosch": {
+      "nm": "博施",
+      "en": "CARL BOSCH",
+      "yr": "1874 — 1940",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "哈伯的实验室法，我把它变成了一座座工厂。",
+      "qs": "1910s 工业化",
+      "kw": [
+        "合成氨工业化",
+        "化工放大"
+      ]
+    },
+    "woodward": {
+      "nm": "伍德沃德",
+      "en": "ROBERT BURNS WOODWARD",
+      "yr": "1917 — 1979",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "复杂分子能一步步造出来——合成是门艺术。",
+      "qs": "1940s 有机合成",
+      "kw": [
+        "有机合成",
+        "维生素 B12",
+        "规则"
+      ]
+    },
+    "cory": {
+      "nm": "科里",
+      "en": "ELIAS JAMES CORY",
+      "yr": "1928 — ",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "把合成拆成一步一招——计算机也能帮着规划路线。",
+      "qs": "1960s 逆合成分析",
+      "kw": [
+        "逆合成分析",
+        "合成路线设计"
+      ]
+    },
+    "zewail": {
+      "nm": "泽维尔",
+      "en": "AHMED ZEWAIL",
+      "yr": "1946 — 2016",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "超短激光让我拍下化学键断裂的一瞬间。",
+      "qs": "1980s 飞秒化学",
+      "kw": [
+        "飞秒化学",
+        "过渡态"
+      ]
+    },
+    "pauling": {
+      "nm": "鲍林",
+      "en": "LINUS PAULING",
+      "yr": "1901 — 1994",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "化学键有共振，分子的结构能用几条规则推出来。",
+      "qs": "1930s 共振论",
+      "kw": [
+        "共振论",
+        "化学键本质",
+        "两获诺奖"
+      ]
+    },
+    "curie": {
+      "nm": "居里夫人",
+      "en": "MARIE CURIE",
+      "yr": "1867 — 1934",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "从几吨矿石里，我分离出一点点新元素。",
+      "qs": "1898 钋和镭",
+      "kw": [
+        "放射性",
+        "钋和镭"
+      ]
+    },
+    "hodgkin": {
+      "nm": "多萝西·霍奇金",
+      "en": "DOROTHY HODGKIN",
+      "yr": "1910 — 1994",
+      "robe": "#443a4a",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "用 X 射线，我能算出复杂分子的立体形状。",
+      "qs": "1940s X 射线晶体学",
+      "kw": [
+        "青霉素、B12 结构",
+        "晶体学"
+      ]
+    },
+    "tu": {
+      "nm": "屠呦呦",
+      "en": "TU YOUYOU",
+      "yr": "1930 — ",
+      "robe": "#4a4458",
+      "disc": "#e8e5d5",
+      "hair": "bun",
+      "beard": "narrow",
+      "face": "wavy",
+      "q": "青蒿里的东西能治疟——但要低温提取，别把有效成分破坏了。",
+      "qs": "1970s 青蒿素",
+      "kw": [
+        "青蒿素",
+        "低温提取",
+        "诺奖"
+      ]
+    },
+    "hou": {
+      "nm": "侯德榜",
+      "en": "HOU DEBANG",
+      "yr": "1890 — 1974",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "制碱法我写出来，让所有人学——知识不该藏着。",
+      "qs": "1920s 侯氏制碱",
+      "kw": [
+        "侯氏制碱法",
+        "公开配方"
+      ]
+    },
+    "xu": {
+      "nm": "徐光宪",
+      "en": "XU GUANGXIAN",
+      "yr": "1920 — 2015",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "稀土难分，我找出了把它们一个个分开的办法。",
+      "qs": "1950s 稀土分离",
+      "kw": [
+        "稀土分离",
+        "串级萃取"
+      ]
+    },
+    "zhang": {
+      "nm": "张青莲",
+      "en": "ZHANG QINGLIAN",
+      "yr": "1908 — 2006",
+      "robe": "#3d4356",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "原子量不该只有外国数——我重新精确测了好几种。",
+      "qs": "1980s 原子量测定",
+      "kw": [
+        "原子量测定",
+        "质谱"
+      ]
+    },
+    "berthollet": {
+      "nm": "贝托莱",
+      "en": "CLAUDE LOUIS BERTHOLLET",
+      "yr": "1748 — 1822",
+      "robe": "#453f50",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "反应不总往一边走——浓度能把它推回来。",
+      "qs": "1800s 质量作用",
+      "kw": [
+        "可逆反应",
+        "质量作用",
+        "与普鲁斯特之争"
+      ]
+    },
+    "gaylus": {
+      "nm": "盖-吕萨克",
+      "en": "JOSEPH LOUIS GAY-LUSSAC",
+      "yr": "1778 — 1850",
+      "robe": "#3a3f52",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "气体反应时，体积总是简单的整数比。",
+      "qs": "1808 气体化合体积律",
+      "kw": [
+        "气体体积定律",
+        "化学计量"
+      ]
+    },
+    "cavendish": {
+      "nm": "卡文迪什",
+      "en": "HENRY CAVENDISH",
+      "yr": "1731 — 1810",
+      "robe": "#4a3f4a",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "wavy",
+      "q": "这种「可燃空气」烧完只生成水——水不是元素。",
+      "qs": "1780s 水的组成",
+      "kw": [
+        "氢气",
+        "水的合成",
+        "称量严格"
+      ]
+    },
+    "ramsey": {
+      "nm": "拉姆齐",
+      "en": "WILLIAM RAMSAY",
+      "yr": "1852 — 1916",
+      "robe": "#4a4238",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "narrow",
+      "face": "receding",
+      "q": "周期表里还缺一整列——我找到了氩、氖、氪、氙。",
+      "qs": "1890s 稀有气体",
+      "kw": [
+        "稀有气体",
+        "周期表补列"
+      ]
+    },
+    "lu": {
+      "nm": "卢嘉锡",
+      "en": "LU JIAXI",
+      "yr": "1915 — 2001",
+      "robe": "#3f4a44",
+      "disc": "#e8e5d5",
+      "hair": "short",
+      "beard": "wide",
+      "face": "receding",
+      "q": "结构决定性质——把化学建成一门能算的学问。",
+      "qs": "1950s 结构化学",
+      "kw": [
+        "结构化学",
+        "中国晶体学",
+        "理论化学"
+      ]
+    }
+  }
+}

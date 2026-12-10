@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="400" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">基团决定脾气</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">同样的碳链，挂上不同的基团，性质就完全不同——有机化学靠基团分类。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">羟基 —OH</text>
+<text x="84" y="203.83999999999997" font-size="11" text-anchor="start" fill="#463f38">挂在碳链上</text>
+<text x="84" y="221.65999999999997" font-size="11" text-anchor="start" fill="#463f38">让分子能溶于水</text>
+<text x="84" y="239.48" font-size="11" text-anchor="start" fill="#463f38">——醇类</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="186.01999999999998" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">羧基 —COOH</text>
+<text x="564" y="203.83999999999997" font-size="11" text-anchor="start" fill="#463f38">另一种基团</text>
+<text x="564" y="221.65999999999997" font-size="11" text-anchor="start" fill="#463f38">让分子显酸性</text>
+<text x="564" y="239.48" font-size="11" text-anchor="start" fill="#463f38">——羧酸</text>
+<text x="70" y="350" font-size="12.5" text-anchor="start" fill="#463f38">碳链是骨架，基团是性格——这把「骨架 + 基团」的思路，让几千万种有机物变得可整理。</text>
+</svg>

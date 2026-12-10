@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="480" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">催化剂为什么自己不消耗</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">它参与反应、又再生出来——转了一圈，回到原样。</text>
+<rect x="70" y="130" width="310" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,138 v134" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="198.95" font-size="13" text-anchor="start" fill="#1b1a17" class="h">① 接住反应物</text>
+<text x="84" y="216.76999999999998" font-size="11" text-anchor="start" fill="#463f38">催化剂和分子结合</text>
+<path d="M382,205 L397,205" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="400" y="130" width="310" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M401.6,138 v134" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="414" y="198.95" font-size="13" text-anchor="start" fill="#1b1a17" class="h">② 帮它变身</text>
+<text x="414" y="216.76999999999998" font-size="11" text-anchor="start" fill="#463f38">在催化剂表面重排</text>
+<path d="M712,205 L727,205" fill="none" stroke="#8a8273" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="730" y="130" width="310" height="150" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M731.6,138 v134" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="744" y="198.95" font-size="13" text-anchor="start" fill="#1b1a17" class="h">③ 放开产物</text>
+<text x="744" y="216.76999999999998" font-size="11" text-anchor="start" fill="#463f38">催化剂恢复原样</text>
+<path d="M880,300 L180,300" fill="none" stroke="#8a8273" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="530" y="330" font-size="12" text-anchor="middle" fill="#463f38">转完一圈，催化剂还是它自己 →</text>
+<rect x="70" y="380" width="920" height="90" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,388 v74" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="427.75" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">铂网能把氨变成一氧化氮，自己不消耗——它是化肥工业里最贵也最不可或缺的一环。</text>
+</svg>

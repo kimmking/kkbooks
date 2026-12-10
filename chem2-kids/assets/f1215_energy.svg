@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="500" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">往低处走</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">很多反应会自发地往「能量更低」的方向走——像水往低处流。</text>
+<path d="M120,360 L940,360" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M120,360 L120,120" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<polyline points="180,150 320,210 500,280 700,310 880,320" fill="none" stroke="#4b3a63" stroke-width="3"/>
+<text x="250" y="130" font-size="12" text-anchor="start" fill="#4b3a63">高处：能量高，不稳</text>
+<text x="700" y="290" font-size="12" text-anchor="start" fill="#2f6357">低处：能量低，更稳</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">注意：这里只用「往低处走」一个比方，不展开热力学第二定律——那件事在物理中有完整的一章。</text>
+</svg>

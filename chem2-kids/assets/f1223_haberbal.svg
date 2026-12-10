@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="440" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">高压为什么有用</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">合成氨：氮气 + 氢气 → 氨，气体分子数变少——加压把它往产物这边推。</text>
+<rect x="70" y="120" width="920" height="100" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v84" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="173.52" font-size="16" text-anchor="middle" fill="#1b1a17" class="h">N₂ + 3H₂  →  2NH₃　（4 份气体变 2 份）</text>
+<rect x="70" y="250" width="450" height="170" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,258 v154" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="311.02" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">加压</text>
+<text x="84" y="328.84" font-size="11" text-anchor="start" fill="#463f38">往分子数少的一边挪</text>
+<text x="84" y="346.65999999999997" font-size="11" text-anchor="start" fill="#463f38">——也就是往氨这边</text>
+<text x="84" y="364.47999999999996" font-size="11" text-anchor="start" fill="#463f38">所以工业上用高压</text>
+<rect x="550" y="250" width="440" height="170" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M551.6,258 v154" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="311.02" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">降温度？</text>
+<text x="564" y="328.84" font-size="11" text-anchor="start" fill="#463f38">放热方向有利</text>
+<text x="564" y="346.65999999999997" font-size="11" text-anchor="start" fill="#463f38">但太慢——要催化剂帮忙</text>
+<text x="564" y="364.47999999999996" font-size="11" text-anchor="start" fill="#463f38">于是高压 + 中温 + 催化剂</text>
+</svg>

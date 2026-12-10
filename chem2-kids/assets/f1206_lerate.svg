@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="500" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">往哪边挪</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">扰动平衡，它就往抵消扰动的方向挪——勒夏特列原理。</text>
+<rect x="70" y="120" width="240" height="72" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v56" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="190.0" y="158.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">加浓度</text>
+<path d="M320,156 L430,156" fill="none" stroke="#8a8273" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="450" y="162" font-size="12.5" text-anchor="start" fill="#4b3a63">往消耗它的方向挪</text>
+<rect x="70" y="210" width="240" height="72" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,218 v56" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="190.0" y="248.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">改温度</text>
+<path d="M320,246 L430,246" fill="none" stroke="#8a8273" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="450" y="252" font-size="12.5" text-anchor="start" fill="#2f6357">往吸热/放热的方向挪</text>
+<rect x="70" y="300" width="240" height="72" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,308 v56" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="190.0" y="338.86" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">改压强</text>
+<path d="M320,336 L430,336" fill="none" stroke="#8a8273" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="450" y="342" font-size="12.5" text-anchor="start" fill="#a8781f">往气体分子数少的一边挪</text>
+<rect x="70" y="410" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,418 v64" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="452.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">一句话：你推它一下，它往「抵消你这一推」的方向挪——不是反抗，是重新找平衡。</text>
+</svg>

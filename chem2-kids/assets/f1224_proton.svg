@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="490" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">抢质子的比赛</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">酸碱只用一个模型：酸给出质子（H⁺），碱抢走质子——一场抢来抢去。</text>
+<rect x="70" y="120" width="450" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,128 v164" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="193.42000000000002" font-size="13" text-anchor="start" fill="#1b1a17" class="h">酸</text>
+<text x="84" y="212.86" font-size="12" text-anchor="start" fill="#463f38">质子给得出去</text>
+<text x="84" y="232.3" font-size="12" text-anchor="start" fill="#463f38">——它是「给」的一方</text>
+<rect x="550" y="120" width="440" height="180" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M551.6,128 v164" stroke="#2f6357" stroke-width="3.5" stroke-linecap="round"/>
+<text x="564" y="193.42000000000002" font-size="13" text-anchor="start" fill="#1b1a17" class="h">碱</text>
+<text x="564" y="212.86" font-size="12" text-anchor="start" fill="#463f38">质子抢得过来</text>
+<text x="564" y="232.3" font-size="12" text-anchor="start" fill="#463f38">——它是「收」的一方</text>
+<text x="530" y="350" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">酸 + 碱 → 把质子交出去、接过来</text>
+<rect x="70" y="400" width="920" height="80" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,408 v64" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="442.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">这一册只用这一个模型讲酸碱——更细的「共轭酸碱对」放到深水区，正文不展开。</text>
+</svg>

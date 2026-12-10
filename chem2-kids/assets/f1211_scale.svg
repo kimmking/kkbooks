@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="510" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">烧杯与塔</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">同一个反应，在烧杯里能做出来，不等于在塔里做得起——规模是另一门学问。</text>
+<rect x="160" y="180" width="140" height="180" rx="4" fill="none" stroke="#2f6357" stroke-width="2"/>
+<text x="230" y="390" font-size="12" text-anchor="middle" fill="#2f6357" class="h">烧杯：几克</text>
+<rect x="640" y="120" width="220" height="240" rx="3" fill="#d8d2c4" stroke="#463f38" stroke-width="1.2"/>
+<text x="750" y="390" font-size="12" text-anchor="middle" fill="#4b3a63" class="h">反应塔：几十米高</text>
+<path d="M320,280 L620,280" fill="none" stroke="#a8781f" stroke-width="2.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="470" y="255" font-size="12" text-anchor="middle" fill="#a8781f">放大 ≠ 按比例乘</text>
+<rect x="70" y="430" width="920" height="70" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,438 v54" stroke="#4b3a63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="467.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">放大之后：散热、传质、搅拌、安全，全变成新问题——「做出来」和「做得起」是两件事。</text>
+</svg>

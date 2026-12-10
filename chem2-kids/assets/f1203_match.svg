@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8273"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f6357"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a8781f"/></marker></defs><rect width="1060" height="500" fill="#f3f0e7"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#463f38}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8273}.f{fill:#8a8273}.r{fill:#4b3a63}.t{fill:#2f6357}.g{fill:#a8781f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">火柴和一封信</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8273">火柴一划就着，信放十年也不烂——差别在「起步的那道坎」。</text>
+<path d="M120,360 L940,360" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M120,360 L120,120" fill="none" stroke="#463f38" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<polyline points="160,340 240,300 300,200 420,180 560,170" fill="none" stroke="#2f6357" stroke-width="2.8"/>
+<text x="300" y="150" font-size="12" text-anchor="start" fill="#2f6357">火柴：坎低，一划就过</text>
+<polyline points="160,340 260,250 360,130 520,120 700,115" fill="none" stroke="#4b3a63" stroke-width="2.8"/>
+<text x="430" y="165" font-size="12" text-anchor="start" fill="#4b3a63">信：坎高，常温过不去</text>
+<text x="540" y="390" font-size="12" text-anchor="middle" fill="#8a8273">反应进程 →</text>
+<rect x="70" y="420" width="920" height="70" rx="3" fill="#fdfaf1" stroke="#d6d0bd" stroke-width="1.2"/>
+<path d="M71.6,428 v54" stroke="#a8781f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="457.64" font-size="12" text-anchor="start" fill="#1b1a17" class="h">活化能 = 起步要跨的坎。坎低的反应容易发生，坎高的要加热、加压才走得动。</text>
+</svg>
