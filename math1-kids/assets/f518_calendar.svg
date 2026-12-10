@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="460" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一百天以后是周几</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">七个位置，转一圈回到原地。遇到「几天以后」「几年以后」「第几次」，先问：模几？</text>
+<circle cx="260.0" cy="152.0" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="260.0" y="157.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">一</text>
+<circle cx="344.43780010654723" cy="192.6631013992568" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="344.43780010654723" y="197.6631013992568" font-size="13" text-anchor="middle" fill="#4a463f" class="h">二</text>
+<circle cx="365.29221451563694" cy="284.03226086728193" r="22" fill="#2f3d63" stroke="#8a8478" stroke-width="1.4"/>
+<text x="365.29221451563694" y="289.03226086728193" font-size="13" text-anchor="middle" fill="#faf9f3" class="h">三</text>
+<circle cx="306.8594438246963" cy="357.3046377334613" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="306.8594438246963" y="362.3046377334613" font-size="13" text-anchor="middle" fill="#4a463f" class="h">四</text>
+<circle cx="213.14055617530374" cy="357.3046377334613" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="213.14055617530374" y="362.3046377334613" font-size="13" text-anchor="middle" fill="#4a463f" class="h">五</text>
+<circle cx="154.70778548436306" cy="284.03226086728193" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="154.70778548436306" y="289.03226086728193" font-size="13" text-anchor="middle" fill="#4a463f" class="h">六</text>
+<circle cx="175.56219989345277" cy="192.6631013992568" r="22" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<text x="175.56219989345277" y="197.6631013992568" font-size="13" text-anchor="middle" fill="#4a463f" class="h">日</text>
+<circle cx="260" cy="260" r="108" fill="none" stroke="#d5d3c8" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="260" y="254" font-size="11.5" text-anchor="middle" fill="#8a8478">今天</text>
+<text x="260" y="274" font-size="14" text-anchor="middle" fill="#2f3d63" class="h">周三</text>
+<circle cx="430" cy="130" r="17" fill="#4a6b5a" opacity=".12"/><circle cx="430" cy="130" r="17" fill="none" stroke="#4a6b5a" stroke-width="1.4"/><text x="430" y="134.32" font-size="12" text-anchor="middle" fill="#4a6b5a" class="h">+100</text>
+<text x="456" y="136" font-size="12" text-anchor="start" fill="#4a463f">天后</text>
+<rect x="430" y="170" width="540" height="96" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M431.6,178 v80" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="444" y="201.53" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">100 ÷ 7 = 14 余 2</text>
+<text x="444" y="220.97" font-size="12" text-anchor="start" fill="#4a463f">十四圈整圈不管它，只看剩下的两步：</text>
+<text x="444" y="240.41" font-size="12" text-anchor="start" fill="#4a463f">周三往后走两天 → 周五</text>
+<rect x="430" y="288" width="540" height="86" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="444" y="315.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">为什么整圈可以不管</text>
+<text x="444" y="333.75" font-size="11.5" text-anchor="start" fill="#4a463f">七个位置，走七步回到原处；走十四步、七十步，</text>
+<text x="444" y="352.38" font-size="11.5" text-anchor="start" fill="#4a463f">也都回到原处。所以只有余数带走的那几步算数。</text>
+<text x="70" y="430" font-size="11.5" text-anchor="start" fill="#8a8478">换一个容器，问题长得一模一样：模 12 是钟，模 7 是星期，模 10 是末位数字。</text>
+</svg>

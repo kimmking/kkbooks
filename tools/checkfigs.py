@@ -29,11 +29,25 @@ def num(v, d=0.0):
 
 
 def parse_path_bbox(d):
-    """粗解析路径包围盒：支持 M/L/Q/H/V 与相对小写。"""
+    """粗解析路径包围盒：支持 M/L/H/V/C/S/Q/T/A 与相对小写。
+
+    注意：命令字母必须全部收进分词正则，否则 `C`/`A` 的数字会被前一条命令吸收，
+    坐标流错位后 tokens 不够取，早期版本会在这里抛 IndexError（数学上/中两卷就踩到了）。
+    """
     pts = []
-    tokens = re.findall(r"[MmLlQqHhVvZz]|-?\d*\.?\d+", d or "")
+    tokens = re.findall(r"[MmLlHhVvCcSsQqTtAaZz]|-?\d*\.?\d+(?:[eE][-+]?\d+)?", d or "")
     i, x, y, start = 0, 0.0, 0.0, (0.0, 0.0)
     cur = None
+
+    def take(n):
+        """取 n 个数字；不够就返回 None（坏路径直接放弃，不抛异常）。"""
+        nonlocal i
+        if i + n > len(tokens):
+            return None
+        vals = [num(t) for t in tokens[i:i + n]]
+        i += n
+        return vals
+
     while i < len(tokens):
         tk = tokens[i]
         if re.match(r"[A-Za-z]", tk):
@@ -43,49 +57,85 @@ def parse_path_bbox(d):
         if cur is None:
             i += 1
             continue
+        if cur in "Zz":
+            pts.append(start)
+            i += 1
+            cur = None
+            continue
+
         if cur in "Mm":
-            nx, ny = num(tokens[i]), num(tokens[i + 1])
-            i += 2
-            if cur == "m":
-                x, y = x + nx, y + ny
-            else:
-                x, y = nx, ny
+            v = take(2)
+            if v is None:
+                break
+            nx, ny = v
+            x, y = (x + nx, y + ny) if cur == "m" else (nx, ny)
             if not pts:
                 start = (x, y)
             pts.append((x, y))
         elif cur in "Ll":
-            nx, ny = num(tokens[i]), num(tokens[i + 1])
-            i += 2
-            if cur == "l":
-                x, y = x + nx, y + ny
-            else:
-                x, y = nx, ny
+            v = take(2)
+            if v is None:
+                break
+            nx, ny = v
+            x, y = (x + nx, y + ny) if cur == "l" else (nx, ny)
             pts.append((x, y))
-        elif cur in "Qq":
-            c1x, c1y = num(tokens[i]), num(tokens[i + 1])
-            nx, ny = num(tokens[i + 2]), num(tokens[i + 3])
-            i += 4
-            if cur == "q":
-                c1x += x
-                c1y += y
-                nx += x
-                ny += y
-            pts.append((c1x, c1y))
-            pts.append((nx, ny))
-            x, y = nx, ny
         elif cur in "Hh":
-            nx = num(tokens[i])
-            i += 1
-            x = nx if cur == "H" else x + nx
+            v = take(1)
+            if v is None:
+                break
+            x = v[0] if cur == "H" else x + v[0]
             pts.append((x, y))
         elif cur in "Vv":
-            ny = num(tokens[i])
-            i += 1
-            y = ny if cur == "V" else y + ny
+            v = take(1)
+            if v is None:
+                break
+            y = v[0] if cur == "V" else y + v[0]
             pts.append((x, y))
-        elif cur in "Zz":
-            pts.append(start)
-            i += 1
+        elif cur in "Cc":
+            v = take(6)
+            if v is None:
+                break
+            c1 = (v[0], v[1]); c2 = (v[2], v[3]); e = (v[4], v[5])
+            if cur == "c":
+                c1 = (c1[0] + x, c1[1] + y); c2 = (c2[0] + x, c2[1] + y); e = (e[0] + x, e[1] + y)
+            pts += [c1, c2, e]
+            x, y = e
+        elif cur in "Ss":
+            v = take(4)
+            if v is None:
+                break
+            c2 = (v[0], v[1]); e = (v[2], v[3])
+            if cur == "s":
+                c2 = (c2[0] + x, c2[1] + y); e = (e[0] + x, e[1] + y)
+            pts += [c2, e]
+            x, y = e
+        elif cur in "Qq":
+            v = take(4)
+            if v is None:
+                break
+            c1 = (v[0], v[1]); e = (v[2], v[3])
+            if cur == "q":
+                c1 = (c1[0] + x, c1[1] + y); e = (e[0] + x, e[1] + y)
+            pts += [c1, e]
+            x, y = e
+        elif cur in "Tt":
+            v = take(2)
+            if v is None:
+                break
+            e = (v[0], v[1])
+            if cur == "t":
+                e = (e[0] + x, e[1] + y)
+            pts.append(e)
+            x, y = e
+        elif cur in "Aa":
+            v = take(7)
+            if v is None:
+                break
+            rx, ry, _rot, _laf, _sf, ex, ey = v
+            e = (ex, ey) if cur == "A" else (x + ex, y + ey)
+            # 圆弧按端点 ± 半径兜住（保守，略大于真实范围）
+            pts += [(e[0] - rx, e[1] - ry), (e[0] + rx, e[1] + ry), e]
+            x, y = e
         else:
             i += 1
     if not pts:

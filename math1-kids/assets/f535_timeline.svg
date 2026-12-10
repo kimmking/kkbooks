@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 590" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="590" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一条线上的两千三百年</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">只标那些「从此以后不一样了」的节点。中间的空白，比节点多得多。</text>
+<path d="M210,104 L210,528" fill="none" stroke="#d5d3c8" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="210" cy="118" r="3.4" fill="#8a8478"/>
+<text x="196" y="122" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">约前 300</text>
+<text x="226" y="122" font-size="11" text-anchor="start" fill="#1b1a17">《几何原本》</text>
+<text x="520" y="122" font-size="10.5" text-anchor="start" fill="#8a8478">把证明写成链条</text>
+<circle cx="210" cy="144" r="3.4" fill="#8a8478"/>
+<text x="196" y="148" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">约前 240</text>
+<text x="226" y="148" font-size="11" text-anchor="start" fill="#1b1a17">埃拉托色尼的筛</text>
+<text x="520" y="148" font-size="10.5" text-anchor="start" fill="#8a8478">素数可以筛出来</text>
+<circle cx="210" cy="170" r="3.4" fill="#8a8478"/>
+<text x="196" y="174" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">263</text>
+<text x="226" y="174" font-size="11" text-anchor="start" fill="#1b1a17">刘徽注《九章》</text>
+<text x="520" y="174" font-size="10.5" text-anchor="start" fill="#8a8478">割圆术：用有限逼近无限</text>
+<circle cx="210" cy="196" r="3.4" fill="#8a8478"/>
+<text x="196" y="200" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">约 820</text>
+<text x="226" y="200" font-size="11" text-anchor="start" fill="#1b1a17">花拉子米《代数学》</text>
+<text x="520" y="200" font-size="10.5" text-anchor="start" fill="#8a8478">未知量有了记号</text>
+<circle cx="210" cy="222" r="3.4" fill="#8a8478"/>
+<text x="196" y="226" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1247</text>
+<text x="226" y="226" font-size="11" text-anchor="start" fill="#1b1a17">秦九韶大衍求一术</text>
+<text x="520" y="226" font-size="10.5" text-anchor="start" fill="#8a8478">同余组一次解完</text>
+<circle cx="210" cy="248" r="3.4" fill="#8a8478"/>
+<text x="196" y="252" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1637</text>
+<text x="226" y="252" font-size="11" text-anchor="start" fill="#1b1a17">笛卡尔《几何学》</text>
+<text x="520" y="252" font-size="10.5" text-anchor="start" fill="#8a8478">图形变成式子</text>
+<circle cx="210" cy="274" r="3.4" fill="#8a8478"/>
+<text x="196" y="278" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1736</text>
+<text x="226" y="278" font-size="11" text-anchor="start" fill="#1b1a17">欧拉：七座桥</text>
+<text x="520" y="278" font-size="10.5" text-anchor="start" fill="#8a8478">位置比距离重要</text>
+<circle cx="210" cy="300" r="3.4" fill="#8a8478"/>
+<text x="196" y="304" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1799 / 1801</text>
+<text x="226" y="304" font-size="11" text-anchor="start" fill="#1b1a17">高斯《算术研究》</text>
+<text x="520" y="304" font-size="10.5" text-anchor="start" fill="#8a8478">同余有了系统记号</text>
+<circle cx="210" cy="326" r="3.4" fill="#8a8478"/>
+<text x="196" y="330" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1829 / 1832</text>
+<text x="226" y="330" font-size="11" text-anchor="start" fill="#1b1a17">非欧几何</text>
+<text x="520" y="330" font-size="10.5" text-anchor="start" fill="#8a8478">公理不必唯一</text>
+<circle cx="210" cy="352" r="3.4" fill="#8a8478"/>
+<text x="196" y="356" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1874 / 1891</text>
+<text x="226" y="356" font-size="11" text-anchor="start" fill="#1b1a17">康托尔：一一对应、对角线</text>
+<text x="520" y="356" font-size="10.5" text-anchor="start" fill="#8a8478">无穷分了层</text>
+<circle cx="210" cy="378" r="3.4" fill="#8a8478"/>
+<text x="196" y="382" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1889</text>
+<text x="226" y="382" font-size="11" text-anchor="start" fill="#1b1a17">皮亚诺五条公理</text>
+<text x="520" y="382" font-size="10.5" text-anchor="start" fill="#8a8478">自然数被定义</text>
+<circle cx="210" cy="404" r="3.4" fill="#2f3d63"/>
+<text x="196" y="408" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1902</text>
+<text x="226" y="408" font-size="11" text-anchor="start" fill="#1b1a17">罗素的信</text>
+<text x="520" y="408" font-size="10.5" text-anchor="start" fill="#8a8478">体系可以从内部被戳穿</text>
+<circle cx="210" cy="430" r="3.4" fill="#2f3d63"/>
+<text x="196" y="434" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1931</text>
+<text x="226" y="434" font-size="11" text-anchor="start" fill="#1b1a17">哥德尔不完备</text>
+<text x="520" y="434" font-size="10.5" text-anchor="start" fill="#8a8478">真 ≠ 可证</text>
+<circle cx="210" cy="456" r="3.4" fill="#2f3d63"/>
+<text x="196" y="460" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1936</text>
+<text x="226" y="460" font-size="11" text-anchor="start" fill="#1b1a17">图灵：停机问题</text>
+<text x="520" y="460" font-size="10.5" text-anchor="start" fill="#8a8478">算也有边界</text>
+<circle cx="210" cy="482" r="3.4" fill="#2f3d63"/>
+<text x="196" y="486" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">1963</text>
+<text x="226" y="486" font-size="11" text-anchor="start" fill="#1b1a17">科恩：连续统假设独立</text>
+<text x="520" y="486" font-size="10.5" text-anchor="start" fill="#8a8478">有些问题在体系内没有答案</text>
+<circle cx="210" cy="508" r="3.4" fill="#8a8478"/>
+<text x="196" y="512" font-size="10.5" text-anchor="end" fill="#4a463f" class="h">2013</text>
+<text x="226" y="512" font-size="11" text-anchor="start" fill="#1b1a17">张益唐：素数间隔有界</text>
+<text x="520" y="512" font-size="10.5" text-anchor="start" fill="#8a8478">老问题还能被推一步</text>
+</svg>

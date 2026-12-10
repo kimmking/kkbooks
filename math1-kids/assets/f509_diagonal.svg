@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 530" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="530" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">逐位取反</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">康托尔 1891 年的动作：把 0 到 1 之间所有的数排成一张表，然后沿着对角线，把每一位都改掉。</text>
+<text x="70" y="120" font-size="12" text-anchor="start" fill="#1b1a17" class="h">假设所有的数都能排队：</text>
+<text x="70" y="144" font-size="10" text-anchor="start" fill="#8a8478">第 1 个：</text>
+<text x="150" y="144" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<rect x="167" y="128" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="181" y="144" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">0</text>
+<text x="215" y="144" font-size="12" text-anchor="middle" fill="#8a8478">5</text>
+<text x="249" y="144" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="283" y="144" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="317" y="144" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="351" y="144" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="380" y="144" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="178" font-size="10" text-anchor="start" fill="#8a8478">第 2 个：</text>
+<text x="150" y="178" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<text x="181" y="178" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<rect x="201" y="162" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="215" y="178" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">3</text>
+<text x="249" y="178" font-size="12" text-anchor="middle" fill="#8a8478">3</text>
+<text x="283" y="178" font-size="12" text-anchor="middle" fill="#8a8478">3</text>
+<text x="317" y="178" font-size="12" text-anchor="middle" fill="#8a8478">3</text>
+<text x="351" y="178" font-size="12" text-anchor="middle" fill="#8a8478">3</text>
+<text x="380" y="178" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="212" font-size="10" text-anchor="start" fill="#8a8478">第 3 个：</text>
+<text x="150" y="212" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<text x="181" y="212" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="215" y="212" font-size="12" text-anchor="middle" fill="#8a8478">1</text>
+<rect x="235" y="196" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="249" y="212" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">4</text>
+<text x="283" y="212" font-size="12" text-anchor="middle" fill="#8a8478">1</text>
+<text x="317" y="212" font-size="12" text-anchor="middle" fill="#8a8478">4</text>
+<text x="351" y="212" font-size="12" text-anchor="middle" fill="#8a8478">1</text>
+<text x="380" y="212" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="246" font-size="10" text-anchor="start" fill="#8a8478">第 4 个：</text>
+<text x="150" y="246" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<text x="181" y="246" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="215" y="246" font-size="12" text-anchor="middle" fill="#8a8478">2</text>
+<text x="249" y="246" font-size="12" text-anchor="middle" fill="#8a8478">7</text>
+<rect x="269" y="230" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="283" y="246" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">1</text>
+<text x="317" y="246" font-size="12" text-anchor="middle" fill="#8a8478">8</text>
+<text x="351" y="246" font-size="12" text-anchor="middle" fill="#8a8478">2</text>
+<text x="380" y="246" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="280" font-size="10" text-anchor="start" fill="#8a8478">第 5 个：</text>
+<text x="150" y="280" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<text x="181" y="280" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="215" y="280" font-size="12" text-anchor="middle" fill="#8a8478">9</text>
+<text x="249" y="280" font-size="12" text-anchor="middle" fill="#8a8478">9</text>
+<text x="283" y="280" font-size="12" text-anchor="middle" fill="#8a8478">9</text>
+<rect x="303" y="264" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="317" y="280" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">9</text>
+<text x="351" y="280" font-size="12" text-anchor="middle" fill="#8a8478">9</text>
+<text x="380" y="280" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="314" font-size="10" text-anchor="start" fill="#8a8478">第 6 个：</text>
+<text x="150" y="314" font-size="11" text-anchor="start" fill="#4a463f">0.</text>
+<text x="181" y="314" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="215" y="314" font-size="12" text-anchor="middle" fill="#8a8478">4</text>
+<text x="249" y="314" font-size="12" text-anchor="middle" fill="#8a8478">0</text>
+<text x="283" y="314" font-size="12" text-anchor="middle" fill="#8a8478">6</text>
+<text x="317" y="314" font-size="12" text-anchor="middle" fill="#8a8478">2</text>
+<rect x="337" y="298" width="30" height="24" rx="1.6" fill="#e8dfd9" stroke="#2f3d63" stroke-width="1.2"/>
+<text x="351" y="314" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">5</text>
+<text x="380" y="314" font-size="11" text-anchor="start" fill="#8a8478">…</text>
+<text x="70" y="380" font-size="11.5" text-anchor="start" fill="#8a5a2b" class="h">沿对角线取出的六位：5 3 4 1 9 5</text>
+<text x="70" y="404" font-size="11.5" text-anchor="start" fill="#2f3d63" class="h">每一位都改掉（5→4，3→2，4→5 …）：4 2 5 0 8 4 …</text>
+<rect x="560" y="328" width="430" height="100" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M561.6,336 v84" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="352.805" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">这个新数不在表里</text>
+<text x="574" y="371.435" font-size="11.5" text-anchor="start" fill="#4a463f">它跟第 1 个数至少第一位不同，</text>
+<text x="574" y="390.065" font-size="11.5" text-anchor="start" fill="#4a463f">跟第 2 个至少第二位不同……</text>
+<text x="574" y="408.695" font-size="11.5" text-anchor="start" fill="#4a463f">所以任何一行都不是它。</text>
+<rect x="70" y="436" width="920" height="68" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M71.6,444 v52" stroke="#4a6b5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="463.435" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">于是假设塌了</text>
+<text x="84" y="482.065" font-size="11.5" text-anchor="start" fill="#4a463f">如果 0 到 1 之间的数真能排队，就能造出一个不在队里的数——不可能。所以它们排不成队。</text>
+</svg>

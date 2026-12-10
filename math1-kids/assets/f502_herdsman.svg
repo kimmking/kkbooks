@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="560" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一一对应</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">牧人不会写「四」这个字，但他每天傍晚都数得清牛少没少。数不是符号，是配对。</text>
+<path d="M800,120 L800,420" fill="none" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="176" cy="150" rx="44" ry="24" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<circle cx="226" cy="130" r="14" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M226,116 L240,106" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M152,174 L152,194" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M200,174 L200,194" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M250,150 L788,150" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 5" stroke-linecap="round"/>
+<circle cx="800" cy="150" r="8" fill="#8a5a2b"/>
+<text x="830" y="155" font-size="11.5" text-anchor="start" fill="#8a8478">第 1 个结</text>
+<ellipse cx="176" cy="222" rx="44" ry="24" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<circle cx="226" cy="202" r="14" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M226,188 L240,178" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M152,246 L152,266" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M200,246 L200,266" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M250,222 L788,222" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 5" stroke-linecap="round"/>
+<circle cx="800" cy="222" r="8" fill="#8a5a2b"/>
+<text x="830" y="227" font-size="11.5" text-anchor="start" fill="#8a8478">第 2 个结</text>
+<ellipse cx="176" cy="294" rx="44" ry="24" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<circle cx="226" cy="274" r="14" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M226,260 L240,250" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M152,318 L152,338" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M200,318 L200,338" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M250,294 L788,294" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 5" stroke-linecap="round"/>
+<circle cx="800" cy="294" r="8" fill="#8a5a2b"/>
+<text x="830" y="299" font-size="11.5" text-anchor="start" fill="#8a8478">第 3 个结</text>
+<ellipse cx="176" cy="366" rx="44" ry="24" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<circle cx="226" cy="346" r="14" fill="#faf9f3" stroke="#8a8478" stroke-width="1.4"/>
+<path d="M226,332 L240,322" fill="none" stroke="#8a8478" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M152,390 L152,410" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M200,390 L200,410" fill="none" stroke="#8a8478" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M250,366 L788,366" fill="none" stroke="#8a8478" stroke-width="1.1" stroke-dasharray="4 5" stroke-linecap="round"/>
+<circle cx="800" cy="366" r="8" fill="#8a5a2b"/>
+<text x="830" y="371" font-size="11.5" text-anchor="start" fill="#8a8478">第 4 个结</text>
+<text x="176" y="440" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">四头牛</text>
+<text x="800" y="440" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">四个结</text>
+<rect x="70" y="470" width="920" height="66" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M71.6,478 v50" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="496.545" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">关键不在「四」这个字，在那条一对一的线</text>
+<text x="530.0" y="515.1750000000001" font-size="11.5" text-anchor="middle" fill="#4a463f">明天多一头牛，就多打一个结。结和牛之间没有名字，只有一条线——这条线才是数。</text>
+</svg>

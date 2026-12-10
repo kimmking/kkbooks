@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 610" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="610" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">从一根绳子到一台计算机</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">两段长时间空白：欧几里得到笛卡尔近两千年，几何没换过方法；1976 到 2003，两个大问题都靠「非传统」办法解决。</text>
+<path d="M230,104 L230,584" fill="none" stroke="#d2d3c6" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="230" cy="118" r="3.4" fill="#828879"/>
+<text x="214" y="122" font-size="10.5" text-anchor="end" fill="#454a44" class="h">约前 300</text>
+<text x="248" y="122" font-size="11" text-anchor="start" fill="#1a1b18">《几何原本》</text>
+<text x="600" y="122" font-size="10.5" text-anchor="start" fill="#828879">把证明写成链条</text>
+<circle cx="230" cy="152" r="3.4" fill="#828879"/>
+<text x="214" y="156" font-size="10.5" text-anchor="end" fill="#454a44" class="h">约前 250</text>
+<text x="248" y="156" font-size="11" text-anchor="start" fill="#1a1b18">阿基米德：球与圆柱</text>
+<text x="600" y="156" font-size="10.5" text-anchor="start" fill="#828879">用穷竭法算体积</text>
+<circle cx="230" cy="186" r="3.4" fill="#828879"/>
+<text x="214" y="190" font-size="10.5" text-anchor="end" fill="#454a44" class="h">约 100</text>
+<text x="248" y="190" font-size="11" text-anchor="start" fill="#1a1b18">《天文学大成》</text>
+<text x="600" y="190" font-size="10.5" text-anchor="start" fill="#828879">弦表与球面三角</text>
+<circle cx="230" cy="220" r="3.4" fill="#828879"/>
+<text x="214" y="224" font-size="10.5" text-anchor="end" fill="#454a44" class="h">263</text>
+<text x="248" y="224" font-size="11" text-anchor="start" fill="#1a1b18">刘徽注《九章》</text>
+<text x="600" y="224" font-size="10.5" text-anchor="start" fill="#828879">割圆术</text>
+<circle cx="230" cy="254" r="3.4" fill="#828879"/>
+<text x="214" y="258" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1077</text>
+<text x="248" y="258" font-size="11" text-anchor="start" fill="#1a1b18">海亚姆：三次方程</text>
+<text x="600" y="258" font-size="10.5" text-anchor="start" fill="#828879">圆锥曲线交点</text>
+<circle cx="230" cy="288" r="3.4" fill="#828879"/>
+<text x="214" y="292" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1637</text>
+<text x="248" y="292" font-size="11" text-anchor="start" fill="#1a1b18">笛卡尔《几何学》</text>
+<text x="600" y="292" font-size="10.5" text-anchor="start" fill="#828879">图形变成式子</text>
+<circle cx="230" cy="322" r="3.4" fill="#828879"/>
+<text x="214" y="326" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1736</text>
+<text x="248" y="326" font-size="11" text-anchor="start" fill="#1a1b18">欧拉：七座桥</text>
+<text x="600" y="326" font-size="10.5" text-anchor="start" fill="#828879">位置比距离重要</text>
+<circle cx="230" cy="356" r="3.4" fill="#828879"/>
+<text x="214" y="360" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1829</text>
+<text x="248" y="360" font-size="11" text-anchor="start" fill="#1a1b18">罗巴切夫斯基：非欧几何</text>
+<text x="600" y="360" font-size="10.5" text-anchor="start" fill="#828879">平行线不止一种</text>
+<circle cx="230" cy="390" r="3.4" fill="#828879"/>
+<text x="214" y="394" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1837</text>
+<text x="248" y="394" font-size="11" text-anchor="start" fill="#1a1b18">旺策尔：三等分不可能</text>
+<text x="600" y="394" font-size="10.5" text-anchor="start" fill="#828879">代数管住作图</text>
+<circle cx="230" cy="424" r="3.4" fill="#828879"/>
+<text x="214" y="428" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1858</text>
+<text x="248" y="428" font-size="11" text-anchor="start" fill="#1a1b18">莫比乌斯带</text>
+<text x="600" y="428" font-size="10.5" text-anchor="start" fill="#828879">一个面的曲面</text>
+<circle cx="230" cy="458" r="3.4" fill="#2c5d63"/>
+<text x="214" y="462" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1852 — 1976</text>
+<text x="248" y="462" font-size="11" text-anchor="start" fill="#1a1b18">四色定理</text>
+<text x="600" y="462" font-size="10.5" text-anchor="start" fill="#828879">124 年，最后靠机器</text>
+<circle cx="230" cy="492" r="3.4" fill="#828879"/>
+<text x="214" y="496" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1895</text>
+<text x="248" y="496" font-size="11" text-anchor="start" fill="#1a1b18">庞加莱《位置分析》</text>
+<text x="600" y="496" font-size="10.5" text-anchor="start" fill="#828879">拓扑学成立</text>
+<circle cx="230" cy="526" r="3.4" fill="#2c5d63"/>
+<text x="214" y="530" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1904 — 2003</text>
+<text x="248" y="530" font-size="11" text-anchor="start" fill="#1a1b18">庞加莱猜想</text>
+<text x="600" y="530" font-size="10.5" text-anchor="start" fill="#828879">里奇流，佩雷尔曼</text>
+<circle cx="230" cy="560" r="3.4" fill="#828879"/>
+<text x="214" y="564" font-size="10.5" text-anchor="end" fill="#454a44" class="h">1996</text>
+<text x="248" y="564" font-size="11" text-anchor="start" fill="#1a1b18">高斯：正十七边形</text>
+<text x="600" y="564" font-size="10.5" text-anchor="start" fill="#828879">作图判据</text>
+</svg>

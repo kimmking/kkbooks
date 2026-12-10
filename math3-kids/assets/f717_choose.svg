@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 418" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="418" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">挑出来：为什么要除</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">从 5 个人里挑 3 个组队，顺序不算不同。先按「排」数出 60，再除掉组内的重复。</text>
+<text x="70" y="120" font-size="12" text-anchor="start" fill="#1c1a15" class="h">先按顺序数：60 种</text>
+<rect x="80" y="146" width="110" height="34" rx="2" fill="#e6d6c2" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="135" y="168" font-size="12" text-anchor="middle" fill="#7a3f2a" class="h">ABC</text>
+<rect x="210" y="146" width="110" height="34" rx="2" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="265" y="168" font-size="12" text-anchor="middle" fill="#8a8271">ACB</text>
+<rect x="340" y="146" width="110" height="34" rx="2" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="395" y="168" font-size="12" text-anchor="middle" fill="#8a8271">BAC</text>
+<rect x="80" y="194" width="110" height="34" rx="2" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="135" y="216" font-size="12" text-anchor="middle" fill="#8a8271">BCA</text>
+<rect x="210" y="194" width="110" height="34" rx="2" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="265" y="216" font-size="12" text-anchor="middle" fill="#8a8271">CAB</text>
+<rect x="340" y="194" width="110" height="34" rx="2" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="395" y="216" font-size="12" text-anchor="middle" fill="#8a8271">CBA</text>
+<text x="70" y="268" font-size="11" text-anchor="start" fill="#7a3f2a" class="h">这 6 个，都是「同一个人队」</text>
+<path d="M80,290 v7 h420 v-7" fill="none" stroke="#7c6a2f" stroke-width="1.2"/>
+<text x="290.0" y="310" font-size="10.5" text-anchor="middle" fill="#7c6a2f">6 种排法 = 3! </text>
+<text x="70" y="340" font-size="15" text-anchor="start" fill="#7a3f2a" class="h">60 ÷ 6 = 10 种队伍</text>
+<rect x="560" y="130" width="430" height="106" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M561.6,138 v90" stroke="#7a3f2a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="160.125" font-size="12" text-anchor="start" fill="#1c1a15" class="h">除法的意思是「同一个东西被数了几遍」</text>
+<text x="574" y="177.135" font-size="10.5" text-anchor="start" fill="#4a453a">三个人内部怎么排，都算同一队，</text>
+<text x="574" y="194.145" font-size="10.5" text-anchor="start" fill="#4a453a">而三个人有 3! = 6 种排法。</text>
+<text x="574" y="211.155" font-size="10.5" text-anchor="start" fill="#4a453a">所以数出来的 60，每种队伍多算了 6 次。</text>
+<rect x="560" y="250" width="430" height="106" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M561.6,258 v90" stroke="#3f5a6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="280.125" font-size="12" text-anchor="start" fill="#1c1a15" class="h">判断排列还是组合，只问一句</text>
+<text x="574" y="297.135" font-size="10.5" text-anchor="start" fill="#4a453a">把两个结果交换一下，是不是同一个结果？</text>
+<text x="574" y="314.145" font-size="10.5" text-anchor="start" fill="#4a453a">是 → 组合（除以重复）。</text>
+<text x="574" y="331.155" font-size="10.5" text-anchor="start" fill="#4a453a">不是 → 排列（顺序算不同）。</text>
+<text x="70" y="396" font-size="11.5" text-anchor="start" fill="#8a8271">「除以 k!」不用背，只要想清楚：我数的对象，被重复数了几遍。</text>
+</svg>

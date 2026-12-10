@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="560" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">读完以后读什么</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">八本。前两本讲怎么想，中间三本是题集，后三本走得更远。</text>
+<rect x="70" y="108" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="86" y="134" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《怎样解题》</text>
+<text x="86" y="156" font-size="10.5" text-anchor="start" fill="#4a453a">波利亚</text>
+<text x="86" y="180" font-size="10" text-anchor="start" fill="#8a8271">四步法，这一册的四个动作来自这里（配全书）</text>
+<rect x="540" y="108" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="556" y="134" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《数学与猜想》</text>
+<text x="556" y="156" font-size="10.5" text-anchor="start" fill="#4a453a">波利亚</text>
+<text x="556" y="180" font-size="10" text-anchor="start" fill="#8a8271">讲「怎么猜规律」，比上一本更细（配第二、五章）</text>
+<rect x="70" y="216" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="86" y="242" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《数学奥林匹克小丛书·组合》</text>
+<text x="86" y="264" font-size="10.5" text-anchor="start" fill="#4a453a">单墫 等</text>
+<text x="86" y="288" font-size="10" text-anchor="start" fill="#8a8271">题多、答案详细，适合闷头做（配一、四、八章）</text>
+<rect x="540" y="216" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="556" y="242" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《具体数学》</text>
+<text x="556" y="264" font-size="10.5" text-anchor="start" fill="#4a453a">格雷厄姆 等</text>
+<text x="556" y="288" font-size="10" text-anchor="start" fill="#8a8271">组合与计数的正经教材，前几章就能读（配第二、三章）</text>
+<rect x="70" y="324" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="86" y="350" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《概率论及其应用》</text>
+<text x="86" y="372" font-size="10.5" text-anchor="start" fill="#4a453a">费勒</text>
+<text x="86" y="396" font-size="10" text-anchor="start" fill="#8a8271">第一卷前几章不需要微积分（配第六、七章）</text>
+<rect x="540" y="324" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="556" y="350" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《随机性》</text>
+<text x="556" y="372" font-size="10.5" text-anchor="start" fill="#4a453a">贝内特</text>
+<text x="556" y="396" font-size="10" text-anchor="start" fill="#8a8271">讲人怎么被概率骗，例子极好（配第六、七章）</text>
+<rect x="70" y="432" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="86" y="458" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《怎样证明数学问题》</text>
+<text x="86" y="480" font-size="10.5" text-anchor="start" fill="#4a453a">波利亚</text>
+<text x="86" y="504" font-size="10" text-anchor="start" fill="#8a8271">证「有」和证「没有」的完整方法（配第八章）</text>
+<rect x="540" y="432" width="440" height="92" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="556" y="458" font-size="12" text-anchor="start" fill="#1c1a15" class="h">《信息论》</text>
+<text x="556" y="480" font-size="10.5" text-anchor="start" fill="#4a453a">任何入门本</text>
+<text x="556" y="504" font-size="10" text-anchor="start" fill="#8a8271">香农那套东西的通俗讲法（配第七章）</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 496" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="496" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">五句话，长出全部自然数</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">皮亚诺 1889 年做的事：把「自然数是什么」换成一个更小的问题——「它得守哪几条规矩」。</text>
+<circle cx="96" cy="132" r="13" fill="#8a5a2b" opacity=".12"/><circle cx="96" cy="132" r="13" fill="none" stroke="#8a5a2b" stroke-width="1.4"/><text x="96" y="136.32" font-size="12" text-anchor="middle" fill="#8a5a2b" class="h">1</text>
+<text x="126" y="137" font-size="11.5" text-anchor="start" fill="#4a463f">1 是一个自然数。</text>
+<circle cx="96" cy="194" r="13" fill="#8a5a2b" opacity=".12"/><circle cx="96" cy="194" r="13" fill="none" stroke="#8a5a2b" stroke-width="1.4"/><text x="96" y="198.32" font-size="12" text-anchor="middle" fill="#8a5a2b" class="h">2</text>
+<text x="126" y="199" font-size="11.5" text-anchor="start" fill="#4a463f">每个自然数 n 都有一个后继 n′。</text>
+<circle cx="96" cy="256" r="13" fill="#8a5a2b" opacity=".12"/><circle cx="96" cy="256" r="13" fill="none" stroke="#8a5a2b" stroke-width="1.4"/><text x="96" y="260.32" font-size="12" text-anchor="middle" fill="#8a5a2b" class="h">3</text>
+<text x="126" y="261" font-size="11.5" text-anchor="start" fill="#4a463f">1 不是任何数的后继。</text>
+<circle cx="96" cy="318" r="13" fill="#8a5a2b" opacity=".12"/><circle cx="96" cy="318" r="13" fill="none" stroke="#8a5a2b" stroke-width="1.4"/><text x="96" y="322.32" font-size="12" text-anchor="middle" fill="#8a5a2b" class="h">4</text>
+<text x="126" y="323" font-size="11.5" text-anchor="start" fill="#4a463f">后继相同的两个数，本身相同。</text>
+<circle cx="96" cy="380" r="13" fill="#8a5a2b" opacity=".12"/><circle cx="96" cy="380" r="13" fill="none" stroke="#8a5a2b" stroke-width="1.4"/><text x="96" y="384.32" font-size="12" text-anchor="middle" fill="#8a5a2b" class="h">5</text>
+<text x="126" y="385" font-size="11.5" text-anchor="start" fill="#4a463f">若一个性质对 1 成立、且对 n 成立则对 n′ 成立，则它对所有自然数成立。</text>
+<path d="M520,96 L520,430" fill="none" stroke="#d5d3c8" stroke-width="1.2" stroke-linecap="round"/>
+<text x="560" y="120" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">照着第 1、2 条往下写</text>
+<text x="560" y="168" font-size="15" text-anchor="start" fill="#2f3d63" class="h">1 → 1′ → 1′′ → 1′′′ → …</text>
+<text x="560" y="196" font-size="11" text-anchor="start" fill="#8a8478">我们习惯把它们叫作 1、2、3、4 …</text>
+<rect x="560" y="226" width="430" height="96" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M561.6,234 v80" stroke="#4a6b5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="258.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">注意第 5 条</text>
+<text x="574" y="276.75" font-size="11.5" text-anchor="start" fill="#4a463f">它就是上一章的归纳法。</text>
+<text x="574" y="295.38" font-size="11.5" text-anchor="start" fill="#4a463f">也就是说：归纳法不是「技巧」，是自然数的一条公理。</text>
+<rect x="560" y="342" width="430" height="84" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M561.6,350 v68" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="368.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">注意这五条里有什么</text>
+<text x="574" y="386.75" font-size="11.5" text-anchor="start" fill="#4a463f">没有「数」，没有「加」，没有「大小」。</text>
+<text x="574" y="405.38" font-size="11.5" text-anchor="start" fill="#4a463f">加法和乘法是后来用这五条定义出来的。</text>
+<text x="70" y="470" font-size="11.5" text-anchor="start" fill="#8a8478">「1+1=2」之所以要证明，是因为在皮亚诺这里，「2」还不是一个已知的东西，它只是 1′。</text>
+</svg>

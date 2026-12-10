@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 496" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="496" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">杯子和甜甜圈</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">压个坑、拉个把、把杯身压扁——全程没撕没粘，杯子就成了甜甜圈。所以它们「一样」。</text>
+<circle cx="150" cy="230" r="66" fill="#e8e4d4" stroke="#828879" stroke-width="1.6"/>
+<text x="150" y="340" font-size="11" text-anchor="middle" fill="#454a44" class="h">球</text>
+<path d="M236,230 L292,230" fill="none" stroke="#828879" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M314,230 a66,66 0 1 0 132,0 a66,66 0 0 0 -132,0" fill="#e8e4d4" stroke="#828879" stroke-width="1.6" transform="translate(0,0)"/>
+<ellipse cx="380" cy="190" rx="34" ry="20" fill="#faf9f1" stroke="#828879" stroke-width="1.2"/>
+<text x="380" y="340" font-size="11" text-anchor="middle" fill="#454a44" class="h">压一个坑</text>
+<path d="M466,230 L522,230" fill="none" stroke="#828879" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M556,230 a54,54 0 1 0 108,0 a54,54 0 0 0 -108,0" fill="#e8e4d4" stroke="#828879" stroke-width="1.6"/>
+<ellipse cx="610" cy="198" rx="30" ry="16" fill="#faf9f1" stroke="#828879" stroke-width="1.2"/>
+<path d="M662,224 q40,4 40,32 q0,28 -40,30" fill="none" stroke="#828879" stroke-width="9"/>
+<text x="610" y="340" font-size="11" text-anchor="middle" fill="#454a44" class="h">拉出杯把</text>
+<path d="M696,230 L752,230" fill="none" stroke="#828879" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<ellipse cx="840" cy="230" rx="74" ry="44" fill="none" stroke="#e0dcc8" stroke-width="16"/>
+<ellipse cx="840" cy="230" rx="74" ry="44" fill="none" stroke="#828879" stroke-width="1.4"/>
+<text x="840" y="340" font-size="11" text-anchor="middle" fill="#454a44" class="h">把杯身压扁</text>
+<rect x="70" y="386" width="920" height="88" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M71.6,394 v72" stroke="#2c5d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="406.02" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">为什么球变不过去</text>
+<text x="84" y="423.84" font-size="11" text-anchor="start" fill="#454a44">球没有洞，甜甜圈有一个洞。</text>
+<text x="84" y="441.65999999999997" font-size="11" text-anchor="start" fill="#454a44">「造一个洞」必须撕开或黏合，而这两件事都不许做。</text>
+<text x="84" y="459.47999999999996" font-size="11" text-anchor="start" fill="#454a44">所以洞的个数是这类变形里唯一不变的东西——它就是「同一个东西」的判据。</text>
+</svg>

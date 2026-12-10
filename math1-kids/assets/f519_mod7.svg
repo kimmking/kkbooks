@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 612" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="612" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">七乘七的一张表</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">模 7 的加法表：每一格写的是「两个数相加，再绕回 0 到 6」。你会发现整张表都在 0—6 里打转。</text>
+<rect x="110" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="143.0" font-size="14" text-anchor="middle" fill="#4a463f" class="h">+</text>
+<rect x="166" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">0</text>
+<rect x="222" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">1</text>
+<rect x="278" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">2</text>
+<rect x="334" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">3</text>
+<rect x="390" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">4</text>
+<rect x="446" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">5</text>
+<rect x="502" y="110" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="143.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">6</text>
+<rect x="110" y="166" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">0</text>
+<rect x="166" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="199.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="222" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="278" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="334" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="390" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="446" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="502" y="166" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="199.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="110" y="222" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">1</text>
+<rect x="166" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="222" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="278" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="334" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="390" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="446" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="255.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="502" y="222" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="255.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="110" y="278" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">2</text>
+<rect x="166" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="222" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="278" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="334" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="390" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="446" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="311.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="502" y="278" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="311.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="110" y="334" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">3</text>
+<rect x="166" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="222" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="278" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="334" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="390" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="367.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="446" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="502" y="334" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="367.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="110" y="390" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">4</text>
+<rect x="166" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="222" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="278" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="334" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="423.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="390" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="446" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="502" y="390" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="423.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="110" y="446" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">5</text>
+<rect x="166" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="222" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="278" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="479.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="334" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="390" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="446" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="502" y="446" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="479.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="110" y="502" width="56" height="56" rx="2" fill="#e7e3d6" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="138.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f" class="h">6</text>
+<rect x="166" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="194.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="222" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="250.0" y="535.0" font-size="13" text-anchor="middle" fill="#2f3d63">0</text>
+<rect x="278" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="306.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="334" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="362.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="390" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="418.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="446" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="474.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="502" y="502" width="56" height="56" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="530.0" y="535.0" font-size="13" text-anchor="middle" fill="#4a463f">5</text>
+<text x="110" y="96" font-size="10.5" text-anchor="start" fill="#8a8478">加数</text>
+<text x="590" y="140" font-size="13" text-anchor="start" fill="#1b1a17" class="h">整张表都在 0—6 之间</text>
+<text x="590" y="172" font-size="11.5" text-anchor="start" fill="#4a463f">· 0 是「绕了一圈」，不是「没有」</text>
+<text x="590" y="198" font-size="11.5" text-anchor="start" fill="#4a463f">· 每一行、每一列都是 0—6 各出现一次</text>
+<text x="590" y="224" font-size="11.5" text-anchor="start" fill="#4a463f">· 所以模 7 里的减法永远做得出来</text>
+<rect x="590" y="262" width="400" height="106" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M591.6,270 v90" stroke="#4a6b5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="604" y="299.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">一个容器，一套算法</text>
+<text x="604" y="317.75" font-size="11.5" text-anchor="start" fill="#4a463f">七个位置里有自己的加法、减法、乘法。</text>
+<text x="604" y="336.38" font-size="11.5" text-anchor="start" fill="#4a463f">算术不是只有一套——换容器，换一套。</text>
+<text x="70" y="592" font-size="11.5" text-anchor="start" fill="#8a8478">这张表小到可以手算一遍。建议真算一遍：算完你会有一个很具体的印象——「绕回去」不是比喻。</text>
+</svg>

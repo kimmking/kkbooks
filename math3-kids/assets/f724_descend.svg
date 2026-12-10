@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 438" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="438" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">无穷递降</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">假设有反例，就造出一个更小的反例；再小，再小——而自然数总有个底。</text>
+<circle cx="150" cy="210" r="54" fill="#e8e1cb" stroke="#8a8271" stroke-width="1.5"/>
+<path d="M210,210 L228,210" fill="none" stroke="#8a8271" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="280" cy="210" r="46" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.5"/>
+<path d="M332,210 L366,210" fill="none" stroke="#8a8271" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="410" cy="210" r="38" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.5"/>
+<path d="M454,210 L504,210" fill="none" stroke="#8a8271" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="540" cy="210" r="30" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.5"/>
+<path d="M576,210 L642,210" fill="none" stroke="#8a8271" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="670" cy="210" r="22" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.5"/>
+<path d="M698,210 L780,210" fill="none" stroke="#8a8271" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="800" cy="210" r="14" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.5"/>
+<text x="150" y="130" font-size="11" text-anchor="middle" fill="#7a3f2a" class="h">假设有一个反例</text>
+<text x="910" y="130" font-size="11" text-anchor="middle" fill="#8a8271">越造越小</text>
+<text x="530" y="300" font-size="12" text-anchor="middle" fill="#7a3f2a" class="h">自然数不能无限下降 → 矛盾</text>
+<rect x="70" y="330" width="920" height="92" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M71.6,338 v76" stroke="#7c6a2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="352.02" font-size="12.5" text-anchor="start" fill="#1c1a15" class="h">它和「反证」是同一件事，只是换了个说法</text>
+<text x="84" y="369.84" font-size="11" text-anchor="start" fill="#4a453a">√2 不是分数那题，可以写成：假设 p/q 最简，推出还能再约——</text>
+<text x="84" y="387.65999999999997" font-size="11" text-anchor="start" fill="#4a453a">「还能再约」就是「造出一个更小的反例」。</text>
+<text x="84" y="405.47999999999996" font-size="11" text-anchor="start" fill="#4a453a">费马最爱用这一招，他管它叫「无穷递降法」。</text>
+</svg>

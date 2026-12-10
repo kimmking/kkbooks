@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 566" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="566" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">奇数和自然数，一样多</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">「一样多」在无穷这里不能靠「数完」来判，只能靠「配对」来判：能一一配上，就是一样多。</text>
+<text x="120" y="120" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">自然数</text>
+<text x="560" y="120" font-size="13" text-anchor="middle" fill="#1b1a17" class="h">奇数</text>
+<rect x="70" y="156" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="176" font-size="12" text-anchor="middle" fill="#4a463f">1</text>
+<rect x="510" y="156" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="176" font-size="12" text-anchor="middle" fill="#8a5a2b">1</text>
+<path d="M180,171 L500,171" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="196" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="216" font-size="12" text-anchor="middle" fill="#4a463f">2</text>
+<rect x="510" y="196" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="216" font-size="12" text-anchor="middle" fill="#8a5a2b">3</text>
+<path d="M180,211 L500,211" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="236" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="256" font-size="12" text-anchor="middle" fill="#4a463f">3</text>
+<rect x="510" y="236" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="256" font-size="12" text-anchor="middle" fill="#8a5a2b">5</text>
+<path d="M180,251 L500,251" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="276" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="296" font-size="12" text-anchor="middle" fill="#4a463f">4</text>
+<rect x="510" y="276" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="296" font-size="12" text-anchor="middle" fill="#8a5a2b">7</text>
+<path d="M180,291 L500,291" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="316" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="336" font-size="12" text-anchor="middle" fill="#4a463f">5</text>
+<rect x="510" y="316" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="336" font-size="12" text-anchor="middle" fill="#8a5a2b">9</text>
+<path d="M180,331 L500,331" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="356" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="376" font-size="12" text-anchor="middle" fill="#4a463f">6</text>
+<rect x="510" y="356" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="376" font-size="12" text-anchor="middle" fill="#8a5a2b">11</text>
+<path d="M180,371 L500,371" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="396" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="416" font-size="12" text-anchor="middle" fill="#4a463f">7</text>
+<rect x="510" y="396" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="416" font-size="12" text-anchor="middle" fill="#8a5a2b">13</text>
+<path d="M180,411 L500,411" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="436" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="456" font-size="12" text-anchor="middle" fill="#4a463f">8</text>
+<rect x="510" y="436" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="456" font-size="12" text-anchor="middle" fill="#8a5a2b">15</text>
+<path d="M180,451 L500,451" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="70" y="476" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="120" y="496" font-size="12" text-anchor="middle" fill="#4a463f">9</text>
+<rect x="510" y="476" width="100" height="30" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="560" y="496" font-size="12" text-anchor="middle" fill="#8a5a2b">17</text>
+<path d="M180,491 L500,491" fill="none" stroke="#8a8478" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="340" y="520" font-size="12" text-anchor="middle" fill="#2f3d63" class="h">n ↔ 2n − 1</text>
+<text x="340" y="544" font-size="10.5" text-anchor="middle" fill="#8a8478">一个规则，配完了</text>
+<rect x="680" y="150" width="310" height="130" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M681.6,158 v114" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="694" y="190.90999999999997" font-size="12" text-anchor="start" fill="#1b1a17" class="h">这里没有「一半」</text>
+<text x="694" y="208.72999999999996" font-size="11" text-anchor="start" fill="#4a463f">奇数看起来只有自然数的一半，</text>
+<text x="694" y="226.54999999999995" font-size="11" text-anchor="start" fill="#4a463f">但配上对之后，一个不多一个不少。</text>
+<text x="694" y="244.36999999999998" font-size="11" text-anchor="start" fill="#4a463f">在无穷里，「一半」这个词要重新定义。</text>
+<rect x="680" y="296" width="310" height="120" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M681.6,304 v104" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="694" y="331.90999999999997" font-size="12" text-anchor="start" fill="#1b1a17" class="h">这个判据叫「可数」</text>
+<text x="694" y="349.72999999999996" font-size="11" text-anchor="start" fill="#4a463f">能和 1、2、3 … 配上对的无穷，</text>
+<text x="694" y="367.54999999999995" font-size="11" text-anchor="start" fill="#4a463f">就叫可数无穷。有理数也是可数的——</text>
+<text x="694" y="385.36999999999995" font-size="11" text-anchor="start" fill="#4a463f">下一张图会看到怎么数。</text>
+</svg>

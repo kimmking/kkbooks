@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="470" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">三个「不可能」，两种理由</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">三等分角、倍立方：卡在「次数 3」。化圆为方：卡在「π 根本不是代数数」。</text>
+<rect x="70" y="108" width="290" height="210" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="70" y="108" width="290" height="6" rx="0" fill="#2c5d63" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="86" y="146" font-size="14" text-anchor="start" fill="#1a1b18" class="h">三等分角</text>
+<text x="86" y="178" font-size="11" text-anchor="start" fill="#454a44">要作出 cos20°，次数 3</text>
+<text x="86" y="210" font-size="11" text-anchor="start" fill="#828879">3 不是 2 的幂 → 作不出</text>
+<rect x="380" y="108" width="290" height="210" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="380" y="108" width="290" height="6" rx="0" fill="#8f6b2f" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="396" y="146" font-size="14" text-anchor="start" fill="#1a1b18" class="h">倍立方</text>
+<text x="396" y="178" font-size="11" text-anchor="start" fill="#454a44">要作出 ∛2，次数 3</text>
+<text x="396" y="210" font-size="11" text-anchor="start" fill="#828879">同样卡在 3 → 作不出</text>
+<rect x="690" y="108" width="290" height="210" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="690" y="108" width="290" height="6" rx="0" fill="#6a4a63" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="706" y="146" font-size="14" text-anchor="start" fill="#1a1b18" class="h">化圆为方</text>
+<text x="706" y="178" font-size="11" text-anchor="start" fill="#454a44">要作出 √π，而 π 是超越数</text>
+<text x="706" y="210" font-size="11" text-anchor="start" fill="#828879">连「某个方程的根」都不是 → 更不</text>
+<text x="706" y="230" font-size="11" text-anchor="start" fill="#828879">行</text>
+<rect x="70" y="344" width="920" height="104" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M71.6,352 v88" stroke="#2c5d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="372.02" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">两种理由，性质不同</text>
+<text x="84" y="389.84" font-size="11" text-anchor="start" fill="#454a44">第一种：要造的数「次数不对」——它还在代数的范围里，只是阶太高。</text>
+<text x="84" y="407.65999999999997" font-size="11" text-anchor="start" fill="#454a44">第二种：要造的数「根本不在代数范围里」——π 是超越数（林德曼 1882）。</text>
+<text x="84" y="425.47999999999996" font-size="11" text-anchor="start" fill="#454a44">所以化圆为方比前两个更绝望：换更强的工具都未必行。</text>
+</svg>

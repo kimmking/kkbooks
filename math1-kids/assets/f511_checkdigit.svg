@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 440" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="440" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">一位校验位</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">身份证最后一位、书号最后一位、银行卡里那一位——都是同余在做一件很朴素的事：看看有没有抄错。</text>
+<text x="70" y="120" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">前十七位，每位乘一个固定的数</text>
+<rect x="70" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="88" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="88" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×7</text>
+<rect x="112" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="130" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="130" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×9</text>
+<rect x="154" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="172" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">0</text>
+<text x="172" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×10</text>
+<rect x="196" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="214" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="214" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×5</text>
+<rect x="238" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="256" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">0</text>
+<text x="256" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×8</text>
+<rect x="280" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="298" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">5</text>
+<text x="298" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×4</text>
+<rect x="322" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="340" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="340" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×2</text>
+<rect x="364" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="382" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">9</text>
+<text x="382" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×1</text>
+<rect x="406" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="424" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">4</text>
+<text x="424" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×6</text>
+<rect x="448" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="466" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">9</text>
+<text x="466" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×3</text>
+<rect x="490" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="508" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">0</text>
+<text x="508" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×7</text>
+<rect x="532" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="550" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">8</text>
+<text x="550" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×9</text>
+<rect x="574" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="592" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">2</text>
+<text x="592" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×10</text>
+<rect x="616" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="634" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">3</text>
+<text x="634" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×5</text>
+<rect x="658" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="676" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="676" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×8</text>
+<rect x="700" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="718" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">1</text>
+<text x="718" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×4</text>
+<rect x="742" y="134" width="36" height="36" rx="2" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="760" y="158" font-size="14" text-anchor="middle" fill="#1b1a17" class="h">2</text>
+<text x="760" y="190" font-size="9.5" text-anchor="middle" fill="#8a8478">×2</text>
+<text x="70" y="236" font-size="11.5" text-anchor="start" fill="#4a463f">十七个乘积加起来，除以 11，看余几；余几就取几，余 10 就写 X。</text>
+<rect x="70" y="258" width="440" height="92" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M71.6,266 v76" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="288.23" font-size="13" text-anchor="start" fill="#1b1a17" class="h">为什么要「除 11」</text>
+<text x="84" y="306.86" font-size="11.5" text-anchor="start" fill="#4a463f">11 是素数：抄错一位、或者相邻两位写反，</text>
+<text x="84" y="325.49" font-size="11.5" text-anchor="start" fill="#4a463f">余数几乎一定会变。除以 10 就抓不住写反。</text>
+<rect x="540" y="258" width="450" height="92" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M541.6,266 v76" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="554" y="288.23" font-size="13" text-anchor="start" fill="#1b1a17" class="h">这是同余，不是「神奇的公式」</text>
+<text x="554" y="306.86" font-size="11.5" text-anchor="start" fill="#4a463f">它只是问了一句：这个数在模 11 的容器里，</text>
+<text x="554" y="325.49" font-size="11.5" text-anchor="start" fill="#4a463f">落在第几个位置。位置不对，就报警。</text>
+<text x="70" y="392" font-size="11.5" text-anchor="start" fill="#8a8478">还有别处：ISBN 用模 11，银行卡用模 10（Luhn），二维码用多项式除法。</text>
+<text x="70" y="414" font-size="11.5" text-anchor="start" fill="#8a8478">它们全都不「懂」内容，只检查形状对不对——这正是同余能做的全部，也是它够用的原因。</text>
+</svg>

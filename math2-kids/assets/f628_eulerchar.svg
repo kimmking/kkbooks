@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="490" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">一个数抓住所有曲面</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">欧拉示性数 χ = V − E + F。球面 2，环面 0，双环 −2——它的公式是 χ = 2 − 2g。</text>
+<text x="70" y="120" font-size="11" text-anchor="start" fill="#828879" class="h">曲面</text>
+<text x="280" y="120" font-size="11" text-anchor="start" fill="#828879" class="h">χ</text>
+<text x="400" y="120" font-size="11" text-anchor="start" fill="#828879" class="h">洞 g</text>
+<text x="560" y="120" font-size="11" text-anchor="start" fill="#828879" class="h">怎么来的</text>
+<path d="M70,164 L990,164" fill="none" stroke="#d2d3c6" stroke-width="1" stroke-linecap="round"/>
+<text x="70" y="150" font-size="12" text-anchor="start" fill="#454a44" class="h">球面</text>
+<text x="280" y="150" font-size="12" text-anchor="start" fill="#2c5d63" class="h">2</text>
+<text x="400" y="150" font-size="12" text-anchor="start" fill="#454a44">0</text>
+<text x="560" y="150" font-size="11" text-anchor="start" fill="#828879">任意多面体 8−12+6=2</text>
+<path d="M70,216 L990,216" fill="none" stroke="#d2d3c6" stroke-width="1" stroke-linecap="round"/>
+<text x="70" y="202" font-size="12" text-anchor="start" fill="#454a44" class="h">环面</text>
+<text x="280" y="202" font-size="12" text-anchor="start" fill="#1a1b18" class="h">0</text>
+<text x="400" y="202" font-size="12" text-anchor="start" fill="#454a44">1</text>
+<text x="560" y="202" font-size="11" text-anchor="start" fill="#828879">甜甜圈，洞 1 个</text>
+<path d="M70,268 L990,268" fill="none" stroke="#d2d3c6" stroke-width="1" stroke-linecap="round"/>
+<text x="70" y="254" font-size="12" text-anchor="start" fill="#454a44" class="h">双环</text>
+<text x="280" y="254" font-size="12" text-anchor="start" fill="#1a1b18" class="h">−2</text>
+<text x="400" y="254" font-size="12" text-anchor="start" fill="#454a44">2</text>
+<text x="560" y="254" font-size="11" text-anchor="start" fill="#828879">两个洞</text>
+<path d="M70,320 L990,320" fill="none" stroke="#d2d3c6" stroke-width="1" stroke-linecap="round"/>
+<text x="70" y="306" font-size="12" text-anchor="start" fill="#454a44" class="h">三环</text>
+<text x="280" y="306" font-size="12" text-anchor="start" fill="#1a1b18" class="h">−4</text>
+<text x="400" y="306" font-size="12" text-anchor="start" fill="#454a44">3</text>
+<text x="560" y="306" font-size="11" text-anchor="start" fill="#828879">三个洞</text>
+<rect x="70" y="380" width="920" height="88" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M71.6,388 v72" stroke="#2c5d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="408.93" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">它比「洞的个数」更进一步</text>
+<text x="84" y="426.75" font-size="11" text-anchor="start" fill="#454a44">因为 χ 是算出来的（数点、数线、数面），不是「看」出来的。</text>
+<text x="84" y="444.57" font-size="11" text-anchor="start" fill="#454a44">形状分不清的时候，算一个数——这是拓扑学最常用的手法。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="560" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">读完以后读什么</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">八本，按「读起来难不难」排。前两本可以在书店站着翻完，后两本需要一支笔和一堆草稿纸。</text>
+<rect x="70" y="108" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="86" y="134" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《数学：它的内容，方法和意义》</text>
+<text x="86" y="156" font-size="10.5" text-anchor="start" fill="#4a463f">亚历山大洛夫 等</text>
+<text x="86" y="180" font-size="10" text-anchor="start" fill="#8a8478">第一卷最好读；每章独立，可以跳着看（配第四、六章）</text>
+<rect x="540" y="108" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="556" y="134" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《什么是数学》</text>
+<text x="556" y="156" font-size="10.5" text-anchor="start" fill="#4a463f">柯朗 / 罗宾</text>
+<text x="556" y="180" font-size="10" text-anchor="start" fill="#8a8478">对「证明是什么」讲得最耐心的老书（配第四章）</text>
+<rect x="70" y="216" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="86" y="242" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《数学天书中的证明》</text>
+<text x="86" y="264" font-size="10.5" text-anchor="start" fill="#4a463f">艾格纳 / 齐格勒</text>
+<text x="86" y="288" font-size="10" text-anchor="start" fill="#8a8478">四十来个漂亮证明，每个几页（配第二、八章）</text>
+<rect x="540" y="216" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="556" y="242" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《怎样解题》</text>
+<text x="556" y="264" font-size="10.5" text-anchor="start" fill="#4a463f">波利亚</text>
+<text x="556" y="288" font-size="10" text-anchor="start" fill="#8a8478">解题四步的源头；下册还会提到他（配全书）</text>
+<rect x="70" y="324" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="86" y="350" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《从一到无穷大》</text>
+<text x="86" y="372" font-size="10.5" text-anchor="start" fill="#4a463f">伽莫夫</text>
+<text x="86" y="396" font-size="10" text-anchor="start" fill="#8a8478">无穷、拓扑、四维，讲得像聊天（配第七、八章）</text>
+<rect x="540" y="324" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="556" y="350" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《数学桥》</text>
+<text x="556" y="372" font-size="10.5" text-anchor="start" fill="#4a463f">休伊特</text>
+<text x="556" y="396" font-size="10" text-anchor="start" fill="#8a8478">给要上大学的人看的过渡书（配第三、六章）</text>
+<rect x="70" y="432" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="86" y="458" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《哥德尔、艾舍尔、巴赫》</text>
+<text x="86" y="480" font-size="10.5" text-anchor="start" fill="#4a463f">侯世达</text>
+<text x="86" y="504" font-size="10" text-anchor="start" fill="#8a8478">厚、怪、值得；自指那几章直接接第八章（配第八章）</text>
+<rect x="540" y="432" width="440" height="92" rx="3" fill="#faf9f3" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="556" y="458" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">《素数之恋》</text>
+<text x="556" y="480" font-size="10.5" text-anchor="start" fill="#4a463f">德比夏尔</text>
+<text x="556" y="504" font-size="10" text-anchor="start" fill="#8a8478">黎曼猜想的故事，读完会知道问题有多大（配第二章）</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 488" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="488" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">狄利克雷原理</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">n 个抽屉，n+1 个东西。如果每格最多一个，就只能装 n 个——装不下。证明只用了这一句。</text>
+<rect x="90" y="130" width="84" height="120" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<text x="132" y="272" font-size="11" text-anchor="middle" fill="#8a8271">1</text>
+<rect x="190" y="130" width="84" height="120" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<text x="232" y="272" font-size="11" text-anchor="middle" fill="#8a8271">2</text>
+<rect x="290" y="130" width="84" height="120" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<text x="332" y="272" font-size="11" text-anchor="middle" fill="#8a8271">3</text>
+<rect x="390" y="130" width="84" height="120" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<text x="432" y="272" font-size="11" text-anchor="middle" fill="#8a8271">4</text>
+<rect x="490" y="130" width="84" height="120" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<text x="532" y="272" font-size="11" text-anchor="middle" fill="#8a8271">5</text>
+<text x="310" y="300" font-size="11.5" text-anchor="middle" fill="#4a453a">5 个抽屉</text>
+<circle cx="120" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<circle cx="186" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<circle cx="252" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<circle cx="318" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<circle cx="384" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<circle cx="450" cy="190" r="13" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<text x="300" y="340" font-size="11.5" text-anchor="middle" fill="#7a3f2a" class="h">6 个东西</text>
+<rect x="70" y="372" width="920" height="96" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M71.6,380 v80" stroke="#3f5a6b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="396.02" font-size="12.5" text-anchor="start" fill="#1c1a15" class="h">为什么要写成「原理」而不是「常识」</text>
+<text x="84" y="413.84" font-size="11" text-anchor="start" fill="#4a453a">因为它可以被反复使用，而且每一次都要重新造抽屉。</text>
+<text x="84" y="431.65999999999997" font-size="11" text-anchor="start" fill="#4a453a">「n+1 个放进 n 个」是它的骨架；真正的功夫在「什么东西算一个，什么算一个抽屉」。</text>
+<text x="84" y="449.47999999999996" font-size="11" text-anchor="start" fill="#4a453a">第一章那道倍数题，抽屉是「奇数部分」——这个抽屉不是题目给的，是你造出来的。</text>
+</svg>

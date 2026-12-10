@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8478"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a5a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4a6b5a"/></marker></defs><rect width="1060" height="520" fill="#f3f2ec"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a463f}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1a17}.m{fill:#8a8478}.f{fill:#8a8478}.r{fill:#2f3d63}.t{fill:#8a5a2b}.g{fill:#4a6b5a}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1b1a17" class="h serif">字母数不出来</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8478">罗马数字能记，能算得慢。差的那一步，不是聪明不聪明，是有没有「位置」。</text>
+<rect x="70" y="110" width="430" height="150" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M71.6,118 v134" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="168.53" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">3888 的罗马写法</text>
+<text x="84" y="187.97" font-size="12" text-anchor="start" fill="#4a463f">M M M D C C C L X X X V I I I</text>
+<text x="84" y="207.41" font-size="12" text-anchor="start" fill="#4a463f">十五个字母，每个字母值多少要背下来</text>
+<rect x="560" y="110" width="430" height="150" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<path d="M561.6,118 v134" stroke="#2f3d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574" y="168.53" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">3888 的位值写法</text>
+<text x="574" y="187.97" font-size="12" text-anchor="start" fill="#4a463f">3 8 8 8</text>
+<text x="574" y="207.41" font-size="12" text-anchor="start" fill="#4a463f">四个符号，位置决定大小</text>
+<text x="70" y="320" font-size="13.5" text-anchor="start" fill="#1b1a17" class="h">乘一个数试试：3888 × 3</text>
+<rect x="70" y="340" width="430" height="110" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="84" y="379.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">罗马写法没法列竖式</text>
+<text x="84" y="397.75" font-size="11.5" text-anchor="start" fill="#4a463f">先把 MMMDCCCLXXXVIII 抄三遍，</text>
+<text x="84" y="416.38" font-size="11.5" text-anchor="start" fill="#4a463f">再把十五个字母一个个合起来、进位</text>
+<rect x="560" y="340" width="430" height="110" rx="3" fill="#fdfaf1" stroke="#d5d3c8" stroke-width="1.2"/>
+<text x="574" y="379.12" font-size="12.5" text-anchor="start" fill="#1b1a17" class="h">位值写法：从右往左，一位一位乘</text>
+<text x="574" y="397.75" font-size="11.5" text-anchor="start" fill="#4a463f">8×3=24 写 4 进 2；8×3+2=26 写 6 进 2；</text>
+<text x="574" y="416.38" font-size="11.5" text-anchor="start" fill="#4a463f">8×3+2=26 写 6 进 2；3×3+2=11 → 11664</text>
+<path d="M500,385 L560,385" fill="none" stroke="#4a6b5a" stroke-width="1.8" marker-end="url(#ag)" stroke-linecap="round"/>
+<text x="70" y="492" font-size="11.5" text-anchor="start" fill="#8a8478">竖式不是一种「算得快的小窍门」，它是位置写法的直接后果。没有位置，就没有竖式。</text>
+</svg>

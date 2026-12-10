@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 508" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="508" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">把一块转过去</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">正方形、正三角形、正六边形自带旋转对称。转多少度，取决于图形本身能转多少度不变。</text>
+<rect x="126" y="166" width="148" height="148" rx="2" fill="#e8e4d4" stroke="#828879" stroke-width="1.2"/>
+<polygon points="200,240 274,240 274,314" fill="none" stroke="#2c5d63" stroke-width="1.6"/>
+<g transform="rotate(90 200 240)"><polygon points="200,240 274,240 274,314" fill="none" stroke="#8f6b2f" stroke-width="1.4" stroke-dasharray="5 4"/></g>
+<text x="200" y="370" font-size="10.5" text-anchor="middle" fill="#454a44">正方形：转 90° 不变</text>
+<polygon points="540.0,170.0 609.282032302755,290.0 470.7179676972449,290.0" fill="#e8e4d4" stroke="#828879" stroke-width="1.8"/>
+<polygon points="540.0,170.0 609.282032302755,290.0 540,276" fill="none" stroke="#2c5d63" stroke-width="1.4"/>
+<g transform="rotate(120 540 250)"><polygon points="540.0,170.0 609.282032302755,290.0 540,276" fill="none" stroke="#8f6b2f" stroke-width="1.2" stroke-dasharray="5 4"/></g>
+<text x="540" y="380" font-size="10.5" text-anchor="middle" fill="#454a44">正三角形：转 120° 不变</text>
+<polygon points="946.0,248.0 908.0,313.8179306876173 832.0,313.8179306876174 794.0,248.0 832.0,182.18206931238268 908.0,182.18206931238268" fill="#e8e4d4" stroke="#828879" stroke-width="1.6"/>
+<path d="M870,248 L946.0,248.0" fill="none" stroke="#2c5d63" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M870,248 L832.0,313.8179306876174" fill="none" stroke="#2c5d63" stroke-width="1.4" stroke-linecap="round"/>
+<text x="870" y="378" font-size="10.5" text-anchor="middle" fill="#454a44">正六边形：转 60° 不变</text>
+<rect x="70" y="400" width="920" height="84" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M71.6,408 v68" stroke="#2c5d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="426.93" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">旋转技巧的全部秘密</text>
+<text x="84" y="444.75" font-size="11" text-anchor="start" fill="#454a44">把一个三角形绕某个顶点转过去，让它的一条边跟另一条边重合——于是两块图形拼到了一起。</text>
+<text x="84" y="462.57" font-size="11" text-anchor="start" fill="#454a44">转多少度？看图形自己的对称：正方形 90°，正三角形 120°，正六边形 60°。</text>
+</svg>

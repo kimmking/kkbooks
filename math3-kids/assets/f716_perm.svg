@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 390" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="390" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">排成一列</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">五个位置，一个一个放。每放一个，可选的就少一个——所以是 5 × 4 × 3 × 2 × 1。</text>
+<rect x="110" y="140" width="70" height="70" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.4"/>
+<text x="145" y="185" font-size="20" text-anchor="middle" fill="#7a3f2a" class="h">5</text>
+<text x="145" y="236" font-size="9.5" text-anchor="middle" fill="#8a8271">第 1 个位置</text>
+<text x="145" y="122" font-size="9.5" text-anchor="middle" fill="#8a8271">5 种选法</text>
+<rect x="200" y="140" width="70" height="70" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.4"/>
+<text x="235" y="185" font-size="20" text-anchor="middle" fill="#4a453a" class="h">4</text>
+<text x="235" y="236" font-size="9.5" text-anchor="middle" fill="#8a8271">第 2 个位置</text>
+<text x="235" y="122" font-size="9.5" text-anchor="middle" fill="#8a8271">4 种选法</text>
+<rect x="290" y="140" width="70" height="70" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.4"/>
+<text x="325" y="185" font-size="20" text-anchor="middle" fill="#4a453a" class="h">3</text>
+<text x="325" y="236" font-size="9.5" text-anchor="middle" fill="#8a8271">第 3 个位置</text>
+<text x="325" y="122" font-size="9.5" text-anchor="middle" fill="#8a8271">3 种选法</text>
+<rect x="380" y="140" width="70" height="70" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.4"/>
+<text x="415" y="185" font-size="20" text-anchor="middle" fill="#4a453a" class="h">2</text>
+<text x="415" y="236" font-size="9.5" text-anchor="middle" fill="#8a8271">第 4 个位置</text>
+<text x="415" y="122" font-size="9.5" text-anchor="middle" fill="#8a8271">2 种选法</text>
+<rect x="470" y="140" width="70" height="70" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.4"/>
+<text x="505" y="185" font-size="20" text-anchor="middle" fill="#4a453a" class="h">1</text>
+<text x="505" y="236" font-size="9.5" text-anchor="middle" fill="#8a8271">第 5 个位置</text>
+<text x="505" y="122" font-size="9.5" text-anchor="middle" fill="#8a8271">1 种选法</text>
+<text x="560" y="185" font-size="18" text-anchor="start" fill="#7a3f2a" class="h">= 120</text>
+<text x="560" y="214" font-size="11" text-anchor="start" fill="#8a8271">5! 读作「5 的阶乘」</text>
+<rect x="70" y="274" width="920" height="96" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M71.6,282 v80" stroke="#7a3f2a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="84" y="298.02" font-size="12.5" text-anchor="start" fill="#1c1a15" class="h">阶乘不是定义，是数出来的</text>
+<text x="84" y="315.84" font-size="11" text-anchor="start" fill="#4a453a">第一个位置 5 种、第二个 4 种……每一个选择都让剩下的少一个，所以相乘。</text>
+<text x="84" y="333.65999999999997" font-size="11" text-anchor="start" fill="#4a453a">如果只排前三个位置：5 × 4 × 3 = 60，也可以写成 5!/2!。</text>
+<text x="84" y="351.47999999999996" font-size="11" text-anchor="start" fill="#4a453a">为什么除以 2!？因为 5! 里多乘了后面两个位置的排法，而那些位置根本没用上。</text>
+</svg>

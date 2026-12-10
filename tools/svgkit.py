@@ -144,3 +144,57 @@ def wrap(s, n):
     if cur:
         out.append(cur)
     return out
+
+
+# ---------------- 数学三册新增（只加不改，旧五卷不受影响） ----------------
+def axis(x0, y, x1, ticks=(), labels=(), stroke=None, w=1.5, size=10.5,
+         above=False, arrow_head=True):
+    """横轴：从 x0 到 x1，ticks 是刻度位置，labels 与之一一对应。"""
+    o = [line(x0, y, x1, y, stroke or INK2, w, marker=("ar" if arrow_head else None))]
+    for i, tx in enumerate(ticks):
+        o.append(line(tx, y - 5, tx, y + 5, stroke or INK2, 1.2))
+        if i < len(labels) and labels[i]:
+            o.append(T(tx, y - 11 if above else y + 20, labels[i], size, INK3))
+    return "\n".join(o)
+
+
+def axisv(x, y0, y1, ticks=(), labels=(), stroke=None, w=1.5, size=10.5):
+    """纵轴：从 y0 到 y1（y1 在上），刻度按 ticks 给。"""
+    o = [line(x, y0, x, y1, stroke or INK2, w, marker="ar")]
+    for ty in ticks:
+        o.append(line(x - 5, ty, x + 5, ty, stroke or INK2, 1.2))
+    for i, ty in enumerate(ticks):
+        if i < len(labels) and labels[i]:
+            o.append(T(x - 9, ty + 4, labels[i], size, INK3, "end"))
+    return "\n".join(o)
+
+
+def grid(x, y, cell, n, m, paint=None, stroke=None, w=1):
+    """n 列 × m 行的方格。paint(col,row) 返回填充色，None 则留白。"""
+    o = []
+    for j in range(m):
+        for i in range(n):
+            f = paint(i, j) if paint else None
+            o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"/>'
+                     % (x + i * cell, y + j * cell, cell, cell, f or "none",
+                        stroke or LINE, w))
+    return "\n".join(o)
+
+
+def bracket(x1, x2, y, label, up=True, size=10.5, stroke=None):
+    """量尺括号：标明 x1—x2 那段有多长。"""
+    s = stroke or INK3
+    h = 7 if up else -7
+    o = ['<path d="M%s,%s v%s h%s v%s" fill="none" stroke="%s" stroke-width="1.2"/>'
+         % (x1, y, -h, x2 - x1, h, s)]
+    o.append(T((x1 + x2) / 2, y + (18 if up else 20), label, size, s))
+    return "\n".join(o)
+
+
+def badge(x, y, s, col=None, r=13, size=12):
+    """圆形编号（章节号、步号）。"""
+    col = col or TEAL
+    return ('<circle cx="%s" cy="%s" r="%s" fill="%s" opacity=".12"/>' % (x, y, r, col)
+            + '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="1.4"/>'
+            % (x, y, r, col)
+            + T(x, y + size * 0.36, str(s), size, col, "middle", "h"))

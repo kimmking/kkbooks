@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 466" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="466" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">五块地，为什么画不出来</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">把每块地缩成点，相邻就连一条线：五块两两相邻 = 五个点两两相连 = K₅。它画不进平面。</text>
+<path d="M200,150 L330,150" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M200,150 L265,240" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M200,150 L215,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M200,150 L315,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M330,150 L265,240" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M330,150 L215,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M330,150 L315,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M265,240 L215,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M265,240 L315,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M215,340 L315,340" fill="none" stroke="#828879" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="200" cy="150" r="5" fill="#2c5d63"/>
+<circle cx="330" cy="150" r="5" fill="#2c5d63"/>
+<circle cx="265" cy="240" r="5" fill="#2c5d63"/>
+<circle cx="215" cy="340" r="5" fill="#2c5d63"/>
+<circle cx="315" cy="340" r="5" fill="#2c5d63"/>
+<text x="265" y="390" font-size="11" text-anchor="middle" fill="#454a44">K₅：5 个点，10 条线——必然有一处交叉</text>
+<rect x="500" y="130" width="460" height="108" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M501.6,138 v92" stroke="#2c5d63" stroke-width="3.5" stroke-linecap="round"/>
+<text x="514" y="160.01999999999998" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">平面图的一条硬限制</text>
+<text x="514" y="177.83999999999997" font-size="11" text-anchor="start" fill="#454a44">画在平面上、线不交叉的连通图，必须满足 E ≤ 3V − 6。</text>
+<text x="514" y="195.65999999999997" font-size="11" text-anchor="start" fill="#454a44">每个面至少三条边，每条边被两个面共用，</text>
+<text x="514" y="213.48" font-size="11" text-anchor="start" fill="#454a44">配合欧拉公式 V − E + F = 2，就推出来了。</text>
+<rect x="500" y="258" width="460" height="108" rx="3" fill="#fdfaf1" stroke="#d2d3c6" stroke-width="1.2"/>
+<path d="M501.6,266 v92" stroke="#8f6b2f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="514" y="288.02" font-size="12.5" text-anchor="start" fill="#1a1b18" class="h">代进去</text>
+<text x="514" y="305.84" font-size="11" text-anchor="start" fill="#454a44">V = 5，3 × 5 − 6 = 9。</text>
+<text x="514" y="323.65999999999997" font-size="11" text-anchor="start" fill="#454a44">可 K₅ 有 10 条线。10 &gt; 9，矛盾。</text>
+<text x="514" y="341.47999999999996" font-size="11" text-anchor="start" fill="#454a44">所以五块地两两相邻的地图不存在。</text>
+<text x="70" y="440" font-size="11.5" text-anchor="start" fill="#828879">这就是四色定理「位置上的理由」：不是颜色不够，是这种地图根本造不出来。</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 460" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#828879"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8f6b2f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6a4a63"/></marker></defs><rect width="1060" height="460" fill="#f2f1ea"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454a44}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1a1b18}.m{fill:#828879}.f{fill:#828879}.r{fill:#2c5d63}.t{fill:#8f6b2f}.g{fill:#6a4a63}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1a1b18" class="h serif">三种「最省」</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#828879">全书地图：前一半问「什么东西最省」，后一半问「什么样的结构藏在形状里」。</text>
+<rect x="70" y="104" width="290" height="288" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="70" y="104" width="290" height="6" rx="0" fill="#2c5d63" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="86" y="140" font-size="12" text-anchor="start" fill="#2c5d63" class="h">🟥 空间</text>
+<text x="86" y="172" font-size="14.5" text-anchor="start" fill="#1a1b18" class="h">一 最短的路</text>
+<text x="86" y="206" font-size="11" text-anchor="start" fill="#454a44">· 球面上最短是大圆</text>
+<text x="86" y="236" font-size="11" text-anchor="start" fill="#454a44">· 距离取决于走法</text>
+<text x="86" y="266" font-size="11" text-anchor="start" fill="#454a44">· 肥皂膜 = 最小面积</text>
+<rect x="380" y="104" width="290" height="288" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="380" y="104" width="290" height="6" rx="0" fill="#8f6b2f" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="396" y="140" font-size="12" text-anchor="start" fill="#8f6b2f" class="h">🟦 结构</text>
+<text x="396" y="172" font-size="14.5" text-anchor="start" fill="#1a1b18" class="h">四 七座桥</text>
+<text x="396" y="206" font-size="11" text-anchor="start" fill="#454a44">· 擦掉地图，只剩连接</text>
+<text x="396" y="236" font-size="11" text-anchor="start" fill="#454a44">· 一笔画看奇点</text>
+<text x="396" y="266" font-size="11" text-anchor="start" fill="#454a44">· 地图化成点与线</text>
+<rect x="690" y="104" width="290" height="288" rx="3" fill="#faf9f1" stroke="#d2d3c6" stroke-width="1.2"/>
+<rect x="690" y="104" width="290" height="6" rx="0" fill="#6a4a63" stroke="#d2d3c6" stroke-width="1.2"/>
+<text x="706" y="140" font-size="12" text-anchor="start" fill="#6a4a63" class="h">🟨 不可能</text>
+<text x="706" y="172" font-size="14.5" text-anchor="start" fill="#1a1b18" class="h">五 四种颜色</text>
+<text x="706" y="206" font-size="11" text-anchor="start" fill="#454a44">· 四色等了 124 年</text>
+<text x="706" y="236" font-size="11" text-anchor="start" fill="#454a44">· 八 三等分角</text>
+<text x="706" y="266" font-size="11" text-anchor="start" fill="#454a44">· 有些东西造不出来</text>
+<text x="70" y="428" font-size="11.5" text-anchor="start" fill="#828879">三条线索不是三种难度，是三种问法：多大、怎么连、能不能。</text>
+</svg>

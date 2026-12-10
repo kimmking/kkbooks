@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 394" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="394" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">六个人，两类关系</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">取一个人，他和其余五人要么认识、要么不认识——五条关系分进两个筐，必有一筐至少三人。</text>
+<circle cx="260" cy="210" r="140" fill="none" stroke="#d8d1bd" stroke-width="1.2"/>
+<circle cx="260" cy="210" r="22" fill="#e8e1cb" stroke="#7a3f2a" stroke-width="1.8"/>
+<text x="260" y="215" font-size="13" text-anchor="middle" fill="#7a3f2a" class="h">A</text>
+<circle cx="260" cy="90" r="15" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M260.0,188.0 L260.0,105.0" fill="none" stroke="#3f5a6b" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="374" cy="172" r="15" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M280.9232433584934,203.20162612375117 L359.86093421099116,177.55321559063054" fill="none" stroke="#3f5a6b" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="330" cy="307" r="15" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M272.9312755504344,227.79837387624883 L321.71745149070966,294.9467844093695" fill="none" stroke="#3f5a6b" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="189" cy="307" r="15" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M247.0687244495656,227.79837387624883 L198.2825485092903,294.9467844093695" fill="none" stroke="#d8d1bd" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="145" cy="172" r="15" fill="#fbf8ee" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M239.07675664150662,203.20162612375117 L160.13906578900887,177.55321559063054" fill="none" stroke="#d8d1bd" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="500" y="140" font-size="11" text-anchor="start" fill="#3f5a6b" class="h">认识的三个（同类）</text>
+<text x="500" y="168" font-size="10.5" text-anchor="start" fill="#4a453a">→ 他们之间若有一对认识，就连成三人互识</text>
+<text x="500" y="194" font-size="10.5" text-anchor="start" fill="#4a453a">→ 若两两都不认识，他们就是三人互不识</text>
+<rect x="500" y="220" width="470" height="96" rx="3" fill="#fdfaf1" stroke="#d8d1bd" stroke-width="1.2"/>
+<path d="M501.6,228 v80" stroke="#7a3f2a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="514" y="245.125" font-size="12" text-anchor="start" fill="#1c1a15" class="h">所以只需看那一堆里的三个人</text>
+<text x="514" y="262.135" font-size="10.5" text-anchor="start" fill="#4a453a">抽屉把五种关系压成两类，两类里必有一类至少三人。</text>
+<text x="514" y="279.145" font-size="10.5" text-anchor="start" fill="#4a453a">剩下的事，只看那三个人之间的关系。</text>
+<text x="514" y="296.155" font-size="10.5" text-anchor="start" fill="#4a453a">整道题就落到三行。</text>
+<text x="70" y="372" font-size="11.5" text-anchor="start" fill="#8a8271">这道题的真名是拉姆齐定理的一个特例（R(3,3) = 6）：足够大的系统里，一定有局部的秩序。</text>
+</svg>

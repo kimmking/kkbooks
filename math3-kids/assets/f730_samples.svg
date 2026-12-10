@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 506" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="506" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">样本量：5 次够不够</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">同样的真实值，样本越小，平均值跳得越厉害。所以小样本的差别，先当成噪声。</text>
+<text x="90" y="130" font-size="12" text-anchor="start" fill="#1c1a15" class="h">测 3 次</text>
+<path d="M90,160 L330,160" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="214.15842420724002" cy="160" r="4.5" fill="#7a3f2a"/>
+<path d="M90,200 L330,200" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="156.58388047990294" cy="200" r="4.5" fill="#7a3f2a"/>
+<path d="M90,240 L330,240" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="220.08902353707495" cy="240" r="4.5" fill="#7a3f2a"/>
+<path d="M90,280 L330,280" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="206.8401766211152" cy="280" r="4.5" fill="#7a3f2a"/>
+<path d="M90,320 L330,320" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="277.604967887068" cy="320" r="4.5" fill="#7a3f2a"/>
+<path d="M90,360 L330,360" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="266.2097052560863" cy="360" r="4.5" fill="#7a3f2a"/>
+<text x="90" y="420" font-size="10.5" text-anchor="start" fill="#8a8271">波动 ≈ 0.20 秒</text>
+<text x="410" y="130" font-size="12" text-anchor="start" fill="#1c1a15" class="h">测 10 次</text>
+<path d="M410,160 L650,160" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="507.38933708015185" cy="160" r="4.5" fill="#3f5a6b"/>
+<path d="M410,200 L650,200" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="560.9009748591945" cy="200" r="4.5" fill="#3f5a6b"/>
+<path d="M410,240 L650,240" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="538.5495318616771" cy="240" r="4.5" fill="#3f5a6b"/>
+<path d="M410,280 L650,280" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="522.802979509559" cy="280" r="4.5" fill="#3f5a6b"/>
+<path d="M410,320 L650,320" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="537.2861930653116" cy="320" r="4.5" fill="#3f5a6b"/>
+<path d="M410,360 L650,360" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="556.5624857791951" cy="360" r="4.5" fill="#3f5a6b"/>
+<text x="410" y="420" font-size="10.5" text-anchor="start" fill="#8a8271">波动 ≈ 0.11 秒</text>
+<text x="730" y="130" font-size="12" text-anchor="start" fill="#1c1a15" class="h">测 30 次</text>
+<path d="M730,160 L970,160" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="855.6132812670079" cy="160" r="4.5" fill="#7c6a2f"/>
+<path d="M730,200 L970,200" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="858.8838861180219" cy="200" r="4.5" fill="#7c6a2f"/>
+<path d="M730,240 L970,240" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="896.6651960819117" cy="240" r="4.5" fill="#7c6a2f"/>
+<path d="M730,280 L970,280" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="861.9738046816467" cy="280" r="4.5" fill="#7c6a2f"/>
+<path d="M730,320 L970,320" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="871.884474667822" cy="320" r="4.5" fill="#7c6a2f"/>
+<path d="M730,360 L970,360" fill="none" stroke="#d8d1bd" stroke-width="1" stroke-linecap="round"/>
+<circle cx="838.935929477107" cy="360" r="4.5" fill="#7c6a2f"/>
+<text x="730" y="420" font-size="10.5" text-anchor="start" fill="#8a8271">波动 ≈ 0.06 秒</text>
+<text x="70" y="456" font-size="11.5" text-anchor="start" fill="#8a8271">标准差除以 √n：3 次约 0.20，30 次约 0.064。所以 30 次的平均值稳得多。</text>
+<text x="70" y="480" font-size="11.5" text-anchor="start" fill="#4a453a">结论：小样本之间的差别，先当成噪声；要判断「真的变了」，要么多测，要么差别足够大。</text>
+</svg>

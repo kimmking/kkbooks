@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a8271"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#3f5a6b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7c6a2f"/></marker></defs><rect width="1060" height="400" fill="#f4f0e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a453a}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c1a15}.m{fill:#8a8271}.f{fill:#8a8271}.r{fill:#7a3f2a}.t{fill:#3f5a6b}.g{fill:#7c6a2f}</style>
+<text x="70" y="52" font-size="19" text-anchor="start" fill="#1c1a15" class="h serif">抽屉柜</text>
+<text x="70" y="74" font-size="12" text-anchor="start" fill="#8a8271">全书地图：三条线索——数清有多少种、猜准会不会发生、以及四把刀。</text>
+<rect x="70" y="108" width="300" height="180" rx="3" fill="#fbf8ee" stroke="#4a453a" stroke-width="1.6"/>
+<path d="M220,108 L220,288" fill="none" stroke="#4a453a" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="140" cy="150" r="15" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M140,164 L146,174" fill="none" stroke="#7c6a2f" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="180" cy="196" r="15" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M180,210 L186,220" fill="none" stroke="#7c6a2f" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="110" cy="236" r="15" fill="#dcc9b4" stroke="#8a8271" stroke-width="1.2"/>
+<path d="M110,250 L116,260" fill="none" stroke="#7c6a2f" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="86" y="250" width="128" height="12" rx="2" fill="#e8e1cb" stroke="#d8d1bd" stroke-width="1"/>
+<rect x="228" y="250" width="128" height="12" rx="2" fill="#e8e1cb" stroke="#d8d1bd" stroke-width="1"/>
+<text x="70" y="316" font-size="11.5" text-anchor="start" fill="#4a453a" class="h">3 个苹果，2 个抽屉：必有一格至少 2 个</text>
+<rect x="430" y="108" width="560" height="76" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<rect x="430" y="108" width="5" height="76" rx="0" fill="#7a3f2a" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="452" y="138" font-size="13" text-anchor="start" fill="#7a3f2a" class="h">🟥 数清</text>
+<text x="540" y="138" font-size="12" text-anchor="start" fill="#4a453a">多少种可能</text>
+<text x="452" y="164" font-size="10.5" text-anchor="start" fill="#8a8271">二、三章：乘法原理、排列组合、容斥</text>
+<rect x="430" y="200" width="560" height="76" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<rect x="430" y="200" width="5" height="76" rx="0" fill="#3f5a6b" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="452" y="230" font-size="13" text-anchor="start" fill="#3f5a6b" class="h">🟦 猜准</text>
+<text x="540" y="230" font-size="12" text-anchor="start" fill="#4a453a">会不会发生</text>
+<text x="452" y="256" font-size="10.5" text-anchor="start" fill="#8a8271">六、七章：期望、赔率、大数定律</text>
+<rect x="430" y="292" width="560" height="76" rx="3" fill="#fbf8ee" stroke="#d8d1bd" stroke-width="1.2"/>
+<rect x="430" y="292" width="5" height="76" rx="0" fill="#7c6a2f" stroke="#d8d1bd" stroke-width="1.2"/>
+<text x="452" y="322" font-size="13" text-anchor="start" fill="#7c6a2f" class="h">🟨 四把刀</text>
+<text x="540" y="322" font-size="12" text-anchor="start" fill="#4a453a">没思路时怎么下手</text>
+<text x="452" y="348" font-size="10.5" text-anchor="start" fill="#8a8271">一、四、五、八章：抽屉、不变量、极端、构造</text>
+<text x="70" y="372" font-size="11.5" text-anchor="start" fill="#8a8271">三条线索不是三个难度，是三类问题：有多少、会不会、怎么办。</text>
+</svg>
