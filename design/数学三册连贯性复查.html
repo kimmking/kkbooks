@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>数学三册连贯性复查</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+  :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a453b;--ink3:#8a8478;--line:#d8d0bd;
+        --red:#a84b2f;--teal:#1f4b57;--gold:#b8912f;
+        --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+        --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;}
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#14130f;--ink:#ece7db;--ink2:#b8b2a5;--ink3:#918a7c;--line:#3a362e;
+          --red:#d4765a;--teal:#5da3b0;--gold:#d9b455;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+  .shell{display:grid;grid-template-columns:250px 1fr;max-width:1320px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 26px;
+        border-right:1px solid var(--line);font-size:12.5px}
+  aside .bk{font-family:var(--serif);font-size:14.5px;line-height:1.5;letter-spacing:.04em}
+  aside .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:5px}
+  aside ol{list-style:none;margin-top:20px}
+  aside li{margin-bottom:7px}
+  aside a{color:var(--ink2);text-decoration:none;display:block;padding-left:11px;
+          border-left:2px solid transparent;line-height:1.5}
+  aside a:hover{color:var(--ink)}
+  aside a.sub{padding-left:22px;font-size:11.5px;color:var(--ink3);letter-spacing:-.01em}
+  main{padding:0 34px}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 0 90px}
+  h1{font-family:var(--serif);font-size:31px;line-height:1.35;letter-spacing:-.01em;
+     margin:8px 0 22px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+  h2{font-family:var(--serif);font-size:23px;line-height:1.4;margin:52px 0 16px;
+     padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-family:var(--serif);font-size:18px;line-height:1.5;margin:30px 0 12px;color:var(--ink)}
+  h3::before{content:"·";color:var(--red);margin-right:8px;font-weight:700}
+  p{margin-bottom:14px;max-width:840px}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em}
+  strong{font-weight:600}
+  em{font-style:normal;border-bottom:1px solid var(--red);padding-bottom:1px}
+  ul,ol{margin:8px 0 18px;padding-left:1.4em;max-width:840px}
+  li{margin-bottom:6px}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:13px;background:rgba(120,110,90,.14);
+       padding:1px 5px;border-radius:3px}
+  hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:14.5px;border-bottom:2px solid var(--ink);
+     white-space:nowrap}
+  td:first-child{white-space:nowrap;font-weight:600}
+  blockquote{margin:20px 0;padding:12px 18px;border-left:3px solid var(--gold);
+             background:rgba(184,145,47,.07);color:var(--ink2);font-size:14.5px}
+  blockquote p:last-child{margin-bottom:0}
+  .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:2px;
+      vertical-align:1px}
+  .sw.r{background:#a84b2f}.sw.b{background:#1f4b57}.sw.y{background:#b8912f}
+  figure.plate{margin:28px 0;background:#f6f2e8;border:1px solid var(--line)}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px 11px;line-height:1.7;
+             border-top:1px solid var(--line);background:rgba(246,242,232,.02)}
+  @media (max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;
+    border-right:0;border-bottom:1px solid var(--line)}main{padding:0 20px}}
+  @media print{aside{display:none}.shell{display:block}main{padding:0}.wrap{padding:0}}
+
+  pre.code{margin:18px 0 22px;padding:14px 18px;background:rgba(120,110,90,.10);
+           border-left:3px solid var(--teal);border-radius:0 4px 4px 0;overflow-x:auto;
+           max-width:900px}
+  pre.code code{background:none;padding:0;font-size:12.8px;line-height:1.85;
+                color:var(--ink2);white-space:pre}
+  td code,li code{white-space:nowrap}
+
+</style></head>
+<body><div class="shell">
+<aside><div class="bk">连贯性复查 · 数学三册<small>86,806 字 · 428 页 · 108 图 · 95 卡 · 改 27 处</small></div>
+<ol><li><a class="" href="#s5">一 结论先行</a></li><li><a class="" href="#s18">二 思维主线：三册的交接点</a></li><li><a class="" href="#s36">三 技巧与知识：逐项</a></li><li><a class="sub" href="#s38">3.1 编号（3 处）</a></li><li><a class="sub" href="#s46">3.2 引用（4 处）</a></li><li><a class="sub" href="#s55">3.3 章末题（6 道换题）</a></li><li><a class="sub" href="#s79">3.4 规矩（1 处）</a></li><li><a class="sub" href="#s85">3.5 术语与表述（5 处）</a></li><li><a class="sub" href="#s95">3.6 结构与承接（8 处）</a></li><li><a class="" href="#s106">四 未改但记下的观察</a></li><li><a class="" href="#s115">五 复算与校验</a></li><li><a class="" href="#s134">六 一句话</a></li></ol></aside>
+<main><div class="wrap">
+<h1>数学三册连贯性复查</h1>
+<blockquote><p>范围：<code>math1-kids</code> / <code>math2-kids</code> / <code>math3-kids</code> 全部源文件与产物　·　2026-12-11</p><p>口径：先看<strong>数学思维与方法</strong>的主线交接，再看<strong>技巧与知识</strong>的编号、引用、术语、规矩</p><p>结果：<strong>改 27 处，分 6 类</strong>；字 85,862 → 86,806，页 425 → 428，卡 94 → 95</p></blockquote>
+<h2 id="s5">一 结论先行</h2>
+<table><thead><tr><th>类</th><th>处数</th><th>性质</th><th>处置</th></tr></thead><tbody><tr><td>章内节号重复 / 跳号</td><td>3</td><td>硬错，目录直接错</td><td>重排，边界节统一挪到章末</td></tr><tr><td>跨册 / 跨节引用指错</td><td>4</td><td>硬错，指到不存在的内容</td><td>逐条改准</td></tr><tr><td>章末题与正文重复</td><td>6</td><td><strong>结构缺陷</strong>，掏空「每章一道想不通的题」的设定</td><td>换题，附录答案表同步</td></tr><tr><td>规矩与内容冲突</td><td>1</td><td>自相矛盾（写明「不用三角恒等式」，第八章用了三倍角）</td><td>改规矩措辞，留例外并说明</td></tr><tr><td>术语 / 表述不一</td><td>5</td><td>同一件事三种说法，读者以为是三件事</td><td>统一到正文口径</td></tr><tr><td>结构与承接错位</td><td>8</td><td>内容被切到错误的节里、四把刀与八章对不上</td><td>移动段落、补交接句</td></tr></tbody></table>
+<p><strong>最重的一项不是编号，是 6 道章末题。</strong> 这 6 道题的答案在正文里已经给过，读者翻到「一道想不通的题」时毫无悬念——上册第五、七、八章，中册第四、六章，下册第一章。整套书最核心的设计（每章留一颗种子）在这六处失效。</p>
+<h2 id="s18">二 思维主线：三册的交接点</h2>
+<p>这套书的方法论是三层递进，逐层把「方法」说得更具体：</p>
+<pre class="code"><code>上册  判断      ——  这话凭什么成立？把一句话追到起点
+中册  换看法    ——  有些问题没有算式，只有形状；换个角度，题就变了
+下册  四个动作  ——  分类 / 找不变 / 取极端 / 造一个或假设没有</code></pre>
+<p>复查发现三处交接不干净，已补：</p>
+<table><thead><tr><th>位置</th><th>问题</th><th>处置</th></tr></thead><tbody><tr><td>上册后记「五 下一本」</td><td>中册的预告被切到下一节末尾，本书第五节只剩一句</td><td>段落移回第五节，后记结构恢复</td></tr><tr><td>中册后记 → 下册序言</td><td>中册说「难在该从哪个角度进」，下册说「重心是从哪儿下手」，两句话撞车，下册没交代关系</td><td>下册序言补一句：中册给的是方向，这册把它拆成四个可执行动作</td></tr><tr><td>中册序言「三条线索」</td><td>用了和上册同样的三色标记，却是另一套语义（空间/结构/不可能 vs 确定/构造/无穷）</td><td>加注「这是本册自己的分法，颜色只是墨色，不必跨册对照」</td></tr></tbody></table>
+<p><strong>主线本身是通的</strong>：上册「把话追到起点」→ 中册「追不动了就换个看法」→ 下册「换不出来就上四把刀」。三册后记各自收束的动作（三把尺子 / 三个动作 / 四个动作）也相互衔接，没有一处要读者自己脑补。</p>
+<h2 id="s36">三 技巧与知识：逐项</h2>
+<h3 id="s38">3.1 编号（3 处）</h3>
+<table><thead><tr><th>文件</th><th>原状</th><th>现状</th></tr></thead><tbody><tr><td><code>math3/01_pigeon</code></td><td>「五 这把刀的边界」与「五 抽屉是选出来的」并列</td><td>一…八连续；边界节挪到「加强版」之后，与序言「先卡住→给刀→用刀→刀不够长」一致</td></tr><tr><td><code>math3/03_inclusion</code></td><td>「六 这一章的边界」与「六 错排」并列</td><td>一…八连续；边界节挪到章末</td></tr><tr><td><code>math2/10_appendix</code></td><td>一到十，接十二、十三、十四，再跳十六…十九（17 节编到 19）</td><td>一到十七连续</td></tr></tbody></table>
+<h3 id="s46">3.2 引用（4 处）</h3>
+<table><thead><tr><th>位置</th><th>原文</th><th>改为</th><th>为什么错</th></tr></thead><tbody><tr><td>中册 02 三角形</td><td>「上册第七章说过：距离一旦换了定义…」</td><td>「第一章说过」</td><td>距离换定义是<strong>本册第一章</strong>，与上册第七章（无穷）无关</td></tr><tr><td>中册 06 拓扑</td><td>「和第七章的『一样多』是同一类麻烦」</td><td>「和上册第七章」</td><td>本册第七章是辅助线，讲不了「一样多」</td></tr><tr><td>上册 序言</td><td>「八道题的答案，附录第七节」</td><td>「附录第六节」</td><td>第六节才是答案表，第七节是历史现场</td></tr><tr><td>中册 01 最短</td><td>「这就是上册第六章说的『换个意思』」</td><td>「上册第六章那句『真，是假设之下的真』」</td><td>上册第六章没有「换个意思」这个说法，引号引了一句不存在的话</td></tr></tbody></table>
+<h3 id="s55">3.3 章末题（6 道换题）</h3>
+<p>判据只有一条：<strong>这道题的答案，在正文里有没有出现过。</strong> 出现过就换。</p>
+<table><thead><tr><th>册 / 章</th><th>原题</th><th>正文已答在哪</th><th>新题</th><th>新答案</th></tr></thead><tbody><tr><td>上 五 反例</td><td>n²+n+41 是否总是素数</td><td>正文第五节完整算了 n=40 = 41²</td><td>费马数 2^(2^n)+1 是否都是素数</td><td>n=5 时 641 整除</td></tr><tr><td>上 七 无穷</td><td>分数比整数多吗</td><td>正文第三节把对角表法讲完</td><td>线段上的点与正方形里的点哪个多</td><td>一样多（小数位交错配对）</td></tr><tr><td>上 八 哥德尔</td><td>理发师给不给自己理发</td><td>正文第三节标题就叫「换成理发师，就不吓人了」</td><td>不能用二十个字说清的最小数</td><td>说不清——它被十七个字说清了（贝里悖论）</td></tr><tr><td>中 四 桥</td><td>「日」能一笔画「田」不能</td><td>正文第三节已算「日」2 个奇点</td><td>「井」字最少几笔</td><td>4 笔（8 个端点都是奇点）</td></tr><tr><td>中 六 拓扑</td><td>一个杯子有几个洞</td><td>正文开头与第三节各讲一遍杯=圈</td><td>8 和 B 是同一个东西吗</td><td>是，都是 2 个洞（亏格 2）</td></tr><tr><td>下 一 抽屉</td><td>五张牌保证一对同花</td><td>正文第三节「用刀：从牌到袜子」已答</td><td>几张保证三张同花</td><td>9 张（答案看抽屉个数，不看容量）</td></tr></tbody></table>
+<p>换题不是换数字，每道新题都咬住本章的一个<strong>具体失误点</strong>：</p>
+<ul><li>费马数：栽倒的是费马本人 → 出错跟聪明无关，跟验了几个有关；欧拉能找到 641 靠的是先缩小范围，不是硬算</li><li>线段 vs 正方形：维度救不了无穷 → 「多少」只认配对，不认大小</li><li>贝里悖论：自指从集合搬到语言 → 正好接住第八章第三节的「本句不可证」</li><li>井字：端点也是奇点 → 专治「只数交叉点」</li><li>8 与 B：符号的形状也是形状 → 把「同一个」推到最反直觉处</li><li>三张同花：13 在答案里一次都没出现 → 答案取决于抽屉个数，不取决于抽屉容量</li></ul>
+<p>三处附录答案表、一处历史现场表已同步；数学中附录的 8 道题答案行、数学下第九章答案表均已改写。</p>
+<h3 id="s79">3.4 规矩（1 处）</h3>
+<p>中册序言规矩一写着「不用三角恒等式」，第八章却用了三倍角公式 <code>cos60° = 4cos³20° − 3cos20°</code>，还自己辩解「这一步不算三角恒等式变形」。</p>
+<p>改为「<strong>不用三角恒等式去算边角</strong>」，并补一句：第八章的例外是拿来给「不可能」搭台阶——用公式证明「公式用不上」，本身就是这一册要展示的反转。规矩不必假装自己没有例外，把例外说清比删掉它诚实。</p>
+<h3 id="s85">3.5 术语与表述（5 处）</h3>
+<table><thead><tr><th>位置</th><th>问题</th><th>处置</th></tr></thead><tbody><tr><td>上册 01 / 07</td><td>第一章叫「一一对应」，第七章叫「双射」，没交代同义</td><td>第七章补「第一章叫它一一对应，是同一件事的正式名字」</td></tr><tr><td>中册 序言 / 03 / README</td><td>等周问题三种方向：序言「同样的面积谁最短」、正文「同一个周长面积最大」、章标题又是前者</td><td>全部统一到「同一个周长，谁面积最大」，反向表述改成「反过来问」</td></tr><tr><td>中册 06</td><td>「<strong>顶球</strong>学只认一个数」</td><td>「拓扑学」</td></tr><tr><td>上册 06</td><td>繁体「<strong>馬</strong>鞍形」</td><td>「马鞍形」</td></tr><tr><td>中册 07 / 02</td><td>第二章引「能算的时候别画，能画的时候别算」，第七章只有前半句</td><td>第七章补后半句，并说明两件事互为退路</td></tr></tbody></table>
+<h3 id="s95">3.6 结构与承接（8 处）</h3>
+<ul><li>下册序言「只给四把刀，每把占一章」——实际四把刀只占一、四、五、八四章，其余四章是计数工具。改为「四把刀 + 两套数数工具」，并交代八章怎么分：「刀管判断，数管计算」。</li><li>同节「每把刀都有一道它砍不动的题」——实际每章都有边界节。改为「每一章都有一道它砍不动的东西」，并区分「刀不够长」与「这一章的边界」两种叫法。</li><li>同节「八章共用四把刀：抽屉、不变量、极端、构造。前三章讲怎么数…」——前三章里只有第一章是抽屉。改为「四把刀加两套工具，落到八章就是…」。</li><li>下册序言补中册→下册的动作交接（见 §2）。</li><li>中册序言补三色线索的适用范围（见 §2）。</li><li>上册后记「下一本」段落归位（见 §2）。</li><li>下册 02 自引「第二章第四节」→「本章第四节」。</li><li>设计方案表里数学中附录节号（十二、十六）随重排改为十一、十四。</li></ul>
+<h2 id="s106">四 未改但记下的观察</h2>
+<p>这四条读了会有点别扭，但改动成本大于收益，留着：</p>
+<ol><li><strong>上册后记只收「确定」一条线索。</strong> 三把尺子对应四、五、六章；一、二、三（构造）没有对应收束，七、八只有一句提醒。序言承诺三条线索，后记收了一条半。</li><li><strong>中册第七章（辅助线）归在「结构」线索下</strong>，理由是「换看法」，但它更像「怎么想到」，与四、六章的量词不同。</li><li><strong>下册第八章刀谱表头「什么时候用」，附录一刀谱表头「怎么用」</strong>，同一张表两处措辞不一；内容一致，不影响阅读。</li><li><strong>上册附录标题「25 问索引」下有 28 条</strong>，原文已自带注释「多出来的三个算问题赠品」——保留这个玩笑，不改成「28 问」。</li></ol>
+<h2 id="s115">五 复算与校验</h2>
+<p>改完逐项重跑，全绿：</p>
+<pre class="code"><code>节号序列        3 册 33 个文件 全部连续（good=0 例外）
+围栏计数        ^:::[ \t]*\w+ 与 ^:::[ \t]*$ 逐文件相等
+花括号计数      {{ 与 }} 逐文件相等
+图版体检        checkfigs 36 / 36 / 36 张，0 处可疑
+图 / 卡引用     {{FIG}} 与 {{PEOPLE}} 全部有对应，无悬空</code></pre>
+<table><thead><tr><th>册</th><th>字</th><th>页</th><th>图</th><th>卡</th></tr></thead><tbody><tr><td>六 数学上</td><td>29,788</td><td>143</td><td>36</td><td>33</td></tr><tr><td>七 数学中</td><td>29,119</td><td>140</td><td>36</td><td>30</td></tr><tr><td>八 数学下</td><td>27,899</td><td>145</td><td>36</td><td>32</td></tr><tr><td><strong>小计</strong></td><td><strong>86,806</strong></td><td><strong>428</strong></td><td><strong>108</strong></td><td><strong>95</strong></td></tr></tbody></table>
+<p>十三册随之更新：<strong>320,996 字 / 1,677 页 / 475 图 / 440 卡</strong>（第二辑 152,542 / 935 / 288 / 250）。</p>
+<p>顺带纠了一个旧账：数学上记 32 张人物卡，实际 <code>{{PEOPLE}}</code> 展开是 <strong>33</strong> 张，README 与设计方案的合计已按实数改。</p>
+<h2 id="s134">六 一句话</h2>
+<p><strong>编号错会被人一眼看见，题目重复不会——但后者才是真正让人合上书的原因。</strong> 这次复查的重点不在校对，在那 6 道题：把「已经知道答案的题」换成「第一反应一定错的题」，每章末尾那颗种子才重新是种子。</p>
+</div></main></div></body></html>
