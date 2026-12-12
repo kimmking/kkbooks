@@ -41,18 +41,26 @@ FIRST = [
 # ── 第二辑：八册（三块基石）──────────────────────────────────
 SECOND = [
     ("数学", "red", "会证 · 会看 · 会数会猜", [
-        dict(no="六", name="数学上", book="1+1 为什么等于 2？", line="确定 · 构造 · 无穷"),
-        dict(no="七", name="数学中", book="为什么肥皂泡总是圆的？", line="空间 · 结构 · 不可能"),
-        dict(no="八", name="数学下", book="抓几张牌，才能保证有一对？", line="数清 · 猜准 · 四把刀"),
+        dict(no="六", name="数学上", book="1+1 为什么等于 2？", line="确定 · 构造 · 无穷",
+             data="29,788 字 · 36 图 · 32 卡 · 142 页"),
+        dict(no="七", name="数学中", book="为什么肥皂泡总是圆的？", line="空间 · 结构 · 不可能",
+             data="29,119 字 · 36 图 · 30 卡 · 140 页"),
+        dict(no="八", name="数学下", book="抓几张牌，才能保证有一对？", line="数清 · 猜准 · 四把刀",
+             data="27,899 字 · 36 图 · 32 卡 · 145 页"),
     ]),
     ("物理", "teal", "守恒 · 对称 · 边界", [
-        dict(no="九", name="物理上", book="重的先落地，还是轻的？", line="守恒 · 对称 · 边界"),
-        dict(no="十", name="物理中", book="时间为什么只朝一个方向走？", line="方向 · 统计 · 涌现"),
-        dict(no="十一", name="物理下", book="看一眼，它就变了？", line="一份一份 · 概率 · 测量"),
+        dict(no="九", name="物理上", book="重的先落地，还是轻的？", line="守恒 · 对称 · 边界",
+             data="28,085 字 · 36 图 · 32 卡 · 139 页"),
+        dict(no="十", name="物理中", book="时间为什么只朝一个方向走？", line="方向 · 统计 · 涌现",
+             data="31,133 字 · 36 图 · 30 卡 · 141 页"),
+        dict(no="十一", name="物理下", book="看一眼，它就变了？", line="一份一份 · 概率 · 测量",
+             data="30,022 字 · 36 图 · 31 卡 · 140 页"),
     ]),
     ("化学", "gold", "电子 · 形状 · 尺度", [
-        dict(no="十二", name="化学上", book="钻石为什么能划玻璃？", line="电子 · 形状 · 尺度"),
-        dict(no="十三", name="化学下", book="铁锈是从哪儿长出来的？", line="能量 · 速率 · 平衡"),
+        dict(no="十二", name="化学上", book="钻石为什么能划玻璃？", line="电子 · 形状 · 尺度",
+             data="29,254 字 · 36 图 · 32 卡 · 135 页"),
+        dict(no="十三", name="化学下", book="铁锈是从哪儿长出来的？", line="能量 · 速率 · 平衡",
+             data="28,700 字 · 36 图 · 30 卡 · 141 页"),
     ]),
 ]
 
@@ -80,7 +88,6 @@ html,body{background:#ded8c8}
 .serif{font-family:var(--serif)}
 .ghost{color:var(--line);font-family:var(--serif);font-weight:600}
 .rule{height:1px;background:var(--ink);opacity:.9}
-.hair{height:1px;background:var(--line)}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
 .dot{width:10px;height:10px;display:inline-block}
 .c-red{background:var(--red)} .c-teal{background:var(--teal)} .c-gold{background:var(--gold)}
@@ -90,8 +97,16 @@ html,body{background:#ded8c8}
 .foot b{color:var(--ink);font-family:var(--serif);font-weight:600;letter-spacing:.04em}
 .big{font-family:var(--serif);font-weight:600;line-height:.98;letter-spacing:.01em}
 
-/* 通用统计条 */
-.stats{display:flex;align-items:flex-end;gap:34px}
+/* 整辑思想脉络：一段话，带一条竖线 */
+.intro{margin-top:30px;max-width:520px;border-left:2px solid var(--red);padding-left:20px}
+.intro .ilabel{font-size:11px;letter-spacing:.26em;color:var(--red);font-weight:700;margin-bottom:10px}
+.intro p{font-size:14.5px;line-height:1.95;color:var(--ink2);text-align:justify}
+.intro b{color:var(--ink);font-weight:600}
+.pull{margin-top:26px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.45;
+      letter-spacing:.01em;color:var(--ink)}
+.pull em{font-style:normal;color:var(--red)}
+
+.stats{display:flex;align-items:flex-end;gap:32px}
 .stat{display:flex;flex-direction:column;gap:4px}
 .stat b{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1;letter-spacing:.01em}
 .stat span{font-size:12px;color:var(--ink3);letter-spacing:.12em}
@@ -126,18 +141,15 @@ def poster_first():
         <div class="eyebrow">KKBOOKS　·　第一辑 · 五卷</div>
         <h1 class="big">从人<br>走向世界</h1>
         <div class="sub">哲学 · 心理学 · 经济学 · 生物学 · 天文学</div>
-        <div class="rule" style="margin:22px 0 20px"></div>
-        <div class="method">
-          <span class="chip"><i class="dot c-red"></i>观察</span>
-          <span class="chip"><i class="dot c-teal"></i>归类</span>
-          <span class="chip"><i class="dot c-gold"></i>换尺度</span>
+        <div class="rule" style="margin:20px 0 0"></div>
+        <div class="intro">
+          <div class="ilabel">这 一 辑 的 思 路</div>
+          <p>五卷都从<b>「我」</b>出发，再把镜头一路拉远：先看清自己怎么想、怎么选（心理学、经济学），
+          再追问这些问题凭什么成立（哲学），然后换一把尺子，量到<b>一克牙垢里的生命</b>，最后推到
+          <b>138 亿年的宇宙</b>。贯穿五卷的只有一件事——<b>换一个距离看世界</b>：不急着给答案，
+          先教你在不同的尺度上重新提问。</p>
         </div>
-        <p class="quote serif">这一辑回答：<b>世界是什么样</b>，<b>人怎么处在其间</b>。</p>
-        <div class="specs">
-          <div><b>55</b> 章　·　每卷 8 章正文 + 序章 / 尾声 / 附录</div>
-          <div>三件套　<b>单文件 HTML / 合并 MD / A4 PDF</b>，正文逐字一致</div>
-          <div>三种速度　<b>正文 / 深水区 / 灰字旁注</b>，只读正文也完整</div>
-        </div>
+        <div class="pull">先学会<em>看</em>，再学会<em>问</em>。</div>
         <div class="stats" style="margin-top:auto">
           <div class="stat"><b>168,454</b><span>字数</span></div><div class="sq-sep"></div>
           <div class="stat"><b>187</b><span>图版</span></div>
@@ -148,20 +160,14 @@ def poster_first():
       <div class="right">{''.join(rows)}</div>
     </div>
     <div class="foot"><span><b>kkbooks</b>　第一辑 · 五卷全本完成</span>
-      <span>每卷：序章 + 八章 + 尾声 + 附录　·　零外链 · 零 JS</span></div>
+      <span>哲学 · 心理学 · 经济学 · 生物学 · 天文学</span></div>
     """
     css = """
     .p1{display:grid;grid-template-columns:600px 1fr;gap:60px}
     .p1 .left{display:flex;flex-direction:column}
-    .p1 .big{font-size:98px;margin-top:22px}
-    .p1 .sub{font-size:19px;color:var(--ink2);margin-top:26px;letter-spacing:.03em}
-    .p1 .method{display:flex;gap:26px}
-    .p1 .quote{margin-top:24px;font-size:20px;line-height:1.6;color:var(--ink2)}
-    .p1 .quote b{color:var(--ink);font-weight:600}
-    .specs{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;
-           display:flex;flex-direction:column;gap:12px;max-width:480px}
-    .specs div{font-size:13.5px;color:var(--ink2);line-height:1.5}
-    .specs b{color:var(--ink);font-family:var(--serif);font-weight:600}
+    .p1 .big{font-size:96px;margin-top:20px}
+    .p1 .sub{font-size:19px;color:var(--ink2);margin-top:24px;letter-spacing:.03em}
+    .p1 .intro{margin-top:26px}
     .p1 .right{display:flex;flex-direction:column}
     .vrow{flex:1;display:grid;grid-template-columns:96px 6px 1fr auto;gap:18px;
           align-items:center;border-top:1px solid var(--line)}
@@ -192,6 +198,14 @@ def poster_second():
               <div class="bname serif">{b['name']}</div>
               <div class="bbook serif">《{b['book']}》</div>
               <div class="bline">{b['line']}</div>
+              <div class="bdata">{b['data']}</div>
+            </div>""")
+        if subj == "化学":
+            cards.append("""
+            <div class="bcard bfill">
+              <div class="bno c-gold-t">主 张</div>
+              <div class="bname serif">不背周期表</div>
+              <div class="bbook">118 个元素只讲 12 个，方程式不超过 8 个，不写操作步骤与剂量。</div>
             </div>""")
         cols.append(f"""
         <div class="column">
@@ -202,7 +216,6 @@ def poster_second():
           </div>
           <div class="ctag">{tagline}</div>
           <div class="cards">{''.join(cards)}</div>
-          {'<div class="cnote">118 个元素只讲 12 个<br>方程式不超过 8 个</div>' if subj == '化学' else ''}
         </div>""")
     body = f"""
     <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
@@ -211,14 +224,15 @@ def poster_second():
         <div class="eyebrow">KKBOOKS　·　第二辑 · 八册</div>
         <h1 class="big">三块<br>基石</h1>
         <div class="sub">数学　·　物理　·　化学</div>
-        <div class="rule" style="margin:22px 0 20px"></div>
-        <p class="quote serif">数学容易<b>教科书化</b>，物理容易<b>玄学化</b>，化学容易<b>背诵化</b>——<br>三科各有处方。</p>
-        <div class="specs">
-          <div><b>88</b> 章　·　每册 11 章（序 + 八章 + 尾声 + 附录）</div>
-          <div>每册 <b>36 张</b>手写内联 SVG 图版 · 至少 30 张人物卡</div>
-          <div>每章七模块　封面 → 场景 → 人物卡 → 核心图 → 冲突 → 影响链 → 收束</div>
-          <div>三科处方　正文不超两行推导 / 反直觉落在可测的数 / 只讲 12 个元素</div>
+        <div class="rule" style="margin:20px 0 0"></div>
+        <div class="intro">
+          <div class="ilabel">这 一 辑 的 思 路</div>
+          <p>三科的第一本书，各有各的坑：数学容易沦为<b>公式手册</b>，物理容易滑进<b>玄学</b>，
+          化学容易变成<b>背诵</b>。八册的对策就三句话——数学只做三次完整证明、把技巧做成
+          <b>四把刀</b>；物理每个反直觉都落在<b>可测的数</b>上；化学 118 个元素只讲 12 个。
+          不是把知识灌满，而是给每门学科留一条<b>能自己走通的路</b>。</p>
         </div>
+        <div class="pull p2pull">与其<em>灌满</em>，不如<em>留白</em>。</div>
         <div class="stats" style="margin-top:auto">
           <div class="stat"><b>234,000</b><span>字数</span></div><div class="sq-sep"></div>
           <div class="stat"><b>288</b><span>图版</span></div>
@@ -229,45 +243,49 @@ def poster_second():
       <div class="right">{''.join(cols)}</div>
     </div>
     <div class="foot"><span><b>kkbooks</b>　第二辑 · 八册全本完成</span>
-      <span>每册 11 章 + 36 图　·　数学三册：会证 / 会看 / 会数会猜</span></div>
+      <span>数学 · 物理 · 化学　三块基石</span></div>
     """
     css = """
     .p2{display:grid;grid-template-columns:520px 1fr;gap:54px}
     .p2 .left{display:flex;flex-direction:column}
-    .p2 .big{font-size:104px;margin-top:22px}
-    .p2 .sub{font-size:22px;color:var(--ink2);margin-top:26px;letter-spacing:.14em}
-    .p2 .quote{margin-top:24px;font-size:18px;line-height:1.75;color:var(--ink2)}
-    .p2 .quote b{color:var(--ink);font-weight:600}
-    .specs{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;
-           display:flex;flex-direction:column;gap:11px;max-width:460px}
-    .specs div{font-size:13px;color:var(--ink2);line-height:1.5}
-    .specs b{color:var(--ink);font-family:var(--serif);font-weight:600}
-    .p2 .right{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-    .column{display:flex;flex-direction:column}
+    .p2 .big{font-size:104px;margin-top:20px}
+    .p2 .sub{font-size:22px;color:var(--ink2);margin-top:24px;letter-spacing:.14em}
+    .p2 .intro{margin-top:26px;border-left-color:var(--teal)}
+    .p2 .intro .ilabel{color:var(--teal)}
+    .p2 .right{display:flex;gap:24px;height:100%}
+    .column{flex:1;display:flex;flex-direction:column;min-width:0}
     .cbar{height:7px;width:100%;margin-bottom:16px}
     .chead{display:flex;align-items:baseline;justify-content:space-between}
     .cname{font-size:34px;font-weight:600}
     .ccount{font-size:13px;color:var(--ink3);letter-spacing:.1em}
-    .ctag{font-size:12.5px;color:var(--ink3);margin:8px 0 16px;letter-spacing:.03em;
+    .ctag{font-size:12.5px;color:var(--ink3);margin:8px 0 14px;letter-spacing:.03em;
           border-bottom:1px solid var(--line);padding-bottom:14px}
-    .cards{display:flex;flex-direction:column;gap:12px}
-    .bcard{border:1px solid var(--line);border-left-width:3px;padding:15px 16px}
+    .cards{display:flex;flex-direction:column;gap:12px;flex:1}
+    .bcard{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);
+           border-left-width:3px;padding:16px 16px 14px}
     .bno{font-size:13px;font-weight:700;letter-spacing:.1em}
-    .bname{font-size:20px;font-weight:600;margin:4px 0 3px}
-    .bbook{font-size:14.5px;color:var(--ink2);line-height:1.45}
-    .bline{font-size:11.5px;color:var(--ink3);margin-top:9px;letter-spacing:.02em}
-    .cnote{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
-           font-size:12.5px;color:var(--ink3);line-height:1.8;letter-spacing:.02em}
+    .bname{font-size:20px;font-weight:600;margin:5px 0 3px}
+    .bbook{font-size:14px;color:var(--ink2);line-height:1.45}
+    .bline{font-size:11.5px;color:var(--ink3);margin-top:10px;letter-spacing:.02em}
+    .bdata{margin-top:auto;padding-top:12px;font-size:11px;color:var(--ink3);letter-spacing:.02em;
+           border-top:1px dashed var(--line)}
+    .bfill{background:rgba(184,145,47,.06);border-style:dashed;border-left-width:3px}
+    .p2pull{font-size:21px;margin-top:24px}
+    .p2pull em{color:var(--teal)}
     """
     return shell("kkbooks · 第二辑 八册 · 海报", css, body)
 
 
 # ─────────────────────────── 海报 3：全书 ───────────────────────────
 def poster_all():
-    all_titles = [("一", "哲学"), ("二", "心理学"), ("三", "经济学"), ("四", "生物学"), ("五", "天文学"),
-                  ("六", "数学上"), ("七", "数学中"), ("八", "数学下"), ("九", "物理上"),
-                  ("十", "物理中"), ("十一", "物理下"), ("十二", "化学上"), ("十三", "化学下")]
-    idx = "".join(f'<span class="ti"><b>{n}</b>{t}</span>' for n, t in all_titles)
+    g1 = [("一", "哲学"), ("二", "心理学"), ("三", "经济学"), ("四", "生物学"), ("五", "天文学")]
+    g2 = [("六", "数学上"), ("七", "数学中"), ("八", "数学下"), ("九", "物理上"),
+          ("十", "物理中"), ("十一", "物理下"), ("十二", "化学上"), ("十三", "化学下")]
+
+    def row(label, items, color):
+        t = "".join(f'<span class="ti"><b>{n}</b>{s}</span>' for n, s in items)
+        return f'<div class="irow"><span class="ilabel c-{color}-t">{label}</span><span class="titles">{t}</span></div>'
+
     body = f"""
     <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
     <div class="canvas p3">
@@ -288,23 +306,27 @@ def poster_all():
           <div class="edbar c-red"></div>
           <div class="edhead"><span class="edname serif">第一辑 · 五卷</span>
             <span class="edtheme">从人走向世界</span></div>
-          <p class="eddesc">哲学 · 心理学 · 经济学 · 生物学 · 天文学<br>方法：观察 · 归类 · 换尺度</p>
+          <p class="eddesc">从「我」出发，把镜头一路拉远：先看自己，再问为什么这样想，算清交换的代价，
+          缩到一克牙垢里的生命，最后推到 138 亿年的宇宙。</p>
           <div class="ednums"><b>168,454</b> 字　/　187 图　/　190 卡　/　742 页</div>
         </div>
         <div class="ed">
           <div class="edbar c-teal"></div>
           <div class="edhead"><span class="edname serif">第二辑 · 八册</span>
             <span class="edtheme">三块基石</span></div>
-          <p class="eddesc">数学上中下 · 物理上中下 · 化学上下<br>数学：会证 / 会看 / 会数会猜</p>
+          <p class="eddesc">数学教你证，物理教你测，化学教你分。八册不灌满知识，
+          而是给每门学科留一条能自己走通的路。</p>
           <div class="ednums"><b>234,000</b> 字　/　288 图　/　249 卡　/　1,123 页</div>
         </div>
       </div>
+
+      <div class="creed serif">十三册，一条线：<em>先学会看，再学会想</em>。</div>
 
       <div class="totalbar">
         {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' + ('<div class="sq-sep"></div>' if i < len(TOTAL)-1 else '') for i, (v, l) in enumerate(TOTAL))}
       </div>
 
-      <div class="index"><div class="ilabel">十三册</div><div class="titles">{idx}</div></div>
+      <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}</div>
     </div>
     <div class="foot"><span><b>kkbooks</b>　十三册全本完成　·　单文件 HTML · 内联 SVG · 零外链</span>
       <span>b.kimmking.cn</span></div>
@@ -312,29 +334,32 @@ def poster_all():
     css = """
     .p3{display:flex;flex-direction:column;justify-content:space-between}
     .top{display:flex;justify-content:space-between;align-items:flex-start}
-    .p3 .big{font-size:76px;margin-top:22px;line-height:1.06}
-    .p3 .sub{font-size:18px;color:var(--ink2);margin-top:22px;letter-spacing:.03em}
-    .tright{text-align:right;display:flex;align-items:flex-start;gap:10px;padding-top:34px}
-    .gnum{font-size:230px;line-height:.8;letter-spacing:-.02em}
-    .gcap{font-size:26px;color:var(--ink3);margin-top:24px;font-family:var(--serif)}
-    .editions{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+    .p3 .big{font-size:76px;margin-top:20px;line-height:1.06}
+    .p3 .sub{font-size:18px;color:var(--ink2);margin-top:20px;letter-spacing:.03em}
+    .tright{text-align:right;display:flex;align-items:flex-start;gap:10px;padding-top:30px}
+    .gnum{font-size:236px;line-height:.8;letter-spacing:-.02em}
+    .gcap{font-size:26px;color:var(--ink3);margin-top:26px;font-family:var(--serif)}
+    .editions{display:grid;grid-template-columns:1fr 1fr;gap:40px}
     .ed{border-top:1px solid var(--line);padding-top:18px}
     .edbar{height:6px;width:64px;margin-bottom:18px}
     .edhead{display:flex;align-items:baseline;gap:14px}
     .edname{font-size:28px;font-weight:600}
     .edtheme{font-size:15px;color:var(--ink3);letter-spacing:.08em}
-    .eddesc{font-size:14.5px;color:var(--ink2);line-height:1.75;margin:12px 0 14px}
+    .eddesc{font-size:15px;color:var(--ink2);line-height:1.95;margin:14px 0 16px;max-width:640px}
     .ednums{font-size:13.5px;color:var(--ink2)}
-    .ednums b{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600}
+    .ednums b{font-family:var(--serif);font-size:21px;color:var(--ink);font-weight:600}
+    .creed{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+    .creed em{font-style:normal;color:var(--red)}
     .totalbar{padding:20px 0 18px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);
               display:flex;align-items:flex-end;gap:0}
     .totalbar .stat{flex:1;align-items:flex-start}
-    .totalbar .stat b{font-size:34px}
+    .totalbar .stat b{font-size:36px}
     .totalbar .sq-sep{margin:0 20px 6px 0}
-    .index{display:flex;gap:24px;align-items:baseline}
-    .ilabel{font-size:12px;letter-spacing:.24em;color:var(--ink3);white-space:nowrap;padding-top:3px}
-    .titles{display:flex;flex-wrap:wrap;gap:7px 20px}
-    .ti{font-size:13px;color:var(--ink2);white-space:nowrap}
+    .index{display:flex;flex-direction:column;gap:10px}
+    .irow{display:flex;gap:22px;align-items:baseline}
+    .ilabel{font-size:12px;letter-spacing:.18em;white-space:nowrap;font-weight:700;width:52px}
+    .titles{display:flex;flex-wrap:wrap;gap:6px 22px}
+    .ti{font-size:14px;color:var(--ink2);white-space:nowrap}
     .ti b{font-family:var(--serif);color:var(--ink);font-weight:600;margin-right:3px}
     """
     return shell("kkbooks · 十三册 · 海报", css, body)
