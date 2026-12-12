@@ -377,11 +377,319 @@ def shell(title, extra_css, body):
 """
 
 
+# ═════════════════════ 单册海报（十三张）═════════════════════
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+BOOKS = [
+    dict(slug="philosophy", vol="一", subject="哲学", title="为什么世界是这样的？",
+         hook="一群不肯闭嘴的人", line="本体 · 认识 · 伦理",
+         intro="两千六百年，一群人围着同一批问题不肯闭嘴：万物由什么构成、我能不能确定任何事、人该怎么活。"
+               "这一册不背人名和年代，而是把问题排成一条链——每个答案都逼出下一个问题。读完你会发现，"
+               "哲学不是一套结论，而是一种一路追问、连自己也不放过的姿势。",
+         quote="哲学是健身房，不是药房", w="39,441", fig="39", card="45", page="170",
+         chapters=[("万物从哪来", "如果把世界上所有东西一层层剥开，最后剩下什么？"),
+                   ("雅典街头", "有没有「真的对」，还是只有「对你来说对」？"),
+                   ("上帝与理性", "如果有一个全能的神，人还能用自己的脑子想事吗？"),
+                   ("我怀疑，所以我存在", "有什么东西是我绝对确定、连魔鬼都骗不了的？"),
+                   ("康德的两层世界", "为什么你看到的世界，不是世界本身？"),
+                   ("谁在决定你的生活", "你以为你在选，真的是你在选吗？"),
+                   ("语言出了什么问题", "那些吵不完的难题，会不会只是话没说清？"),
+                   ("今天还在吵的 5 个问题", "那些两千年的老问题，跟 AI、跟气候有什么关系？")]),
+    dict(slug="psychology", vol="二", subject="心理学", title="你的脑子里住着谁？",
+         hook="你最不认识的一个人", line="脑 · 行为 · 关系",
+         intro="你以为最熟的人是自己，其实最难看清的也是自己。从巴甫洛夫的狗到旁观者效应，这一册把「我」"
+               "一层层拆开：记忆会改写、注意会漏看、情绪常常慢半拍、人群会改变你。八章不给标准答案，"
+               "只教你对「我为什么是这样」多问一层，然后自己对号入座。",
+         quote="心理学不是读心术", w="33,555", fig="38", card="48", page="147",
+         chapters=[("一只狗和一只箱子", "你的反应是你选的，还是被训练出来的？"),
+                   ("记忆不是录像", "你记得的，是发生过的事吗？"),
+                   ("你没看见的那只猩猩", "你看到的，是你注意到的吗？"),
+                   ("心跳先于害怕", "是先害怕才发抖，还是先发抖才害怕？"),
+                   ("一屋子人都在看你", "别人在场，你还是你吗？"),
+                   ("你会帮人，也会伤人", "好人为什么会做坏事？"),
+                   ("从第一声哭到最后一句话", "你是怎么变成「你」的？"),
+                   ("一半的实验重复不出来", "如果结论不可靠，这门学科还剩下什么？")]),
+    dict(slug="economics", vol="三", subject="经济学", title="为什么东西不白给？",
+         hook="天下没有免费午餐", line="激励 · 均衡 · 时间",
+         intro="一切都从「稀缺」开始：东西不够分，才需要选择，才有价格，才有代价。这一册不教你炒股赚钱，"
+               "而是把代价、激励、均衡、外部性一层层摊开。你会慢慢看懂：很多「好心办坏事」，"
+               "根子都在没人算清——到底是谁，付出了什么。",
+         quote="经济学不是算命", w="31,611", fig="36", card="31", page="138",
+         chapters=[("一只看不见的手", "没人指挥，为什么面包店每天早上都有面包？"),
+                   ("价格是吵出来的", "买的和卖的，怎么自己走到一块儿？"),
+                   ("成本不在账本上", "你花的钱，就是你的代价吗？"),
+                   ("好事怎么办成了坏事", "好心为什么也会失灵？"),
+                   ("你其实不会算", "人真会做「最有利的选择」吗？"),
+                   ("钱多了就更好吗", "增长、通胀、差距，三个数怎么一起看？"),
+                   ("国家该不该伸手", "看不见的手什么时候需要另一只手？"),
+                   ("经济学家算错过什么", "这门学科最该谦虚的地方在哪儿？")]),
+    dict(slug="biology", vol="四", subject="生物学", title="一克牙垢里有多少种生命？",
+         hook="你身上一半不是「你」", line="机制 · 演化 · 生态",
+         intro="一克牙垢里的细菌，比你身上的细胞还多——你其实一半都不是「你」。这一册用「换尺度」当方法："
+               "从一条细胞界线，放大到基因、身体、种群，最后是一整张生态网。它老老实实解释生命怎么来、"
+               "怎么变，却诚实地不回答「为什么活」。",
+         quote="生物学不给意义", w="29,242", fig="38", card="35", page="134",
+         chapters=[("一条界线", "什么东西算活着？"),
+                   ("说明书与执行者", "同一份 DNA，为什么长成了不同的东西？"),
+                   ("你会长成什么样", "是基因决定，还是环境决定？"),
+                   ("不倒的房子", "你的身体怎么在变化中保持不变？"),
+                   ("演化不是进步", "为什么「更高级」是个假概念？"),
+                   ("合作与自私", "利他行为怎么在「自私」的世界里活下来？"),
+                   ("一张网", "少一种虫子，一座森林会怎样？"),
+                   ("我们能改到什么程度", "边界在哪儿，谁说了算？")]),
+    dict(slug="astronomy", vol="五", subject="天文学", title="我们在宇宙的哪个角落？",
+         hook="抬头看到的不是「上面」", line="尺度 · 机制 · 未知",
+         intro="你抬头看到的不是「上面」，是「四周」。这一册把尺度一级级推开：地球不是中心，太阳只是普通一颗，"
+               "银河也只是普通一个，而宇宙还在膨胀。走到 138 亿年的尽头，人类只是最后一毫米——"
+               "知道这一点，不让人渺小，反而让人清醒。",
+         quote="天文学不负责安慰", w="34,605", fig="36", card="31", page="153",
+         chapters=[("地球不是中心", "我们凭什么说自己不在中心？"),
+                   ("太阳只是普通一颗", "太阳凭什么发光，能烧多久？"),
+                   ("银河只是普通一个", "那些雾状的光斑，是什么？"),
+                   ("宇宙在膨胀", "所有星系都在离我们远去，为什么我们不是中心？"),
+                   ("看不见的比看得见的多", "星系转得那么快，为什么没散开？"),
+                   ("我们从星尘里来", "你手上的钙，是在哪儿烧出来的？"),
+                   ("时间也是尺度", "138 亿年，是怎么量出来的？"),
+                   ("我们在找什么", "别的地方，有没有人也在抬头？")]),
+    dict(slug="math1", vol="六", subject="数学 · 上", title="1+1 为什么等于 2？",
+         hook="一加一，真的要证明吗", line="确定 · 构造 · 无穷",
+         intro="有人为「1+1=2」写了三百多页。这一册带你走完数学最硬的四件事：数是怎么来的、素数为什么拆不动、"
+               "证明凭什么算数、无穷为什么能在「住满人的旅馆」里再塞一个人。全书只做三次完整证明，"
+               "只为让你亲手摸到，「一定对」到底是什么感觉。",
+         quote="数学不给答案，给判断标准", w="29,788", fig="36", card="32", page="142",
+         chapters=[("数出来的，还是数出来的", "「四」是一个东西，还是一种关系？"),
+                   ("有些数分不开", "6 = 2 × 3，那 7 呢？为什么有的数拆不动"),
+                   ("除完之后，剩下什么", "在钟面上 5+9 等于 2，这件事有什么用？"),
+                   ("证明是什么", "「看起来对」和「一定对」差多远？"),
+                   ("一句话推翻一座大厦", "一个反例为什么比一万个例子有力？"),
+                   ("先信点什么，才能开始", "数学的真，是不是「假设之下的真」？"),
+                   ("一间住满人的旅馆", "无穷大还能再加一个吗？"),
+                   ("一张表，和一个不在表里的数", "为什么有些真话，永远证不出来？")]),
+    dict(slug="math2", vol="七", subject="数学 · 中", title="为什么肥皂泡总是圆的？",
+         hook="一根铁丝，一层膜", line="空间 · 结构 · 不可能",
+         intro="肥皂泡为什么总是圆的？因为圆是「最省」的形状。这一册换一双眼睛看空间：三角形为什么推不动、"
+               "七座桥为什么一次走不完、地图为什么四种颜色就够、咖啡杯和甜甜圈凭什么算同一个东西。"
+               "它讲的不是计算，而是「换个角度，难题自己就松了」。",
+         quote="数学不承诺「简单」", w="29,119", fig="36", card="30", page="140",
+         chapters=[("最短的路不止一条", "两点之间，真是直线最短吗？"),
+                   ("三角形推不动", "为什么脚手架、吊桥、自行车架全是三角形？"),
+                   ("同一个周长，谁面积最大", "蜂巢为什么是六边形，不是圆？"),
+                   ("七座桥，一次走完", "什么形状的问题，跟距离无关？"),
+                   ("地图只要四种颜色", "为什么五种随便涂，四种要证 124 年？"),
+                   ("咖啡杯和甜甜圈", "凭什么说它们是同一个东西？"),
+                   ("画一条线，题就解了", "那条线为什么你偏偏没想到？"),
+                   ("只有直尺和圆规，能造出什么", "三等分一个角，为什么做不到？")]),
+    dict(slug="math3", vol="八", subject="数学 · 下", title="抓几张牌，才能保证有一对？",
+         hook="抽屉里放几个苹果", line="数清 · 猜准 · 四把刀",
+         intro="「保证」和「可能」，差多远？这一册专教四把刀：抽屉原理、不变量、极端原理、构造与反证。"
+               "每把刀都配一道它砍不动的题——工具也有边界，这一点比会用工具更重要。"
+               "学会在没提示的题面前，先从哪儿下手。",
+         quote="数学不承诺「一眼看出」", w="27,899", fig="36", card="32", page="145",
+         chapters=[("抓几张牌，才能保证有一对", "「保证」和「可能」差多远？"),
+                   ("一共有多少种", "数东西的时候，为什么先问「分几步」？"),
+                   ("至少有几个", "「至少」这两个字，为什么最难算？"),
+                   ("不会变的那个东西", "有些局面为什么永远到不了？"),
+                   ("极端的那一个", "为什么「最大的那个」常常是解题的钥匙？"),
+                   ("抛硬币与赔率", "赌场凭什么每一局都只占一点点便宜，却永远赢？"),
+                   ("洗牌要洗几次才算洗开", "洗到什么程度，才算「真的乱了」？"),
+                   ("构造出来，或者证明它不存在", "竞赛里最难的两类题，为什么是同一件事的两面")]),
+    dict(slug="phys1", vol="九", subject="物理 · 上", title="重的先落地，还是轻的？",
+         hook="一根羽毛和一把锤子", line="守恒 · 对称 · 边界",
+         intro="一根羽毛和一把锤子，谁先落地？亚里士多德错了两千年，错在没人真的去量。这一册从斜面、惯性、"
+               "作用与反作用，一路走到能量守恒和对称——物理的本事，是把一句「为什么」，"
+               "变成一个能算、能对得上的数。",
+         quote="物理不解释「为什么有规律」", w="28,085", fig="36", card="32", page="139",
+         chapters=[("让球从斜面上滚下来", "不知道怎么量时间，怎么研究运动？"),
+                   ("一个不给力的力", "为什么推一下，物体会一直走？"),
+                   ("你推墙，墙也推你", "力为什么必须成对出现？"),
+                   ("撞一下，什么被记住了", "为什么撞车时「动量」比「力」好用？"),
+                   ("一本必须平的账", "能量守恒是怎么被发现的？"),
+                   ("不变的东西从哪儿来", "「对称」为什么能推出「守恒」？"),
+                   ("力不用接触也能作用", "场是什么，为什么非要它不可？"),
+                   ("牛顿的账，最后差了一点点", "一套用两百年的理论，是怎么被发现不够的？")]),
+    dict(slug="phys2", vol="十", subject="物理 · 中", title="时间为什么只朝一个方向走？",
+         hook="一杯茶，十分钟", line="方向 · 统计 · 涌现",
+         intro="单个分子的方程能倒着解，一屋子分子却不行。这一册讲「方向」从哪儿来：热、熵、第二定律，"
+               "还有那只著名的麦克斯韦妖。熵听着吓人，其实只说一件事——"
+               "同一件事，有多少种排法。",
+         quote="物理不承诺「能预测」", w="31,133", fig="36", card="30", page="141",
+         chapters=[("热到底是什么", "「热质」为什么被扔掉了？"),
+                   ("功和热是一回事吗", "能量能全部变成功吗？"),
+                   ("熵不是「乱」，是「不知道」", "熵增到底在说什么？"),
+                   ("同一条定律，三种说法", "克劳修斯、开尔文、玻尔兹曼说的是同一件事吗？"),
+                   ("麦克斯韦的小妖", "信息能不能当燃料用？"),
+                   ("看不见的原子怎么被数出来", "谁证明了分子真的存在？"),
+                   ("为什么水结冰反而变大", "相变里藏着什么？"),
+                   ("三个天体的账，永远算不平", "为什么天气预报只能报十天？")]),
+    dict(slug="phys3", vol="十一", subject="物理 · 下", title="看一眼，它就变了？",
+         hook="一炉烧红的铁", line="一份一份 · 概率 · 测量",
+         intro="一炉烧红的铁，逼出了量子。这一册走进「一份一份」的世界：光为什么不能随便调强弱、"
+               "电子为什么自己和自己干涉、测不准到底在说什么。它提醒你：量子力学不告诉你世界本来是什么，"
+               "只保证算出来的数，和测量对得上。",
+         quote="物理不负责告诉你「世界本来是什么」", w="30,022", fig="36", card="31", page="140",
+         chapters=[("光是一份一份的", "波的强度可以随便调，为什么光的「一份」不能？"),
+                   ("电子也是波", "一个「粒子」怎么会自己和自己干涉？"),
+                   ("你不能同时知道它在哪儿、多快", "是「测不准」，还是「本来就没有」？"),
+                   ("既死又活的那只猫，是个误读", "叠加态到底在说什么？"),
+                   ("穿不过去的墙，它穿过去了", "太阳为什么还没烧完？"),
+                   ("两个粒子，一件事", "爱因斯坦说的「鬼魅」到底是什么？"),
+                   ("你手机里的量子力学", "从晶体管到量子计算机，用的是哪一条？"),
+                   ("还没接上的那一截", "量子力学和引力为什么合不起来？")]),
+    dict(slug="chem1", vol="十二", subject="化学 · 上", title="钻石为什么能划玻璃？",
+         hook="一块钻石，一支铅笔芯", line="电子 · 形状 · 尺度",
+         intro="钻石和铅笔芯都是碳，一个最硬、一个最软，差别只在原子怎么搭。这一册从电子住几层楼，"
+               "讲到分子怎么互相辨认：形状决定性质，方向决定手感。118 个元素，它只挑 12 个讲透——"
+               "化学不是背出来的。",
+         quote="化学不负责「干净」", w="29,254", fig="36", card="32", page="135",
+         chapters=[("一百多种积木", "原子为什么是「不能再分」的？"),
+                   ("电子住在几层楼", "周期表为什么长成那个形状？"),
+                   ("抢、让，还是共用", "原子为什么会连在一起？"),
+                   ("键有方向，所以形状有定数", "为什么水分子是弯的？"),
+                   ("左手和右手", "一模一样的分子，为什么一个治病一个致畸？"),
+                   ("分子认分子", "酶为什么只认一种反应？"),
+                   ("同一种碳，几种活法", "石墨、钻石、石墨烯，凭什么性质差这么远？"),
+                   ("从分子到材料", "为什么有的塑料软，有的塑料硬？")]),
+    dict(slug="chem2", vol="十三", subject="化学 · 下", title="铁锈是从哪儿长出来的？",
+         hook="一根铁钉，一个月", line="能量 · 速率 · 平衡",
+         intro="铁锈不是「长」出来的，是铁和空气慢慢换了位置。这一册讲反应为什么自己会发生、怎么慢下来、"
+               "走到哪儿才停：能量、速率、平衡，三本账。它算得出会不会变，"
+               "却诚实地不替你决定，该不该变。",
+         quote="化学不给「该不该」", w="28,700", fig="36", card="30", page="141",
+         chapters=[("火烧掉的东西去哪儿了", "燃素说错在哪儿？"),
+                   ("反应为什么自己会发生", "为什么有的东西一碰就炸，有的一放十年？"),
+                   ("让反应慢下来", "催化剂凭什么自己不消耗？"),
+                   ("反应走到哪儿才停", "平衡为什么不是「反应完了」？"),
+                   ("酸和碱：抢质子的比赛", "pH 到底是什么？"),
+                   ("电子搬家", "电池里的电是从哪儿来的？"),
+                   ("碳为什么能搭出几千万种", "有机化学凭什么自成一门？"),
+                   ("从烧杯到反应塔", "为什么「做出来」和「做得起」是两件事？")]),
+]
+
+
+def poster_book(b):
+    rows = []
+    for i, (t, q) in enumerate(b["chapters"], 1):
+        rows.append(f"""
+        <div class="chrow">
+          <div class="cnum ghost">{i:02d}</div>
+          <div class="cmain"><div class="ct serif">{esc(t)}</div><div class="cq">{esc(q)}</div></div>
+        </div>""")
+    body = f"""
+    <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
+    <div class="canvas pb">
+      <div class="left">
+        <div class="head">
+          <div class="eyebrow">KKBOOKS　·　第{b['vol']}册 · {esc(b['subject'])}</div>
+          <h1 class="big">《{esc(b['title'])}》</h1>
+          <div class="hook">—　{esc(b['hook'])}</div>
+          <div class="line">{esc(b['line'])}</div>
+          <div class="rule"></div>
+        </div>
+        <div class="intro">
+          <div class="ilabel">这 一 册 讲 什 么</div>
+          <p>{esc(b['intro'])}</p>
+        </div>
+        <div class="tail">
+          <div class="plabel">这 一 册 的 收 束</div>
+          <div class="pull serif">{esc(b['quote'])}</div>
+          <div class="stats">
+            <div class="stat"><b>{b['w']}</b><span>字数</span></div><div class="sq-sep"></div>
+            <div class="stat"><b>{b['fig']}</b><span>图版</span></div>
+            <div class="stat"><b>{b['card']}</b><span>人物卡</span></div>
+            <div class="stat"><b>{b['page']}</b><span>页</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="rhead"><span>八 章 一 路</span><span class="rmeta">第{b['vol']}册 · {b['fig']} 图 · {b['card']} 卡</span></div>
+        {''.join(rows)}
+      </div>
+    </div>
+    <div class="foot"><span><b>kkbooks</b>　第{b['vol']}册 · {esc(b['subject'])}　《{esc(b['title'])}》</span>
+      <span>b.kimmking.cn</span></div>
+    """
+    css = """
+    .pb{display:grid;grid-template-columns:640px 1fr;gap:56px}
+    .pb .left{display:flex;flex-direction:column;justify-content:space-between}
+    .pb .big{font-size:40px;margin-top:20px;line-height:1.22;letter-spacing:0}
+    .pb .hook{font-family:var(--serif);font-size:19px;color:var(--ink3);margin-top:16px;letter-spacing:.02em}
+    .pb .line{font-size:13px;letter-spacing:.14em;color:var(--red);margin-top:12px}
+    .pb .rule{margin-top:18px}
+    .pb .intro{max-width:560px}
+    .pb .intro p{font-size:14.5px;line-height:2.0;color:var(--ink2);text-align:justify}
+    .pb .plabel{font-size:11px;letter-spacing:.24em;color:var(--ink3);font-weight:700;margin-bottom:10px}
+    .pb .tail .pull{font-size:25px;font-weight:600;letter-spacing:.01em;line-height:1.5;max-width:580px;
+                    color:var(--ink)}
+    .pb .tail .stats{margin-top:22px}
+    .pb .right{display:flex;flex-direction:column}
+    .pb .rhead{display:flex;justify-content:space-between;align-items:baseline;
+               font-size:12px;letter-spacing:.24em;color:var(--ink3);font-weight:700;margin-bottom:8px}
+    .pb .rhead .rmeta{letter-spacing:.02em;font-weight:400}
+    .chrow{flex:1;display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;
+           border-top:1px solid var(--line)}
+    .chrow:last-child{border-bottom:1px solid var(--line)}
+    .cnum{font-size:32px;text-align:center;line-height:1;color:var(--line)}
+    .ct{font-size:19px;font-weight:600;line-height:1.3}
+    .cq{font-size:12px;color:var(--ink3);margin-top:5px;line-height:1.45}
+    """
+    return shell("kkbooks · %s《%s》· 海报" % (b["subject"], b["title"]), css, body)
+
+
+def build_book_gallery():
+    """生成 design/book-posters.html：十三册缩略图画廊。"""
+    groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13)]
+    secs = []
+    for label, a, z in groups:
+        figs = []
+        for b in BOOKS[a:z]:
+            figs.append(f"""
+      <figure>
+        <a href="book-{b['slug']}.png"><img src="book-{b['slug']}.png" alt="第{b['vol']}册 {esc(b['subject'])}"></a>
+        <figcaption><span><b>第{b['vol']}册 · {esc(b['subject'])}</b>　《{esc(b['title'])}》</span>
+          <span><a href="book-{b['slug']}.png">PNG</a><a href="book-{b['slug']}.html">HTML</a></span></figcaption>
+      </figure>""")
+        secs.append(f'<h2>{label}</h2>\n    <div class="grid">{"".join(figs)}</div>')
+    html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 十三册海报</title>
+<style>
+  :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a463f;--ink3:#8a8478;--line:#d8d0bd;--teal:#1f4b57;
+        --red:#a84b2f;--serif:"Songti SC","Noto Serif SC",Georgia,serif;
+        --sans:"PingFang SC","Noto Sans SC",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e5db;color:var(--ink);font-family:var(--sans);padding:44px 24px 80px}
+  .wrap{max-width:1200px;margin:0 auto}
+  h1{font-family:var(--serif);font-size:32px;font-weight:600;margin-bottom:6px}
+  .sub{color:var(--ink3);font-size:14px;margin-bottom:34px}
+  h2{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--red);margin:30px 0 16px;
+     border-bottom:1px solid var(--line);padding-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+  figure{background:var(--paper);border:1px solid var(--line);overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+             padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+  figcaption b{font-family:var(--serif);font-size:14px;color:var(--ink)}
+  figcaption a{color:var(--teal);text-decoration:none;margin-left:12px;white-space:nowrap}
+</style></head><body><div class="wrap">
+  <h1>kkbooks · 十三册单册海报</h1>
+  <div class="sub">每册一张 16:9　·　3200×1800　·　左栏讲这一册的思想脉络与金句，右栏八章一路</div>
+  @@SECS@@
+</div></body></html>"""
+    html_doc = html_doc.replace("@@SECS@@", "\n  ".join(secs))
+    path = os.path.join(ROOT, "book-posters.html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html_doc)
+    print("built %s  %.1f KB" % (path, os.path.getsize(path) / 1024))
+
+
 FILES = [
     ("poster-first.html", poster_first),
     ("poster-second.html", poster_second),
     ("poster-all.html", poster_all),
 ]
+FILES += [("book-%s.html" % b["slug"], (lambda b=b: poster_book(b))) for b in BOOKS]
 
 
 def export_png():
@@ -417,6 +725,7 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(fn())
         print("built %s  %.1f KB" % (path, os.path.getsize(path) / 1024))
+    build_book_gallery()
     if "--png" in sys.argv:
         export_png()
 
