@@ -684,6 +684,125 @@ def build_book_gallery():
     print("built %s  %.1f KB" % (path, os.path.getsize(path) / 1024))
 
 
+CS_CSS = r"""
+@page{size:A4;margin:14mm 12mm}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e5db}
+body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1b1a17;
+     -webkit-font-smoothing:antialiased}
+.sheet{width:210mm;min-height:297mm;margin:16px auto;background:#ffffff;
+       padding:16mm 14mm;box-shadow:0 4px 22px rgba(0,0,0,.12)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:2px solid #1b1a17;padding-bottom:10pt;margin-bottom:6pt}
+.hd h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:20pt;font-weight:700;letter-spacing:.02em}
+.hd .meta{font-size:8.5pt;color:#8a8478;text-align:right;line-height:1.6;letter-spacing:.04em}
+.lede{font-size:9pt;color:#4a463f;line-height:1.7;margin:8pt 0 14pt;text-align:justify}
+.sec{margin-top:14pt}
+.sec.brk{page-break-before:always;break-before:page;margin-top:0}
+.sec h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:12pt;font-weight:700;
+        color:#1b1a17;margin-bottom:2pt}
+.sec h2 span{font-family:"PingFang SC",system-ui,sans-serif;font-size:8.5pt;font-weight:400;
+             color:#8a8478;letter-spacing:.1em;margin-left:8pt}
+table{width:100%;border-collapse:collapse;margin-top:4pt}
+thead th{font-size:7.8pt;letter-spacing:.14em;color:#8a8478;text-align:left;
+         border-bottom:1.5px solid #1b1a17;padding:5pt 6pt;font-weight:700}
+thead{display:table-header-group}
+td{border-top:1px solid #d8d0bd;padding:7pt 6pt;vertical-align:top}
+tr{break-inside:avoid}
+.who .vol{font-size:7.8pt;letter-spacing:.08em;color:#a84b2f;font-weight:700}
+.who .bk{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:10pt;font-weight:700;
+         line-height:1.35;margin:2pt 0}
+.who .hk{font-size:7.8pt;color:#8a8478}
+.what{font-size:9pt;line-height:1.62;color:#333;text-align:justify}
+.quote .q{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:9.8pt;font-weight:700;
+          line-height:1.45;border-left:3px solid #a84b2f;padding-left:8pt;color:#1b1a17}
+.sec.s1 td{padding:11pt 6pt}
+.sec.s1 .what{font-size:9.2pt;line-height:1.78}
+.sec.s1 .who .bk{font-size:10.6pt}
+.sheet .ft{margin-top:12pt;border-top:1px solid #d8d0bd;padding-top:8pt;
+           font-size:8pt;color:#8a8478;display:flex;justify-content:space-between}
+.note{margin-top:16pt;border-top:1px dashed #d8d0bd;padding-top:10pt}
+.note .nt{font-size:8pt;letter-spacing:.16em;color:#a84b2f;font-weight:700;margin-bottom:5pt}
+.note p{font-size:9pt;line-height:1.85;color:#4a463f;text-align:justify}
+.note b{color:#1b1a17}
+@media print{
+  html,body{background:#fff}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+}
+"""
+
+
+def build_cheatsheet(export_pdf=False):
+    def row(b):
+        return f"""
+          <tr>
+            <td class="who">
+              <div class="vol">第{b['vol']}册 · {esc(b['subject'])}</div>
+              <div class="bk">《{esc(b['title'])}》</div>
+              <div class="hk">— {esc(b['hook'])}</div>
+            </td>
+            <td class="what">{esc(b['intro'])}</td>
+            <td class="quote"><div class="q">{esc(b['quote'])}</div></td>
+          </tr>"""
+
+    r1 = "".join(row(b) for b in BOOKS[:5])
+    r2 = "".join(row(b) for b in BOOKS[5:])
+    th = ('<table><colgroup><col style="width:33%"><col style="width:47%"><col style="width:20%"></colgroup>'
+          '<thead><tr><th>册 · 书名</th><th>这一册讲什么</th><th>收束金句</th></tr></thead>'
+          '<tbody>@@BODY@@</tbody></table>')
+    html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kkbooks · 十三册 主题与收束金句 速查表</title>
+<style>@@CSS@@</style></head><body>
+<div class="sheet">
+  <div class="hd">
+    <h1>kkbooks　十三册 · 速查表</h1>
+    <div class="meta">主题与收束金句 · 两辑 13 册<br>402,454 字 / 475 图 / 439 卡</div>
+  </div>
+  <p class="lede">一句话读懂这套书的态度：13 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
+  每册先替这门学科划一条边界，讲清它不能给你什么，再谈它能给你什么。</p>
+
+  <div class="sec s1">
+    <h2>第一辑 · 五卷 <span>从人走向世界</span></h2>
+    @@T1@@
+    @@NOTE1@@
+  </div>
+
+  <div class="sec brk">
+    <h2>第二辑 · 八册 <span>三块基石 — 数学 / 物理 / 化学</span></h2>
+    @@T2@@
+  </div>
+
+  <div class="ft"><span>kkbooks · 全部图版手写内联 SVG · 零外链 · 零 JS</span>
+    <span>b.kimmking.cn</span></div>
+</div></body></html>"""
+    note1 = ('<div class="note"><div class="nt">从 哪 一 册 开 始 读</div>'
+             '<p>五卷各自独立，任何一卷都能单独读。第一次接触这套书，从 <b>卷二 心理学</b> 入手最近——'
+             '它讲的正是你自己；关心世界怎么运作，读 <b>卷四 生物学</b>；关心钱和选择，读 <b>卷三 经济学</b>；'
+             '看过星星想追根，读 <b>卷五 天文学</b>；想读最费脑的，留到最后读 <b>卷一 哲学</b>。</p></div>')
+    html_doc = (html_doc.replace("@@CSS@@", CS_CSS)
+                .replace("@@T1@@", th.replace("@@BODY@@", r1))
+                .replace("@@NOTE1@@", note1)
+                .replace("@@T2@@", th.replace("@@BODY@@", r2)))
+    path = os.path.join(ROOT, "kkbooks-cheatsheet.html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html_doc)
+    print("built %s  %.1f KB" % (path, os.path.getsize(path) / 1024))
+
+    if export_pdf:
+        chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        if not os.path.exists(chrome):
+            print("跳过 PDF：未找到 Chrome")
+            return
+        pdf = os.path.join(ROOT, "kkbooks-cheatsheet.pdf")
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                        "--no-proxy-server", "--no-pdf-header-footer",
+                        "--print-to-pdf=" + pdf, "file://" + path],
+                       capture_output=True, check=False)
+        if os.path.exists(pdf):
+            print("built %s  %.0f KB" % (pdf, os.path.getsize(pdf) / 1024))
+
+
 FILES = [
     ("poster-first.html", poster_first),
     ("poster-second.html", poster_second),
@@ -726,6 +845,7 @@ def main():
             f.write(fn())
         print("built %s  %.1f KB" % (path, os.path.getsize(path) / 1024))
     build_book_gallery()
+    build_cheatsheet(export_pdf=("--pdf" in sys.argv or "--png" in sys.argv))
     if "--png" in sys.argv:
         export_png()
 
