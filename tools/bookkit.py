@@ -21,6 +21,10 @@ import os, re, sys, html, json, subprocess
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(ROOT)          # 系列根目录（tools/ 的上一层）
 
+# 全系列统一的封面署名与版本号；单册可在 book.json 里用 author / version 覆盖
+AUTHOR = "kimmking"
+VERSION = "20261213-v1"
+
 
 # ---------------- 人物卡头像 ----------------
 def _skin(p):
@@ -417,8 +421,10 @@ def export_md(files, ctx, bk):
 def cover(bk):
     return ('<div class="cover"><div class="kicker">%s</div>'
             '<h1>%s<br><em>%s</em></h1>'
-            '<div class="sub">%s</div><div class="meta">%s</div></div>'
-            % (bk["kicker"], bk["coverA"], bk["coverB"], bk["sub"], bk["meta"]))
+            '<div class="sub">%s</div><div class="meta">%s</div>'
+            '<div class="byline">作者 %s　·　版本 %s</div></div>'
+            % (bk["kicker"], bk["coverA"], bk["coverB"], bk["sub"], bk["meta"],
+               bk.get("author", AUTHOR), bk.get("version", VERSION)))
 
 
 def build(bookdir, want_pdf=False):

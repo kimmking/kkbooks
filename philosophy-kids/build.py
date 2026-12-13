@@ -491,7 +491,8 @@ def export_md(files):
 COVER = ('<div class="cover"><div class="kicker">给 12 — 15 岁</div>'
          '<h1>为什么世界<br><em>是这样的？</em></h1>'
          '<div class="sub">西方哲学 2600 年 · 25 个想不通的问题</div>'
-         '<div class="meta">第一册 · 哲学卷 &nbsp;|&nbsp; 八章 · 四十五张人物卡 · 2600 年</div></div>')
+         '<div class="meta">第一册 · 哲学卷 &nbsp;|&nbsp; 八章 · 四十五张人物卡 · 2600 年</div>'
+         '<div class="byline">作者 kimmking　·　版本 20261213-v1</div></div>')
 
 def export_pdf():
     """调本机 Chrome 无头模式打印 A4 横版 PDF（走 template 里的 @media print）。"""
