@@ -329,7 +329,7 @@ def poster_all():
       <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}</div>
     </div>
     <div class="foot"><span><b>kkbooks</b>　十三册全本完成　·　单文件 HTML · 内联 SVG · 零外链</span>
-      <span>b.kimmking.cn</span></div>
+      <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
     .p3{display:flex;flex-direction:column;justify-content:space-between}
@@ -609,7 +609,7 @@ def poster_book(b):
       </div>
     </div>
     <div class="foot"><span><b>kkbooks</b>　第{b['vol']}册 · {esc(b['subject'])}　《{esc(b['title'])}》</span>
-      <span>b.kimmking.cn</span></div>
+      <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
     .pb{display:grid;grid-template-columns:640px 1fr;gap:56px}
@@ -809,7 +809,7 @@ def build_cheatsheet(export_pdf=False):
   </div>
 
   <div class="ft"><span>作者 kimmking　·　kkbooks　·　全部图版手写内联 SVG · 零外链</span>
-    <span>b.kimmking.cn</span></div>
+    <span>kimmking.cn/kkbooks</span></div>
 </div>
 <script>
 (function(){
