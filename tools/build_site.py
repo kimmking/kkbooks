@@ -40,6 +40,40 @@ BOOKS = [
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
+# 站点附加件：(源文件, 目标文件名, 说明)——海报图册 / 单张海报 / 速查表
+EXTRA = [
+    ("posters.html",            "posters.html",            "三张系列海报（两辑 + 总览）"),
+    ("book-posters.html",       "book-posters.html",       "十三册逐册海报"),
+    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "十三册主题与收束金句速查表"),
+    ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 两页，带书签）"),
+]
+EXTRA += [(f"poster-{k}.html", f"poster-{k}.html", "") for k in ("first", "second", "all")]
+EXTRA += [(f"poster-{k}.png", f"poster-{k}.png", "") for k in ("first", "second", "all")]
+
+BOOK_SLUGS = ["philosophy", "psychology", "economics", "biology", "astronomy",
+              "math1", "math2", "math3", "phys1", "phys2", "phys3", "chem1", "chem2"]
+EXTRA += [(f"book-{s}.{ext}", f"book-{s}.{ext}", "")
+          for s in BOOK_SLUGS for ext in ("html", "png")]
+
+
+def extra_card(href: str, kicker: str, title: str, desc: str, cta: str) -> str:
+    return f"""      <a class="xcard" href="{href}">
+        <span class="xk">{html.escape(kicker)}</span>
+        <span class="xt">{html.escape(title)}</span>
+        <span class="xd">{html.escape(desc)}</span>
+        <span class="go">{html.escape(cta)} <b aria-hidden="true">→</b></span>
+      </a>"""
+
+
+EXTRAS_SECTION = """
+  <section id="extras">
+    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报十六张 · A4 速查表两页</p></div>
+    <div class="grid">
+@@XCARDS@@
+    </div>
+  </section>
+"""
+
 
 def book_title(path: Path) -> str:
     m = TITLE_RE.search(path.read_text(encoding="utf-8"))
@@ -71,12 +105,45 @@ def build() -> None:
         target = cards1 if i <= 5 else cards2
         target.append(card(slug, vol, subject, title, theme, clue, i))
 
+    # 附加件：海报 / 速查表（源在 design/）
+    missing = []
+    for name, dst, _ in EXTRA:
+        src = ROOT / "design" / name
+        if not src.is_file():
+            missing.append(name)
+            continue
+        if src.suffix == ".html":
+            # 图册里的 PNG 加懒加载，首屏只拉前几张
+            text = src.read_text(encoding="utf-8").replace("<img src=", '<img loading="lazy" src=')
+            (OUT / dst).write_text(text, encoding="utf-8")
+        else:
+            shutil.copy2(src, OUT / dst)
+    if missing:
+        print("⚠️  缺少附加件（先跑 design/build_posters.py --pdf）：" + "、".join(missing))
+
+    xcards = [
+        extra_card("posters.html", "海报 · 系列", "三张系列海报",
+                   "第一辑五卷、第二辑八册、十三册总览，16:9 横版。",
+                   "看图册"),
+        extra_card("book-posters.html", "海报 · 逐册", "十三册逐册海报",
+                   "每册一张：讲什么 + 八章一路 + 这一册的收束。",
+                   "看图册"),
+        extra_card("kkbooks-cheatsheet.html", "速查 · 网页版", "主题与收束金句速查表",
+                   "十三册一页看清讲什么、收在哪一句。支持明暗切换。",
+                   "打开速查表"),
+        extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 两页）",
+                   "带书签目录，直接打印或归档；作者 kimmking。",
+                   "下载 PDF"),
+    ]
+
     page = (PAGE_TEMPLATE
             .replace("@@BUILD_DATE@@", date.today().isoformat())
             .replace("@@CARDS1@@", "\n".join(cards1))
-            .replace("@@CARDS2@@", "\n".join(cards2)))
+            .replace("@@CARDS2@@", "\n".join(cards2))
+            .replace("@@EXTRAS@@", EXTRAS_SECTION.replace("@@XCARDS@@", "\n".join(xcards))))
     (OUT / "index.html").write_text(page, encoding="utf-8")
-    print(f"已生成 {OUT} ：index.html + {len(BOOKS)} 册 HTML")
+    n_extra = len(EXTRA) - len(missing)
+    print(f"已生成 {OUT} ：index.html + {len(BOOKS)} 册 HTML + {n_extra} 个附加件")
 
 
 PAGE_TEMPLATE = r"""<!DOCTYPE html>
@@ -130,6 +197,14 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
   .clue{font-size:12px;color:var(--ink3);margin-top:2px}
   .go{margin-top:16px;font-size:12px;color:var(--teal);letter-spacing:.06em}
   .go b{font-size:15px;margin-left:4px}
+  a.xcard{display:flex;flex-direction:column;gap:7px;padding:22px 24px 20px;border:1px solid var(--line);
+          border-left:3px solid var(--teal);border-radius:3px;color:inherit;text-decoration:none;
+          transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  a.xcard:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 8px 22px rgba(0,0,0,.06)}
+  a.xcard:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .xk{font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:700}
+  .xt{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.4}
+  .xd{font-size:12.5px;color:var(--ink2);line-height:1.65}
   footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 60px;
          font-size:12px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   footer a{color:var(--teal)}
@@ -170,10 +245,11 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 @@CARDS2@@
     </div>
   </section>
+@@EXTRAS@@
 
   <footer>
-    <span>十三册互相独立，任何一册都能单独读。单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
-    <span>build @@BUILD_DATE@@ · <a href="https://github.com/kimmking/kkbooks">github.com/kimmking/kkbooks</a></span>
+    <span>十三册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
+    <span>作者 kimmking · build @@BUILD_DATE@@ · <a href="https://github.com/kimmking/kkbooks">github.com/kimmking/kkbooks</a></span>
   </footer>
 </div>
 </body>

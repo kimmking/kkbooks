@@ -648,8 +648,8 @@ def build_book_gallery():
             figs.append(f"""
       <figure>
         <a href="book-{b['slug']}.png"><img src="book-{b['slug']}.png" alt="第{b['vol']}册 {esc(b['subject'])}"></a>
-        <figcaption><span><b>第{b['vol']}册 · {esc(b['subject'])}</b>　《{esc(b['title'])}》</span>
-          <span><a href="book-{b['slug']}.png">PNG</a><a href="book-{b['slug']}.html">HTML</a></span></figcaption>
+        <figcaption><span class="t"><b>第{b['vol']}册 · {esc(b['subject'])}</b>　《{esc(b['title'])}》</span>
+          <span class="l"><a href="book-{b['slug']}.png">PNG</a><a href="book-{b['slug']}.html">HTML</a></span></figcaption>
       </figure>""")
         secs.append(f'<h2>{label}</h2>\n    <div class="grid">{"".join(figs)}</div>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -668,11 +668,17 @@ def build_book_gallery():
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
   figure{background:var(--paper);border:1px solid var(--line);overflow:hidden}
   figure img{display:block;width:100%;height:auto}
-  figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-             padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+  figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+  figcaption .t{display:block;line-height:1.55}
   figcaption b{font-family:var(--serif);font-size:14px;color:var(--ink)}
-  figcaption a{color:var(--teal);text-decoration:none;margin-left:12px;white-space:nowrap}
+  figcaption .l{display:flex;gap:14px;margin-top:7px}
+  figcaption a{color:var(--teal);text-decoration:none;white-space:nowrap;letter-spacing:.06em}
+  figcaption a:hover{text-decoration:underline}
+  .home{float:right;font-size:12px;color:var(--teal);text-decoration:none;letter-spacing:.06em;
+        border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:6px}
+  .home:hover{border-color:var(--teal)}
 </style></head><body><div class="wrap">
+  <a class="home" href="index.html">← 返回书架</a>
   <h1>kkbooks · 十三册单册海报</h1>
   <div class="sub">每册一张 16:9　·　3200×1800　·　左栏讲这一册的思想脉络与金句，右栏八章一路</div>
   @@SECS@@
@@ -685,49 +691,75 @@ def build_book_gallery():
 
 
 CS_CSS = r"""
+:root{
+  --paper:#e9e5db; --sheet:#ffffff; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
+  --line:#d8d0bd; --accent:#a84b2f;
+}
+html[data-theme="dark"]{
+  --paper:#0c0b07; --sheet:#17160f; --ink:#ece7db; --ink2:#bdb7aa; --ink3:#8f887b;
+  --line:#39342a; --accent:#d4765a;
+}
+@media print{
+  :root,html[data-theme="dark"]{
+    --paper:#fff; --sheet:#fff; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
+    --line:#d8d0bd; --accent:#a84b2f;
+  }
+}
 @page{size:A4;margin:14mm 12mm}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#e9e5db}
-body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1b1a17;
+html,body{background:var(--paper)}
+body{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:var(--ink);
      -webkit-font-smoothing:antialiased}
-.sheet{width:210mm;min-height:297mm;margin:16px auto;background:#ffffff;
+.theme-btn{position:fixed;top:14px;right:16px;z-index:20;font:inherit;font-size:12px;letter-spacing:.06em;
+  background:var(--sheet);color:var(--ink2);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.08);transition:.18s}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
+.home-btn{position:fixed;top:14px;left:16px;z-index:20;font-size:12px;letter-spacing:.06em;
+  background:var(--sheet);color:var(--ink3);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.08);transition:.18s}
+.home-btn:hover{border-color:var(--accent);color:var(--ink)}
+.sheet{width:210mm;min-height:297mm;margin:16px auto;background:var(--sheet);
        padding:16mm 14mm;box-shadow:0 4px 22px rgba(0,0,0,.12)}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;
-    border-bottom:2px solid #1b1a17;padding-bottom:10pt;margin-bottom:6pt}
-.hd h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:20pt;font-weight:700;letter-spacing:.02em}
-.hd .meta{font-size:8.5pt;color:#8a8478;text-align:right;line-height:1.6;letter-spacing:.04em}
-.lede{font-size:9pt;color:#4a463f;line-height:1.7;margin:8pt 0 14pt;text-align:justify}
+    border-bottom:2px solid var(--ink);padding-bottom:10pt;margin-bottom:6pt}
+.hd h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:20pt;font-weight:700;
+        letter-spacing:.02em;color:var(--ink)}
+.byline{font-size:8pt;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-top:5pt}
+.hd .meta{font-size:8.5pt;color:var(--ink3);text-align:right;line-height:1.6;letter-spacing:.04em}
+.lede{font-size:9pt;color:var(--ink2);line-height:1.7;margin:8pt 0 14pt;text-align:justify}
 .sec{margin-top:14pt}
 .sec.brk{page-break-before:always;break-before:page;margin-top:0}
 .sec h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:12pt;font-weight:700;
-        color:#1b1a17;margin-bottom:2pt}
+        color:var(--ink);margin-bottom:2pt}
 .sec h2 span{font-family:"PingFang SC",system-ui,sans-serif;font-size:8.5pt;font-weight:400;
-             color:#8a8478;letter-spacing:.1em;margin-left:8pt}
+             color:var(--ink3);letter-spacing:.1em;margin-left:8pt}
 table{width:100%;border-collapse:collapse;margin-top:4pt}
-thead th{font-size:7.8pt;letter-spacing:.14em;color:#8a8478;text-align:left;
-         border-bottom:1.5px solid #1b1a17;padding:5pt 6pt;font-weight:700}
+thead th{font-size:7.8pt;letter-spacing:.14em;color:var(--ink3);text-align:left;
+         border-bottom:1.5px solid var(--ink);padding:5pt 6pt;font-weight:700}
 thead{display:table-header-group}
-td{border-top:1px solid #d8d0bd;padding:7pt 6pt;vertical-align:top}
+td{border-top:1px solid var(--line);padding:7pt 6pt;vertical-align:top}
 tr{break-inside:avoid}
-.who .vol{font-size:7.8pt;letter-spacing:.08em;color:#a84b2f;font-weight:700}
+.who .vol{font-size:7.8pt;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .who .bk{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:10pt;font-weight:700;
-         line-height:1.35;margin:2pt 0}
-.who .hk{font-size:7.8pt;color:#8a8478}
-.what{font-size:9pt;line-height:1.62;color:#333;text-align:justify}
+         line-height:1.35;margin:2pt 0;color:var(--ink)}
+.who .hk{font-size:7.8pt;color:var(--ink3)}
+.what{font-size:9pt;line-height:1.62;color:var(--ink2);text-align:justify}
 .quote .q{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:9.8pt;font-weight:700;
-          line-height:1.45;border-left:3px solid #a84b2f;padding-left:8pt;color:#1b1a17}
+          line-height:1.45;border-left:3px solid var(--accent);padding-left:8pt;color:var(--ink)}
 .sec.s1 td{padding:11pt 6pt}
 .sec.s1 .what{font-size:9.2pt;line-height:1.78}
 .sec.s1 .who .bk{font-size:10.6pt}
-.sheet .ft{margin-top:12pt;border-top:1px solid #d8d0bd;padding-top:8pt;
-           font-size:8pt;color:#8a8478;display:flex;justify-content:space-between}
-.note{margin-top:16pt;border-top:1px dashed #d8d0bd;padding-top:10pt}
-.note .nt{font-size:8pt;letter-spacing:.16em;color:#a84b2f;font-weight:700;margin-bottom:5pt}
-.note p{font-size:9pt;line-height:1.85;color:#4a463f;text-align:justify}
-.note b{color:#1b1a17}
+.sheet .ft{margin-top:12pt;border-top:1px solid var(--line);padding-top:8pt;
+           font-size:8pt;color:var(--ink3);display:flex;justify-content:space-between}
+.note{margin-top:16pt;border-top:1px dashed var(--line);padding-top:10pt}
+.note .nt{font-size:8pt;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:5pt}
+.note p{font-size:9pt;line-height:1.85;color:var(--ink2);text-align:justify}
+.note b{color:var(--ink)}
 @media print{
   html,body{background:#fff}
   .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .theme-btn{display:none}
+  .home-btn{display:none}
 }
 """
 
@@ -752,11 +784,14 @@ def build_cheatsheet(export_pdf=False):
           '<tbody>@@BODY@@</tbody></table>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="kimmking">
 <title>kkbooks · 十三册 主题与收束金句 速查表</title>
 <style>@@CSS@@</style></head><body>
+<a class="home-btn" href="index.html">← 书架</a>
+<button id="themeBtn" class="theme-btn" type="button" aria-label="切换明暗模式">☾ 深色</button>
 <div class="sheet">
   <div class="hd">
-    <h1>kkbooks　十三册 · 速查表</h1>
+    <div class="ttl"><h1>kkbooks　十三册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
     <div class="meta">主题与收束金句 · 两辑 13 册<br>402,454 字 / 475 图 / 439 卡</div>
   </div>
   <p class="lede">一句话读懂这套书的态度：13 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
@@ -773,9 +808,30 @@ def build_cheatsheet(export_pdf=False):
     @@T2@@
   </div>
 
-  <div class="ft"><span>kkbooks · 全部图版手写内联 SVG · 零外链 · 零 JS</span>
+  <div class="ft"><span>作者 kimmking　·　kkbooks　·　全部图版手写内联 SVG · 零外链</span>
     <span>b.kimmking.cn</span></div>
-</div></body></html>"""
+</div>
+<script>
+(function(){
+  var root=document.documentElement, KEY='kkbooks-theme';
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme:dark)'):null;
+  function apply(t){root.setAttribute('data-theme',t);
+    var b=document.getElementById('themeBtn');
+    if(b){b.textContent=(t==='dark'?'☀ 浅色':'☾ 深色');}}
+  var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+  apply(saved || (mq&&mq.matches?'dark':'light'));
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    try{localStorage.setItem(KEY,t);}catch(e){}
+    apply(t);
+  });
+  if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){
+    var s=null;try{s=localStorage.getItem(KEY);}catch(x){}
+    if(!s)apply(e.matches?'dark':'light');
+  });}
+})();
+</script>
+</body></html>"""
     note1 = ('<div class="note"><div class="nt">从 哪 一 册 开 始 读</div>'
              '<p>五卷各自独立，任何一卷都能单独读。第一次接触这套书，从 <b>卷二 心理学</b> 入手最近——'
              '它讲的正是你自己；关心世界怎么运作，读 <b>卷四 生物学</b>；关心钱和选择，读 <b>卷三 经济学</b>；'
@@ -799,8 +855,44 @@ def build_cheatsheet(export_pdf=False):
                         "--no-proxy-server", "--no-pdf-header-footer",
                         "--print-to-pdf=" + pdf, "file://" + path],
                        capture_output=True, check=False)
-        if os.path.exists(pdf):
-            print("built %s  %.0f KB" % (pdf, os.path.getsize(pdf) / 1024))
+        if not os.path.exists(pdf):
+            return
+        # 写入作者元数据 + 书签（Chrome 的 print-to-pdf 不生成 outline）
+        try:
+            from pypdf import PdfReader, PdfWriter
+            n = len(PdfReader(pdf).pages)
+            w = PdfWriter(clone_from=pdf)
+            w.add_metadata({
+                "/Author": "kimmking",
+                "/Title": "kkbooks 十三册 · 主题与收束金句 速查表",
+                "/Subject": "kkbooks 十三册速查表",
+                "/Creator": "kkbooks · build_posters.py",
+                "/Keywords": "kkbooks, 通识书稿, 速查表, kimmking",
+            })
+            p2 = 1 if n > 1 else 0
+            cnt = 0
+            top = w.add_outline_item(title="kkbooks · 十三册 速查表", page_number=0)
+            cnt += 1
+            s1 = w.add_outline_item(title="第一辑 · 五卷 — 从人走向世界",
+                                    page_number=0, parent=top)
+            cnt += 1
+            for b in BOOKS[:5]:
+                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
+                                   page_number=0, parent=s1)
+                cnt += 1
+            s2 = w.add_outline_item(title="第二辑 · 八册 — 三块基石",
+                                    page_number=p2, parent=top)
+            cnt += 1
+            for b in BOOKS[5:]:
+                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
+                                   page_number=p2, parent=s2)
+                cnt += 1
+            with open(pdf, "wb") as f:
+                w.write(f)
+            print("  + metadata: 作者 kimmking · outline: %d 个书签 / %d 页" % (cnt, n))
+        except Exception as e:
+            print("  ! PDF 元数据/书签写入失败：%r" % e)
+        print("built %s  %.0f KB" % (pdf, os.path.getsize(pdf) / 1024))
 
 
 FILES = [
