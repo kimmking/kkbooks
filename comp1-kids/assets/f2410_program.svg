@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="320" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">第一个程序：循环是灵魂</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">洛夫莱斯注记 G：算伯努利数的步骤表——有循环，有条件。</text>
+<rect x="70" y="92" width="540" height="150" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="92" y="118" font-size="11.5" text-anchor="start" fill="#4a443c">① 取第 k 个系数</text>
+<text x="92" y="144" font-size="11.5" text-anchor="start" fill="#4a443c">② 做一次乘法 → 存入结果</text>
+<text x="92" y="170" font-size="11.5" text-anchor="start" fill="#4a443c">③ 做两次除法 → 存入</text>
+<text x="92" y="196" font-size="11.5" text-anchor="start" fill="#4a443c">④ k 加 1</text>
+<text x="92" y="222" font-size="11.5" text-anchor="start" fill="#4a443c">⑤ 若 k 未到末项，回到 ①</text>
+<rect x="300" y="118" width="130" height="26" rx="2" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="365" y="136" font-size="11" text-anchor="middle" fill="#8a3a24" class="h">重复执行</text>
+<path d="M430,131 Q480,131 480,209" fill="none" stroke="#8a3a24" stroke-width="1.7" marker-end="url(#ar)"/>
+<text x="490" y="214" font-size="10.5" text-anchor="middle" fill="#8a3a24">回到开头 = 循环</text>
+<text x="60" y="272" font-size="12" text-anchor="start" fill="#201c18">「循环」让几十行指令干出几百步的活——程序的杠杆由此而来。</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">洛夫莱斯的另一层远见：机器操作的是符号，符号不一定是数。</text>
+</svg>

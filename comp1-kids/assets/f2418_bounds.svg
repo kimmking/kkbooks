@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 348" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="348" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">边界地图：三块领土</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">可计算的、算得慢的、原理上算不出的。</text>
+<rect x="60" y="96" width="180" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="150" y="124" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">可计算·也快</text>
+<text x="74" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 加减乘除</text>
+<text x="74" y="178" font-size="10.5" text-anchor="start" fill="#4a443c">· 排序、检索</text>
+<text x="74" y="204" font-size="10.5" text-anchor="start" fill="#4a443c">· 日常软件的领地</text>
+<rect x="250" y="96" width="180" height="140" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="340" y="124" font-size="12.5" text-anchor="middle" fill="#a67f28" class="h">可计算·太慢</text>
+<text x="264" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 许多调度难题</text>
+<text x="264" y="178" font-size="10.5" text-anchor="start" fill="#4a443c">· 数据一大就爆炸</text>
+<text x="264" y="204" font-size="10.5" text-anchor="start" fill="#4a443c">· 只能近似或折中</text>
+<rect x="440" y="96" width="180" height="140" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="530" y="124" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="h">原理不可算</text>
+<text x="454" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 停机问题</text>
+<text x="454" y="178" font-size="10.5" text-anchor="start" fill="#4a443c">· 某些证明问题</text>
+<text x="454" y="204" font-size="10.5" text-anchor="start" fill="#4a443c">· 再快的机器也没用</text>
+<text x="60" y="272" font-size="12.5" text-anchor="start" fill="#201c18">「越强的机器越聪明」只对到第一格边界为止；</text>
+<text x="60" y="298" font-size="12.5" text-anchor="start" fill="#201c18">第二格是工程学的主战场（快与准的折中），第三格是逻辑的墙。</text>
+<text x="60" y="324" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="h">第七册的「尺子」在这里的版本：知道墙在哪，才不浪费子弹。</text>
+</svg>

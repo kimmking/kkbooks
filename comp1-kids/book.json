@@ -1,0 +1,546 @@
+{
+ "title": "一台机器怎么什么都能算？",
+ "sub": "从算盘到芯片 · 25 个关于「计算」的问题",
+ "vol": "第二十五册 · 计算机上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一台机器",
+ "coverB": "怎么什么都能算？",
+ "meta": "第二十五册 · 计算机上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 三百年",
+ "out": "comp1",
+ "footer": "<b>《一台机器怎么什么都能算？》</b>· 第二十五册 计算机上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "leibniz": {
+   "nm": "莱布尼茨",
+   "en": "GOTTFRIED W. LEIBNIZ",
+   "yr": "1646 — 1716",
+   "robe": "#4a3a30",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "q": "二进制连着造化的秘密——可惜人间的算盘还没准备好。",
+   "qs": "1679 二进制手稿",
+   "kw": [
+    "二进制",
+    "步进计算器",
+    "普遍文字"
+   ]
+  },
+  "babbage": {
+   "nm": "查尔斯·巴贝奇",
+   "en": "CHARLES BABBAGE",
+   "yr": "1791 — 1871",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "short",
+   "face": "receding",
+   "q": "我请计算机代替人类最耐心的苦役——算表。",
+   "qs": "1837 分析机",
+   "kw": [
+    "差分机",
+    "分析机",
+    "与诗人的战争"
+   ]
+  },
+  "lovelace": {
+   "nm": "埃达·洛夫莱斯",
+   "en": "ADA LOVELACE",
+   "yr": "1815 — 1852",
+   "robe": "#3f4038",
+   "disc": "#e9dfc9",
+   "hair": "updo",
+   "beard": "none",
+   "face": "wide",
+   "q": "分析机织出代数的图案——它写的不是数，是关系。",
+   "qs": "1843 注记 G",
+   "kw": [
+    "第一个程序",
+    "诗意的科学",
+    "预见了音乐"
+   ]
+  },
+  "kleene": {
+   "nm": "斯蒂芬·克林",
+   "en": "STEPHEN KLEENE",
+   "yr": "1909 — 1994",
+   "robe": "#423a32",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "递归函数把「能算什么」变成了可以证明的定理。",
+   "qs": "1936 递归函数",
+   "kw": [
+    "递归论",
+    "正则表达式",
+    "不动点"
+   ]
+  },
+  "strachey": {
+   "nm": "克里斯托弗·斯特雷奇",
+   "en": "CHRISTOPHER STRACHEY",
+   "yr": "1916 — 1975",
+   "robe": "#343a3e",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "抽象不是躲开细节，是把细节关进该待的地方。",
+   "qs": "1967 抽象",
+   "kw": [
+    "程序语义",
+    "分时先驱",
+    "CPython 前身"
+   ]
+  },
+  "hollerith": {
+   "nm": "赫尔曼·霍列瑞斯",
+   "en": "HERMAN HOLLERITH",
+   "yr": "1860 — 1929",
+   "robe": "#38322c",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "人口普查要八年，打孔卡把它压到三年——数据先于电子。",
+   "qs": "1890 打孔制表",
+   "kw": [
+    "打孔卡",
+    "制表机",
+    "IBM 前身"
+   ]
+  },
+  "zuse": {
+   "nm": "康拉德·楚泽",
+   "en": "KONRAD ZUSE",
+   "yr": "1910 — 1995",
+   "robe": "#3c3630",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "我在父母客厅里造出能编程的机器——没人告诉我这不可能。",
+   "qs": "1941 Z3",
+   "kw": [
+    "Z3",
+    "二进制浮点",
+    "程序控制"
+   ]
+  },
+  "aiken": {
+   "nm": "霍华德·艾肯",
+   "en": "HOWARD AIKEN",
+   "yr": "1900 — 1973",
+   "robe": "#2f2f2f",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "q": "只需要六七台这样的机器，就能满足全美国的计算需求——我说错了。",
+   "qs": "1944 Mark I",
+   "kw": [
+    "Mark I",
+    "继电器计算",
+    "哈佛"
+   ]
+  },
+  "mauchly": {
+   "nm": "约翰·莫奇利",
+   "en": "JOHN MAUCHLY",
+   "yr": "1907 — 1980",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "电子管每秒开关一万次——让它们去数数吧。",
+   "qs": "1945 ENIAC",
+   "kw": [
+    "ENIAC",
+    "电子速度",
+    "程序存储之争"
+   ]
+  },
+  "eckert": {
+   "nm": "普雷斯珀·埃克特",
+   "en": "J. PRESPER ECKERT",
+   "yr": "1919 — 1995",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "receding",
+   "q": "工程就是把「理论上可行」变成「物理上不停机」。",
+   "qs": "1948 存储延迟",
+   "kw": [
+    "ENIAC 工程",
+    "水银延迟线",
+    "UNIVAC"
+   ]
+  },
+  "kilby": {
+   "nm": "杰克·基尔比",
+   "en": "JACK KILBY",
+   "yr": "1923 — 2005",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "晶体管不嫌彼此挤——把整条电路刻进一块锗。",
+   "qs": "1958 集成电路",
+   "kw": [
+    "集成电路",
+    "掌上计算器",
+    "诺奖 2000"
+   ]
+  },
+  "noyce": {
+   "nm": "罗伯特·诺伊斯",
+   "en": "ROBERT NOYCE",
+   "yr": "1927 — 1990",
+   "robe": "#343a3c",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "receding",
+   "q": "硅比锗好打交道——平面工艺让电路印出来。",
+   "qs": "1959 平面工艺",
+   "kw": [
+    "硅谷",
+    "平面工艺",
+    "仙童与英特尔"
+   ]
+  },
+  "wilkes": {
+   "nm": "莫里斯·威尔克斯",
+   "en": "MAURICE WILKES",
+   "yr": "1913 — 2010",
+   "robe": "#423c34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "翻开寄存器的清单那一刻，我意识到调试将占据一生。",
+   "qs": "1949 EDSAC",
+   "kw": [
+    "EDSAC",
+    "微程序",
+    " Wilkes 报告"
+   ]
+  },
+  "kilburn": {
+   "nm": "汤姆·基尔本",
+   "en": "TOM KILBURN",
+   "yr": "1921 — 2001",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "1948 年 6 月，机器跑了第一个程序——52 分钟，只算一个因子。",
+   "qs": "1948 曼彻斯特宝宝",
+   "kw": [
+    "存储程序",
+    "曼彻斯特机",
+    "虚拟内存"
+   ]
+  },
+  "hopper": {
+   "nm": "格蕾丝·霍珀",
+   "en": "GRACE HOPPER",
+   "yr": "1906 — 1992",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "q": "人该用人的语言对机器说话——编译器是翻译官。",
+   "qs": "1952 A-0",
+   "kw": [
+    "编译器",
+    "COBOL",
+    "纳秒的电线"
+   ]
+  },
+  "bartik": {
+   "nm": "让·巴特利克",
+   "en": "JEAN BARTIK",
+   "yr": "1924 — 2011",
+   "robe": "#3f4038",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "q": "ENIAC 的六个女程序员，靠接线板把弹道表编成了程序。",
+   "qs": "1945 ENIAC 编程",
+   "kw": [
+    "ENIAC 六女",
+    "接线板编程",
+    "被隐名的岁月"
+   ]
+  },
+  "backus": {
+   "nm": "约翰·巴克斯",
+   "en": "JOHN BACKUS",
+   "yr": "1924 — 2007",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "大部分编程精力耗在语句之间的琐事上——让机器接过去。",
+   "qs": "1957 FORTRAN",
+   "kw": [
+    "FORTRAN",
+    "BNF",
+    "函数式呼吁"
+   ]
+  },
+  "dijkstra": {
+   "nm": "艾兹格·迪科斯彻",
+   "en": "E. W. DIJKSTRA",
+   "yr": "1930 — 2002",
+   "robe": "#2b2b2b",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "GOTO 语句是把程序写乱的最快方式——结构化从这里开始。",
+   "qs": "1968 转到语句有害论",
+   "kw": [
+    "最短路径",
+    "信号量",
+    "结构化"
+   ]
+  },
+  "knuth": {
+   "nm": "唐纳德·高德纳",
+   "en": "DONALD KNUTH",
+   "yr": "1938 —",
+   "robe": "#3c3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "程序是写给两个人看的：机器，和下一个读它的人。",
+   "qs": "1968 计算机程序设计艺术",
+   "kw": [
+    "TAOCP",
+    "排版系统",
+    "算法分析"
+   ]
+  },
+  "wirth": {
+   "nm": "尼克劳斯·维尔特",
+   "en": "NIKLAUS WIRTH",
+   "yr": "1934 — 2024",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "语言的设计是给程序员的思维立规矩——简洁是第一美德。",
+   "qs": "1970 Pascal",
+   "kw": [
+    "Pascal",
+    "Wirth 定律",
+    "简洁"
+   ]
+  },
+  "liskov": {
+   "nm": "芭芭拉·利斯科夫",
+   "en": "BARBARA LISKOV",
+   "yr": "1939 —",
+   "robe": "#3f4038",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "q": "抽象数据类型的要点：调用者只许通过门说话。",
+   "qs": "1974 抽象数据类型",
+   "kw": [
+    "替换原则",
+    "容错",
+    "图灵奖 2008"
+   ]
+  },
+  "allen": {
+   "nm": "弗兰·艾伦",
+   "en": "FRAN ALLEN",
+   "yr": "1932 — 2020",
+   "robe": "#423a32",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "q": "编译器不是翻译，是理解程序意图的工程师。",
+   "qs": "1966 编译器优化",
+   "kw": [
+    "优化编译",
+    "图灵奖 2006",
+    " IBM 生涯"
+   ]
+  },
+  "kay": {
+   "nm": "艾伦·凯",
+   "en": "ALAN KAY",
+   "yr": "1940 —",
+   "robe": "#343a42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "预测未来的最好方式是发明它——对象就是小机器。",
+   "qs": "1972 动态笔记本构想",
+   "kw": [
+    "面向对象",
+    "图形界面",
+    " Dynabook"
+   ]
+  },
+  "engelbart": {
+   "nm": "道格拉斯·恩格尔巴特",
+   "en": "DOUG ENGELBART",
+   "yr": "1925 — 2013",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "receding",
+   "q": "我不要自动化旧活，要 augment 人——鼠标只是顺手做的。",
+   "qs": "1968 演示之母",
+   "kw": [
+    "鼠标",
+    "超文本",
+    "增智"
+   ]
+  },
+  "sutherland": {
+   "nm": "伊万·萨瑟兰",
+   "en": "IVAN SUTHERLAND",
+   "yr": "1938 —",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "画板让人对着屏幕作图——显示不再只是输出。",
+   "qs": "1963 画板",
+   "kw": [
+    "画板",
+    "图形交互",
+    "计算机结构图"
+   ]
+  },
+  "ritchie": {
+   "nm": "丹尼斯·里奇",
+   "en": "DENNIS RITCHIE",
+   "yr": "1941 — 2011",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "C 是便携的汇编，Unix 是可携带的工具箱——简洁能繁衍。",
+   "qs": "1972 C 语言",
+   "kw": [
+    "C",
+    "Unix",
+    "可移植"
+   ]
+  },
+  "thompson": {
+   "nm": "肯·汤普森",
+   "en": "KEN THOMPSON",
+   "yr": "1943 —",
+   "robe": "#38322a",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "一星期写出一个操作系统内核——先让它跑，再让它对。",
+   "qs": "1969 Unix 雏形",
+   "kw": [
+    "Unix",
+    "B 语言",
+    "简洁哲学"
+   ]
+  },
+  "wangxuan": {
+   "nm": "王选",
+   "en": "WANG XUAN",
+   "yr": "1937 — 2006",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "汉字激光照排：跳过二代三代机，直接做第四代。",
+   "qs": "1987 汉字照排",
+   "kw": [
+    "激光照排",
+    "汉字压缩",
+    "当代毕昇"
+   ]
+  },
+  "parnas": {
+   "nm": "大卫·佩尔",
+   "en": "DAVID PARNAS",
+   "yr": "1941 —",
+   "robe": "#3c3a3a",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "模块化的判据只有一个：哪些决策可能变，就把它藏起来。",
+   "qs": "1972 信息隐藏",
+   "kw": [
+    "信息隐藏",
+    "模块化",
+    "软件工程"
+   ]
+  },
+  "church": {
+   "nm": "阿隆佐·丘奇",
+   "en": "ALONZO CHURCH",
+   "yr": "1903 — 1995",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "receding",
+   "q": "可计算的，恰好是能被机械步骤穷尽的——这条线划得比想象细。",
+   "qs": "1936 论题",
+   "kw": [
+    "λ演算",
+    "丘奇-图灵论题",
+    "可计算性"
+   ]
+  }
+ }
+}

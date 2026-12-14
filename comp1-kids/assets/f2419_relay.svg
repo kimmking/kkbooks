@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">开关：计算机的第一个字</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">通电=1，断电=0——一切计算从「开与关」开始。</text>
+<rect x="80" y="96" width="240" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">继电器（1930s）</text>
+<text x="94" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 电磁铁拉一个开关</text>
+<text x="94" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 每秒几到几十次</text>
+<text x="94" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 声音哗啦如织布机</text>
+<rect x="360" y="96" width="240" height="120" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="480" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">真空管→晶体管</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 真空管：每秒上万次，怕热</text>
+<text x="374" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 晶体管：无灯丝、更小更稳</text>
+<text x="374" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 每秒亿万次</text>
+<text x="60" y="250" font-size="12.5" text-anchor="start" fill="#201c18">换的不是原理，是开关的「手感」：越快、越小、越省电。</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#4a443c">楚泽的客厅机器与今天的手机，隔了八十年、八十亿倍速度——</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">中间的每一步，都只是把「开关」做得更好。</text>
+</svg>

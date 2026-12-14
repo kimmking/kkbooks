@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="380" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">存储的三角：快、大、便宜</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">三样最多拿两样——第三章的「不可能三角」亲戚。</text>
+<polygon points="340,90 470,250 210,250" fill="#eee7d6" stroke="#d9d0bd" stroke-width="2"/>
+<text x="340" y="78" font-size="15" text-anchor="middle" fill="#8a3a24" class="h">快</text>
+<text x="480" y="262" font-size="15" text-anchor="middle" fill="#2c4f5a" class="h">大</text>
+<text x="200" y="262" font-size="15" text-anchor="middle" fill="#a67f28" class="h">便宜</text>
+<circle cx="300" cy="150" r="6" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.6"/>
+<text x="314" y="154" font-size="10.5" text-anchor="start" fill="#4a443c">缓存</text>
+<circle cx="395" cy="150" r="6" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.6"/>
+<text x="409" y="154" font-size="10.5" text-anchor="start" fill="#4a443c">内存</text>
+<circle cx="340" cy="226" r="6" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.6"/>
+<text x="354" y="230" font-size="10.5" text-anchor="start" fill="#4a443c">硬盘</text>
+<text x="60" y="306" font-size="12.5" text-anchor="start" fill="#201c18">机器不能违反这个三角，但可以把三角做成梯子（分层），</text>
+<text x="60" y="330" font-size="12.5" text-anchor="start" fill="#2c4f5a">再用「局部性」当电梯——用最少的钱，搭出接近「又快又大」的体验。</text>
+<text x="60" y="356" font-size="12" text-anchor="start" fill="#a67f28" class="h">工程学的美德在此：不是消除约束，是把约束变成设计。</text>
+</svg>

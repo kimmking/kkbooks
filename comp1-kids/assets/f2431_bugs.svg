@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="316" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">错的种类：从手误到设计</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">威尔克斯 1949 年就预言：调试将占据一生。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">种类</text>
+<text x="315.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">长什么样</text>
+<text x="535.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">难缠程度</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">笔误型</text>
+<text x="315.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">打错一个字</text>
+<text x="535.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">机器当场拒绝，容易抓</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">边界型</text>
+<text x="315.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">恰好差一（第 0 个/最后一个）</text>
+<text x="535.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">常态潜伏，偶尔发作</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">逻辑型</text>
+<text x="315.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">步骤本身想岔了</text>
+<text x="535.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">程序照跑，答案错了</text>
+<rect x="60" y="200" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">并发型</text>
+<text x="315.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">两件事抢一样东西</text>
+<text x="535.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">时有时无，最难抓</text>
+<text x="60" y="240" font-size="12.5" text-anchor="start" fill="#201c18">「并发」值得单独记住：单看每一步都对，合起来就是错——</text>
+<text x="60" y="266" font-size="12.5" text-anchor="start" fill="#8a3a24">因为它取决于谁先谁后，而顺序每天不同。</text>
+<text x="60" y="292" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">软件的错不改硬件，改「想法」——所以调试是思维手术。</text>
+</svg>

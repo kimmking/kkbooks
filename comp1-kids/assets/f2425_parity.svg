@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">记忆会出错：查错与纠错</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">加一位「盯着」的位，错误就藏不住。</text>
+<rect x="70" y="96" width="270" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="205" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">奇偶校验：查错</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 数据位旁加一位</text>
+<text x="84" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 让 1 的总数凑成奇/偶</text>
+<text x="84" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 错一位立刻现形</text>
+<rect x="370" y="96" width="240" height="120" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="490" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">纠错码：改错</text>
+<text x="384" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 多派几位「侦探」</text>
+<text x="384" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 不只发现，还能定位</text>
+<text x="384" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 错几位也能算回来</text>
+<text x="60" y="250" font-size="12.5" text-anchor="start" fill="#201c18">深海光缆、太空探测器、你手里的硬盘——全靠这些侦探位。</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">信息论给出上限：任何物理存储都要拿一部分容量交「保险费」。</text>
+<text x="60" y="300" font-size="11.5" text-anchor="start" fill="#8b8272">可靠性不是免费的——第八章为你算这笔账。</text>
+</svg>

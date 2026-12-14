@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="320" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">零的三重身份</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">「没有」如何变成数学里最重要的一个数——花了两千年。</text>
+<rect x="60" y="92" width="175" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="147" y="120" font-size="14" text-anchor="middle" fill="#2c4f5a" class="h">占位符</text>
+<text x="147" y="148" font-size="10.5" text-anchor="middle" fill="#4a443c">207 里的 0：表示这一位没</text>
+<text x="147" y="170" font-size="10.5" text-anchor="middle" fill="#4a443c">有</text>
+<text x="147" y="196" font-size="10.5" text-anchor="middle" fill="#2c4f5a">让进位制可行</text>
+<rect x="255" y="92" width="175" height="120" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="342" y="120" font-size="14" text-anchor="middle" fill="#8a3a24" class="h">数</text>
+<text x="342" y="148" font-size="10.5" text-anchor="middle" fill="#4a443c">0 是可以写进算式的东西</text>
+<text x="342" y="196" font-size="10.5" text-anchor="middle" fill="#8a3a24">0+5=5，0×9=0</text>
+<rect x="450" y="92" width="175" height="120" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="537" y="120" font-size="14" text-anchor="middle" fill="#a67f28" class="h">边界</text>
+<text x="537" y="148" font-size="10.5" text-anchor="middle" fill="#4a443c">除法的墙：除以零没有定义</text>
+<text x="537" y="196" font-size="10.5" text-anchor="middle" fill="#a67f28">机器必须替人挡住它</text>
+<text x="60" y="246" font-size="12" text-anchor="start" fill="#201c18">第三重身份最容易被忽视：计算器按「5÷0」会报错，不是死机——</text>
+<text x="60" y="270" font-size="12" text-anchor="start" fill="#8a3a24">是设计者替你守住了那面墙。数学里每一面墙，软件里都要有人站岗。</text>
+<text x="60" y="296" font-size="11.5" text-anchor="start" fill="#2c4f5a">古代文明花两千年才接受「没有」也是一个数——抽象是练出来的。</text>
+</svg>
