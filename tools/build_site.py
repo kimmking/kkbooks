@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""构建 kkbooks 静态站点：书架首页 + 十三册单文件 HTML。
+"""构建 kkbooks 静态站点：书架首页 + 十六册单文件 HTML。
 
 用法：python3 tools/build_site.py
 产出：dist/site/index.html + dist/site/<slug>.html
@@ -36,22 +36,27 @@ BOOKS = [
     ("phys3",       "phys3-kids",      "卷十一", "物理下", "一份一份 · 概率 · 测量",    "看一眼，它就变了？"),
     ("chem1",       "chem1-kids",      "卷十二", "化学上", "电子 · 形状 · 尺度",        "118 个元素只讲 12 个"),
     ("chem2",       "chem2-kids",      "卷十三", "化学下", "能量 · 速率 · 平衡",        "铁锈是从哪儿长出来的？"),
+    # 第三辑：三册，人怎么一起活
+    ("hist",        "hist-kids",       "卷十四", "历史",   "证据 / 叙事 / 边界",        "给每个说法标可靠度"),
+    ("polit",       "polit-kids",      "卷十五", "政治",   "权力 / 正当 / 代价",        "每个方案都有价签"),
+    ("law",         "law-kids",        "卷十六", "法律",   "规则 / 理由 / 程序",        "把「我觉得」换成「因为」"),
 ]
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
 # 站点附加件：(源文件, 目标文件名, 说明)——海报图册 / 单张海报 / 速查表
 EXTRA = [
-    ("posters.html",            "posters.html",            "三张系列海报（两辑 + 总览）"),
-    ("book-posters.html",       "book-posters.html",       "十三册逐册海报"),
-    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "十三册主题与收束金句速查表"),
-    ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 两页，带书签）"),
+    ("posters.html",            "posters.html",            "四张系列海报（三辑 + 总览）"),
+    ("book-posters.html",       "book-posters.html",       "十六册逐册海报"),
+    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "十六册主题与收束金句速查表"),
+    ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 三页，带书签）"),
 ]
-EXTRA += [(f"poster-{k}.html", f"poster-{k}.html", "") for k in ("first", "second", "all")]
-EXTRA += [(f"poster-{k}.png", f"poster-{k}.png", "") for k in ("first", "second", "all")]
+EXTRA += [(f"poster-{k}.html", f"poster-{k}.html", "") for k in ("first", "second", "third", "all")]
+EXTRA += [(f"poster-{k}.png", f"poster-{k}.png", "") for k in ("first", "second", "third", "all")]
 
 BOOK_SLUGS = ["philosophy", "psychology", "economics", "biology", "astronomy",
-              "math1", "math2", "math3", "phys1", "phys2", "phys3", "chem1", "chem2"]
+              "math1", "math2", "math3", "phys1", "phys2", "phys3", "chem1", "chem2",
+              "hist", "polit", "law"]
 EXTRA += [(f"book-{s}.{ext}", f"book-{s}.{ext}", "")
           for s in BOOK_SLUGS for ext in ("html", "png")]
 
@@ -67,7 +72,7 @@ def extra_card(href: str, kicker: str, title: str, desc: str, cta: str) -> str:
 
 EXTRAS_SECTION = """
   <section id="extras">
-    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报十六张 · A4 速查表两页</p></div>
+    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报二十张 · A4 速查表三页</p></div>
     <div class="grid">
 @@XCARDS@@
     </div>
@@ -95,14 +100,14 @@ def card(slug: str, vol: str, subject: str, title: str, theme: str, clue: str, i
 
 def build() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    cards1, cards2 = [], []
+    cards1, cards2, cards3 = [], [], []
     for i, (slug, folder, vol, subject, theme, clue) in enumerate(BOOKS, start=1):
         src = ROOT / folder / f"{slug}.html"
         if not src.is_file():
             raise FileNotFoundError(src)
         shutil.copy2(src, OUT / f"{slug}.html")
         title = book_title(src)
-        target = cards1 if i <= 5 else cards2
+        target = cards1 if i <= 5 else (cards2 if i <= 13 else cards3)
         target.append(card(slug, vol, subject, title, theme, clue, i))
 
     # 附加件：海报 / 速查表（源在 design/）
@@ -122,16 +127,16 @@ def build() -> None:
         print("⚠️  缺少附加件（先跑 design/build_posters.py --pdf）：" + "、".join(missing))
 
     xcards = [
-        extra_card("posters.html", "海报 · 系列", "三张系列海报",
-                   "第一辑五卷、第二辑八册、十三册总览，16:9 横版。",
+        extra_card("posters.html", "海报 · 系列", "四张系列海报",
+                   "第一辑五卷、第二辑八册、第三辑三册、十六册总览，16:9 横版。",
                    "看图册"),
-        extra_card("book-posters.html", "海报 · 逐册", "十三册逐册海报",
+        extra_card("book-posters.html", "海报 · 逐册", "十六册逐册海报",
                    "每册一张：讲什么 + 八章一路 + 这一册的收束。",
                    "看图册"),
         extra_card("kkbooks-cheatsheet.html", "速查 · 网页版", "主题与收束金句速查表",
-                   "十三册一页看清讲什么、收在哪一句。支持明暗切换。",
+                   "十六册一页看清讲什么、收在哪一句。支持明暗切换。",
                    "打开速查表"),
-        extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 两页）",
+        extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 三页）",
                    "带书签目录，直接打印或归档；作者 kimmking。",
                    "下载 PDF"),
     ]
@@ -140,6 +145,7 @@ def build() -> None:
             .replace("@@BUILD_DATE@@", date.today().isoformat())
             .replace("@@CARDS1@@", "\n".join(cards1))
             .replace("@@CARDS2@@", "\n".join(cards2))
+            .replace("@@CARDS3@@", "\n".join(cards3))
             .replace("@@EXTRAS@@", EXTRAS_SECTION.replace("@@XCARDS@@", "\n".join(xcards))))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     n_extra = len(EXTRA) - len(missing)
@@ -151,8 +157,8 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通识书稿 · 十三册</title>
-<meta name="description" content="给 12—15 岁读者写的通识读物，十三册，全部图版手写内联 SVG。">
+<title>通识书稿 · 十六册</title>
+<meta name="description" content="给 12—15 岁读者写的通识读物，十六册，全部图版手写内联 SVG。">
 <style>
   :root{
     --paper:#f6f2e8; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
@@ -222,13 +228,13 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       </g>
     </svg>
     <div class="kicker">KKBOOKS · 通识书稿</div>
-    <h1>给好奇心的一份书单<small>十三册通识读物 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
+    <h1>给好奇心的一份书单<small>十六册通识读物 · 分三辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
     <div class="stats">
-      <div class="stat"><b>13</b><span>册</span></div>
-      <div class="stat"><b>40.2 万</b><span>字</span></div>
-      <div class="stat"><b>475</b><span>张图版</span></div>
-      <div class="stat"><b>439</b><span>张人物卡</span></div>
-      <div class="stat"><b>1,865</b><span>页</span></div>
+      <div class="stat"><b>16</b><span>册</span></div>
+      <div class="stat"><b>49.2 万</b><span>字</span></div>
+      <div class="stat"><b>583</b><span>张图版</span></div>
+      <div class="stat"><b>529</b><span>张人物卡</span></div>
+      <div class="stat"><b>2,265</b><span>页</span></div>
     </div>
   </header>
 
@@ -245,10 +251,17 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 @@CARDS2@@
     </div>
   </section>
+
+  <section>
+    <div class="sec-head"><h2>第三辑 · 三册</h2><p>人怎么一起活 —— 记住过去、分配权力、判定对错</p></div>
+    <div class="grid">
+@@CARDS3@@
+    </div>
+  </section>
 @@EXTRAS@@
 
   <footer>
-    <span>十三册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
+    <span>十六册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
     <span>作者 kimmking · build @@BUILD_DATE@@ · <a href="https://github.com/kimmking/kkbooks">github.com/kimmking/kkbooks</a></span>
   </footer>
 </div>
