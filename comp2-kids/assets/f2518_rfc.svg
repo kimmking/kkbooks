@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="298" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">规矩怎么写下来：征求意见稿</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272"> RFC：一张「欢迎批评」的告示，长成了宪法库。</text>
+<rect x="70" y="96" width="540" height="100" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">① 有人把一个想法写成简短的草案；</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">② 编号发布，任何人可以读、可以批评、可以照着实现；</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">③ 实现多了、批评稳了，草案长成标准——全程留痕。</text>
+<text x="60" y="222" font-size="12" text-anchor="start" fill="#4a443c">波斯特尔当了二十多年编辑，编号从 1 排到几千。</text>
+<text x="60" y="248" font-size="12.5" text-anchor="start" fill="#2c4f5a">这套流程的深意：标准的权威不来自盖章，来自被实现。</text>
+<text x="60" y="274" font-size="12.5" text-anchor="start" fill="#a67f28" class="h">「征求意见」四个字，是互联网最古老的制度发明。</text>
+</svg>

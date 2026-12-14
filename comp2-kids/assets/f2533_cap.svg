@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 374" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="374" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">大规模的三选二</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一致性、可用、容许分区——布鲁尔的三角。</text>
+<polygon points="340,88 480,250 200,250" fill="#eee7d6" stroke="#d9d0bd" stroke-width="2"/>
+<text x="340" y="76" font-size="14" text-anchor="middle" fill="#8a3a24" class="h">一致性</text>
+<text x="492" y="262" font-size="14" text-anchor="middle" fill="#2c4f5a" class="h">可用性</text>
+<text x="190" y="262" font-size="14" text-anchor="middle" fill="#a67f28" class="h">容许分区</text>
+<text x="340" y="168" font-size="12" text-anchor="middle" fill="#4a443c">网络一断，</text>
+<text x="340" y="190" font-size="12" text-anchor="middle" fill="#4a443c">三样只能保两样</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#201c18">分区（机器之间失联）在真实世界必然发生——所以实际是在</text>
+<text x="60" y="322" font-size="12" text-anchor="start" fill="#4a443c">「保一致（宁可不服务）」与「保可用（宁可给旧数据）」之间选。</text>
+<text x="60" y="350" font-size="12.5" text-anchor="start" fill="#a67f28" class="h">上册的「不可能三角」亲戚：大规模系统的每一步都是取舍。</text>
+</svg>

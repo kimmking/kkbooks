@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="17" text-anchor="start" fill="#201c18" class="h serif">计算机下能给你的，和你别向它要的</text>
+<rect x="60" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="106" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="h">可以带走</text>
+<text x="74" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 一条消息的八段旅程</text>
+<text x="74" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 拆包-寻路-收包-组装</text>
+<text x="74" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 协议=写下来的礼貌</text>
+<text x="74" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 公开的锁与哈希指纹</text>
+<text x="74" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 规模=取舍的三角</text>
+<rect x="370" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="510" y="106" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="h">别向它要</text>
+<text x="384" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 绝对不丢的传输</text>
+<text x="384" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 绝对看不见的通信</text>
+<text x="384" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 「网上会消失」的幻想</text>
+<text x="384" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 网络作为道德主体</text>
+<text x="384" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 万能的防黑客</text>
+<text x="60" y="286" font-size="12.5" text-anchor="start" fill="#201c18">网上发出去的东西，收不回来——副本的哲学是这一册的收束。</text>
+<text x="60" y="310" font-size="12.5" text-anchor="start" fill="#a67f28" class="h">发消息之前想三秒，比任何技术都管用。</text>
+</svg>

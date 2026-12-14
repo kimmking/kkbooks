@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一条消息是怎么送到的？</title>
+<meta name="author" content="kimmking">
+<meta name="version" content="20261213-v1">
+<style>
+  :root{--paper:#f5f1e6;--ink:#201c18;--ink2:#4a443c;--ink3:#8b8272;--line:#d9d0bd;--red:#8a3a24;--teal:#2c4f5a;--gold:#a67f28}
+  @media (prefers-color-scheme:dark){:root{--paper:#16130f;--ink:#ece5d8;--ink2:#b8b0a0;--ink3:#8d8574;--line:#38332a;--red:#d08a6a;--teal:#7fb0bd;--gold:#d4b268}}
+  :root{
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+  .cover .byline{margin-top:20px;font-size:11.5px;letter-spacing:.2em;color:var(--ink3);
+                 display:inline-block;border-top:1px solid var(--line);padding-top:10px}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.reply{border-left:3px solid var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent)} .aside.reply h4{color:var(--ink2)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳 */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px;
+          font-size:13px;line-height:1.8;color:var(--ink3)}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
+
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
+  @media print{
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
+    .chap{page-break-before:always}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,.status,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
+    details.deep{display:block}
+    details.deep summary{list-style:none}
+    details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">一条消息是怎么送到的？<small>给 12 — 15 岁 · 第二十六册 · 计算机下卷</small></div>
+  <ol><li><a href="#ch0"><span class="n">序</span>一条消息的旅行</a></li><li><a class="sub" href="#一-先认识两种性格">一 先认识两种性格</a></li><li><a class="sub" href="#二-三个历史人物-三句话">二 三个历史人物，三句话</a></li><li><a class="sub" href="#三-全书的地图与规矩">三 全书的地图与规矩</a></li><li><a href="#ch1"><span class="n">一</span>机器怎么找到机器</a></li><li><a class="sub" href="#一-地址-一串数定位一台机器">一 地址：一串数定位一台机器</a></li><li><a class="sub" href="#二-名字-查号台的接力">二 名字：查号台的接力</a></li><li><a class="sub" href="#三-一张便签与一份愿景">三 一张便签与一份愿景</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-名字-wars-谁有权发号">五 第二层：名字 wars——谁有权发号</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-地址体系改变了什么">七 影响链：地址体系改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a href="#ch2"><span class="n">二</span>把消息拆开打包</a></li><li><a class="sub" href="#一-包里装着三样东西">一 包里装着三样东西</a></li><li><a class="sub" href="#二-拆开为什么更快-一道算术">二 拆开为什么更快：一道算术</a></li><li><a class="sub" href="#三-乱序到达-怎么拼回">三 乱序到达，怎么拼回</a></li><li><a class="sub" href="#四-一跳一跳的接力赛">四 一跳一跳的接力赛</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-从渔网到-ARPANET">六 第二层：从渔网到 ARPANET</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a class="sub" href="#八-影响链-一个原子动作改写了什么">八 影响链：一个原子动作改写了什么</a></li><li><a class="sub" href="#九-一分钟复习">九 一分钟复习</a></li><li><a class="sub" href="#九-第三层-包的尺寸怎么定">九 第三层：包的尺寸怎么定</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a class="sub" href="#十一-第三层-一次网页的-包的传记">十一 第三层：一次网页的「包的传记」</a></li><li><a href="#ch3"><span class="n">三</span>不认识路怎么办</a></li><li><a class="sub" href="#一-路由表-邻居问路手册">一 路由表：邻居问路手册</a></li><li><a class="sub" href="#二-表错了会怎样">二 表错了会怎样</a></li><li><a class="sub" href="#三-第一个节点的清晨">三 第一个节点的清晨</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-路径是活的">五 第二层：路径是活的</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-问路的学问改变了什么">七 影响链：问路的学问改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-两流派-先验表与现学表">九 第三层：两流派——先验表与现学表</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a href="#ch4"><span class="n">四</span>先说什么，后说什么</a></li><li><a class="sub" href="#一-三次握手-开口之前">一 三次握手：开口之前</a></li><li><a class="sub" href="#二-确认与重传-收到了要说收到">二 确认与重传：收到了要说收到</a></li><li><a class="sub" href="#三-分层-信封套信封">三 分层：信封套信封</a></li><li><a class="sub" href="#四-规矩怎么写下来-征求意见稿">四 规矩怎么写下来：征求意见稿</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-时序-分布式世界的幽灵">六 第二层：时序——分布式世界的幽灵</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a class="sub" href="#八-影响链-规矩改变了什么">八 影响链：规矩改变了什么</a></li><li><a class="sub" href="#九-一分钟复习">九 一分钟复习</a></li><li><a class="sub" href="#九-第三层-一次网页打开的协议栈">九 第三层：一次网页打开的协议栈</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a class="sub" href="#十二-第三层-协议的失败学">十二 第三层：协议的失败学</a></li><li><a href="#ch5"><span class="n">五</span>一条链路断了会怎样</a></li><li><a class="sub" href="#一-渔网-冗余的形状">一 渔网：冗余的形状</a></li><li><a class="sub" href="#二-重试-礼貌的固执">二 重试：礼貌的固执</a></li><li><a class="sub" href="#三-祖先的功课-电报的两百年">三 祖先的功课：电报的两百年</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-冗余的账本">五 第二层：冗余的账本</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-抗毁设计改变了什么">七 影响链：抗毁设计改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-备份的节奏-从双写到异地">九 第三层：备份的节奏——从双写到异地</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a href="#ch6"><span class="n">六</span>谁能看懂这条消息</a></li><li><a class="sub" href="#一-两把钥匙的分工">一 两把钥匙的分工</a></li><li><a class="sub" href="#二-当众商量秘密">二 当众商量秘密</a></li><li><a class="sub" href="#三-难题的选择-为什么是因数">三 难题的选择：为什么是因数</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-证书链-谁来证明你是你">五 第二层：证书链——谁来证明你是你</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-数学锁改变了什么">七 影响链：数学锁改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-签名的另半场">九 第三层：签名的另半场</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a class="sub" href="#十一-第三层-泄密的三个非数学入口">十一 第三层：泄密的三个非数学入口</a></li><li><a href="#ch7"><span class="n">七</span>互联网不是一张网</a></li><li><a class="sub" href="#一-从家里出发-你的一天要穿多少层">一 从家里出发：你的一天要穿多少层</a></li><li><a class="sub" href="#二-谁在管-一张多主体的地图">二 谁在管：一张多主体的地图</a></li><li><a class="sub" href="#三-万维网-给每份文档一个门牌">三 万维网：给每份文档一个门牌</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-开放的两枝与信任的算术">五 第二层：开放的两枝与信任的算术</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-网的网改变了什么">七 影响链：网的网改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-对等互联的商业账">九 第三层：对等互联的商业账</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a href="#ch8"><span class="n">八</span>十亿人同时在线会怎样</a></li><li><a class="sub" href="#一-拥塞-好心挤塌了桥">一 拥塞：好心挤塌了桥</a></li><li><a class="sub" href="#二-缓存-就近放副本">二 缓存：就近放副本</a></li><li><a class="sub" href="#三-分布-三选二的三角">三 分布：三选二的三角</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-账本的指纹树">五 第二层：账本的指纹树</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-规模的代价清单">七 影响链：规模的代价清单</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-分发网的一天">九 第三层：分发网的一天</a></li><li><a class="sub" href="#十-一分钟复习">十 一分钟复习</a></li><li><a class="sub" href="#十一-第三层-全球宕机日的复盘">十一 第三层：全球宕机日的复盘</a></li><li><a href="#ch9"><span class="n">尾</span>计算机下不给「消失」，给「副本」</a></li><li><a class="sub" href="#一-八段旅程-八个-如果没人管">一 八段旅程，八个「如果没人管」</a></li><li><a class="sub" href="#二-三个可以带走的东西">二 三个可以带走的东西</a></li><li><a class="sub" href="#三-留给下一辑的问题">三 留给下一辑的问题</a></li><li><a class="sub" href="#四-一分钟收束全册">四 一分钟收束全册</a></li><li><a href="#ch10"><span class="n">附</span>附录：年表、术语、索引与对照表</a></li><li><a class="sub" href="#一-年表-从电报到万维网">一 年表：从电报到万维网</a></li><li><a class="sub" href="#二-二十五问索引">二 二十五问索引</a></li><li><a class="sub" href="#三-二十五术语">三 二十五术语</a></li><li><a class="sub" href="#四-一条消息的八步卡">四 一条消息的八步卡</a></li><li><a class="sub" href="#五-加密小对照">五 加密小对照</a></li><li><a class="sub" href="#六-想继续读的清单">六 想继续读的清单</a></li><li><a class="sub" href="#七-章末题速查">七 章末题速查</a></li><li><a class="sub" href="#八-这一册的十八个数">八 这一册的十八个数</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>一条消息<br><em>是怎么送到的？</em></h1><div class="sub">从一次发送到一次抵达 · 25 个关于「网络」的问题</div><div class="meta">第二十六册 · 计算机下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 两百年</div><div class="byline">作者 kimmking　·　版本 20261213-v1</div></div><section class="chap" id="ch0"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>一条消息的旅行</h2><p class="q">按下发送之后发生了什么？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">你给同学发一句「明早球赛改九点」。松手不到一秒，对方的屏幕亮了。</p>
+<p>这一秒里，那句话被切成几十个小包裹，穿过十几台机器、几百公里光纤，可能绕了远路、可能被拆散重拼、可能被压缩加密——最后完好无损地落在对方手里，顺序一个字没错。</p>
+<p><strong>这一秒是人类两百年来所有通信智慧的总和</strong>。这本书把它拆成八步，每步一段历史、一个机制、一次「如果没人管会怎样」。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 292" role="img">
+<defs><marker id="gf2501-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2501-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2501-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="292" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2501-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2501-h{font-weight:600;fill:#201c18}.gf2501-m{fill:#8b8272}.gf2501-f{fill:#8b8272}.gf2501-r{fill:#8a3a24}.gf2501-t{fill:#2c4f5a}.gf2501-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2501-h gf2501-serif">一条消息的全程旅行</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">八章 = 旅程的八段。红＝结构，蓝＝秩序，金＝信任与规模。</text>
+<rect x="55" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="86" y="118" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2501-h">地址</text>
+<text x="86" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">找到它</text>
+<rect x="130" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="161" y="118" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2501-h">拆包</text>
+<text x="161" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">切成小块</text>
+<rect x="205" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="236" y="118" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2501-h">路由</text>
+<text x="236" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">逐跳问路</text>
+<rect x="280" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="311" y="118" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2501-h">协议</text>
+<text x="311" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">说好规矩</text>
+<rect x="355" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="386" y="118" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2501-h">冗余</text>
+<text x="386" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">断了再走</text>
+<rect x="430" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="461" y="118" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2501-h">加密</text>
+<text x="461" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">谁也看不懂</text>
+<rect x="505" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="536" y="118" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2501-h">互联</text>
+<text x="536" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">多方共治</text>
+<rect x="580" y="92" width="62" height="66" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="611" y="118" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2501-h">规模</text>
+<text x="611" y="140" font-size="8.5" text-anchor="middle" fill="#4a443c">十亿人</text>
+<path d="M117,125 L130,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M192,125 L205,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M267,125 L280,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M342,125 L355,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M417,125 L430,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M492,125 L505,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<path d="M567,125 L580,125" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#gf2501-ar)" stroke-linecap="round"/>
+<rect x="55" y="180" width="612" height="66" rx="3" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="71" y="206" font-size="12.5" text-anchor="start" fill="#201c18">你的手指按下发送 → 十几台机器接力 → 对方屏幕亮起。</text>
+<text x="71" y="232" font-size="12.5" text-anchor="start" fill="#a67f28">全程不到一秒。这本书把这一秒拆成八步，每步一段历史。</text>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2501-h">全程的检验：读完能对着流程图，讲出每一段「如果没人管会怎样」。</text>
+</svg><figcaption>八章一条链：地址、拆包、路由、协议、冗余、加密、互联、规模。</figcaption></figure>
+<h3 id="一-先认识两种性格">一 先认识两种性格</h3>
+<p>网络的祖上有两种性格，今天仍是全部网络的家底：</p>
+<p><strong>电路交换</strong>（老电话）：先拨通，占一条专线，全程独占——安静、准时，但说话的间隙全在浪费。<strong>分组交换</strong>（寄包裹）：把消息切成小包，各自找路，线路共享——灵活、省线，但要排队、会乱序。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="gf2502-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2502-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2502-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="322" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2502-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2502-h{font-weight:600;fill:#201c18}.gf2502-m{fill:#8b8272}.gf2502-f{fill:#8b8272}.gf2502-r{fill:#8a3a24}.gf2502-t{fill:#2c4f5a}.gf2502-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2502-h gf2502-serif">网络的两种性格：电路交换 vs 分组交换</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">占一条专线（打电话），还是切块拼车（寄包裹）？</text>
+<rect x="60" y="92" width="280" height="150" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="118" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2502-h">电路交换（老电话）</text>
+<text x="74" y="148" font-size="11" text-anchor="start" fill="#4a443c">· 先拨通，占一条专线</text>
+<text x="74" y="174" font-size="11" text-anchor="start" fill="#4a443c">· 全程独占，说话不分块</text>
+<text x="74" y="200" font-size="11" text-anchor="start" fill="#4a443c">· 对方不接，占线重拨</text>
+<text x="74" y="226" font-size="11" text-anchor="start" fill="#4a443c">· 安静、准时、浪费</text>
+<rect x="370" y="92" width="250" height="150" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="495" y="118" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2502-h">分组交换（包裹）</text>
+<text x="384" y="148" font-size="11" text-anchor="start" fill="#4a443c">· 切成小包，各自上路</text>
+<text x="384" y="174" font-size="11" text-anchor="start" fill="#4a443c">· 线路共享，谁用谁付</text>
+<text x="384" y="200" font-size="11" text-anchor="start" fill="#4a443c">· 到达可能乱序</text>
+<text x="384" y="226" font-size="11" text-anchor="start" fill="#4a443c">· 拥挤、灵活、省线</text>
+<text x="60" y="274" font-size="12.5" text-anchor="start" fill="#201c18">互联网选了后者——为什么拆开反而更快，第二章细讲。</text>
+<text x="60" y="298" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2502-h">先把两种性格记牢：占线与拼车，是网络的全部家风。</text>
+</svg><figcaption>两种性格：占线（电路交换）与拼车（分组交换）。</figcaption></figure>
+<p>互联网选了后者。为什么拆开反而更快？第二章有一道算术。这里先记住：<strong>你发出的每句话，都不是「一条线连过去」，而是几十个包裹的接力赛。</strong></p>
+<h3 id="二-三个历史人物-三句话">二 三个历史人物，三句话</h3>
+<p>这本书里你会遇到很多人，先记三位：</p>
+<p>一位一九六二年的<strong>梦想家</strong>，写下「人机共生」的备忘录，预言机器该连成一张网——没人当真，先记下来（第一章）。一位一九六六年的<strong>实干家</strong>，看到三台终端三套口令，批了一张十九万美元的便签：「连起来」（第一章）。一位一九七一年的<strong>命名者</strong>，挑了键盘上最少用的符号 @，让邮件第一次能跨机器（第一章）。</p>
+<p>愿景、立项、命名——互联网的出生证上，三种笔迹都在。</p>
+<h3 id="三-全书的地图与规矩">三 全书的地图与规矩</h3>
+<p>八章 = 旅程的八段：<strong>地址</strong>（找到它）→ <strong>拆包</strong>（切成小块）→ <strong>路由</strong>（逐跳问路）→ <strong>协议</strong>（说好规矩）→ <strong>冗余</strong>（断了再走）→ <strong>加密</strong>（谁也看不懂）→ <strong>互联</strong>（多方共治）→ <strong>规模</strong>（十亿人）。</p>
+<p>上册的红线全部延续：零产品名、不写教程；安全章只讲机制、不举攻击案例；隐私只写机制与代价。每章末尾的固定问题：<strong>这一步如果没人管，会发生什么？</strong></p>
+<p>读完的检验标准：对着那张全程图，把八段讲给你家人听——讲得清，这一册就长在了你身上。</p></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">一</div><h2>机器怎么找到机器</h2><p class="q">地址与名字：先定位，再说话</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">一九七一年秋天，一位工程师要解决一件小事：让两台不同的机器互相发信。当时每台机器各有各的用户名单——找「某人」，得先说清「哪台机器上的某人」。</p>
+<p>他从键盘上挑了一个几乎没人用的符号：@。「人名 @ 机器名」——地址第一次有了语法。今天全球每天有几百亿封信带着这个符号上路。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="gf2505-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2505-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2505-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2505-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2505-h{font-weight:600;fill:#201c18}.gf2505-m{fill:#8b8272}.gf2505-f{fill:#8b8272}.gf2505-r{fill:#8a3a24}.gf2505-t{fill:#2c4f5a}.gf2505-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2505-h gf2505-serif">一个符号的发明：@</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">「人名 @ 机器名」——地址第一次长出了语法。</text>
+<text x="340" y="130" font-size="20" text-anchor="middle" fill="#8a3a24" class="gf2505-h">user @ host</text>
+<text x="340" y="160" font-size="12" text-anchor="middle" fill="#4a443c">人名 在 哪台机器</text>
+<text x="60" y="200" font-size="12" text-anchor="start" fill="#201c18">它解决了什么：两个机器各有名单，@ 指明「去哪台机器找这个人」——</text>
+<text x="76" y="226" font-size="12" text-anchor="start" fill="#4a443c">邮件从此能跨机器转发，人名不用全局唯一。</text>
+<text x="60" y="254" font-size="12" text-anchor="start" fill="#2c4f5a">汤姆林森挑 @ 的理由朴素：键盘上它最少用在人名里。</text>
+<text x="60" y="280" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2505-h">一个符号后来长成了全球身份的半个标签——好发明都很小。</text>
+</svg><figcaption>一个符号的发明：@。地址从此长出语法。</figcaption></figure>
+<h3 id="一-地址-一串数定位一台机器">一 地址：一串数定位一台机器</h3>
+<p>网上的每台机器都有一个地址——一串数，像门牌：<strong>前段是街区</strong>（在哪个网络），<strong>后段是门号</strong>（是哪台机器）。消息送到前段定位的网络，再由它转给后段那台。</p>
+<p>地址是一份稀缺资源：位数有限，用完就得换更长的位数——新的、更长的地址体系已经并行运行多年，全世界在慢慢搬家。<strong>位数预算</strong>的教训（上册第六章）在这里重演：当年觉得「四十多亿个地址肯定够用」，几十年后智能设备让每个灯泡都要地址。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img">
+<defs><marker id="gf2503-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2503-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2503-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="290" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2503-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2503-h{font-weight:600;fill:#201c18}.gf2503-m{fill:#8b8272}.gf2503-f{fill:#8b8272}.gf2503-r{fill:#8a3a24}.gf2503-t{fill:#2c4f5a}.gf2503-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2503-h gf2503-serif">地址：一串数怎么定位一台机器</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">像门牌：前段是街区，后段是门号。</text>
+<rect x="80" y="96" width="520" height="60" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<rect x="100" y="104" width="110" height="44" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="155" y="131" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2503-h">110</text>
+<rect x="225" y="104" width="110" height="44" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="280" y="131" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2503-h">00000101</text>
+<rect x="350" y="104" width="110" height="44" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="405" y="131" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2503-h">00101100</text>
+<rect x="475" y="104" width="110" height="44" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="530" y="131" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2503-h">00000001</text>
+<text x="180" y="178" font-size="11.5" text-anchor="middle" fill="#2c4f5a">前段：在哪个网络（街区）</text>
+<text x="470" y="178" font-size="11.5" text-anchor="middle" fill="#2c4f5a">后段：是哪台机器（门号）</text>
+<text x="60" y="214" font-size="12" text-anchor="start" fill="#4a443c">人类记不住这串数——于是有了名字系统（下一节）。</text>
+<text x="60" y="240" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2503-h">地址的规矩全书只用一条：先定位，再说话。</text>
+<text x="60" y="266" font-size="11.5" text-anchor="start" fill="#2c4f5a">地址不够用了怎么办？加位数——新的、更长的地址已运行多年。</text>
+</svg><figcaption>地址像门牌：前段街区，后段门号。</figcaption></figure>
+<h3 id="二-名字-查号台的接力">二 名字：查号台的接力</h3>
+<p>人类记不住一串数——于是给机器起了名字，由一套<strong>名字系统</strong>负责翻译：你写名字，它查地址。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" role="img">
+<defs><marker id="gf2504-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2504-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2504-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="316" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2504-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2504-h{font-weight:600;fill:#201c18}.gf2504-m{fill:#8b8272}.gf2504-f{fill:#8b8272}.gf2504-r{fill:#8a3a24}.gf2504-t{fill:#2c4f5a}.gf2504-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2504-h gf2504-serif">名字系统：查号台的接力</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">你写名字，机器查地址——查询像一棵树从顶问到底。</text>
+<circle cx="300" cy="92" r="7" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="300" y="78" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2504-h">根</text>
+<circle cx="160" cy="152" r="7" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="160" y="138" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2504-h">国家级</text>
+<circle cx="440" cy="152" r="7" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="440" y="138" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2504-h">机构级</text>
+<circle cx="90" cy="220" r="7" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="90" y="206" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2504-h">本地</text>
+<circle cx="330" cy="220" r="7" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="330" y="206" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2504-h">本地</text>
+<path d="M300,92 L160,152" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M300,92 L440,152" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M160,152 L90,220" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M160,152 L330,220" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<text x="490" y="230" font-size="11.5" text-anchor="start" fill="#4a443c">查询顺序：</text>
+<text x="490" y="254" font-size="10.5" text-anchor="start" fill="#4a443c">① 问根：谁管这一类？</text>
+<text x="490" y="276" font-size="10.5" text-anchor="start" fill="#4a443c">② 问分支：谁管这一段？</text>
+<text x="490" y="298" font-size="10.5" text-anchor="start" fill="#4a443c">③ 问到底：地址给我</text>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#4a443c">每一级都有缓存（问过就记住）——全世界的查号台分工合作。</text>
+<text x="60" y="292" font-size="12" text-anchor="start" fill="#a67f28" class="gf2504-h">波斯特尔的处世格言挂在门口：对实现保守，对别人宽容。</text>
+</svg><figcaption>名字系统的树状查询：从根问到底，问过就缓存。</figcaption></figure>
+<p>查询像从树顶问到底：先问根「谁管这一类」，再问分支「谁管这一段」，最后问到底「地址给我」。每一级都把答案记一阵（缓存），同一个名字第二个人问就不用再爬树——<strong>全球的查号台分工合作，全靠互相忍让与缓存</strong>。</p>
+<p>这一系统的长期管理员波斯特尔，留下一句被刻进行业性格的话：<strong>「对实现保守，对发送宽容。」</strong>——自己写的东西严谨些，别人发来的东西兼容些。互联网没有皇帝，靠这类处世格言自治了半个世纪。</p>
+<aside class="aside do"><h4>查一次名字背后的地址</h4><p>在终端输入一条查询命令（各系统自带），查你常去的网站的名字。你会拿到一串地址，多半每次略有不同——<strong>它有好几个地址轮班</strong>，这就是规模的第一课（第八章）。再查一个冷门网站：响应明显慢——缓存没存过它，要爬完整的树。</p></aside>
+<h3 id="三-一张便签与一份愿景">三 一张便签与一份愿景</h3>
+<p>网络的故事起点有两张纸。</p>
+<p><strong>1962 年的愿景备忘录</strong>：利克利德提出「人机共生」，想象机器连成「星际网络」——机管机械的活，人管判断的活。当时没有能连的机器，先记下来。<strong>1966 年的立项便签</strong>：泰勒坐在办公室里，面对三台来自不同厂家的终端、三套口令、三条线——他批了十九万美元：「把机器连起来。」</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="gf2506-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2506-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2506-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2506-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2506-h{font-weight:600;fill:#201c18}.gf2506-m{fill:#8b8272}.gf2506-f{fill:#8b8272}.gf2506-r{fill:#8a3a24}.gf2506-t{fill:#2c4f5a}.gf2506-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2506-h gf2506-serif">先知与立项：网络的两张纸</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">1962 的愿景与 1966 的立项——间隔四年，距离二十年。</text>
+<rect x="70" y="96" width="260" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2506-h">1962 愿景备忘录</text>
+<text x="84" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 人机共生</text>
+<text x="84" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 机器间互相连接</text>
+<text x="84" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 「星际网络」的想象</text>
+<text x="84" y="224" font-size="10.5" text-anchor="start" fill="#4a443c">· 没人当真，先记下来</text>
+<rect x="370" y="96" width="240" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="490" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2506-h">1966 立项便签</text>
+<text x="384" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 三台终端三套口令</text>
+<text x="384" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 「太蠢了，连起来」</text>
+<text x="384" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 四台机器先试</text>
+<text x="384" y="224" font-size="10.5" text-anchor="start" fill="#4a443c">· 预算十九万美元</text>
+<text x="60" y="254" font-size="12.5" text-anchor="start" fill="#201c18">愿景负责方向，立项负责日期——大工程的两张纸缺一不可。</text>
+<text x="60" y="280" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2506-h">泰勒的立项理由值得抄下：不是技术远见，是「蠢」看得见。</text>
+</svg><figcaption>1962 的愿景与 1966 的立项：大工程的两张纸。</figcaption></figure>
+<p>一九六九年秋，加州与北方两台机器之间连起了第一条专线。计划发送「LOGIN」，发到第三个字母系统崩溃——<strong>但前两个字母已经过去了</strong>。网络史上第一句半句话，ARPANET 由此起步。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：名字系统崩了（查号台罢工），互联网会瘫痪吗？</p>
+<p><strong>第一反应</strong>：会。查不到地址，一条消息都发不出。</p>
+<p><strong>提示</strong>：回忆上一册的「缓存」——你最近查过的名字，机器还记得吗？</p>
+<p><strong>答案</strong>：不是全瘫，是<strong>渐瘫</strong>。你常去的地方（有缓存）照常可达；冷门与新建的名字打不开；缓存陆续过期后，范围扩大。现实中名字系统确实出过全局故障——后果是「大半个互联网变慢变哑」而不是瞬间清零：<strong>层级+缓存的结构，把单点故障摊成了慢性病</strong>。这是冗余设计（第五章）的预演：健壮不是不出事，是坏一半还能喘。</p>
+<p><strong>亲手验一次</strong>：在终端查同一个名字两次，对比响应时间——第二次快得多。你亲眼看见了缓存省下的一趟爬树。</p>
+<h3 id="五-第二层-名字-wars-谁有权发号">五 第二层：名字 wars——谁有权发号</h3>
+<p>名字系统的管理权是几十年里最安静的战场：根区文件放在谁手里、新类别怎么批、各国语言的名字怎么进——没有宪法，靠协商、流程与「反正不能停服」的共识运行。</p>
+<p>这一段留给第七章「谁都在管谁都不管」展开。这里只立一个观察点：<strong>技术与治理在同一条栈上</strong>——名字系统每加一个层级（新类别、多语言名），既是技术升级，也是权力再分配。第七章读多主体共治时，请带着这一节的直觉回来。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「名字就是地址。」</strong>名字给人用，地址给机器用——中间隔着一套查号系统。名字可以换主人（搬家），地址跟机器走。</p>
+<p><strong>「地址会暴露我的一切。」</strong>地址定位机器，不验明身份——「是谁」是另一套机制（第六章的证件）的事。混淆这两件事，是网络安全认知最常见的起点错误。</p>
+<p><strong>「名字系统是单点，早该出大事。」</strong>它有十三个「门铃」（根服务器集群，任一失效其余照常）+ 全球缓存 + 多年协商机制——<strong>用冗余与习惯，替代了皇帝</strong>。</p>
+<h3 id="七-影响链-地址体系改变了什么">七 影响链：地址体系改变了什么</h3>
+<p>「先定位再说话」这条原则，改写了三种关系的形态。</p>
+<p><strong>人与机器</strong>：@ 让「某人在某机上」变成一句话——远程协作（邮件）从此可行，办公室第一次有了「不在场也能在场」。<strong>机器与机器</strong>：统一地址让跨网转发成为默认——「你的网」与「我的网」开始可能相连（第七章的主线）。<strong>治理</strong>：地址与名字的分配机制，成为全球协作的最古老练兵场——「多利益相关方」这个词就是从那里长出来的。</p>
+<p>一条线收束：<strong>地址是一切网络的第一块砖</strong>——定位不了，说什么都白说。</p>
+<aside class="aside shadow"><h4>替「集中管理地址更高效」说句话</h4><p>有人提议：查号这种事，交给一个统一的大服务器最有效率——何必全世界爬树？反方账本：单点效率高，但<strong>单点也是单点故障</strong>与单点权力——1962 年以来的设计者反复权衡后选了「分布式+缓存+宽容」。它确实偶尔慢（缓存过期、层级协商），但它停不下来。这是「效率 vs 韧性」的又一次经典取舍——与金融上册「银行与挤兑」共享同一副骨架：<strong>凡是必须永远在线的东西，都别把命放在一台机器上。</strong></p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>先定位再说话：地址（机器用）与名字（人用）分工。</li><li>查号台的接力：树状层级+缓存——问过就记，渐瘫不全瘫。</li><li>罗布斯塔原则：对实现保守，对发送宽容——没有皇帝的自治。</li><li>愿景+立项：先知给方向，便签给日期。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>网络的第一课是地址：找到机器，才有对话——而「找到」这件事，是全球查号台用层级、缓存与宽容凑出来的。</p></aside>
+<aside class="aside shadow"><h4>替「一个根就够」说句话</h4><p>名字系统最常被质疑的是「树根凭什么那几家管」——权力集中的嫌疑真实存在。反方的历史回应：根区并不由单一政府控制，变更走多利益相关方流程，且<strong>任何国家都可以自主建立自己的解析体系</strong>（一些国家做过）。正方再补一层技术事实：根集群只是「路标的第一级」，日常查询九成九由各级缓存与本地服务消化——权力象征大于权力现实。两边合读：<strong>名字系统的权力问题是真的，但它被技术分层稀释到了「一年吵几次」的规模</strong>——这已经是无老板秩序能给出的最好答案。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约瑟夫·利克利德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约瑟夫·利克利德</div><div class="en">J. C. R. LICKLIDER</div><div class="yr">1915 — 1990</div><div class="q">「人机共生：让机器管机械的活，人管判断的活——网络是共生的大厅。」<small>1962 星际网络备忘录</small></div><div class="kw"><span>人机共生</span><span>星际网络</span><span>ARPANET 蓝图</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·泰勒 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f3a44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">罗伯特·泰勒</div><div class="en">ROBERT TAYLOR</div><div class="yr">1932 — 2017</div><div class="q">「三个终端三套口令的日子太蠢了——把网络连起来，问题少三分之二。」<small>1966 ARPANET 立项</small></div><div class="kw"><span>ARPANET 立项</span><span>交互计算</span><span>远景押注</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="雷·汤姆林森 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#38322c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">雷·汤姆林森</div><div class="en">RAY TOMLINSON</div><div class="yr">1941 — 2016</div><div class="q">「我挑了 @，因为它是最少用在人名里的符号。」<small>1971 电子邮件与@</small></div><div class="kw"><span>电子邮件</span><span>@符号</span><span>跨机通信</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="乔恩·波斯特尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3a34"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">乔恩·波斯特尔</div><div class="en">JON POSTEL</div><div class="yr">1943 — 1998</div><div class="q">「对实现保守，对发送宽容——网络的第一句处世格言。」<small>1981 罗布斯塔原则</small></div><div class="kw"><span>RFC 编辑</span><span>域名管理</span><span>罗布斯塔原则</span></div></div></div></div></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">二</div><h2>把消息拆开打包</h2><p class="q">分组交换：为什么拆开反而更快</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九六〇年代初，两个大陆上的两个人，各自对着同一道难题出神：<strong>电话网的老办法（先拨通占线）撑不住新型数据业务</strong>——机器之间的通信是突发性的：一按回车就来一大股，然后安静几分钟。占一条专线，九成时间空转。</p>
+<p>保罗·巴兰在美国想的是抗毁：中心一坏全瘫的网络不行，要渔网式的。唐纳德·戴维斯在英国想的是效率：线路空转太多，得把消息切成小块拼车。两人不约而同走到同一个方案——<strong>把消息拆成「分组」</strong>。戴维斯给它起了名字。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 364" role="img">
+<defs><marker id="gf2507-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2507-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2507-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="364" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2507-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2507-h{font-weight:600;fill:#201c18}.gf2507-m{fill:#8b8272}.gf2507-f{fill:#8b8272}.gf2507-r{fill:#8a3a24}.gf2507-t{fill:#2c4f5a}.gf2507-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2507-h gf2507-serif">拆包：一条消息的旅行方式</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">长消息切成几十个小包，各自上路，到齐再拼。</text>
+<rect x="70" y="96" width="180" height="40" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="160" y="121" font-size="11" text-anchor="middle" fill="#4a443c">原消息（比如一张图）</text>
+<rect x="70" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<text x="83" y="170" font-size="10" text-anchor="middle" fill="#4a443c">1</text>
+<rect x="100" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="113" y="170" font-size="10" text-anchor="middle" fill="#4a443c">2</text>
+<rect x="130" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<text x="143" y="170" font-size="10" text-anchor="middle" fill="#4a443c">3</text>
+<rect x="160" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="173" y="170" font-size="10" text-anchor="middle" fill="#4a443c">4</text>
+<rect x="190" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<text x="203" y="170" font-size="10" text-anchor="middle" fill="#4a443c">5</text>
+<rect x="220" y="148" width="26" height="34" rx="2" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="233" y="170" font-size="10" text-anchor="middle" fill="#4a443c">6</text>
+<text x="60" y="210" font-size="12" text-anchor="start" fill="#201c18">每个包带着三样东西上路：</text>
+<text x="76" y="234" font-size="11" text-anchor="start" fill="#4a443c">· 目的地地址（去哪）</text>
+<text x="76" y="258" font-size="11" text-anchor="start" fill="#4a443c">· 序号（我是第几块）</text>
+<text x="76" y="282" font-size="11" text-anchor="start" fill="#4a443c">· 校验（路上有没有坏）</text>
+<text x="60" y="316" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2507-h">到齐后按序号拼回——乱序到达不怕，丢包可以重发。</text>
+<text x="60" y="340" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2507-h">拆包是整张互联网的原子动作：记住它。</text>
+</svg><figcaption>拆包：一条消息切成几十个小包，带地址、序号、校验上路。</figcaption></figure>
+<h3 id="一-包里装着三样东西">一 包里装着三样东西</h3>
+<p>每个分组（包）出门带三样：</p>
+<p><strong>目的地地址</strong>（去哪）——地址章的成果；<strong>序号</strong>（我是第几块）——到齐后拼得回；<strong>校验</strong>（路上有没有坏）——坏了直接丢弃重发。</p>
+<p>原消息切成几十个小包，各自上路——<strong>这就是互联网的原子动作</strong>。你发一张图，是几十个包的接力赛；你打开一个网页，是几百个包的洪水。所有上册讲过的东西（编码、指令、内存）都装在这些包里，在网线上飞。</p>
+<h3 id="二-拆开为什么更快-一道算术">二 拆开为什么更快：一道算术</h3>
+<p>「拆开=更折腾」是直觉误区。算术说反了：</p>
+<p><strong>独占</strong>：通话大部分时间在听，线路九成时间空转——利用率常低于一成；<strong>拼车</strong>：空隙全部出租给别人的包，利用率可到九成上下。同一根线，装下的对话翻了几倍。代价呢？<strong>要排队、会乱序</strong>——这两个代价，用规矩解决（第四、五章）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img">
+<defs><marker id="gf2508-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2508-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2508-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="330" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2508-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2508-h{font-weight:600;fill:#201c18}.gf2508-m{fill:#8b8272}.gf2508-f{fill:#8b8272}.gf2508-r{fill:#8a3a24}.gf2508-t{fill:#2c4f5a}.gf2508-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2508-h gf2508-serif">为什么拆开反而更快</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">占线拼车之争的算术：独占 vs 共享的线路利用率。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2508-h">模式</text>
+<text x="300.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2508-h">线路的空闲时间</text>
+<text x="520.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2508-h">利用率</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">独占专线</text>
+<text x="300.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">说话间隙全浪费</text>
+<text x="520.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">低（常低于一成）</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">分组拼车</text>
+<text x="300.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">空隙给别人用</text>
+<text x="520.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">高（可到九成上下）</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">代价</text>
+<text x="300.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">要排队、会乱序</text>
+<text x="520.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">用规矩解决（第四、五章）</text>
+<text x="60" y="226" font-size="12.5" text-anchor="start" fill="#201c18">直觉误区：「拆开=更折腾」。算术说反了：</text>
+<text x="76" y="252" font-size="12" text-anchor="start" fill="#4a443c">通话大部分时间在听——独占的线路九成时间空转；</text>
+<text x="76" y="276" font-size="12" text-anchor="start" fill="#4a443c">切块之后，空隙全部出租，同一根线装下更多对话。</text>
+<text x="60" y="306" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2508-h">巴兰与戴维斯在两个大陆各自想通——好主意不怕异地同时出生。</text>
+</svg><figcaption>利用率对照：独占空转九成 vs 拼车出租空隙。</figcaption></figure>
+<p><strong>理论的接力</strong>同样精彩：克莱因罗克在 ARPANET 建成前几年就用排队论算好了「包在路口怎么等」——理论提前到场，工程一来就能用。第一个节点上线那天，他就是接线的人。</p>
+<h3 id="三-乱序到达-怎么拼回">三 乱序到达，怎么拼回</h3>
+<p>不同包走的路不同，快慢不同——到达顺序是乱的。序号机制让拼回毫无悬念：<strong>攒齐 → 按序排队 → 校验 → 拼接交付</strong>。</p>
+<p>序号还有一份礼物：<strong>丢了第几包，一目了然</strong>——点名缺席，就能精准重发，不用整封重来。第五章的确认重传，全靠这份名单。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 356" role="img">
+<defs><marker id="gf2509-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2509-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2509-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="356" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2509-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2509-h{font-weight:600;fill:#201c18}.gf2509-m{fill:#8b8272}.gf2509-f{fill:#8b8272}.gf2509-r{fill:#8a3a24}.gf2509-t{fill:#2c4f5a}.gf2509-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2509-h gf2509-serif">乱序到达，怎么拼回</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">序号是拼图的编号——到齐、排序、校验、拼接。</text>
+<text x="90" y="110" font-size="12" text-anchor="start" fill="#8a3a24">到达顺序（乱了）：3 1 4 2</text>
+<text x="90" y="146" font-size="11.5" text-anchor="start" fill="#4a443c">① 每个包自带序号</text>
+<text x="90" y="176" font-size="11.5" text-anchor="start" fill="#4a443c">② 攒齐后按序号排队</text>
+<text x="90" y="206" font-size="11.5" text-anchor="start" fill="#4a443c">③ 校验每个包完好</text>
+<text x="90" y="236" font-size="11.5" text-anchor="start" fill="#4a443c">④ 拼接交付</text>
+<rect x="360" y="100" width="260" height="40" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="490" y="125" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2509-h">重排后：1 2 3 4 → 原消息</text>
+<text x="60" y="282" font-size="12" text-anchor="start" fill="#201c18">序号还带来一个礼物：丢了第几包，一目了然——</text>
+<text x="60" y="306" font-size="12" text-anchor="start" fill="#2c4f5a">点名缺席，就能精准重发（第五章的伏笔）。</text>
+<text x="60" y="332" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2509-h">「乱序不怕」是分组交换敢拼车的底气。</text>
+</svg><figcaption>乱序到达：序号排队、校验、拼接——「乱序不怕」是拼车的底气。</figcaption></figure>
+<h3 id="四-一跳一跳的接力赛">四 一跳一跳的接力赛</h3>
+<p>包不认识终点，只认识<strong>下一站</strong>。每台路由器只做一件事：查表，把包交给「更近一点」的邻居——一跳一跳，接力到站。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" role="img">
+<defs><marker id="gf2510-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2510-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2510-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="286" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2510-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2510-h{font-weight:600;fill:#201c18}.gf2510-m{fill:#8b8272}.gf2510-f{fill:#8b8272}.gf2510-r{fill:#8a3a24}.gf2510-t{fill:#2c4f5a}.gf2510-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2510-h gf2510-serif">一跳一跳：消息的接力赛</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">包不认识终点，它只认识下一站——接力到站为止。</text>
+<rect x="30" y="116" width="100" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="80" y="140" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2510-h">你的机器</text>
+<rect x="150" y="116" width="100" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="140" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2510-h">路由器</text>
+<path d="M138,140 L148,140" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2510-ar)" stroke-linecap="round"/>
+<rect x="270" y="116" width="100" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="320" y="140" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2510-h">路由器</text>
+<path d="M258,140 L268,140" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2510-ar)" stroke-linecap="round"/>
+<rect x="390" y="116" width="100" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="440" y="140" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2510-h">路由器</text>
+<path d="M378,140 L388,140" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2510-ar)" stroke-linecap="round"/>
+<rect x="510" y="116" width="100" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="560" y="140" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2510-h">对方机器</text>
+<path d="M498,140 L508,140" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2510-ar)" stroke-linecap="round"/>
+<text x="260" y="108" font-size="10" text-anchor="middle" fill="#8b8272">第 1 跳</text>
+<text x="380" y="108" font-size="10" text-anchor="middle" fill="#8b8272">第 2 跳</text>
+<text x="500" y="108" font-size="10" text-anchor="middle" fill="#8b8272">第 3 跳</text>
+<text x="60" y="210" font-size="12.5" text-anchor="start" fill="#201c18">每一跳的决策只有一句：这个包，下一个交给谁。</text>
+<text x="60" y="236" font-size="12" text-anchor="start" fill="#4a443c">谁交给他？第三章：路由表——一张不断更新的「邻居问路手册」。</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#2c4f5a">跳数有上限（防迷路绕圈），路线可换（防断线）。</text>
+</svg><figcaption>接力赛：你的机器→路由器→路由器→对方机器。</figcaption></figure>
+<p>注意路由器的读信权限：<strong>它只看地址，不看内容</strong>——它读不到你的信（内容保护在第六章）。每跳有上限（防迷路绕圈），路线可换（防断线）——「路径」不是修好的路，是当下算出来的路。</p>
+<aside class="aside do"><h4>把一句话拆成包</h4><p>把「明早球赛改九点记得带水」这句话按每三个字一包写在小纸条上，编好号；找三位家人当「路由器」，每人随机把自己手里的条子传给任一位（模拟乱序），最后由「收件人」按序号拼回。你会发现：<strong>只要序号在，乱序、丢包（补发）、绕路都伤不到那句话。</strong>这就是一九六〇年代那个想法的全部力量。</p></aside>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：巴兰的设计初衷是「军事抗毁」，戴维斯想的是「民用效率」。同一个方案服务两个相反的目标，说明什么？</p>
+<p><strong>第一反应</strong>：巧合罢了，两人运气好。</p>
+<p><strong>提示</strong>：抗毁要求「去中心」，效率要求「共享」——这两个要求在什么条件下是一回事？</p>
+<p><strong>答案</strong>：当资源（线路）<strong>贵且稀</strong>、而需求<strong>突发且分散</strong>时，去中心与共享会同时胜出：去中心消除「整条命脉」，共享消除「闲置浪费」——渔网结构恰好两条都满足。这不是巧合，是<strong>约束条件相同则最优解相同</strong>。历史上许多「军民两用」的发明（电报、公路、分组交换）都长在两类需求的交集上。读到第八章的缓存与分布，你会再见到同一套交集逻辑。</p>
+<p><strong>亲手验一次</strong>：观察你所在城市的路网：主干道（类似专线）在夜里空空荡荡，小路（类似分组）全天有车。画出你放学路线的三种走法，比较「快」与「抗堵」——你就在做网络设计。</p>
+<h3 id="六-第二层-从渔网到-ARPANET">六 第二层：从渔网到 ARPANET</h3>
+<p>方案要落成网络，中间隔着工程与预算的三道关：</p>
+<p><strong>说服</strong>：巴兰的报告被这个那个理由搁置——好想法的第一敌手常是「不着急」。<strong>改名</strong>：戴维斯的「分组」一词最初被嫌像水管行话——名词也奋斗过。<strong>缩减</strong>：预算要求下，ARPANET 从「全网状」缩成「四台机器」起步——先跑起来，再长大（上册 Unix 的同款哲学）。</p>
+<p>一九六九年四节点连通；一九七一年十五节点；一九七三年跨洲。<strong>规模每翻一倍，方案都撑住了</strong>——这就是设计的重要成绩单：不为今天的流量设计，为「长大十倍也不塌」设计。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「网络像打电话，一条线连到底。」</strong>互联网没有任何一条「连到底」的线——只有一跳一跳的接力与共享的线路。独占专线只存在于电话网的历史里。</p>
+<p><strong>「包丢了=消息坏了。」</strong>丢包由确认机制精准补发（第五章）——丢包是常态事件，不是事故。真正的事故是「丢包后疯狂重发」（第八章的拥塞）。</p>
+<p><strong>「拆包是为了传大文件。」</strong>拆包首先是为了<strong>共享与抗毁</strong>——大文件只是顺带受益。 efficiency 与 resilience 在这里是一件事的两面。</p>
+<h3 id="八-影响链-一个原子动作改写了什么">八 影响链：一个原子动作改写了什么</h3>
+<p>分组交换把「通信」从专用设施变成通用底座。</p>
+<p><strong>数据业务</strong>：机器之间的突发通信第一次有了匹配的载体——远程登录、文件传输、邮件全部由此可行。<strong>成本曲线</strong>：线路共享让「接入」从奢侈品变成日用品——家庭上网的账单史，就是利用率爬坡史。<strong>社会结构</strong>：当通信不再按分钟计费按线计费，人与人的连接密度进入新纪元——第五辑讲语言传播时，会回到这个变化。</p>
+<p>一条线收束：<strong>拆包是二十世纪通信史的分水岭</strong>——它让「网络」第一次便宜、韧性与通用到可以改变世界。</p>
+<aside class="aside shadow"><h4>替「电路交换更可靠」说句话</h4><p>老电话网的拥趸有真凭实据：专线一旦接通，通话质量稳定、延迟恒定——分组网则时时排队、时延抖动。反方在「实时性」上的优势是真实的（这也是为什么视频会议至今要为抖动做特殊处理）。但正方的回应有数据：<strong>数据业务的世界里，「稳定浪费」不如「抖动共享」</strong>——线路贵过芯片，空转九成的专线养不起全世界。两边合流的今天：语音也进了分组世界，靠优先级标记找回稳定——<strong>电路交换没有消失，它变成了分组世界里的一个「待遇」</strong>。</p></aside>
+<h3 id="九-一分钟复习">九 一分钟复习</h3>
+<ol><li>包带三样：地址、序号、校验——互联网的原子动作。</li><li>拆开更快是一道算术：独占空转九成，拼车出租空隙。</li><li>乱序不怕：序号排队、校验、拼接——丢包精准补发。</li><li>路由器只读地址不读内容：接力赛的一跳只决定「下一个给谁」。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>分组交换是二十世纪通信的分水岭：把消息切成包、把线路变成公共汽车——便宜、韧性、通用，三个形容词从此属于网络。</p></aside>
+<h3 id="九-第三层-包的尺寸怎么定">九 第三层：包的尺寸怎么定</h3>
+<p>包不是想切多大切多大——尺寸是三方拉锯的结果：</p>
+<table><thead><tr><th>力量</th><th>想要大包</th><th>想要小包</th></tr></thead><tbody><tr><td>线路效率</td><td>头部开销占比小</td><td>—</td></tr><tr><td>排队公平</td><td>—</td><td>小包排队短，人人轮得快</td></tr><tr><td>出错代价</td><td>—</td><td>坏一个小包，只重发一小片</td></tr><tr><td>实时业务</td><td>大包吞吐高</td><td>小包延迟低</td></tr></tbody></table>
+<p>现实的折中：上限封顶（太大的包会被路上的设备再拆）、典型尺寸取中间值、实时业务可以「小包优先」。<strong>尺寸之争的本质是公平与效率的配比</strong>——与第五章「拥塞」、第八章「规模」共享同一个句式：全局的通畅，来自对个体自由的精确约束。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>包带三样：地址、序号、校验。</li><li>拆开更快是算术：空转九成 vs 空隙出租。</li><li>乱序不怕：序号排队、校验、拼接。</li><li>尺寸是公平与效率的拉锯：全局通畅来自精确约束。</li></ol>
+<h3 id="十一-第三层-一次网页的-包的传记">十一 第三层：一次网页的「包的传记」</h3>
+<p>跟一个包走完全程，传记长这样：</p>
+<p><strong>出生</strong>：你的浏览器把那张图片切成两百个包，编号、贴地址、算校验。<strong>出门</strong>：第一跳是你的家用路由器——它不认识互联网，只认识「交给运营商」。<strong>排队</strong>：晚高峰的路口，包们在缓存里等几毫秒——排队论说这是常态。<strong>换路</strong>：原计划走的海底光缆正在检修，路由表已更新，包改走陆路——晚了两毫秒。<strong>入境</strong>：对方运营商的入口，防火墙查一眼地址（不查内容）。<strong>拼装</strong>：收方攒齐两百包，按序排好、逐包校验、拼成原图、回执确认。<strong>退休</strong>：沿途的副本各归各位——缓存里留几小时，日志里留几天。</p>
+<p>传记里没有一个「奇迹」：每个动作都是本章与前后章的一件日常。<strong>网络的可靠，是两百个「平凡」连乘出来的</strong>——这就是对「拆包」最好的总结。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="保罗·巴兰 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">保罗·巴兰</div><div class="en">PAUL BARAN</div><div class="yr">1926 — 2011</div><div class="q">「让网络像渔网：剪破一角，其余照用。」<small>1964 分布式通信</small></div><div class="kw"><span>分布式网络</span><span>分组思想</span><span>抗毁设计</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="唐纳德·戴维斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a3e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">唐纳德·戴维斯</div><div class="en">DONALD DAVIES</div><div class="yr">1924 — 2000</div><div class="q">「把消息切成小包，每个包自己找路——起名分组的人。」<small>1965 分组交换命名</small></div><div class="kw"><span>分组交换</span><span>英国国家物理实验室</span><span>包</span></div></div></div></div></section>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>不认识路怎么办</h2><p class="q">路由：一跳一跳地问过去</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九六九年秋，洛杉矶的机房里，人们给一台新机器接上网线。这台机器会做的事很朴素：收下每个包，查一张表，决定往哪送。{{FIG:f2513_queue|排队论：包在路口等灯，等待随流量暴涨。}}</p>
+<p>第一位理论家克莱因罗克把「排队」的公式带了来，第一位工程负责人罗伯茨把「四台机器连起来」的想法落了地。</p>
+<p>那张表——<strong>路由表</strong>——是本章的主角：互联网的路，从来不是修好的，是问出来的。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" role="img">
+<defs><marker id="gf2511-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2511-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2511-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="346" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2511-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2511-h{font-weight:600;fill:#201c18}.gf2511-m{fill:#8b8272}.gf2511-f{fill:#8b8272}.gf2511-r{fill:#8a3a24}.gf2511-t{fill:#2c4f5a}.gf2511-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2511-h gf2511-serif">路由表：邻居问路手册</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">每台路由器维护一张表：去哪个方向，走哪个口。</text>
+<rect x="70" y="92" width="490" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="165.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2511-h">目的地（前缀）</text>
+<text x="335.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2511-h">下一跳</text>
+<text x="485.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2511-h">走哪个口</text>
+<rect x="70" y="122" width="490" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="165.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">街区 A</text>
+<text x="335.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">邻居 1</text>
+<text x="485.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">北口</text>
+<rect x="70" y="148" width="490" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="165.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">街区 B</text>
+<text x="335.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">邻居 2</text>
+<text x="485.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">东口</text>
+<rect x="70" y="174" width="490" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="165.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">其他一切</text>
+<text x="335.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">默认网关</text>
+<text x="485.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">上联</text>
+<text x="60" y="216" font-size="12.5" text-anchor="start" fill="#201c18">表的生成方式两种：</text>
+<text x="76" y="242" font-size="11.5" text-anchor="start" fill="#4a443c">· 静态：人手写死（小网络）</text>
+<text x="76" y="268" font-size="11.5" text-anchor="start" fill="#4a443c">· 动态：路由器互相通报，自动学习（大网络）</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2511-h">表错了会怎样？包去了错的方向——所以表要「互相核对、快速过期」。</text>
+<text x="60" y="322" font-size="12.5" text-anchor="start" fill="#8a3a24">路由器不关心包的内容，只关心地址——它读不到你的信。</text>
+</svg><figcaption>路由表：去哪个方向，走哪个口。</figcaption></figure>
+<h3 id="一-路由表-邻居问路手册">一 路由表：邻居问路手册</h3>
+<p>每台路由器维护一张表：<strong>目的地（按前缀分组）→ 下一跳 → 走哪个口</strong>。表不大，哲学清晰：包不认识全世界，只认识「往哪个方向近一点」——接力即抵达。</p>
+<p>表的生成有两种：<strong>静态</strong>（人手写死，小网络用）与<strong>动态</strong>（路由器互相通报、自动学习——大网络必须）。动态表的隐含要求：<strong>互相核对、快速过期</strong>——路由器说谎或过时，包就会走进死胡同。</p>
+<h3 id="二-表错了会怎样">二 表错了会怎样</h3>
+<p>路由表是网络最脆弱又最关键的一层。它出错的形状有限但致命：</p>
+<p><strong>黑洞</strong>：目的地没人认领，包被丢进虚空（好在跳数上限会终结它）；<strong>环路</strong>：两个路由器互相把包推给对方——包在圈里跑，直到跳数耗尽；<strong>漂移</strong>：大段地址被错误宣告到错误的方向——流量像开闸的水冲向无准备的网络。</p>
+<p>防御的思路由此定形：<strong>上限（跳数）、过期（宣告要保鲜）、验证（宣告的人要能担责）</strong>——三条规矩共同服务于一句格言：<strong>互联网的信任，建立在「表会错」的假设上</strong>。</p>
+<h3 id="三-第一个节点的清晨">三 第一个节点的清晨</h3>
+<p>理论、工程、设备在 1969 年的洛杉矶会合。克莱因罗克的排队论算出了「包会怎么等」；罗伯茨主持把四台机器与专用小机（接口消息处理器——路由器的祖先）连成网。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="gf2512-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2512-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2512-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2512-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2512-h{font-weight:600;fill:#201c18}.gf2512-m{fill:#8b8272}.gf2512-f{fill:#8b8272}.gf2512-r{fill:#8a3a24}.gf2512-t{fill:#2c4f5a}.gf2512-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2512-h gf2512-serif">第一个节点的清晨</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">1969 年秋：两台机器之间，第一条「网」通了。</text>
+<rect x="90" y="110" width="200" height="80" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="190" y="142" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2512-h">加州的机器</text>
+<text x="190" y="164" font-size="10.5" text-anchor="middle" fill="#4a443c">发送第一个字母</text>
+<rect x="390" y="110" width="200" height="80" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="490" y="142" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2512-h">北方的机器</text>
+<text x="490" y="164" font-size="10.5" text-anchor="middle" fill="#4a443c">接收并回传</text>
+<path d="M290,150 L390,150" fill="none" stroke="#4a443c" stroke-width="2" marker-end="url(#gf2512-ar)" stroke-linecap="round"/>
+<text x="340" y="138" font-size="10" text-anchor="middle" fill="#8b8272">专线</text>
+<text x="60" y="222" font-size="12" text-anchor="start" fill="#201c18">计划发送「LOGIN」，发到第三个字母，系统崩溃——</text>
+<text x="76" y="248" font-size="12" text-anchor="start" fill="#2c4f5a">但前两个字母已经过去了：网络史上第一句「半句话」。</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#4a443c">四台机器连成 ARPANET 的第一天，没人知道它会长成什么。</text>
+</svg><figcaption>第一个节点：发到第三个字母崩溃，但前两个字母已经过去。</figcaption></figure>
+<p>第一夜发送「LOGIN」，系统在 G 之前崩溃。第二夜修好重试——<strong>L、O 两字母已跨过专线</strong>。网络史的第一句话，是半句话；剩下的一半，第二天补完。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：你给朋友的两个包走了不同路线（一个走海底光缆，一个走陆地），后发的先到。收到的文字会乱吗？</p>
+<p><strong>第一反应</strong>：会乱——先到先显，文字就颠倒了。</p>
+<p><strong>提示</strong>：回忆第二章的序号——「拼回」这件事是谁的工作？</p>
+<p><strong>答案</strong>：不乱。序号机制让<strong>收方的机器</strong>按序重组，你看到的永远是正确顺序——乱序只发生在「路上」，不发生在「屏幕上」。这条设计的深意在于分工：<strong>网络不承诺顺序，端点的机器承诺顺序</strong>——互联网的原话叫「网络尽力而为，智能放在两端」。这个分工是整张网能便宜、能扩展的根本原因：网络越笨越好用，聪明集中在两头。</p>
+<p><strong>亲手验一次</strong>：找三条不同路径的快递单（同城发三家），记录「揽收时间」与「送达时间」——路径不同、先后不同，但你订的三件货按订单排列。<strong>顺序是订单系统的，不是快递员的责任</strong>——同款分工。</p>
+<h3 id="五-第二层-路径是活的">五 第二层：路径是活的</h3>
+<p>同一目的地的两个包，可能走完全不同的路——某段拥堵、某段检修，路由表在持续更新。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="gf2514-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2514-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2514-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2514-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2514-h{font-weight:600;fill:#201c18}.gf2514-m{fill:#8b8272}.gf2514-f{fill:#8b8272}.gf2514-r{fill:#8a3a24}.gf2514-t{fill:#2c4f5a}.gf2514-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2514-h gf2514-serif">路径是活的：两次发送，两条路</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一目的地，先后两个包可能走完全不同的线。</text>
+<rect x="80" y="100" width="180" height="50" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="170" y="130" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2514-h">出发</text>
+<rect x="420" y="100" width="180" height="50" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="510" y="130" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2514-h">到达</text>
+<text x="345" y="62" font-size="10.5" text-anchor="middle" fill="#2c4f5a">路线 A（上）</text>
+<text x="345" y="206" font-size="10.5" text-anchor="middle" fill="#a67f28">路线 B（下）</text>
+<text x="60" y="250" font-size="12" text-anchor="start" fill="#4a443c">为什么换路？某段拥堵、某段检修——路由表在更新。</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#4a443c">乱序由此更常见：两条路快慢不同——序号机制（第二章）兜底。</text>
+<text x="60" y="304" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2514-h">网络没有「固定的路」，只有「当下的路」——它是活的地图。</text>
+</svg><figcaption>两条路线：路径不是修好的路，是当下的路。</figcaption></figure>
+<p>「活的地图」带来两个日常现象：<strong>时延抖动</strong>（不同路径快慢不同）——视频会议里偶尔的卡顿多半来自这里；<strong>重复经历</strong>（同一网页时快时慢）——不是你网速的问题，是包走了不同的路。理解「路径是活的」，你会对网络的脾气多一分耐心。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「路由器知道我的信里写了什么。」</strong>它只读信封上的地址——内容装在第六章的加密信封里。读与不读的边界，是网络伦理的第一道线。</p>
+<p><strong>「路由表是人写死的。」</strong>大网络的路由表是机器互相通报、实时学习的——<strong>全网的路，是几千台机器互相商量出来的</strong>。</p>
+<p><strong>「丢了包说明网络坏了。」</strong>丢包是正常信号——它还是拥塞的「红灯」（第八章）。网络没有坏，它只是忙。</p>
+<h3 id="七-影响链-问路的学问改变了什么">七 影响链：问路的学问改变了什么</h3>
+<p>路由机制把「网」从图纸变成活的 organism。</p>
+<p><strong>规模的兑现</strong>：动态路由让机器自动适应拓扑——几千、几百万台机器加入，无需人工铺路。<strong>抗毁的兑现</strong>：断一段，表更新，流量绕行——第五章的渔网承诺由路由表兑现。<strong>「中立」的技术原型</strong>：路由器不问内容只问地址——这份「中立」后来成为互联网治理争论的支点（第七章），技术决定从这里渗进了社会讨论。</p>
+<p>一条线收束：<strong>互联网没有路，只有问路的习惯</strong>——每天几百亿次「下一个给谁」，堆出了你以为的「那条网线」。</p>
+<aside class="aside shadow"><h4>替「集中调度更优」说句话</h4><p>有人设想：与其让每台路由器各算各的表，不如中心统一排程——效率更高、路径更优。反方与停机问题的幽灵重逢：<strong>全网状态的实时收集本身就是瓶颈</strong>——网络越大，中心越迟钝；而且中心一倒，全网瘫痪。分布式路由的答案（各算各的+快速收敛）在效率上永远不是最优，在<strong>生存</strong>上碾压一切中心方案。金融下册的读者会认出这个句式：<strong>稳定孕育不稳定——中心化的最优，积累着最大的单点。</strong></p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>路由表三列：目的地、下一跳、走哪个口——接力即抵达。</li><li>动态表靠互相通报：上限、过期、验证——信任建立在「表会错」上。</li><li>顺序是端点的责任：网络尽力而为，智能放两头。</li><li>路径是活的：抖动与快慢，都是路在换。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>互联网没有路，只有问路的习惯——每天几百亿次「下一个给谁」，堆出了你以为的那条网线。</p></aside>
+<h3 id="九-第三层-两流派-先验表与现学表">九 第三层：两流派——先验表与现学表</h3>
+<p>动态路由内部也有两大流派，分歧在「信谁」：</p>
+<p><strong>先验派</strong>：路是规划好的——每台路由器按全局拓扑算出最短路（图论的算法在此上岗），表定期刷新。优点：视野完整、路径优；代价：要有人维护全局视图。<strong>现学派</strong>：路是聊出来的——邻居互相通报「我这里能到哪、代价多少」，各自更新。优点：无需全局视图，自愈快；代价：收敛要时间，配置失误会像谣言一样扩散（第三章的「漂移」）。</p>
+<p>现实是两派分层共存：<strong>域内现学（快），域间先验+协商（稳）</strong>——第七章的自治域由此有了技术地基。两派的关系像「家庭内部随机应变、对外走正式流程」——路由的世界也讲场合。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>路由表三列：目的地、下一跳、走哪个口。</li><li>上限、过期、验证：信任建立在「表会错」上。</li><li>智能放在两端：网络尽力而为，顺序由端点拼回。</li><li>两流派分层共存：域内现学，域间协商。</li></ol>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="拉里·罗伯茨 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">拉里·罗伯茨</div><div class="en">LARRY ROBERTS</div><div class="yr">1937 — 2018</div><div class="q">「把四台机器连起来试试——ARPANET 的第一张网。」<small>1969 ARPANET 首连</small></div><div class="kw"><span>ARPANET 首任</span><span>资源分享</span><span>组网工程</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="伦纳德·克莱因罗克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3630"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">伦纳德·克莱因罗克</div><div class="en">LEONARD KLEINROCK</div><div class="yr">1934 —</div><div class="q">「排队论早就在等我：包会排队，队列有公式。」<small>1969 首个节点上线</small></div><div class="kw"><span>排队论</span><span>首个节点</span><span>分组理论</span></div></div></div></div></section>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">四</div><h2>先说什么，后说什么</h2><p class="q">协议：规矩本身就是发明</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">两个人隔着山谷对话，要先约好：谁先说、说什么语言、听不清怎么办。机器之间隔着海洋与光纤，要约的更多：怎么开口、怎么确认、怎么告别、怎么排顺序、坏了怎么办。</p>
+<p>这些约定写成文件，编号发布，任何人可以读、可以批评、可以照着实现——<strong>这就是协议</strong>。本章讲协议的两层：机器的礼貌（握手与确认），和写规矩的方式本身。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 274" role="img">
+<defs><marker id="gf2515-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2515-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2515-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="274" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2515-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2515-h{font-weight:600;fill:#201c18}.gf2515-m{fill:#8b8272}.gf2515-f{fill:#8b8272}.gf2515-r{fill:#8a3a24}.gf2515-t{fill:#2c4f5a}.gf2515-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2515-h gf2515-serif">先打招呼：三次握手</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">说话之前，双方先把「听得到吗」确认三轮。</text>
+<rect x="80" y="100" width="180" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="170" y="135" font-size="14" text-anchor="middle" fill="#8a3a24" class="gf2515-h">你</text>
+<rect x="420" y="100" width="180" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="510" y="135" font-size="14" text-anchor="middle" fill="#2c4f5a" class="gf2515-h">对方</text>
+<path d="M260,112 L420,112" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2515-ar)" stroke-linecap="round"/>
+<text x="340" y="104" font-size="10" text-anchor="middle" fill="#4a443c">① 我要说话（听得到吗）</text>
+<path d="M420,136 L260,136" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2515-ar)" stroke-linecap="round"/>
+<text x="340" y="128" font-size="10" text-anchor="middle" fill="#4a443c">② 听得到（你呢？）</text>
+<path d="M260,158 L420,158" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2515-ar)" stroke-linecap="round"/>
+<text x="340" y="150" font-size="10" text-anchor="middle" fill="#4a443c">③ 我也听得到——开讲</text>
+<text x="60" y="196" font-size="12" text-anchor="start" fill="#201c18">三轮缺一不可：少了 ②，你不知道对方是否真能回话。</text>
+<text x="60" y="222" font-size="12" text-anchor="start" fill="#4a443c">对话结束同样要道别（四次挥手）——网络讲究有始有终。</text>
+<text x="60" y="250" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2515-h">协议的本质第一次亮相：把「礼貌」写成机器能执行的步骤。</text>
+</svg><figcaption>三次握手：把「礼貌」写成机器能执行的步骤。</figcaption></figure>
+<h3 id="一-三次握手-开口之前">一 三次握手：开口之前</h3>
+<p>说话之前，双方先把「彼此听得见」确认三轮：<strong>① 我要说话（听得到吗）② 听得到（你呢？）③ 我也听得到——开讲</strong>。</p>
+<p>三轮缺一不可：少了 ②，你不知道对方是否真能回话；少了 ③，对方不知道你知道它听得见。对话结束同样要道别（四次挥手）。<strong>网络讲究有始有终</strong>——这是机器的礼貌，写进协议里，谁执行都一样。</p>
+<h3 id="二-确认与重传-收到了要说收到">二 确认与重传：收到了要说收到</h3>
+<p>对话进行中，每收一包回一句「收到」（ACK）。没等到确认？等一小会儿（超时），重发；还没回音？退避，再等更久。</p>
+<p>「等多久再重发」是门手艺：太急——重传洪流挤垮网络（第八章的拥塞）；太慢——白白干等。协议把这个手艺写成自适应规则：<strong>根据往返快慢自动调节</strong>。确认与重传，是「不可靠线路上的可靠对话」的全部秘密。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="gf2516-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2516-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2516-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2516-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2516-h{font-weight:600;fill:#201c18}.gf2516-m{fill:#8b8272}.gf2516-f{fill:#8b8272}.gf2516-r{fill:#8a3a24}.gf2516-t{fill:#2c4f5a}.gf2516-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2516-h gf2516-serif">确认与重传：收到了要说收到</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">每收一包回一句「ACK 到手」——没等到就重发。</text>
+<rect x="80" y="96" width="240" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2516-h">顺利时</text>
+<text x="94" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 发 1 → 回「1 到」</text>
+<text x="94" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 发 2 → 回「2 到」</text>
+<text x="94" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 发 3 → 回「3 到」</text>
+<text x="94" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 窗口滑动，越走越快</text>
+<rect x="360" y="96" width="260" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="490" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2516-h">丢包时</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 发 2，没等到「2 到」</text>
+<text x="374" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 等一小会儿（超时）</text>
+<text x="374" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 重发 2</text>
+<text x="374" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 还没回音？退避，再等等</text>
+<text x="60" y="254" font-size="12" text-anchor="start" fill="#201c18">「等多久再重发」是门手艺：太急会雪上加霜，太慢干等——</text>
+<text x="60" y="280" font-size="12" text-anchor="start" fill="#4a443c">本章只讲机制；第六章之后你会看到这些机制怎么组成信任。</text>
+<text x="60" y="308" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2516-h">确认与重传，是「不可靠线路上的可靠对话」的全部秘密。</text>
+</svg><figcaption>确认与重传：顺利时窗口越走越快，丢包时退避等待。</figcaption></figure>
+<h3 id="三-分层-信封套信封">三 分层：信封套信封</h3>
+<p>协议的另一个核心发明是<strong>分层</strong>：每一层只管一件事，像信封套信封——应用层装内容、传输层管顺序确认、网络层管全局地址、链路层管这一段路。寄信人从里往外套，收信人从外往里拆。</p>
+<p>上册第五章的分层塔在这里再盖一遍——报酬相同：<strong>换一段路不影响内容</strong>。瑟夫与卡恩设计网际协议时的原则一句话：<strong>层与层之间只换信封，不拆信纸</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="gf2517-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2517-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2517-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2517-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2517-h{font-weight:600;fill:#201c18}.gf2517-m{fill:#8b8272}.gf2517-f{fill:#8b8272}.gf2517-r{fill:#8a3a24}.gf2517-t{fill:#2c4f5a}.gf2517-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2517-h gf2517-serif">协议分层：信封套信封</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">每一层只干一件事，套起来的信封各有各的地址。</text>
+<rect x="70" y="96" width="480" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="320" y="121" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="gf2517-h">应用层 ｜ 内容：「你好」</text>
+<rect x="100" y="130" width="420" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="320" y="155" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2517-h">传输层 ｜ 顺序与确认</text>
+<rect x="130" y="164" width="360" height="40" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="320" y="189" font-size="11.5" text-anchor="middle" fill="#a67f28" class="gf2517-h">网络层 ｜ 全局地址与路由</text>
+<rect x="160" y="198" width="300" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="320" y="223" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2517-h">链路层 ｜ 这一段路怎么走</text>
+<text x="60" y="250" font-size="11.5" text-anchor="start" fill="#4a443c">寄信人从里往外套信封；收信人从外往里拆——上册第五章的分层塔，在这里再盖一遍。</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#4a443c">分层的报酬：换一段路（链路层）不影响内容（应用层）。</text>
+<text x="60" y="304" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2517-h">瑟夫与卡恩的设计原则：层与层之间只换信封，不拆信纸。</text>
+</svg><figcaption>协议分层：每个信封各有各的地址。</figcaption></figure>
+<h3 id="四-规矩怎么写下来-征求意见稿">四 规矩怎么写下来：征求意见稿</h3>
+<p>协议的写作方式本身是个发明：<strong>RFC</strong>（征求意见稿）。有人把想法写成简短草案；编号发布，任何人可读、可批评、可照着实现；实现多了、批评稳了，草案长成标准——<strong>全程留痕</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" role="img">
+<defs><marker id="gf2518-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2518-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2518-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="298" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2518-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2518-h{font-weight:600;fill:#201c18}.gf2518-m{fill:#8b8272}.gf2518-f{fill:#8b8272}.gf2518-r{fill:#8a3a24}.gf2518-t{fill:#2c4f5a}.gf2518-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2518-h gf2518-serif">规矩怎么写下来：征求意见稿</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272"> RFC：一张「欢迎批评」的告示，长成了宪法库。</text>
+<rect x="70" y="96" width="540" height="100" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">① 有人把一个想法写成简短的草案；</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">② 编号发布，任何人可以读、可以批评、可以照着实现；</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">③ 实现多了、批评稳了，草案长成标准——全程留痕。</text>
+<text x="60" y="222" font-size="12" text-anchor="start" fill="#4a443c">波斯特尔当了二十多年编辑，编号从 1 排到几千。</text>
+<text x="60" y="248" font-size="12.5" text-anchor="start" fill="#2c4f5a">这套流程的深意：标准的权威不来自盖章，来自被实现。</text>
+<text x="60" y="274" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2518-h">「征求意见」四个字，是互联网最古老的制度发明。</text>
+</svg><figcaption>RFC：从草案到标准的全程留痕。</figcaption></figure>
+<p>波斯特尔做了二十多年编辑，编号从 1 排到几千。这套流程的深意：<strong>标准的权威不来自盖章，来自被实现</strong>——你不用服从，你用脚投票：实现的人多了，它自然成了通用语。「征求意见」四个字，是互联网最古老的制度发明。</p>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：两台机器约好「先说后听」，但第三台机器用的是「先听后说」的旧协议。它们能对话吗？</p>
+<p><strong>第一反应</strong>：不能，语言不通。</p>
+<p><strong>提示</strong>：回忆第一章——名字系统怎么让不同层级的查号台合作？「翻译」还是「共同语言」？</p>
+<p><strong>答案</strong>：分两种情形。若有人肯做<strong>翻译</strong>（协议转换器，把一种话翻成另一种），可以对话——代价是翻译慢、且翻译者要懂两边所有细节。若双方共同实现一套<strong>网际语言</strong>（这正是瑟夫与卡恩的赌注），对话直接成立——代价是所有人都得先学这门「共同语」。互联网选了后者：<strong>与其造万能翻译，不如定一部简短宪法</strong>。1972 年那场著名演示（货车载着机器在两种网络间穿梭，全都听懂）就是这部宪法的答辩现场。</p>
+<p><strong>亲手验一次</strong>：观察你家楼下的快递柜取件流程——输入码、开柜、取件、关门、上报——每步都是「协议」。试着删掉一步（不关门），推演会发生什么。<strong>每一条「多余」的规矩，都对应一次真实事故。</strong></p>
+<h3 id="六-第二层-时序-分布式世界的幽灵">六 第二层：时序——分布式世界的幽灵</h3>
+<p>多台机器协作，还有一层更深的协议问题：<strong>谁先谁后</strong>。每台机器的钟都略有差别，消息到达顺序又不确定——「两笔扣款谁在前」没有天然的答案。</p>
+<p>兰伯特的经典论文把这个问题讲成了「拜占庭将军」：几位将军分兵包围一座城，互相只能靠信使传令，其中还有叛徒——<strong>如何让忠诚的将军们行动一致</strong>？答案是一套消息传递与多数表决的规矩（容错共识），今天运行在无数分布式系统里。</p>
+<p>它的教益超出技术：<strong>当成员不可全信、通信不可全靠时，一致性必须靠「程序化的信任」建立</strong>——不是靠权威，是靠规矩。第七章的治理与第八章的规模，都会回到这个句式。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「协议是厂商定的。」</strong>互联网的核心协议全是公开文件（RFC）——任何人可以读、可以写实现、可以挑战。权威来自被实现，不来自公司。</p>
+<p><strong>「协议很枯燥。」</strong>协议是人类礼貌的机器版——握手、确认、道别、排队、谦让。读协议像读一部关于礼节的小说，作者是对故障有深刻恐惧的工程师。</p>
+<p><strong>「有了协议就没有误会。」</strong>协议只管「怎么说」，不管「说了什么」——语义层的误会（发错了对象、理解错了内容）协议管不着。<strong>礼貌不能代替内容</strong>——这句话送给所有通信。</p>
+<h3 id="八-影响链-规矩改变了什么">八 影响链：规矩改变了什么</h3>
+<p>协议层的发明，改写了三个层面的可能。</p>
+<p><strong>互通</strong>：统一语言让「网的网」成立——不同厂商、不同国家的机器第一次直接对话（第七章的互联网由此出生）。<strong>协作</strong>：RFC 的开放式写作让标准由全世界的批评淬炼——「征求意见」长成了全球最大协作体的议事规则。<strong>时序与信任</strong>：拜占庭式的规矩让互不完全信任的机器达成一致——从分布式数据库到今天的一切「多副本」系统，底层都是那篇将军论文。</p>
+<p>一条线收束：<strong>协议不是技术的细节，是文明的接口</strong>——把礼貌、确认、谦让写成机器能执行的步骤，是这个时代最安静的一项人文工程。</p>
+<aside class="aside shadow"><h4>替「先定标准再做东西」说句话</h4><p>标准化派主张：先写标准、再谈实现，避免各自为政。反方的战例丰富：市场先跑出事实标准，标准再追认——分层的强推反而养出「纸面标准，无人实现」。互联网的中间道路是 RFC 流程：<strong>草案与实现同步进化</strong>——标准不是抢先发布的文件，是竞争后存活的共识。两边合读：<strong>标准是过程，不是文件</strong>——这句话也预告了第七章「治理」的全部难度。</p></aside>
+<h3 id="九-一分钟复习">九 一分钟复习</h3>
+<ol><li>三次握手：把礼貌写成步骤——有始有终。</li><li>确认与重传：自适应超时——不可靠线路上的可靠对话。</li><li>信封套信封：分层只换信封不拆信纸。</li><li>RFC：标准的权威来自被实现——征求意见是最古老的制度发明。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>协议是这个时代最安静的人文工程：把人类的礼貌、确认与谦让，写成了机器能执行的步骤。</p></aside>
+<h3 id="九-第三层-一次网页打开的协议栈">九 第三层：一次网页打开的协议栈</h3>
+<p>把「打开一个网页」的协议动作按序排列，你会看到栈的繁忙：</p>
+<ol><li>查名字 → 拿地址（第一章）；2. 三次握手 → 开对话；3. 协商加密钥匙 → 换快车道（第六章）；4. 发请求 → 分组上路（第二章）；5. 路由逐跳 → 跨运营商（第三章）；6. 收包拼装 → 指纹校验；7. 确认回执 → 窗口滑动；8. 道别挥手 → 各自清账。</li></ol>
+<p>一次点击，八套协议流水作业——<strong>你在浏览器里看到的一瞬，是几套礼貌机制的合奏</strong>。协议设计的全部功力，在于让你根本感觉不到它们存在：<strong>最好的规矩是透明的规矩</strong>。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>握手、确认、道别：机器的礼貌三件套。</li><li>自适应超时：等太急挤垮网，等太慢干着急。</li><li>信封套信封：只换信封不拆信纸。</li><li>RFC：标准是过程，不是文件。</li></ol>
+<h3 id="十二-第三层-协议的失败学">十二 第三层：协议的失败学</h3>
+<p>协议写得再好，也会遇到「对面不按规矩来」。协议的失败学有三课：</p>
+<p><strong>课一：静默</strong>——对方死机，连接悬着。对策：心跳包（定期问一句「还在吗」），超时判定死亡，资源回收。<strong>课二：洪流</strong>——对方回得太多太快，接收方缓存撑爆。对策：窗口协商（我一次只收这么多），流量控制与拥塞控制分工（本章管两端的礼貌，第八章管全网的秩序）。<strong>课三：错序与伪造</strong>——包序被搅、或有人冒名发「重置连接」。对策：序号随机化（猜不中起始号）与校验——第六章的数学再次接管。</p>
+<p>三课合起来的心得：<strong>协议不是乐观的约定，是悲观的经验</strong>——每一条「多余」的规矩背后，都躺着一次真实的死机、一场真实的洪流、一次真实的冒名。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="文顿·瑟夫 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f3a44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">文顿·瑟夫</div><div class="en">VINTON CERF</div><div class="yr">1943 —</div><div class="q">「让不同的网络彼此听懂——TCP/IP 是翻译官的宪法。」<small>1974 TCP 提案</small></div><div class="kw"><span>TCP/IP</span><span>互联网之父</span><span>听障与文本</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·卡恩 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3430"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯特·卡恩</div><div class="en">ROBERT KAHN</div><div class="yr">1938 —</div><div class="q">「演示那天，一辆货车拉着一台机器在两种网络间穿梭——它都听懂了。」<small>1972 网际演示</small></div><div class="kw"><span>TCP 共同作者</span><span>网际互联</span><span>演示</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="莱斯利·兰伯特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">莱斯利·兰伯特</div><div class="en">LESLIE LAMPORT</div><div class="yr">1941 —</div><div class="q">「分布式系统里，你不知道消息先到还是先到——时序要自己定。」<small>1982 拜占庭将军</small></div><div class="kw"><span>分布式时序</span><span>拜占庭容错</span><span>共识</span></div></div></div></div></section>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">五</div><h2>一条链路断了会怎样</h2><p class="q">冗余与重试：网为什么坏不掉</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">一九八八年十一月的一个夜里，一段程序在美国的网络上悄悄复制自己。它的本意是统计「网有多大」，代码里一个防失控的判断有漏洞——副本滚雪球，数千台机器一夜瘫痪。</p>
+<p>第二天清晨，应急的电话热线建了起来，一批工程师联名修复。<strong>这次事故留下了两份遗产</strong>：一支常设的「消防队」（应急响应组织），和一条写进所有教科书的原则——<strong>无害的意图挡不住有害的后果，网络程序要为最坏情形设计</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="gf2522-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2522-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2522-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2522-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2522-h{font-weight:600;fill:#201c18}.gf2522-m{fill:#8b8272}.gf2522-f{fill:#8b8272}.gf2522-r{fill:#8a3a24}.gf2522-t{fill:#2c4f5a}.gf2522-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2522-h gf2522-serif">1988 年的一夜：规模误判的代价</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一段想「数一数网有多大」的程序，复制过了头。</text>
+<rect x="70" y="96" width="540" height="110" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">① 一个学生写了段程序，想在全网复制少量副本做统计；</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">② 代码里防复制的判断有一个漏洞，在某些机器上失控狂增；</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">③ 一夜之间数千台机器瘫痪——当年全网的规模，就这么大。</text>
+<text x="60" y="234" font-size="12" text-anchor="start" fill="#201c18">事件的两件遗产：应急响应组织成立（电话热线模式沿用至今）；</text>
+<text x="60" y="260" font-size="12" text-anchor="start" fill="#4a443c">「无害的意图」挡不住有害的后果——写网络程序要为最坏情形设计。</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2522-h">尺度不是细节：上册第六章的溢出，在这一夜长出了社会版。</text>
+</svg><figcaption>1988 年的一夜：尺度误判的代价。</figcaption></figure>
+<h3 id="一-渔网-冗余的形状">一 渔网：冗余的形状</h3>
+<p>网络的抗毁来自它的形状：<strong>星形</strong>（一棵树，中心一坏全瘫）与<strong>网状</strong>（一张渔网，条条路有备用）——巴兰在六十年代用军方的名义论证了后者：<strong>剪破一角，其余照用</strong>。</p>
+<p>渔网的日常红利你可能天天在用：某段海底光缆检修，你的消息自动绕行，毫无察觉。<strong>断一段，流量绕路</strong>——路由表（第三章）的动态更新，把「渔网」从图纸变成了日用。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="gf2519-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2519-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2519-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2519-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2519-h{font-weight:600;fill:#201c18}.gf2519-m{fill:#8b8272}.gf2519-f{fill:#8b8272}.gf2519-r{fill:#8a3a24}.gf2519-t{fill:#2c4f5a}.gf2519-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2519-h gf2519-serif">渔网式结构：剪破一角，其余照用</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">星形（一棵树）与网状（一张渔网）的抗毁对照。</text>
+<rect x="70" y="96" width="250" height="150" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="195" y="122" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2519-h">星形：中心一坏全瘫</text>
+<path d="M195,160 L120,210" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M195,160 L195,216" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M195,160 L270,210" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="370" y="96" width="240" height="150" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="490" y="122" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2519-h">网状：条条路有备用</text>
+<path d="M410,200 L450,150" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M450,150 L490,200" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M490,200 L530,150" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M530,150 L570,200" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M410,200 L490,200" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M450,150 L570,200" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<text x="60" y="274" font-size="12" text-anchor="start" fill="#201c18">巴兰的设计初衷是抗毁，落地后成了日用：断一段，流量自动绕路。</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#4a443c">渔网贵在「多接几根线」——冗余是有价格的（第八章再算）。</text>
+</svg><figcaption>星形 vs 网状：冗余是有价格的，多接几根线。</figcaption></figure>
+<h3 id="二-重试-礼貌的固执">二 重试：礼貌的固执</h3>
+<p>网状结构给了「第二条路」，重试机制给了「第二次机会」：没收到确认？超时重发；还没回音？<strong>退避</strong>——等更久一点再试。</p>
+<p>退避的智慧值得细看：无限重发会挤垮网络（第八章），彻底放弃又白辛苦——「指数退避」（每次等的时间翻倍）在坚持与让路之间取平衡。<strong>礼貌的固执</strong>：不放弃，但每次都更客气一点。</p>
+<h3 id="三-祖先的功课-电报的两百年">三 祖先的功课：电报的两百年</h3>
+<p>本章的机制几乎都有祖先。一八四四年的电报网已经处理过：<strong>信号衰减</strong>（每隔一段设中继站——路由器的祖先）、<strong>编码</strong>（点与划——数字包的祖先）、<strong>重发</strong>（出错整句重拍——确认重传的祖先）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="gf2520-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2520-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2520-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2520-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2520-h{font-weight:600;fill:#201c18}.gf2520-m{fill:#8b8272}.gf2520-f{fill:#8b8272}.gf2520-r{fill:#8a3a24}.gf2520-t{fill:#2c4f5a}.gf2520-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2520-h gf2520-serif">祖先的功课：电报的中继与重发</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">电线抢在马蹄前面的时代，网络的两个老问题已经出现。</text>
+<rect x="70" y="96" width="250" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="195" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2520-h">电报（1844）</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 信号传远会衰减</text>
+<text x="84" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 每隔一段设中继站</text>
+<text x="84" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 编码：点与划</text>
+<text x="84" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 出错重发整句</text>
+<rect x="360" y="96" width="250" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="485" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2520-h">互联网继承了什么</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 中继 → 路由器</text>
+<text x="374" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 编码 → 数字包</text>
+<text x="374" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 重发 → 确认重传</text>
+<text x="374" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 线路共享 → 分组</text>
+<text x="60" y="254" font-size="12.5" text-anchor="start" fill="#201c18">一百八十年前的难题清单，与今天高度重合——</text>
+<text x="60" y="280" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2520-h">网络的问题从来不是新问题，是换了速度的老问题。</text>
+</svg><figcaption>电报到互联网的继承表：中继、编码、重发、共享。</figcaption></figure>
+<p>无线这边，海蒂·拉玛一九四二年的跳频专利给了另一件遗产：<strong>信号不断换频道，干扰者堵不住</strong>——抗干扰=分散风险，与「拆包」同一哲学。今天的无线网络里，跳频的思想仍在守夜。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 368" role="img">
+<defs><marker id="gf2521-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2521-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2521-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="368" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2521-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2521-h{font-weight:600;fill:#201c18}.gf2521-m{fill:#8b8272}.gf2521-f{fill:#8b8272}.gf2521-r{fill:#8a3a24}.gf2521-t{fill:#2c4f5a}.gf2521-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2521-h gf2521-serif">无线的智慧：跳频</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">信号在一个频点会被堵死——那就让信号不断换频道。</text>
+<path d="M110,110 L110,210" fill="none" stroke="#d9d0bd" stroke-width="6" stroke-linecap="round"/>
+<text x="110" y="228" font-size="10" text-anchor="middle" fill="#8b8272">频点 1</text>
+<path d="M230,110 L230,210" fill="none" stroke="#d9d0bd" stroke-width="6" stroke-linecap="round"/>
+<text x="230" y="228" font-size="10" text-anchor="middle" fill="#8b8272">频点 2</text>
+<path d="M350,110 L350,210" fill="none" stroke="#d9d0bd" stroke-width="6" stroke-linecap="round"/>
+<text x="350" y="228" font-size="10" text-anchor="middle" fill="#8b8272">频点 3</text>
+<path d="M470,110 L470,210" fill="none" stroke="#d9d0bd" stroke-width="6" stroke-linecap="round"/>
+<text x="470" y="228" font-size="10" text-anchor="middle" fill="#8b8272">频点 4</text>
+<path d="M590,110 L590,210" fill="none" stroke="#d9d0bd" stroke-width="6" stroke-linecap="round"/>
+<text x="590" y="228" font-size="10" text-anchor="middle" fill="#8b8272">频点 5</text>
+<polyline points="110,190 230,150 350,180 470,130 590,165" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="264" font-size="12" text-anchor="start" fill="#201c18">发送与接收按同一张「换频道清单」同步跳——</text>
+<text x="60" y="290" font-size="12" text-anchor="start" fill="#4a443c">干扰者堵住一个频点，信号已经在下一个频点。</text>
+<text x="60" y="318" font-size="12" text-anchor="start" fill="#2c4f5a">拉玛的钢琴卷筒专利（1942），是今天无线网络的老祖先之一——</text>
+<text x="60" y="344" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2521-h">抗干扰=分散风险：与第二章「拆包」同一哲学。</text>
+</svg><figcaption>跳频：钢琴卷筒式的换道清单。</figcaption></figure>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：家里网络断了，但手机还有流量。为什么你觉得「上网体验没变差多少」？</p>
+<p><strong>第一反应</strong>：运气好，网络没真坏。</p>
+<p><strong>提示</strong>：你的设备有几条路可走？路由的选择是谁做的？</p>
+<p><strong>答案</strong>：你的设备有多条路（宽带、无线网、蜂窝流量），断一条，系统自动切换到另一条——<strong>多路径+自动切换</strong>，正是本章渔网思想的民用版。你感觉不到切换，因为切换发生在毫秒级：连接断了，包从新路径重走（第四章的握手重开）。<strong>「体验没变差」是冗余工程的最高褒奖</strong>——它以「你永远看不见」为成功标准。电信行业管这叫「无缝切换」，金融下册管这类设计叫「冗余」，家庭里它叫「设备自动连了流量」。</p>
+<p><strong>亲手验一次</strong>：在家用设备上关掉无线网（别断电），观察它多久自动切到流量、你正在播的视频停了几秒。<strong>你亲手触发了一次路由表更新与路径切换。</strong></p>
+<h3 id="五-第二层-冗余的账本">五 第二层：冗余的账本</h3>
+<p>冗余不是免费的：每条备用线路都是钱、维护与复杂度。它的账本有三栏：</p>
+<p><strong>买了什么</strong>：故障时的自动绕行（不可用的代价通常是「全部业务停摆」）；<strong>花了什么</strong>：闲置的容量（平时用不上）+ 管理复杂度（更多设备要维护）；<strong>怎么平衡</strong>：按「坏掉的代价」定级别——核心链路多路冗余，边缘可以单路（上册第八章的「按代价选级别」重现）。</p>
+<p>与金融中册的保险一章对照：<strong>冗余是保费，故障是保额</strong>——工程学的分级定价，与保险精算同一副骨架。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「网络坏不掉是因为设备好。」</strong>设备一定会坏——网坏不掉靠的是<strong>结构</strong>（渔网）与<strong>机制</strong>（重试、切换）。可靠性是设计出来的，不是买来的。</p>
+<p><strong>「断了就彻底断了。」</strong>互联网的设计目标恰恰相反：<strong>局部故障，全局照常</strong>——断一国，邻国照常；断一段，流量绕行。「全网瘫痪」需要同时坏掉非常多的路径。</p>
+<p><strong>「重试是失败。」</strong>重试是正常工作的一部分——协议把「暂时失败」当成家常便饭处理。<strong>第一次失败不是事故，是日程表上的常客</strong>（金融下册明斯基的话，在此处回响）。</p>
+<h3 id="七-影响链-抗毁设计改变了什么">七 影响链：抗毁设计改变了什么</h3>
+<p>渔网式设计的三份遗产，走出了机房。</p>
+<p><strong>行业标准</strong>：「多点接入、自动切换」成了通信业默认哲学——从电话到电力网再到物流网，冗余思想全面输出。<strong>组织形态</strong>：应急响应的「热线+志愿者」模式成为网络危机的标准答案——后来的每次大规模故障，修复的主力都是全球同行协作。<strong>心理预期</strong>：「网络总会在」成为社会默认——这份默认既是成就（真的很少全瘫）也是负担（一旦全瘫，后果超预期——第八章的规模章再算这笔账）。</p>
+<p>一条线收束：<strong>网的坏不掉，不是因为零件可靠，是因为路够多、机制够礼貌</strong>——冗余与重试，是渔网的两根纲绳。</p>
+<aside class="aside shadow"><h4>替「多路径成本太高」说句话</h4><p>工程评审里常见反对：备用线路平时闲着，利用率纸面为负——删掉省钱。反方的历史证据：1970 年代以来每次「砍冗余」的优化，都在下一次大故障中加倍还回——<strong>省下的钱与赔掉的可用性，从来不是一个量级</strong>。正方的现实回应是分级：核心多路、边缘单路、按代价定价。两边合读：<strong>冗余的花钱方式，是给「黑天鹅」买门票</strong>——金融下册塔勒布的逻辑在此重演：不预测灾难，只保证灾难来时还站得住。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>渔网 vs 星形：剪破一角其余照用——冗余是结构，不是设备。</li><li>指数退避：礼貌的固执——不放弃，但每次更客气。</li><li>电报与跳频：中继、重发、换频——老问题换了速度。</li><li>冗余按代价分级：保费要跟保额走。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>网坏不掉，不是因为零件可靠，是因为路够多、机制够礼貌——第一次失败不是事故，是日程表上的常客。</p></aside>
+<h3 id="九-第三层-备份的节奏-从双写到异地">九 第三层：备份的节奏——从双写到异地</h3>
+<p>网络的冗余之外，数据的冗余有自己的节奏表：</p>
+<p><strong>双写</strong>：重要数据同时写两份（同一机房）；<strong>异地复制</strong>：两个机房实时同步——防整个机房失联；<strong>定期快照</strong>：历史版本按天留档——防「误删」与「勒索加密」（第八章的副本哲学）；<strong>异地演练</strong>：定期真的切到备用机房跑一遍——不练的预案是纸（上册第八章）。</p>
+<p>节奏表的每一层对应一种灾难：磁盘坏（双写扛）、机房断（异地扛）、误操作（快照扛）、长期失联（演练验）。<strong>冗余不是一次配置，是一套带节拍的日常</strong>——与金融下册的「备份哲学」互相引用：副本、演练、按代价分级，工程与金融在此同构。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>渔网 vs 星形：冗余是结构不是设备。</li><li>指数退避：礼貌的固执。</li><li>蠕虫之夜：无害的意图挡不住有害的后果。</li><li>冗余按代价分级：保费跟保额走。</li></ol>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="塞缪尔·莫尔斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423a32"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">塞缪尔·莫尔斯</div><div class="en">SAMUEL MORSE</div><div class="yr">1791 — 1872</div><div class="q">「电线抢在马蹄前面——中继站让消息比马快。」<small>1844 电报</small></div><div class="kw"><span>电报</span><span>摩尔斯码</span><span>中继站</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="海蒂·拉玛 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">海蒂·拉玛</div><div class="en">HEDY LAMMAR</div><div class="yr">1914 — 2000</div><div class="q">「钢琴卷筒换一段，信号换一个频率——敌人在一个频点堵不住我。」<small>1942 跳频专利</small></div><div class="kw"><span>跳频扩频</span><span>演员发明家</span><span>Wi-Fi 前身</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·塔潘·莫里斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2b2b2b"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">罗伯特·塔潘·莫里斯</div><div class="en">ROBERT T. MORRIS</div><div class="yr">1965 —</div><div class="q">「我本想数一数网有多大——蠕虫跑得比我的判断快。」<small>1988 蠕虫事件</small></div><div class="kw"><span>蠕虫</span><span>应急响应 CERT</span><span>尺度误判</span></div></div></div></div></section>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">六</div><h2>谁能看懂这条消息</h2><p class="q">加密与密钥：公开的锁怎么只有一把钥匙</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">一九七六年之前，密码学的死结是这样的：两个人要秘密通信，必须先秘密见一面，交换同一把钥匙——可在网络时代，「先见一面」不可能：你要给陌生人发密信，钥匙怎么送过去？</p>
+<p>斯坦福的迪菲与赫尔曼发表论文《密码学的新方向》：<strong>钥匙可以劈成两半</strong>——一半公开（锁），一半私有（钥匙）。锁随便送，钥匙不出门。同一年后，里维斯特、沙米尔、阿德勒曼三人读罢此文，一个晚上造出了可实现的方案（RSA）。<strong>钥匙分发这个死结，从物理问题变成了数学问题。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="gf2523-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2523-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2523-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2523-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2523-h{font-weight:600;fill:#201c18}.gf2523-m{fill:#8b8272}.gf2523-f{fill:#8b8272}.gf2523-r{fill:#8a3a24}.gf2523-t{fill:#2c4f5a}.gf2523-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2523-h gf2523-serif">公开的锁，私有的钥匙</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">非对称加密：锁可以送给任何人，钥匙只留一把。</text>
+<rect x="80" y="96" width="240" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2523-h">对称时代（此前）</text>
+<text x="94" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 双方用同一把钥匙</text>
+<text x="94" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 钥匙怎么送过去？</text>
+<text x="94" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 路上一丢，全盘皆输</text>
+<text x="94" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 送钥匙是死结</text>
+<rect x="360" y="96" width="240" height="140" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="480" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2523-h">非对称时代（1976）</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 公钥=挂锁，随便发</text>
+<text x="374" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 私钥=钥匙，自己留</text>
+<text x="374" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 别人用你的锁上锁</text>
+<text x="374" y="222" font-size="10.5" text-anchor="start" fill="#4a443c">· 只有你的钥匙能开</text>
+<text x="60" y="264" font-size="12" text-anchor="start" fill="#201c18">「公开的锁」把钥匙分发这个死结，从物理问题变成了数学问题——</text>
+<text x="60" y="290" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2523-h">锁好造、钥匙难配对：背后是一道单向的数学难题。</text>
+</svg><figcaption>公开的锁，私有的钥匙——非对称加密。</figcaption></figure>
+<h3 id="一-两把钥匙的分工">一 两把钥匙的分工</h3>
+<p>非对称加密的日常用法只有两句：<strong>别人用你的公钥上锁，只有你的私钥能开</strong>。</p>
+<p>于是网络对话的流程成型：<strong>亮证件</strong>（出示证书证明身份）→ <strong>当众协商</strong>（用数学出临时共同钥匙）→ <strong>改用对称</strong>（钥匙在手，换快车道加密传输）→ <strong>指纹随行</strong>（每段数据带哈希，防改）。</p>
+<p>第四步的哈希（指纹）：任意长度的输入压成固定长度的数——同文同纹、差一字全变、从纹反推原文做不到。{{FIG:f2525_hash|哈希指纹：同文同纹，差一字全变，不可反推。}}</p>
+<p><strong>先发指纹再发正文，收方算一遍对得上，就知道没被改动。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="gf2526-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2526-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2526-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2526-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2526-h{font-weight:600;fill:#201c18}.gf2526-m{fill:#8b8272}.gf2526-f{fill:#8b8272}.gf2526-r{fill:#8a3a24}.gf2526-t{fill:#2c4f5a}.gf2526-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2526-h gf2526-serif">一次安全对话的全流程</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">协商钥匙 → 交换数据 → 指纹校验——三步走完。</text>
+<rect x="60" y="96" width="136" height="96" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="128" y="124" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2526-h">① 亮证件</text>
+<text x="128" y="148" font-size="9.5" text-anchor="middle" fill="#4a443c">对方出示证书（身份）</text>
+<rect x="210" y="96" width="136" height="96" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="278" y="124" font-size="12.5" text-anchor="middle" fill="#a67f28" class="gf2526-h">② 当众协商</text>
+<text x="278" y="148" font-size="9.5" text-anchor="middle" fill="#4a443c">Diffie-Hellma</text>
+<text x="278" y="168" font-size="9.5" text-anchor="middle" fill="#4a443c">n 出共同钥匙</text>
+<rect x="360" y="96" width="136" height="96" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="428" y="124" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2526-h">③ 改用对称</text>
+<text x="428" y="148" font-size="9.5" text-anchor="middle" fill="#4a443c">钥匙在手，快加密传数据</text>
+<rect x="510" y="96" width="136" height="96" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="578" y="124" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2526-h">④ 指纹随行</text>
+<text x="578" y="148" font-size="9.5" text-anchor="middle" fill="#4a443c">每段数据带哈希，防改</text>
+<text x="60" y="226" font-size="12" text-anchor="start" fill="#201c18">流程里藏着一手「接力」：非对称贵而安全，对称快而需钥匙——</text>
+<text x="60" y="252" font-size="12" text-anchor="start" fill="#4a443c">先用非对称商量出对称钥匙，再换成快车道。两代技术各干擅长的事。</text>
+<text x="60" y="280" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2526-h">齐默尔曼的立场在此兑现：这套流程今天默认开启，不再昂贵。</text>
+</svg><figcaption>一次安全对话的全流程：亮证件、协商、换快车道、指纹随行。</figcaption></figure>
+<h3 id="二-当众商量秘密">二 当众商量秘密</h3>
+<p>「协商钥匙不用先见面」这件事，值得用一个比喻看清：<strong>颜色混合</strong>。</p>
+<p>双方各选一个私有色（黄与蓝），各自掺入同一个公开色，互相交换混合物——窃听者全程围观，手里只有公开色和两次中间色。然后双方<strong>再各自掺入自己的私有色</strong>：得到的，是同一个共同色。窃听者想反推？他缺「分离混合物」的办法。</p>
+<p>数学版：公开的大数做底，各自的秘密做指数——<strong>从混合结果反推秘密，在计算上难如登天</strong>。这就是钥匙协商的全部魔法：<strong>当众表演，唯独结果保密。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" role="img">
+<defs><marker id="gf2524-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2524-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2524-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="366" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2524-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2524-h{font-weight:600;fill:#201c18}.gf2524-m{fill:#8b8272}.gf2524-f{fill:#8b8272}.gf2524-r{fill:#8a3a24}.gf2524-t{fill:#2c4f5a}.gf2524-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2524-h gf2524-serif">当众商量秘密：颜色混合的比喻</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">窃听者看完全程，还是配不出那个共同色。</text>
+<rect x="70" y="96" width="460" height="36" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="300" y="120" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2524-h">双方各选私有色 ｜ 黄与蓝（各自保密）</text>
+<rect x="70" y="140" width="460" height="36" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<text x="300" y="164" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2524-h">各混合公共色 ｜ 都掺入同一个公开色</text>
+<rect x="70" y="184" width="460" height="36" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<text x="300" y="208" font-size="11" text-anchor="middle" fill="#a67f28" class="gf2524-h">互相交换混合物 ｜ 当众传递，不 secret</text>
+<rect x="70" y="228" width="460" height="36" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="300" y="252" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2524-h">再各自掺入私有色 ｜ 得到同一个共同色</text>
+<rect x="70" y="272" width="460" height="36" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<text x="300" y="296" font-size="11" text-anchor="middle" fill="#8b8272">窃听者手里只有 ｜ 公共色与两次中间色</text>
+<text x="60" y="316" font-size="12" text-anchor="start" fill="#4a443c">数学版：公开的大数做底，各自的秘密做指数——从混合物反推秘密，难如登天。</text>
+<text x="60" y="342" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2524-h">第六章的钥匙协商从此不需要先见面——网络时代的信任起点。</text>
+</svg><figcaption>颜色混合比喻：窃听者看完全程，配不出那个共同色。</figcaption></figure>
+<h3 id="三-难题的选择-为什么是因数">三 难题的选择：为什么是因数</h3>
+<p>可实现的方案（RSA）押注一道数学难题：<strong>两个大素数相乘很容易，把乘积分解回去极难</strong>——乘是单行道。</p>
+<p>「难」在此有精确含义：<strong>不是做不到，是以现有算力做不完</strong>——几百位的乘积，全世界的计算机联手分解也要以万年计。密码学的全部安全感都押在这类「单向难题」上：好造难拆（乘与分解）、好算难逆（指纹函数）。</p>
+<p>齐默尔曼把这套技术做成了人人可用的程序并公开发布——「加密不该是奢侈品」。他因此被卷入出口管制的调查，最终案结：<strong>数学与代码是言论</strong>。今天你的每次加密对话默认开启，是那场拉锯的遗产。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：有人提议「造一把万能钥匙，供执法部门解锁一切加密通信」。按本章机制分析，这个提议的结构性风险是什么？</p>
+<p><strong>第一反应</strong>：只要保管好，万能钥匙很方便。</p>
+<p><strong>提示</strong>：回忆冗余章的「独立性」与哈希的「不可逆」——一把万能钥匙在结构上是什么？</p>
+<p><strong>答案</strong>：万能钥匙是<strong>单点</strong>——它与「公钥人人可发、私钥自己保管」的设计根本对立。三重风险：<strong>钥匙本身的保护</strong>（谁能看？泄露怎么办？——历史上「保管库」被攻破的先例不绝）；<strong>范围失控</strong>（能开罪犯的锁，就能开所有人的锁——没有数学方法区分）；<strong>削弱难题本身</strong>（要在数学里开后门=破坏单向性，等于给所有人造了后门）。密码学的共识由此而来：<strong>安全靠数学不靠保密</strong>（第七章的开放代码也由此安心）。第六章不给立场判断，只摆结构：<strong>万能钥匙改变的是整个体系的信任模型，不是效率</strong>。</p>
+<p><strong>亲手验一次</strong>：用两枚不同钥匙的挂锁做实验：把「公钥」寄给朋友（锁打开状态寄过去），朋友锁上箱子寄回，只有你有「私钥」能开。全程没人见过你的钥匙——<strong>你刚刚亲手执行了一次非对称加密</strong>。</p>
+<h3 id="五-第二层-证书链-谁来证明你是你">五 第二层：证书链——谁来证明你是你</h3>
+<p>「亮证件」那一步还有个前提问题：<strong>凭什么信这张证件</strong>？</p>
+<p>答案是一串背书：你的证书由某个机构签发，机构的证书由更上游签发——一路签到操作系统与浏览器出厂就信任的「根」。<strong>信任锚</strong>不是技术，是制度：谁有资格当根、出错了怎么吊销——第五章的冗余与第七章的治理在这里合流。</p>
+<p>这一层的日常提醒：<strong>锁再好，也要看锁是谁挂的</strong>——证书描述的「身份」与你以为的「身份」是否一致，是每个用户最后的一道人肉检查（看域名、看提示）。技术负责数学，人负责最后那一个字的确认。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「加密=看不见内容。」</strong>加密只保护「内容」，不保护「你在通信」这件事——「谁在和谁说话、说了多久」另有元数据可见。隐私的完整图景要看第七章。</p>
+<p><strong>「我的密码就是我的钥匙。」</strong>登录密码验证身份，与通信加密的钥匙是两回事——真正的密钥每次对话临时协商，用过即弃。<strong>你的密码管进门，数学管护送。</strong></p>
+<p><strong>「算法保密更安全。」</strong>密码学铁律正相反：<strong>公开算法，保密钥匙</strong>——公开经得起全世界的批评与检验（RFC 精神的亲戚），保密的算法没人审，漏洞永远在暗处。</p>
+<h3 id="七-影响链-数学锁改变了什么">七 影响链：数学锁改变了什么</h3>
+<p>公钥革命改写了三件事的默认形态。</p>
+<p><strong>陌生人协作</strong>：钥匙协商让人与从未见面的对象安全交易——电子商务与远程协作的地基。<strong>身份的数字化</strong>：证书与签名让「你是你」可以数学验证——数字世界的户口本由此展开。<strong>权利的技术化</strong>：齐默尔曼之争把「加密权」变成公共议题——技术辩论第一次直接进入立法视野，第七章的治理史由此开篇。</p>
+<p>一条线收束：<strong>公开的锁是网络信任的起点</strong>——它让「跟陌生人说话」这件事，第一次有了数学的保票。</p>
+<aside class="aside shadow"><h4>替「后门必要论」说句话</h4><p>「给好人留后门」的提议在历次争论中反复出现，理由真挚：犯罪通信确实存在。反方是密码学界的全体签名：<strong>数学上不存在「只有好人能用的后门」</strong>——后门一旦写入算法，就是公式里的一个洞，洞不认人；而且整个体系的「难题性」会被一个洞摧毁（正与「冗余需独立性」同构：单点毁全局）。双方真实的分歧在价值排序，不在技术事实——本册按规矩不表态，只留一句结构陈述：<strong>任何削弱难题的设计，都会同步削弱所有人的锁</strong>。这句话留给读者带进第七章。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>两把钥匙：公钥当锁随便发，私钥留家才能开。</li><li>当众协商秘密：颜色混合/指数难题——窃听者看完全程也配不出。</li><li>难题的选择：好造难拆（乘与分解）、好算难逆（哈希）。</li><li>安全靠数学不靠保密：公开算法、保护钥匙——单点毁全局。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>公开的锁是网络信任的起点：从「先见面才能说秘密」到「跟陌生人安全对话」，中间隔着一道人类造出的单向数学题。</p></aside>
+<h3 id="九-第三层-签名的另半场">九 第三层：签名的另半场</h3>
+<p>第六章讲了「保密」，还剩半场：<strong>签名</strong>——怎么证明「这话真是我说的」。</p>
+<p>流程正好把非对称反过来用：<strong>用私钥给消息的指纹上锁，任何人用公钥验证</strong>——锁打得开，就证明持私钥的人签过，且内容一字未改（指纹对得上）。于是数字世界有了「落笔为据」：证书（第一章的证件）、软件更新、每一次「同意条款」，背后都是签名。</p>
+<p>签名与加密合起来，就是安全通信的全集：<strong>加密管「别人看不见」，签名管「别人改不了、赖不掉」</strong>。齐默尔曼那代人的口号可以翻译成工程语言：隐私（保密）与可信（签名）都要靠数学，不靠谁的脸面。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>公钥当锁，私钥当钥匙——上锁与开锁分离。</li><li>颜色混合：当众协商，唯独结果保密。</li><li>哈希指纹：完整性工具，不可反推。</li><li>签名是反用：私钥锁指纹，公钥验真身。</li></ol>
+<h3 id="十一-第三层-泄密的三个非数学入口">十一 第三层：泄密的三个非数学入口</h3>
+<p>数学的锁再结实，泄密常从锁外面进来。三个经典入口，各配一问：</p>
+<p><strong>入口一：钥匙放哪？</strong>私钥存在设备里，设备丢了或被复制——钥匙与人分离，锁形同虚设。对策：密钥不出设备（在芯片里生成与使用）。<strong>入口二：信任谁验证？</strong>证书链的根被滥用——锁系统正常，发证的人坏了。对策：证书透明度（所有签发公开可查）。<strong>入口三：人被冒充。</strong>「我是管理员，把验证码给我」——人肉通道绕过全部数学。对策：双因素与「真机构不会要你密码」的常识。</p>
+<p>三问的共性：<strong>密码学保护数学通道，不保护通道两端的人</strong>。第六章的边界由此清晰：它管「路上」，不管「门里」——门里的功课，是每个人的判断力。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="惠特菲尔德·迪菲 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#38322c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">惠特菲尔德·迪菲</div><div class="en">WHITFIELD DIFFIE</div><div class="yr">1944 —</div><div class="q">「密钥不用先见面送——公开的锁，私有的钥匙。」<small>1976 新方向</small></div><div class="kw"><span>公钥思想</span><span>密钥分发</span><span>隐私布道</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="马丁·赫尔曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">马丁·赫尔曼</div><div class="en">MARTIN HELLMAN</div><div class="yr">1945 —</div><div class="q">「两个人在众目睽睽下商量秘密，窃听者听完还是不知道。」<small>1976 密钥协商</small></div><div class="kw"><span>Diffie-Hellman</span><span>公开协商</span><span>指数难题</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗纳德·里维斯特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗纳德·里维斯特</div><div class="en">RON RIVEST</div><div class="yr">1947 —</div><div class="q">「读了一篇论文，我们仨花了一个晚上造出 RSA 的雏形。」<small>1977 RSA</small></div><div class="kw"><span>RSA</span><span>因数难题</span><span>S 族三人</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="阿迪·沙米尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a3c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">阿迪·沙米尔</div><div class="en">ADI SHAMIR</div><div class="yr">1952 —</div><div class="q">「秘密可以拆成三片，两片凑不出一整句——门限是把秘密切片。」<small>1979 门限方案</small></div><div class="kw"><span>门限秘密</span><span>RSA 的 S</span><span>零知识</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="伦纳德·阿德勒曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423c34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">伦纳德·阿德勒曼</div><div class="en">LEONARD ADLEMAN</div><div class="yr">1945 —</div><div class="q">「R 里的 A 本来是打酱油的——后来我用 DNA 算了一道难题。」<small>1977 RSA 的 A</small></div><div class="kw"><span>RSA 的 A</span><span>DNA 计算</span><span>病毒学</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="菲尔·齐默尔曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f2f2f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">菲尔·齐默尔曼</div><div class="en">PHIL ZIMMERMANN</div><div class="yr">1954 —</div><div class="q">「加密不该是奢侈品——我把程序发布出去，让法律追着问。」<small>1991 开源加密</small></div><div class="kw"><span>开源加密</span><span>公民自由</span><span>出口管制之争</span></div></div></div></div></section>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">七</div><h2>互联网不是一张网</h2><p class="q">分层、自治、互通：谁都在管谁都不管</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">一九七二年，一场公开演示：一辆货车载着一台计算机，在会场里穿行于两种完全不同的网络之间——机器一路发消息，全都送达。</p>
+<p>这就是网际协议的答辩现场。瑟夫与卡恩的设计赌注从此定音：<strong>不统一硬件，只统一语言</strong>——任何网络只要会说「网际话」，就能接入。互联网从出生证上写着：它不是一张网，是<strong>网的网</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" role="img">
+<defs><marker id="gf2527-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2527-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2527-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="346" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2527-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2527-h{font-weight:600;fill:#201c18}.gf2527-m{fill:#8b8272}.gf2527-f{fill:#8b8272}.gf2527-r{fill:#8a3a24}.gf2527-t{fill:#2c4f5a}.gf2527-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2527-h gf2527-serif">互联网不是一张网：是网的网</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">各家各管一段，彼此说同一种「网际语言」。</text>
+<rect x="60" y="96" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="125" y="131" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2527-h">家庭网络</text>
+<rect x="210" y="96" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="275" y="131" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2527-h">公司网络</text>
+<rect x="360" y="96" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="425" y="131" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2527-h">校园网络</text>
+<rect x="510" y="96" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="575" y="131" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2527-h">移动网络</text>
+<path d="M190,126 L210,126" fill="none" stroke="#4a443c" stroke-width="2" stroke-linecap="round"/>
+<path d="M340,126 L360,126" fill="none" stroke="#4a443c" stroke-width="2" stroke-linecap="round"/>
+<path d="M490,126 L510,126" fill="none" stroke="#4a443c" stroke-width="2" stroke-linecap="round"/>
+<rect x="230" y="190" width="220" height="50" rx="3" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="340" y="220" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2527-h">网际层：统一地址与语言</text>
+<path d="M125,156 L340,190" fill="none" stroke="#8b8272" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M275,156 L340,190" fill="none" stroke="#8b8272" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M425,156 L340,190" fill="none" stroke="#8b8272" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M575,156 L340,190" fill="none" stroke="#8b8272" stroke-width="1.3" stroke-linecap="round"/>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#201c18">瑟夫与卡恩的设计赌注：不统一硬件，只统一语言——</text>
+<text x="60" y="294" font-size="11.5" text-anchor="start" fill="#4a443c">任何网络只要会说「网际话」，就能接入。1972 年演示：货车载机在两种网络间穿行，都听懂了。</text>
+<text x="60" y="322" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2527-h">「网的网」从此不挑成员——互联网的开放性写在出生证上。</text>
+</svg><figcaption>网的网：家庭、公司、校园、移动网络，说同一种网际话。</figcaption></figure>
+<h3 id="一-从家里出发-你的一天要穿多少层">一 从家里出发：你的一天要穿多少层</h3>
+<p>你在家连上无线网，打开一个网页——这条路上有：你家的局域网（本地一层）→ 小区的接入网 → 城市的运营商 → 国家骨干 → 跨海光缆 → 对方运营商 → 对方的局域网。<strong>每一段都是独立经营的网络</strong>，彼此之间靠「网际语言」交接。</p>
+<p>梅特卡夫的局域网方案（以太网）解决「一栋楼里的礼貌」：共用一根线，开口前先听、撞上了各自随机退避——<strong>谦让写在协议里</strong>。他的定律顺便预言了规模效应：<strong>网络的价值随接入数的平方增长</strong>——这也是为什么标准一旦普及就极难撼动。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372" role="img">
+<defs><marker id="gf2528-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2528-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2528-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="372" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2528-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2528-h{font-weight:600;fill:#201c18}.gf2528-m{fill:#8b8272}.gf2528-f{fill:#8b8272}.gf2528-r{fill:#8a3a24}.gf2528-t{fill:#2c4f5a}.gf2528-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2528-h gf2528-serif">局域网：一栋楼里的礼貌</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一根线大家共用——怎么防止同时开口？</text>
+<text x="340" y="108" font-size="12" text-anchor="middle" fill="#4a443c">一条总线，几台机器，随时都想说话</text>
+<text x="110" y="166" font-size="9.5" text-anchor="middle" fill="#8b8272">机器 1</text>
+<text x="225" y="166" font-size="9.5" text-anchor="middle" fill="#8b8272">机器 2</text>
+<text x="340" y="166" font-size="9.5" text-anchor="middle" fill="#8b8272">机器 3</text>
+<text x="455" y="166" font-size="9.5" text-anchor="middle" fill="#8b8272">机器 4</text>
+<text x="570" y="166" font-size="9.5" text-anchor="middle" fill="#8b8272">机器 5</text>
+<path d="M90,140 L590,140" fill="none" stroke="#4a443c" stroke-width="2.4" stroke-linecap="round"/>
+<text x="60" y="208" font-size="12.5" text-anchor="start" fill="#201c18">规矩（听-说-让）：</text>
+<text x="76" y="234" font-size="11.5" text-anchor="start" fill="#4a443c">· 开口前先听：有人在说就等；</text>
+<text x="76" y="260" font-size="11.5" text-anchor="start" fill="#4a443c">· 两人同时开口（撞上了）：各自停一下，</text>
+<text x="76" y="286" font-size="11.5" text-anchor="start" fill="#4a443c">· 各自随机等一段再试——随机量不同，总会错开。</text>
+<text x="60" y="322" font-size="12" text-anchor="start" fill="#201c18">梅特卡夫定律顺便出场：网络的价值随接入数的平方增长——</text>
+<text x="60" y="348" font-size="12" text-anchor="start" fill="#2c4f5a">这也是为什么「所有人都用同一个标准」如此难以撼动。</text>
+</svg><figcaption>局域网的礼貌：开口前先听，撞上了退避。</figcaption></figure>
+<h3 id="二-谁在管-一张多主体的地图">二 谁在管：一张多主体的地图</h3>
+<p>互联网的治理没有一个「政府」，是一张多主体的地图：</p>
+<p><strong>标准</strong>：RFC 流程（第四章），任何人可参与；<strong>名字与地址</strong>：多利益相关方的协商机构（第一章的查号台）；<strong>运营商</strong>：各管各的网络，彼此签「对等互联」或「转接」的商业合同；<strong>政府</strong>：各自立法管本地；<strong>用户</strong>：用脚投票。</p>
+<p>没有任何一方能单独决定全网的事——<strong>「谁都在管谁都不管」不是混乱，是设计的原样</strong>。它的好处：单一权力难以劫持全网（第六章的密码学加持）；它的代价：协调慢（任何一个新标准都要全世界磨合）。</p>
+<h3 id="三-万维网-给每份文档一个门牌">三 万维网：给每份文档一个门牌</h3>
+<p>一九九一年，伯纳斯-李公布了三样东西的组合：<strong>超文本</strong>（文档里能点击跳转）、<strong>统一地址</strong>（每个文档有门牌）、<strong>协议</strong>（取文档的规矩）——万维网。</p>
+<p>链接没有创造新内容，它创造了<strong>内容之间的路</strong>。发布时附带三样赠品：免费使用、开放标准、不收专利费——「generosity 也是设计」。万维网长成了「大家的网」：你今天说的「上网」，八成指的是它——它是跑在互联网上的最大应用，不是互联网本身。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" role="img">
+<defs><marker id="gf2529-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2529-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2529-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="352" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2529-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2529-h{font-weight:600;fill:#201c18}.gf2529-m{fill:#8b8272}.gf2529-f{fill:#8b8272}.gf2529-r{fill:#8a3a24}.gf2529-t{fill:#2c4f5a}.gf2529-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2529-h gf2529-serif">万维网：给每份文档一个门牌</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">超链接让文档互相指路——「引用」变成了「点击」。</text>
+<rect x="110" y="110" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="160" y="135" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2529-h">文档 A</text>
+<rect x="340" y="96" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="390" y="121" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2529-h">文档 B</text>
+<rect x="540" y="130" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="590" y="155" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2529-h">文档 C</text>
+<rect x="240" y="200" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="290" y="225" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2529-h">文档 D</text>
+<rect x="470" y="210" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="520" y="235" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2529-h">文档 E</text>
+<path d="M160,110 L340,96" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#gf2529-ar)" stroke-linecap="round"/>
+<path d="M390,96 L540,130" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#gf2529-ar)" stroke-linecap="round"/>
+<path d="M160,130 L240,200" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#gf2529-ar)" stroke-linecap="round"/>
+<path d="M290,200 L470,210" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#gf2529-ar)" stroke-linecap="round"/>
+<path d="M340,136 L240,200" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#gf2529-ar)" stroke-linecap="round"/>
+<text x="60" y="274" font-size="12.5" text-anchor="start" fill="#201c18">链接的发明没有创造新内容——它创造了内容之间的路。</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#4a443c">1991 年公布时附带三样赠品：免费使用、开放标准、不收专利费。</text>
+<text x="60" y="328" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2529-h">开放的决定让万维网长成了「大家的网」—— generosity 也是设计。</text>
+</svg><figcaption>万维网：链接是文档之间的路。</figcaption></figure>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：分时系统时代（一台机器几百人共用），密码第一次被大规模需要。今天每个人有几十个密码。密码的「发明者」考巴托的初衷是什么？它与第六章的密钥是同一件事吗？</p>
+<p><strong>第一反应</strong>：都是保密，同一件事。</p>
+<p><strong>提示</strong>：密码验证「你是你」，密钥保护「消息在路上」——两件事发生在哪两层？</p>
+<p><strong>答案</strong>：不是同一件事。考巴托的分时系统需要区分「这台机器上的几百个用户」——<strong>密码是身份的门锁</strong>（你进门用的）；第六章的密钥是<strong>通信的护送</strong>（消息出门用的）。两套机制工作在两层，互相配合但不互替：密码管进门，数学管护送。这也解释了一个日常现象：改密码不能防「消息被半路窃听」，加密不能防「密码被人猜走」——<strong>完整的安全要两层都站岗</strong>。而几十个密码的现代困境（记不住、重用、泄露）催生了下一层的发明：身份验证的委托机制——你已经在用（一键登录、验证码），那是身份层的接力故事。</p>
+<p><strong>亲手验一次</strong>：观察一次登录：输入密码后系统发一条验证码到手机——密码（你知）+ 手机（你有）双因素。<strong>身份验证也在分层</strong>：知道什么、拥有什么、是什么（指纹），三档各挡不同的贼。</p>
+<h3 id="五-第二层-开放的两枝与信任的算术">五 第二层：开放的两枝与信任的算术</h3>
+<p>七十年代以来，围绕「代码该不该公开」长出两枝传统：<strong>自由软件</strong>（斯托曼：用许可证把自由写死——运行、研究、修改、再分发）与<strong>开源协作</strong>（托瓦尔兹：0.01 版发布即邀请，全球志愿者接力）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img">
+<defs><marker id="gf2530-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2530-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2530-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="330" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2530-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2530-h{font-weight:600;fill:#201c18}.gf2530-m{fill:#8b8272}.gf2530-f{fill:#8b8272}.gf2530-r{fill:#8a3a24}.gf2530-t{fill:#2c4f5a}.gf2530-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2530-h gf2530-serif">开放的两种立场</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">自由软件与开源协作——同根的两枝。</text>
+<rect x="70" y="96" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="195" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2530-h">自由软件（1985）</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 自由=运行、研究、修改、再分发</text>
+<text x="84" y="180" font-size="10.5" text-anchor="start" fill="#4a443c">· 用许可证把自由写死</text>
+<text x="84" y="210" font-size="10.5" text-anchor="start" fill="#4a443c">· 「自由」先于「方便」</text>
+<rect x="360" y="96" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="485" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2530-h">开源协作（1991—）</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 0.01 版发布：先能用</text>
+<text x="374" y="180" font-size="10.5" text-anchor="start" fill="#4a443c">· 全球志愿者接力修补</text>
+<text x="374" y="210" font-size="10.5" text-anchor="start" fill="#4a443c">· 版本发布即邀请</text>
+<text x="60" y="254" font-size="12.5" text-anchor="start" fill="#201c18">两枝合流成今天互联网的底座：大量核心系统是公开代码。</text>
+<text x="60" y="280" font-size="12" text-anchor="start" fill="#4a443c">公开带来双面性：人人可查（安全）也人人可读（攻击面）——</text>
+<text x="60" y="306" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2530-h">第六章的密码学早有结论：安全靠数学，不靠保密。</text>
+</svg><figcaption>开放的两种立场：自由软件与开源协作。</figcaption></figure>
+<p>两枝合流成今天互联网的底座：大量核心系统是公开代码。公开的双面性在第六章已有答案——<strong>人人可查（安全）也人人可读（攻击面）</strong>，而密码学的铁律（安全靠数学不靠保密）让公开的底座站得住。托瓦尔兹的发布词值得抄录：「它不好看，先能用」——<strong>先能用，再让它对</strong>：与上册 Unix 哲学一脉相承。</p>
+<p>1988 年的蠕虫之夜（第五章）催生的应急响应机制，正是这个开放社区的自我修复能力：<strong>没有中央指挥，修复靠全球同行的协作本能</strong>——开放不只是许可证，是一种应急能力。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「互联网有一个总部。」</strong>没有。标准靠 RFC、名字靠协商、网络靠运营商合同——<strong>它是几十亿台机器共同遵守的一套文件与习惯</strong>。</p>
+<p><strong>「万维网=互联网。」</strong>万维网是互联网上的一个应用（1991 年出生）——邮件、文件传输、视频通话都早于它或与它并行。混淆两者的原因很简单：万维网太大、太成功。</p>
+<p><strong>「开放等于免费等于无政府。」</strong>开放有许可证（法律文件）、协作有维护者（分工明确）、互通有合同（对等互联的商务条款）——<strong>开放是一种治理形态，不是没有治理</strong>。</p>
+<h3 id="七-影响链-网的网改变了什么">七 影响链：网的网改变了什么</h3>
+<p>「不统一硬件只统一语言」的赌注，兑现了三个层级的自由。</p>
+<p><strong>接入的自由</strong>：任何网络、任何设备、任何厂商，说网际话即可入网——创新不再需要许可。<strong>竞争的自由</strong>：运营商层层互联、应用层层叠加——没有「总闸」可关。<strong>协作的自由</strong>：开放代码+全球志愿者——修复的速度超过攻击者的想象（多数时候）。</p>
+<p>一条线收束：<strong>互联网的伟大与麻烦是同一件事：没有老板</strong>——第七章不给结论，第八章继续算这笔账。</p>
+<aside class="aside shadow"><h4>替「统一管理更高效」说句话</h4><p>每次网络危机都有人提议：设一个世界互联网管理局，统一管理最高效。反方的历史账本：ARPANET 时代的统一管理（军方预算）确实高效，但那是一张几百台机器的网；今天的几十亿设备，任何单一机构都算不动全局——<strong>可扩展性本身就是分布式的理由</strong>（第八章 CAP 定理的亲戚）。而第六章的密码学给出了更深的回应：<strong>单一机构拥有全网钥匙的结构，等于给全世界的锁配万能钥匙</strong>。两边合读：<strong>互联网的无政府不是疏忽，是它在数学上唯一可行且在政治上唯一可持续的形态</strong>——这句话是本章的阴影与下一章的门口。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>网的网：不统一硬件，只统一语言——开放写在出生证上。</li><li>多主体地图：标准、名字、运营商、政府、用户——谁都在管谁都不管。</li><li>万维网是应用不是互联网：链接创造了内容之间的路。</li><li>开放的两枝：许可证写死自由，先能用再让它对。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>互联网的伟大与麻烦是同一件事：没有老板——它的秩序来自一套公开的文件、全球的批评，和数学给的保票。</p></aside>
+<h3 id="九-第三层-对等互联的商业账">九 第三层：对等互联的商业账</h3>
+<p>「网的网」能运转，靠运营商之间的两种合同：<strong>对等互联</strong>（两家网络互换流量，谁也不付钱——双方体量相当、互惠）与<strong>转接</strong>（小网络付钱，借大网络到达全网）。</p>
+<p>这张商业地图决定了你打开网页的速度：访问「与你有对等关系」的网络快，否则绕路多。<strong>技术中立之下，是真实的商业地理</strong>——海底光缆、交换中心、结算费率，都是这张地图的地标。</p>
+<p>它也解释了网络的演化方向：内容巨头自建全球网络与节点，与运营商对等互联——<strong>谁的用户多、内容多，谁的对等议价权大</strong>。梅特卡夫定律的商业版：接入数的平方，就是议价权的平方。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>网的网：不统一硬件，只统一语言。</li><li>多主体共治：标准、名字、运营商、政府、用户。</li><li>万维网是应用：链接创造了内容之间的路。</li><li>对等与转接：技术中立之下有商业地理。</li></ol>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="鲍勃·梅特卡夫 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3430"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">鲍勃·梅特卡夫</div><div class="en">BOB METCALFE</div><div class="yr">1946 —</div><div class="q">「一个网络的价值，随接入数的平方增长——这是网络的物理。」<small>1973 以太网</small></div><div class="kw"><span>以太网</span><span>梅特卡夫定律</span><span>局域网</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="蒂姆·伯纳斯-李 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">蒂姆·伯纳斯-李</div><div class="en">TIM BERNERS-LEE</div><div class="yr">1955 —</div><div class="q">「超文本加上网络，让每份文档都能指到别的文档——链接是新的路。」<small>1991 万维网</small></div><div class="kw"><span>万维网</span><span>超链接</span><span>开放标准</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="费尔南多·考巴托 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">费尔南多·考巴托</div><div class="en">FERNANDO CORBATO</div><div class="yr">1926 — 2019</div><div class="q">「一台机器几百个人用，得让每个人有自己的家。」<small>1961 分时系统</small></div><div class="kw"><span>分时</span><span>兼容分时系统</span><span>密码的普及</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="林纳斯·托瓦尔兹 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2b2b2b"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">林纳斯·托瓦尔兹</div><div class="en">LINUS TORVALDS</div><div class="yr">1969 —</div><div class="q">「我发布了 0.01 版并附言：它不好看，先能用。社区接着往下修。」<small>1991 Linux 0.01</small></div><div class="kw"><span>Linux</span><span>开源协作</span><span>先能用</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="理查德·斯托曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3630"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">理查德·斯托曼</div><div class="en">RICHARD STALLMAN</div><div class="yr">1953 —</div><div class="q">「软件的自由要写进许可证——自由的代码才守得住自由。」<small>1985 自由软件运动</small></div><div class="kw"><span>自由软件</span><span>GPL</span><span>许可证</span></div></div></div></div></section>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">八</div><h2>十亿人同时在线会怎样</h2><p class="q">拥塞、缓存、分布：规模的代价</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">一九八六年秋，一段几万字节的数据要从加州送到伯克利——按当时的线路能力，半天足够。结果用了七个小时。</p>
+<p>原因不是线路坏，是<strong>反馈失控</strong>：丢包 → 大家同时重发 → 更挤 → 更多丢包 → 更疯狂重发——网络被自己的「好心」挤塌了。工程师们看着这条「吞吐量崩塌曲线」，发明了拥塞控制：<strong>丢包=红灯，放慢一点；确认=绿灯，慢慢加速</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 378" role="img">
+<defs><marker id="gf2531-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2531-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2531-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="378" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2531-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2531-h{font-weight:600;fill:#201c18}.gf2531-m{fill:#8b8272}.gf2531-f{fill:#8b8272}.gf2531-r{fill:#8a3a24}.gf2531-t{fill:#2c4f5a}.gf2531-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2531-h gf2531-serif">拥塞：好心重传挤塌了桥</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">丢包越多越重发，越重发越丢——反馈失控的雪崩。</text>
+<polyline points="90,230 180,226 270,214 350,180 420,130 470,84" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="272" font-size="10.5" text-anchor="start" fill="#2c4f5a">轻载：人人愉快</text>
+<text x="420" y="272" font-size="10.5" text-anchor="start" fill="#8a3a24">过载：有效 throughput 反而下降</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#201c18">解药是让发送方「听见拥塞」：丢包=红灯，放慢一点；</text>
+<text x="60" y="326" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2531-h">收到确认=绿灯，慢慢加速——网络自己学会了踩刹车。</text>
+<text x="60" y="354" font-size="12" text-anchor="start" fill="#4a443c">全局的纪律：个体的重传自由，必须给整体的畅通让路。</text>
+</svg><figcaption>拥塞雪崩与解药：网络学会了自己踩刹车。</figcaption></figure>
+<h3 id="一-拥塞-好心挤塌了桥">一 拥塞：好心挤塌了桥</h3>
+<p>拥塞的本质是<strong>反馈失控</strong>：个体的重传自由（第五章的礼貌固执），在全局尺度上互踩。解药有两手：<strong>每端自觉</strong>（收到红灯就减速，缓缓加速——公平使用）；<strong>信号诚实</strong>（丢包如实上报，不粉饰）。</p>
+<p>全局的纪律一句话：<strong>个体的自由，必须给整体的畅通让路</strong>——这句话在金融下册的拥塞章（银行挤兑）出现过同款：恐慌时人人理性挤兑，整体瘫痪；网络里人人理性重传，整体瘫痪。<strong>解药也是同款：个体自觉+机制兜底。</strong></p>
+<h3 id="二-缓存-就近放副本">二 缓存：就近放副本</h3>
+<p>十亿人的规模，靠「源头直发」必死——数据搬不动。解药是<strong>缓存</strong>：热门的东西在离你近的地方放副本。</p>
+<p>你打开一个热门视频：它多半不是从源头发来的，是从城市里的分发节点、甚至你家小区的机房——<strong>第二次访问直接拿近处副本</strong>，源头的压力被分销掉了。代价：副本会旧——于是有「过期时间」的约定：到期回源刷新。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" role="img">
+<defs><marker id="gf2532-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2532-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2532-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="366" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2532-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2532-h{font-weight:600;fill:#201c18}.gf2532-m{fill:#8b8272}.gf2532-f{fill:#8b8272}.gf2532-r{fill:#8a3a24}.gf2532-t{fill:#2c4f5a}.gf2532-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2532-h gf2532-serif">缓存的哲学：就近放副本</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">热门的东西搬到离你近的地方——上册的梯子长进了网络。</text>
+<rect x="70" y="96" width="200" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="170" y="131" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2532-h">源头（很远）</text>
+<rect x="240" y="200" width="200" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="340" y="235" font-size="12.5" text-anchor="middle" fill="#a67f28" class="gf2532-h">区域副本（较近）</text>
+<rect x="430" y="110" width="190" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="525" y="145" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2532-h">你的附近（最近）</text>
+<path d="M270,150 L300,200" fill="none" stroke="#8b8272" stroke-width="1.6" marker-end="url(#gf2532-ar)" stroke-linecap="round"/>
+<path d="M440,220 L470,160" fill="none" stroke="#8b8272" stroke-width="1.6" marker-end="url(#gf2532-ar)" stroke-linecap="round"/>
+<text x="60" y="288" font-size="12" text-anchor="start" fill="#201c18">第二次访问直接拿近处副本——源头的压力被「分销」掉了。</text>
+<text x="60" y="314" font-size="12" text-anchor="start" fill="#4a443c">副本的代价：内容会旧——于是有「过期时间」的约定。</text>
+<text x="60" y="342" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2532-h">「就近副本」是十亿人规模的唯一解法：不搬数据，搬数据的位置。</text>
+</svg><figcaption>就近副本：不搬数据，搬数据的位置。</figcaption></figure>
+<p>上册的记忆梯子（寄存器→内存→硬盘）在这里长出了网络版：<strong>不搬数据，搬数据的位置</strong>——分层思想的三次登场（内存、存储、网络），是这本书最稳定的旋律。</p>
+<h3 id="三-分布-三选二的三角">三 分布：三选二的三角</h3>
+<p>把系统铺到几百台机器上，还有一个理论级的取舍，布鲁尔的三角：<strong>一致性</strong>（人人看到同一份数据）、<strong>可用性</strong>（永远有响应）、<strong>容许分区</strong>（机器之间失联时照常运转）——网络一断，三样最多拿两样。</p>
+<p>现实里「分区」必然发生（机器之间总会有断联的时刻），所以真正的选择在：<strong>保一致（宁可不服务）</strong>还是<strong>保可用（宁可给旧数据）</strong>——银行选前者（宁可拒绝也不能账目错），社交feed选后者（旧一点没关系）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 374" role="img">
+<defs><marker id="gf2533-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2533-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2533-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="374" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2533-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2533-h{font-weight:600;fill:#201c18}.gf2533-m{fill:#8b8272}.gf2533-f{fill:#8b8272}.gf2533-r{fill:#8a3a24}.gf2533-t{fill:#2c4f5a}.gf2533-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2533-h gf2533-serif">大规模的三选二</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一致性、可用、容许分区——布鲁尔的三角。</text>
+<polygon points="340,88 480,250 200,250" fill="#eee7d6" stroke="#d9d0bd" stroke-width="2"/>
+<text x="340" y="76" font-size="14" text-anchor="middle" fill="#8a3a24" class="gf2533-h">一致性</text>
+<text x="492" y="262" font-size="14" text-anchor="middle" fill="#2c4f5a" class="gf2533-h">可用性</text>
+<text x="190" y="262" font-size="14" text-anchor="middle" fill="#a67f28" class="gf2533-h">容许分区</text>
+<text x="340" y="168" font-size="12" text-anchor="middle" fill="#4a443c">网络一断，</text>
+<text x="340" y="190" font-size="12" text-anchor="middle" fill="#4a443c">三样只能保两样</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#201c18">分区（机器之间失联）在真实世界必然发生——所以实际是在</text>
+<text x="60" y="322" font-size="12" text-anchor="start" fill="#4a443c">「保一致（宁可不服务）」与「保可用（宁可给旧数据）」之间选。</text>
+<text x="60" y="350" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2533-h">上册的「不可能三角」亲戚：大规模系统的每一步都是取舍。</text>
+</svg><figcaption>大规模三角：一致性、可用性、容许分区。</figcaption></figure>
+<p><strong>「上册的不可能三角」亲戚</strong>：利率、汇率、资本流动；存储的快、大、便宜——这本系列每讲到一个新领域，都会遇到自己的三角。<strong>取舍意识，是工程的成人礼。</strong></p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：一个系统把数据复制到全球八个机房，声称「永不停服」。按 CAP 分析，这个声明哪里值得追问？</p>
+<p><strong>第一反应</strong>：八个机房，怎么会有停服时刻。</p>
+<p><strong>提示</strong>：八个机房之间失联的那一刻（必然发生），系统显示什么数据？</p>
+<p><strong>答案</strong>：追问的是<strong>「失联期间你看到的数据是哪一版」</strong>。若声明「绝不显示旧数据」，失联时必须拒绝服务（放弃可用）；若声明「永远有响应」，失联时部分机房给出的是旧版（放弃强一致）。两者都不声明，则涉嫌包装。<strong>「永不停服」的正确读法是「我们选了可用性，接受短暂不一致」</strong>——工程合同的诚实读法，就是把三角摆开问你选哪两样。金融下册的读者会心一笑：<strong>「稳赚不赔」的翻译是「先看赔率表」</strong>。</p>
+<p><strong>亲手验一次</strong>：断开家里无线网，用手机流量看一个视频网站——注意它提示「离线缓存」「已加载旧内容」了吗？<strong>你在亲眼看一次 CAP 的取舍：可用优先，版本妥协。</strong></p>
+<h3 id="五-第二层-账本的指纹树">五 第二层：账本的指纹树</h3>
+<p>分布式对账有一个优雅的工具：<strong>默克尔树</strong>。每页数据算指纹（哈希），相邻指纹再算指纹，层层向上——树根就是「全书指纹」。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+<defs><marker id="gf2534-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2534-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2534-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="340" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2534-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2534-h{font-weight:600;fill:#201c18}.gf2534-m{fill:#8b8272}.gf2534-f{fill:#8b8272}.gf2534-r{fill:#8a3a24}.gf2534-t{fill:#2c4f5a}.gf2534-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2534-h gf2534-serif">账本的指纹树</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">每页算指纹，相邻指纹再算指纹——树根就是全书指纹。</text>
+<path d="M90,194 L150,134" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M210,194 L150,134" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M330,194 L390,134" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M450,194 L390,134" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M150,134 L270,114" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M390,134 L270,114" fill="none" stroke="#8b8272" stroke-width="1.2" stroke-linecap="round"/>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#201c18">改任何一页，总指纹必变——千里之外也能一眼验出被动过。</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2534-h">这就是分布式系统「互相对账」的通用工具：信任靠算术，不靠客套。</text>
+<text x="60" y="316" font-size="12" text-anchor="start" fill="#4a443c">树的结构让它高效：只重算受影响的那条支路。</text>
+</svg><figcaption>指纹树：改任何一页，总指纹必变。</figcaption></figure>
+<p>对账流程从此极简：两边只交换树根——<strong>根相同，全部数据一致</strong>；根不同，沿树逐层下探，几分钟定位到不一致的那几页。改任何一页，总指纹必变——<strong>信任靠算术，不靠客套</strong>。</p>
+<p>这棵树是「副本互相校验」的通用工具：从版本管理到分布式数据库再到新兴的账本系统，全是它的地基。哈希一章（第六章）的工具，在规模章里长成了建筑。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「加机器就能加性能。」</strong> CAP 拦在门口：机器越多，失联概率越高，一致性越难——<strong>规模是取舍的深水区</strong>，不是堆料区。</p>
+<p><strong>「缓存让一切变快。」</strong>缓存让「第二次」变快，第一次照旧；且副本会旧——过期策略的每一步都是取舍。缓存的难点从来不是存，是<strong>什么时候失效</strong>。</p>
+<p><strong>「拥塞是运营商的问题。」</strong>拥塞是全体的行为问题——你家的每一台设备都是参与者。协议的自觉（听到红灯就减速）需要每个端点配合——<strong>网络的美德是分布式美德</strong>。</p>
+<h3 id="七-影响链-规模的代价清单">七 影响链：规模的代价清单</h3>
+<p>十亿人规模的互联网，付了三笔账，也挣了三笔利。</p>
+<p><strong>账单</strong>：一致性与可用性的取舍（永远无法全要）；副本的过期风险（旧数据偶尔伤害体验）；协调成本（标准、治理、修复全靠全球协作）。<strong>红利</strong>：就近副本让「全球内容秒开」成为日常；分布式让单点故障不再致命（第五章的渔网兑现）；规模本身成为创新平台——你今天的每一种「在线生活」，都站在这笔账的账本上。</p>
+<p>一条线收束：<strong>规模的代价从来不是隐藏成本，是显性的取舍</strong>——三选二的三角画在那里，每个系统都要签字认账。</p>
+<aside class="aside shadow"><h4>替「分布式必将取代一切」说句话</h4><p>「分布式信仰」近年高涨：一切中心化系统都被判定为落后。反方的账本同样真实：分布式带来的协调成本、一致性难题、攻击面扩大（人人可摸到副本），在许多小规模场景纯属自找——<strong>一间小店不需要八个机房</strong>。正方的边界也清晰：跨地域、高并发、不容单点的场景，分布式是唯一解。两边合读：<strong>架构跟着问题走，不跟着信仰走</strong>——本册的方法论又一次生效：先看约束（CAP），再看需求（规模与容错），最后选型。所有「必将取代」的句式，都值得先画一遍三角。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>拥塞是反馈失控：丢包红灯减速、确认绿灯加速——个体的自由给整体让路。</li><li>缓存=就近副本：不搬数据搬位置，代价是副本会旧。</li><li>CAP 三选二：一致性、可用、容许分区——分区必然发生，取舍必须签字。</li><li>默克尔树：信任靠算术——改任何一页，总指纹必变。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>十亿人的规模没有奇迹，只有取舍：三选二的三角、就近的副本、自觉的减速——互联网的成人礼，是把「全都要」翻译成「选两样」。</p></aside>
+<h3 id="九-第三层-分发网的一天">九 第三层：分发网的一天</h3>
+<p>就近副本（缓存）放到全球尺度，就是<strong>内容分发网</strong>：几万个节点铺在城市里，热门内容预先铺货。</p>
+<p>它的一天这样运转：清晨，热门赛事的片段被推到各大区节点；午间，某段突然爆红——分发网监测到某节点的命中率飙升，自动加大铺货；夜间，热度退潮，冷内容逐渐清仓。<strong>推与拉、热与冷、命中与回源</strong>——图书馆学（上册第六章的数据库）在地理尺度上的重演。</p>
+<p>它顺手解决了一个哲学问题：<strong>「十亿人同时看同一场比赛」为什么没把源头挤爆</strong>——因为「同时看」的十亿人，各自面对的是身边的副本。规模的最终答案不是更强的源头，是<strong>把源头复制到 everywhere</strong>。</p>
+<h3 id="十-一分钟复习">十 一分钟复习</h3>
+<ol><li>拥塞控制：丢包红灯减速，确认绿灯加速。</li><li>就近副本：不搬数据搬位置，代价是会旧。</li><li>CAP 三选二：取舍必须签字。</li><li>指纹树：对账靠算术，改一页根必变。</li></ol>
+<h3 id="十一-第三层-全球宕机日的复盘">十一 第三层：全球宕机日的复盘</h3>
+<p>近年几次「半个互联网打不开」的事故，复盘的形状高度相似：</p>
+<p><strong>起因</strong>：一家核心服务商的一次配置错误或一次软件更新；<strong>放大</strong>：它的客户遍及全球——一处故障，处处体验；<strong>持续</strong>：修复要靠那一家服务商的工程师——<strong>全网在等一个房间里的几个人</strong>；<strong>反思</strong>：更多的冗余（多服务商备份）与更慢的变更（灰度发布）被写进行业守则。</p>
+<p>三次复盘共有的教益，与第七章呼应：<strong>没有老板，意味着也没有「一个按钮能修好一切」</strong>——分布式的自愈能力覆盖常见故障，但「核心中的核心」出错时，全网只能一起等。这不是设计的失败，是规模的真实形状：<strong>冗余可以买到「坏一个不疼」，买不到「永不出错」</strong>。塔勒布的句式最后一次出现：别问会不会再发生，问自己出事时站不站得住。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="埃里克·布鲁尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">埃里克·布鲁尔</div><div class="en">ERIC BREWER</div><div class="yr">1967 —</div><div class="q">「一致性、可用、容许分区——大规模系统三样最多拿两样。」<small>2000 CAP 猜想</small></div><div class="kw"><span>CAP 定理</span><span>大规模系统</span><span>BASE 思路</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="拉尔夫·默克尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">拉尔夫·默克尔</div><div class="en">RALPH MERKLE</div><div class="yr">1952 —</div><div class="q">「把哈希叠成树，改任何一片，树根就变——账本的指纹。」<small>1979 默克尔树</small></div><div class="kw"><span>默克尔树</span><span>哈希结构</span><span>分布式账本</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="高锟 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">高锟</div><div class="en">CHARLES K. KAO</div><div class="yr">1933 — 2018</div><div class="q">「玻璃的纯度做上去，光就能跑一千公里——大家说我想得太远。」<small>1966 光纤构想</small></div><div class="kw"><span>光纤通信</span><span>超纯玻璃</span><span>诺奖 2009</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="马丁·库珀 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3a3a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">马丁·库珀</div><div class="en">MARTIN COOPER</div><div class="yr">1928 —</div><div class="q">「电话不该拴在墙上——第一次手持通话，我打给了对手。」<small>1973 手持移动电话</small></div><div class="kw"><span>手持电话</span><span>蜂窝概念</span><span>对手接线</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="戈登·摩尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3430"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">戈登·摩尔</div><div class="en">GORDON MOORE</div><div class="yr">1929 — 2023</div><div class="q">「带宽与晶体管一起变宽变密——网络的地质年代由两条曲线写就。」<small>1965 经验曲线</small></div><div class="kw"><span>摩尔定律</span><span>带宽曲线</span><span>产业节拍</span></div></div></div></div></section>
+<section class="chap" id="ch9"><div class="chap-head"><div class="chap-no">尾</div><h2>计算机下不给「消失」，给「副本」</h2><p class="q">网上发出去的东西为什么收不回来</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">八段旅程走完，回到那句「明早球赛改九点」：它被切成包、查了地址、逐跳问路、握手确认、绕过断线、加了密、跨过运营商、在缓存里留了几个副本——一秒钟走完了两百年。</p>
+<p>这一册的收束是一句反常识的话：<strong>网上发出去的东西，收不回来。</strong></p>
+<p>不是技术不行——是因为每台途经的机器都可能留副本（缓存）、每个收件人都可能保存、每个副本都可能再复制。<strong>「删除」在分布式世界没有统一语义</strong>：你删的是你那一份数据，网络上的其他副本，各有各的生命周期。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="gf2535-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2535-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2535-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2535-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2535-h{font-weight:600;fill:#201c18}.gf2535-m{fill:#8b8272}.gf2535-f{fill:#8b8272}.gf2535-r{fill:#8a3a24}.gf2535-t{fill:#2c4f5a}.gf2535-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="17" text-anchor="start" fill="#201c18" class="gf2535-h gf2535-serif">计算机下能给你的，和你别向它要的</text>
+<rect x="60" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="106" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2535-h">可以带走</text>
+<text x="74" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 一条消息的八段旅程</text>
+<text x="74" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 拆包-寻路-收包-组装</text>
+<text x="74" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 协议=写下来的礼貌</text>
+<text x="74" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 公开的锁与哈希指纹</text>
+<text x="74" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 规模=取舍的三角</text>
+<rect x="370" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="510" y="106" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2535-h">别向它要</text>
+<text x="384" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 绝对不丢的传输</text>
+<text x="384" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 绝对看不见的通信</text>
+<text x="384" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 「网上会消失」的幻想</text>
+<text x="384" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 网络作为道德主体</text>
+<text x="384" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 万能的防黑客</text>
+<text x="60" y="286" font-size="12.5" text-anchor="start" fill="#201c18">网上发出去的东西，收不回来——副本的哲学是这一册的收束。</text>
+<text x="60" y="310" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2535-h">发消息之前想三秒，比任何技术都管用。</text>
+</svg><figcaption>计算机下能给你的，和你别向它要的。</figcaption></figure>
+<h3 id="一-八段旅程-八个-如果没人管">一 八段旅程，八个「如果没人管」</h3>
+<p>每章末尾那个固定问题的答案，合起来是一张危险清单：</p>
+<p><strong>没人管地址</strong>——消息找不到门牌；<strong>没人管拆包</strong>——线路被巨包独占，全网卡死；<strong>没人管路由</strong>——包进环圈，直到耗尽生命；<strong>没人管协议</strong>——各说各话，谁都听不懂；<strong>没人管冗余</strong>——断一段就全瘫；<strong>没人管加密</strong>——途中所有人都能读你的信；<strong>没人管互联</strong>——每个网络自立王国，谁也出不了门；<strong>没人管拥塞</strong>——好心重发挤塌全网。</p>
+<p>八个「如果」的反面，就是八件日常设施——<strong>你从未注意它们，因为它们运转得太好</strong>。</p>
+<h3 id="二-三个可以带走的东西">二 三个可以带走的东西</h3>
+<p><strong>一副流程眼镜</strong>：拆包→寻路→收包→组装——看懂它，新闻里的「光缆断了」「网络攻击」「全球宕机」都有了机制坐标。<strong>一份信任清单</strong>：地址是定位、协议是礼貌、加密是数学、副本是现实——<strong>信任分层，各有各的依据</strong>。<strong>一个取舍习惯</strong>：CAP 三选二、缓存会旧、冗余要钱——<strong>听到「完美方案」先画三角</strong>。</p>
+<h3 id="三-留给下一辑的问题">三 留给下一辑的问题</h3>
+<p>计算机两册讲完了机器的两面：一台机器的谜题是边界（什么算不出来），一堆机器的谜题是信任（凭什么信对面）。</p>
+<p>第四辑还有两册，对象换成了「会变的机器」：<strong>人工智能</strong>。上册问：它是怎么「学」的——从例子里找规律，跟背答案有什么区别？下册问：它做的决定算谁的——学会之后被交出去做决定，出了错谁负责？</p>
+<p>预告一句方法论：<strong>机器不神奇，机器是被造出来的</strong>——被造出来的东西，就有说明书。下一册，我们去读那份说明书。</p>
+<aside class="status"><b>两册计算机的尺子小结</b><p>「允许过时」的尺子：性能数字、产品形态、治理结构都会变；不变的机制是——拆包、握手、确认、公开的锁、就近副本、三选二。<strong>记住机制，核对时点。</strong></p></aside>
+<h3 id="四-一分钟收束全册">四 一分钟收束全册</h3>
+<ol><li>八段旅程：地址、拆包、路由、协议、冗余、加密、互联、规模。</li><li>信任分层：定位靠地址、礼貌靠协议、保密靠数学、规模靠取舍。</li><li>副本的哲学：发出去的收不回——发之前想三秒。</li><li>网络的美德是分布式美德：个体的自由，给整体让路。</li></ol></section>
+<section class="chap" id="ch10"><div class="chap-head"><div class="chap-no">附</div><h2>附录：年表、术语、索引与对照表</h2><p class="q">想把这本书当成工具，从这里查</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p>本附录六节：<strong>一 方法年表</strong>、<strong>二 二十五问索引</strong>、<strong>三 二十五术语</strong>、<strong>四 一条消息的八步卡</strong>、<strong>五 加密小对照</strong>、<strong>六 想继续读的清单</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" role="img">
+<defs><marker id="gf2536-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2536-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2536-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="284" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2536-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2536-h{font-weight:600;fill:#201c18}.gf2536-m{fill:#8b8272}.gf2536-f{fill:#8b8272}.gf2536-r{fill:#8a3a24}.gf2536-t{fill:#2c4f5a}.gf2536-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="17" text-anchor="start" fill="#201c18" class="gf2536-h gf2536-serif">两百年，十四个坐标</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">从电报到万维网——每格都在把距离变短。</text>
+<circle cx="80.0" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="80.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2536-h">电报</text>
+<circle cx="154.28571428571428" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="154.28571428571428" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2536-h">跳频专利</text>
+<circle cx="228.57142857142858" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="228.57142857142858" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2536-h">愿景备忘录</text>
+<circle cx="302.8571428571429" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="302.8571428571429" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2536-h">ARPANET</text>
+<circle cx="377.14285714285717" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="377.14285714285717" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2536-h">电子邮件@</text>
+<circle cx="451.42857142857144" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="451.42857142857144" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2536-h">TCP/IP</text>
+<circle cx="525.7142857142858" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="525.7142857142858" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2536-h">万维网</text>
+<circle cx="600.0" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="600.0" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2536-h">无处不在</text>
+<text x="160" y="216" font-size="9.5" text-anchor="middle" fill="#a67f28" class="gf2536-h">1976 公钥</text>
+<text x="340" y="216" font-size="9.5" text-anchor="middle" fill="#a67f28" class="gf2536-h">1988 蠕虫</text>
+<text x="520" y="216" font-size="9.5" text-anchor="middle" fill="#a67f28" class="gf2536-h">2000 CAP</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#4a443c">金色的是规矩与教训：网络的问题从来不是新问题。</text>
+<text x="80" y="260" font-size="10.5" text-anchor="start" fill="#8b8272">轴上间隔不等比：越近，事件越密。</text>
+</svg><figcaption>两百年压成一条轴：网络的问题从来不是新问题。</figcaption></figure>
+<h3 id="一-年表-从电报到万维网">一 年表：从电报到万维网</h3>
+<table><thead><tr><th>年代</th><th>事件</th><th>与本书哪章有关</th></tr></thead><tbody><tr><td>1844</td><td>电报开通：中继、编码、重发的祖先</td><td>五</td></tr><tr><td>1942</td><td>拉玛的跳频专利</td><td>五</td></tr><tr><td>1962</td><td>利克利德的「人机共生」备忘录</td><td>一</td></tr><tr><td>1964—1965</td><td>巴兰与戴维斯分别提出分布式/分组交换</td><td>二</td></tr><tr><td>1966</td><td>泰勒立项 ARPANET</td><td>一</td></tr><tr><td>1969</td><td>四节点连通；克莱因罗克的首个节点</td><td>二 / 三</td></tr><tr><td>1971</td><td>汤姆林森的电子邮件与 @</td><td>一</td></tr><tr><td>1972</td><td>网际演示：货车在两种网络间穿梭</td><td>四 / 七</td></tr><tr><td>1973</td><td>梅特卡夫的以太网</td><td>七</td></tr><tr><td>1974</td><td>瑟夫与卡恩的 TCP 提案</td><td>四 / 七</td></tr><tr><td>1976</td><td>迪菲与赫尔曼的公钥思想</td><td>六</td></tr><tr><td>1977</td><td>RSA 三人组</td><td>六</td></tr><tr><td>1982—1985</td><td>兰伯特的拜占庭将军；斯托曼的自由软件</td><td>四 / 七</td></tr><tr><td>1988</td><td>蠕虫之夜：应急响应诞生</td><td>五</td></tr><tr><td>1991</td><td>万维网公布；Linux 0.01 发布</td><td>七</td></tr><tr><td>2000</td><td>布鲁尔的 CAP 猜想</td><td>八</td></tr></tbody></table>
+<h3 id="二-二十五问索引">二 二十五问索引</h3>
+<table><thead><tr><th>问题</th><th>出自哪章</th></tr></thead><tbody><tr><td>消息怎么被定位？</td><td>一</td></tr><tr><td>名字和地址什么关系？</td><td>一</td></tr><tr><td>查号台怎么分工？</td><td>一</td></tr><tr><td>@ 是谁发明的？</td><td>一</td></tr><tr><td>为什么拆开反而更快？</td><td>二</td></tr><tr><td>包里装着什么？</td><td>二</td></tr><tr><td>乱序怎么拼回？</td><td>二</td></tr><tr><td>路由表是什么？</td><td>三</td></tr><tr><td>表错了会怎样？</td><td>三</td></tr><tr><td>顺序是谁保证的？</td><td>三</td></tr><tr><td>握手为什么三次？</td><td>四</td></tr><tr><td>确认与重传怎么工作？</td><td>四</td></tr><tr><td>分层为什么是信封？</td><td>四</td></tr><tr><td>RFC 是什么？</td><td>四</td></tr><tr><td>时序问题怎么解？</td><td>四</td></tr><tr><td>渔网结构好在哪？</td><td>五</td></tr><tr><td>退避是什么？</td><td>五</td></tr><tr><td>跳频的智慧？</td><td>五</td></tr><tr><td>公开的锁怎么工作？</td><td>六</td></tr><tr><td>当众怎么商量秘密？</td><td>六</td></tr><tr><td>哈希指纹是什么？</td><td>六</td></tr><tr><td>网际语言是什么？</td><td>七</td></tr><tr><td>万维网和互联网什么关系？</td><td>七</td></tr><tr><td>拥塞怎么治？</td><td>八</td></tr><tr><td>CAP 三选二是什么？</td><td>八</td></tr></tbody></table>
+<h3 id="三-二十五术语">三 二十五术语</h3>
+<p>地址 / 名字系统 / 缓存 / @ / 分组 / 序号 / 校验 / 乱序 / 路由表 / 一跳 / 黑洞 / 环路 / 握手 / 确认（ACK）/ 重传 / 退避 / 协议分层 / RFC / 网状冗余 / 跳频 / 公钥与私钥 / 钥匙协商 / 哈希 / 对等互联 / CAP。</p>
+<p>（每个术语在正文首现处均有完整解释，此处供复习检索。）</p>
+<h3 id="四-一条消息的八步卡">四 一条消息的八步卡</h3>
+<table><thead><tr><th>步</th><th>动作</th><th>如果没人管</th></tr></thead><tbody><tr><td>1 地址</td><td>名字查地址，找到门牌</td><td>消息送不到</td></tr><tr><td>2 拆包</td><td>切成小块，带地址序号校验</td><td>巨包独占线路</td></tr><tr><td>3 路由</td><td>逐跳查表，交给下一站</td><td>包进环圈迷路</td></tr><tr><td>4 协议</td><td>握手、确认、道别</td><td>各说各话</td></tr><tr><td>5 冗余</td><td>断线绕行、退避重试</td><td>一断全瘫</td></tr><tr><td>6 加密</td><td>协商钥匙、指纹随行</td><td>途中被读被改</td></tr><tr><td>7 互联</td><td>网际语言跨网接力</td><td>出不了自己的网</td></tr><tr><td>8 规模</td><td>就近副本、拥塞减速</td><td>重发挤塌全网</td></tr></tbody></table>
+<h3 id="五-加密小对照">五 加密小对照</h3>
+<table><thead><tr><th></th><th>对称加密</th><th>非对称加密</th></tr></thead><tbody><tr><td>钥匙数</td><td>一把（双方共用）</td><td>两把（公钥+私钥）</td></tr><tr><td>速度</td><td>快</td><td>慢</td></tr><tr><td>钥匙分发</td><td>死结（怎么送过去）</td><td>公钥随便发</td></tr><tr><td>日常用法</td><td>实际数据传输</td><td>协商对称钥匙、签名</td></tr></tbody></table>
+<p><strong>合流的用法</strong>：先用非对称协商出临时钥匙，再换对称快车道——两代技术各干擅长的事。</p>
+<h3 id="六-想继续读的清单">六 想继续读的清单</h3>
+<ul><li><strong>克莱因罗克的排队论科普文章</strong>：网络等待的数学雏形；</li><li><strong>兰伯特的「拜占庭将军」原文注释版</strong>：分布式信任的起点；</li><li><strong>迪菲与赫尔曼《密码学的新方向》</strong>：一篇改变一切的论文；</li><li><strong>伯纳斯-李《编织万维网》</strong>： generosity 也是设计的亲历史；</li><li>上册《一台机器怎么什么都能算？》——两册连读：机器与网络互为表里。</li><li>下一册：<strong>《它是在学，还是在背？》</strong>——人工智能上卷，机器怎么「学」。</li></ul>
+<h3 id="七-章末题速查">七 章末题速查</h3>
+<table><thead><tr><th>章</th><th>题</th><th>考的那个机制</th></tr></thead><tbody><tr><td>一</td><td>查号台罢工</td><td>缓存与渐瘫</td></tr><tr><td>二</td><td>抗毁与效率的交集</td><td>约束相同则解相同</td></tr><tr><td>三</td><td>乱序到达的文字</td><td>智能放在两端</td></tr><tr><td>四</td><td>旧协议的新邻居</td><td>共同语优于翻译</td></tr><tr><td>五</td><td>家里的无缝切换</td><td>多路径+自动切换</td></tr><tr><td>六</td><td>万能钥匙的提议</td><td>单点毁全局</td></tr><tr><td>七</td><td>密码与密钥</td><td>两层各自站岗</td></tr><tr><td>八</td><td>八机房「永不停服」</td><td>CAP 的诚实读法</td></tr></tbody></table>
+<h3 id="八-这一册的十八个数">八 这一册的十八个数</h3>
+<ul><li><strong>1844</strong>：电报的第一声「点划」；</li><li><strong>3</strong>：三次握手；</li><li><strong>1</strong>：一颗芯（Chapter 7 的分时旧事）与一个 @；</li><li><strong>19 万美元</strong>：ARPANET 的立项预算；</li><li><strong>4 台</strong>：ARPANET 的首批机器；</li><li><strong>2 个字母</strong>：第一夜送出的 LOGIN 的一半；</li><li><strong>1972</strong>：货车演示年；</li><li><strong>13</strong>：名字系统根集群的门铃数（任一失效其余照常）；</li><li><strong>1976</strong>：公钥思想论文年；</li><li><strong>2</strong>：两把钥匙（公钥与私钥）；</li><li><strong>数百位</strong>：现代密钥的位数（示意）；</li><li><strong>1988</strong>：蠕虫之夜，数千台机器瘫痪；</li><li><strong>1985/1991</strong>：自由软件与 Linux 0.01；</li><li><strong>3</strong>：CAP 三选二；</li><li><strong>8 个</strong>：八章的旅程段数；</li><li><strong>< 1 秒</strong>：你那条消息的全程耗时；</li><li><strong>几百个</strong>：打开一个网页的包数（示意）；</li><li><strong>0</strong>：能让全网消失的单一机构数量。</li></ul>
+<p><strong>压轴的一句话</strong>：互联网最深的发明不是任何一台机器，而是「没有老板也能运转」的秩序——它的两根支柱是公开的规矩与数学的信任。</p></section>
+<div class="footer">
+  <p><b>《一条消息是怎么送到的？》</b>· 第二十六册 计算机下卷 · 全本 · 序章至附录</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>tools/bookkit.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

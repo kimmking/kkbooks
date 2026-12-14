@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="352" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">万维网：给每份文档一个门牌</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">超链接让文档互相指路——「引用」变成了「点击」。</text>
+<rect x="110" y="110" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="160" y="135" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">文档 A</text>
+<rect x="340" y="96" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="390" y="121" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">文档 B</text>
+<rect x="540" y="130" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="590" y="155" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">文档 C</text>
+<rect x="240" y="200" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="290" y="225" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">文档 D</text>
+<rect x="470" y="210" width="100" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="520" y="235" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">文档 E</text>
+<path d="M160,110 L340,96" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M390,96 L540,130" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M160,130 L240,200" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M290,200 L470,210" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M340,136 L240,200" fill="none" stroke="#a67f28" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="60" y="274" font-size="12.5" text-anchor="start" fill="#201c18">链接的发明没有创造新内容——它创造了内容之间的路。</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#4a443c">1991 年公布时附带三样赠品：免费使用、开放标准、不收专利费。</text>
+<text x="60" y="328" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">开放的决定让万维网长成了「大家的网」—— generosity 也是设计。</text>
+</svg>

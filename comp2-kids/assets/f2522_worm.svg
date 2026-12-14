@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">1988 年的一夜：规模误判的代价</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一段想「数一数网有多大」的程序，复制过了头。</text>
+<rect x="70" y="96" width="540" height="110" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">① 一个学生写了段程序，想在全网复制少量副本做统计；</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">② 代码里防复制的判断有一个漏洞，在某些机器上失控狂增；</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">③ 一夜之间数千台机器瘫痪——当年全网的规模，就这么大。</text>
+<text x="60" y="234" font-size="12" text-anchor="start" fill="#201c18">事件的两件遗产：应急响应组织成立（电话热线模式沿用至今）；</text>
+<text x="60" y="260" font-size="12" text-anchor="start" fill="#4a443c">「无害的意图」挡不住有害的后果——写网络程序要为最坏情形设计。</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">尺度不是细节：上册第六章的溢出，在这一夜长出了社会版。</text>
+</svg>

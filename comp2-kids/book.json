@@ -1,0 +1,546 @@
+{
+ "title": "一条消息是怎么送到的？",
+ "sub": "从一次发送到一次抵达 · 25 个关于「网络」的问题",
+ "vol": "第二十六册 · 计算机下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一条消息",
+ "coverB": "是怎么送到的？",
+ "meta": "第二十六册 · 计算机下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 两百年",
+ "out": "comp2",
+ "footer": "<b>《一条消息是怎么送到的？》</b>· 第二十六册 计算机下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "licklider": {
+   "nm": "约瑟夫·利克利德",
+   "en": "J. C. R. LICKLIDER",
+   "yr": "1915 — 1990",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "人机共生：让机器管机械的活，人管判断的活——网络是共生的大厅。",
+   "qs": "1962 星际网络备忘录",
+   "kw": [
+    "人机共生",
+    "星际网络",
+    "ARPANET 蓝图"
+   ]
+  },
+  "taylor": {
+   "nm": "罗伯特·泰勒",
+   "en": "ROBERT TAYLOR",
+   "yr": "1932 — 2017",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "三个终端三套口令的日子太蠢了——把网络连起来，问题少三分之二。",
+   "qs": "1966 ARPANET 立项",
+   "kw": [
+    "ARPANET 立项",
+    "交互计算",
+    "远景押注"
+   ]
+  },
+  "tomlinson": {
+   "nm": "雷·汤姆林森",
+   "en": "RAY TOMLINSON",
+   "yr": "1941 — 2016",
+   "robe": "#38322c",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "我挑了 @，因为它是最少用在人名里的符号。",
+   "qs": "1971 电子邮件与@",
+   "kw": [
+    "电子邮件",
+    "@符号",
+    "跨机通信"
+   ]
+  },
+  "postel": {
+   "nm": "乔恩·波斯特尔",
+   "en": "JON POSTEL",
+   "yr": "1943 — 1998",
+   "robe": "#3c3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "receding",
+   "q": "对实现保守，对发送宽容——网络的第一句处世格言。",
+   "qs": "1981 罗布斯塔原则",
+   "kw": [
+    "RFC 编辑",
+    "域名管理",
+    "罗布斯塔原则"
+   ]
+  },
+  "baran": {
+   "nm": "保罗·巴兰",
+   "en": "PAUL BARAN",
+   "yr": "1926 — 2011",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "让网络像渔网：剪破一角，其余照用。",
+   "qs": "1964 分布式通信",
+   "kw": [
+    "分布式网络",
+    "分组思想",
+    "抗毁设计"
+   ]
+  },
+  "davies": {
+   "nm": "唐纳德·戴维斯",
+   "en": "DONALD DAVIES",
+   "yr": "1924 — 2000",
+   "robe": "#343a3e",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "把消息切成小包，每个包自己找路——起名分组的人。",
+   "qs": "1965 分组交换命名",
+   "kw": [
+    "分组交换",
+    "英国国家物理实验室",
+    "包"
+   ]
+  },
+  "roberts": {
+   "nm": "拉里·罗伯茨",
+   "en": "LARRY ROBERTS",
+   "yr": "1937 — 2018",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "把四台机器连起来试试——ARPANET 的第一张网。",
+   "qs": "1969 ARPANET 首连",
+   "kw": [
+    "ARPANET 首任",
+    "资源分享",
+    "组网工程"
+   ]
+  },
+  "kleinrock": {
+   "nm": "伦纳德·克莱因罗克",
+   "en": "LEONARD KLEINROCK",
+   "yr": "1934 —",
+   "robe": "#3c3630",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "排队论早就在等我：包会排队，队列有公式。",
+   "qs": "1969 首个节点上线",
+   "kw": [
+    "排队论",
+    "首个节点",
+    "分组理论"
+   ]
+  },
+  "cerf": {
+   "nm": "文顿·瑟夫",
+   "en": "VINTON CERF",
+   "yr": "1943 —",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "让不同的网络彼此听懂——TCP/IP 是翻译官的宪法。",
+   "qs": "1974 TCP 提案",
+   "kw": [
+    "TCP/IP",
+    "互联网之父",
+    "听障与文本"
+   ]
+  },
+  "kahn": {
+   "nm": "罗伯特·卡恩",
+   "en": "ROBERT KAHN",
+   "yr": "1938 —",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "演示那天，一辆货车拉着一台机器在两种网络间穿梭——它都听懂了。",
+   "qs": "1972 网际演示",
+   "kw": [
+    "TCP 共同作者",
+    "网际互联",
+    "演示"
+   ]
+  },
+  "lambert": {
+   "nm": "莱斯利·兰伯特",
+   "en": "LESLIE LAMPORT",
+   "yr": "1941 —",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "分布式系统里，你不知道消息先到还是先到——时序要自己定。",
+   "qs": "1982 拜占庭将军",
+   "kw": [
+    "分布式时序",
+    "拜占庭容错",
+    "共识"
+   ]
+  },
+  "morse": {
+   "nm": "塞缪尔·莫尔斯",
+   "en": "SAMUEL MORSE",
+   "yr": "1791 — 1872",
+   "robe": "#423a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "q": "电线抢在马蹄前面——中继站让消息比马快。",
+   "qs": "1844 电报",
+   "kw": [
+    "电报",
+    "摩尔斯码",
+    "中继站"
+   ]
+  },
+  "lamarr": {
+   "nm": "海蒂·拉玛",
+   "en": "HEDY LAMMAR",
+   "yr": "1914 — 2000",
+   "robe": "#3f4038",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "q": "钢琴卷筒换一段，信号换一个频率——敌人在一个频点堵不住我。",
+   "qs": "1942 跳频专利",
+   "kw": [
+    "跳频扩频",
+    "演员发明家",
+    "Wi-Fi 前身"
+   ]
+  },
+  "rtapmorris": {
+   "nm": "罗伯特·塔潘·莫里斯",
+   "en": "ROBERT T. MORRIS",
+   "yr": "1965 —",
+   "robe": "#2b2b2b",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "我本想数一数网有多大——蠕虫跑得比我的判断快。",
+   "qs": "1988 蠕虫事件",
+   "kw": [
+    "蠕虫",
+    "应急响应 CERT",
+    "尺度误判"
+   ]
+  },
+  "diffe": {
+   "nm": "惠特菲尔德·迪菲",
+   "en": "WHITFIELD DIFFIE",
+   "yr": "1944 —",
+   "robe": "#38322c",
+   "disc": "#e9dfc9",
+   "hair": "wild",
+   "beard": "wide",
+   "face": "wide",
+   "q": "密钥不用先见面送——公开的锁，私有的钥匙。",
+   "qs": "1976 新方向",
+   "kw": [
+    "公钥思想",
+    "密钥分发",
+    "隐私布道"
+   ]
+  },
+  "hellman": {
+   "nm": "马丁·赫尔曼",
+   "en": "MARTIN HELLMAN",
+   "yr": "1945 —",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "两个人在众目睽睽下商量秘密，窃听者听完还是不知道。",
+   "qs": "1976 密钥协商",
+   "kw": [
+    "Diffie-Hellman",
+    "公开协商",
+    "指数难题"
+   ]
+  },
+  "rivest": {
+   "nm": "罗纳德·里维斯特",
+   "en": "RON RIVEST",
+   "yr": "1947 —",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "读了一篇论文，我们仨花了一个晚上造出 RSA 的雏形。",
+   "qs": "1977 RSA",
+   "kw": [
+    "RSA",
+    "因数难题",
+    "S 族三人"
+   ]
+  },
+  "shamir": {
+   "nm": "阿迪·沙米尔",
+   "en": "ADI SHAMIR",
+   "yr": "1952 —",
+   "robe": "#343a3c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "short",
+   "face": "wide",
+   "q": "秘密可以拆成三片，两片凑不出一整句——门限是把秘密切片。",
+   "qs": "1979 门限方案",
+   "kw": [
+    "门限秘密",
+    "RSA 的 S",
+    "零知识"
+   ]
+  },
+  "adleman": {
+   "nm": "伦纳德·阿德勒曼",
+   "en": "LEONARD ADLEMAN",
+   "yr": "1945 —",
+   "robe": "#423c34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "R 里的 A 本来是打酱油的——后来我用 DNA 算了一道难题。",
+   "qs": "1977 RSA 的 A",
+   "kw": [
+    "RSA 的 A",
+    "DNA 计算",
+    "病毒学"
+   ]
+  },
+  "zimmermann": {
+   "nm": "菲尔·齐默尔曼",
+   "en": "PHIL ZIMMERMANN",
+   "yr": "1954 —",
+   "robe": "#2f2f2f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "加密不该是奢侈品——我把程序发布出去，让法律追着问。",
+   "qs": "1991 开源加密",
+   "kw": [
+    "开源加密",
+    "公民自由",
+    "出口管制之争"
+   ]
+  },
+  "metcalfe": {
+   "nm": "鲍勃·梅特卡夫",
+   "en": "BOB METCALFE",
+   "yr": "1946 —",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "一个网络的价值，随接入数的平方增长——这是网络的物理。",
+   "qs": "1973 以太网",
+   "kw": [
+    "以太网",
+    "梅特卡夫定律",
+    "局域网"
+   ]
+  },
+  "bernerslee": {
+   "nm": "蒂姆·伯纳斯-李",
+   "en": "TIM BERNERS-LEE",
+   "yr": "1955 —",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "超文本加上网络，让每份文档都能指到别的文档——链接是新的路。",
+   "qs": "1991 万维网",
+   "kw": [
+    "万维网",
+    "超链接",
+    "开放标准"
+   ]
+  },
+  "corbato": {
+   "nm": "费尔南多·考巴托",
+   "en": "FERNANDO CORBATO",
+   "yr": "1926 — 2019",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "一台机器几百个人用，得让每个人有自己的家。",
+   "qs": "1961 分时系统",
+   "kw": [
+    "分时",
+    "兼容分时系统",
+    "密码的普及"
+   ]
+  },
+  "torvalds": {
+   "nm": "林纳斯·托瓦尔兹",
+   "en": "LINUS TORVALDS",
+   "yr": "1969 —",
+   "robe": "#2b2b2b",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "我发布了 0.01 版并附言：它不好看，先能用。社区接着往下修。",
+   "qs": "1991 Linux 0.01",
+   "kw": [
+    "Linux",
+    "开源协作",
+    "先能用"
+   ]
+  },
+  "stromman": {
+   "nm": "理查德·斯托曼",
+   "en": "RICHARD STALLMAN",
+   "yr": "1953 —",
+   "robe": "#3c3630",
+   "disc": "#e9dfc9",
+   "hair": "wild",
+   "beard": "wide",
+   "face": "wide",
+   "q": "软件的自由要写进许可证——自由的代码才守得住自由。",
+   "qs": "1985 自由软件运动",
+   "kw": [
+    "自由软件",
+    "GPL",
+    "许可证"
+   ]
+  },
+  "brewer": {
+   "nm": "埃里克·布鲁尔",
+   "en": "ERIC BREWER",
+   "yr": "1967 —",
+   "robe": "#343a42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "一致性、可用、容许分区——大规模系统三样最多拿两样。",
+   "qs": "2000 CAP 猜想",
+   "kw": [
+    "CAP 定理",
+    "大规模系统",
+    "BASE 思路"
+   ]
+  },
+  "merkle": {
+   "nm": "拉尔夫·默克尔",
+   "en": "RALPH MERKLE",
+   "yr": "1952 —",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "把哈希叠成树，改任何一片，树根就变——账本的指纹。",
+   "qs": "1979 默克尔树",
+   "kw": [
+    "默克尔树",
+    "哈希结构",
+    "分布式账本"
+   ]
+  },
+  "gao": {
+   "nm": "高锟",
+   "en": "CHARLES K. KAO",
+   "yr": "1933 — 2018",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "玻璃的纯度做上去，光就能跑一千公里——大家说我想得太远。",
+   "qs": "1966 光纤构想",
+   "kw": [
+    "光纤通信",
+    "超纯玻璃",
+    "诺奖 2009"
+   ]
+  },
+  "cooper": {
+   "nm": "马丁·库珀",
+   "en": "MARTIN COOPER",
+   "yr": "1928 —",
+   "robe": "#3c3a3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "电话不该拴在墙上——第一次手持通话，我打给了对手。",
+   "qs": "1973 手持移动电话",
+   "kw": [
+    "手持电话",
+    "蜂窝概念",
+    "对手接线"
+   ]
+  },
+  "moore": {
+   "nm": "戈登·摩尔",
+   "en": "GORDON MOORE",
+   "yr": "1929 — 2023",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "带宽与晶体管一起变宽变密——网络的地质年代由两条曲线写就。",
+   "qs": "1965 经验曲线",
+   "kw": [
+    "摩尔定律",
+    "带宽曲线",
+    "产业节拍"
+   ]
+  }
+ }
+}
