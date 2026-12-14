@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 254" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="254" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">同一件事，四个日期</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">纪年、干支、公元、西历换算，四套系统经常对不齐。</text>
+<text x="80" y="210" font-size="11.5" text-anchor="start" fill="#4a443c">四行材料如果只写其中一种，就得靠别的材料去对齐。</text>
+<text x="80" y="232" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="h">对不齐的，标「约」；对得齐的，才是硬结论。</text>
+</svg>

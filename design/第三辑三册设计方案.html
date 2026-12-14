@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>第三辑设计 · 历史 / 政治 / 法律</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a453b;--ink3:#8a8478;--line:#d8d0bd;
+        --red:#a84b2f;--teal:#1f4b57;--gold:#b8912f;
+        --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+        --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;}
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#14130f;--ink:#ece7db;--ink2:#b8b2a5;--ink3:#918a7c;--line:#3a362e;
+          --red:#d4765a;--teal:#5da3b0;--gold:#d9b455;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+  .shell{display:grid;grid-template-columns:250px 1fr;max-width:1320px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 26px;
+        border-right:1px solid var(--line);font-size:12.5px}
+  aside .bk{font-family:var(--serif);font-size:14.5px;line-height:1.5;letter-spacing:.04em}
+  aside .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:5px}
+  aside ol{list-style:none;margin-top:20px}
+  aside li{margin-bottom:7px}
+  aside a{color:var(--ink2);text-decoration:none;display:block;padding-left:11px;
+          border-left:2px solid transparent;line-height:1.5}
+  aside a:hover{color:var(--ink)}
+  aside a.sub{padding-left:22px;font-size:11.5px;color:var(--ink3);letter-spacing:-.01em}
+  main{padding:0 34px}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 0 90px}
+  h1{font-family:var(--serif);font-size:31px;line-height:1.35;letter-spacing:-.01em;
+     margin:8px 0 22px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+  h2{font-family:var(--serif);font-size:23px;line-height:1.4;margin:52px 0 16px;
+     padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-family:var(--serif);font-size:18px;line-height:1.5;margin:30px 0 12px;color:var(--ink)}
+  h3::before{content:"·";color:var(--red);margin-right:8px;font-weight:700}
+  p{margin-bottom:14px;max-width:840px}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em}
+  strong{font-weight:600}
+  em{font-style:normal;border-bottom:1px solid var(--red);padding-bottom:1px}
+  ul,ol{margin:8px 0 18px;padding-left:1.4em;max-width:840px}
+  li{margin-bottom:6px}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:13px;background:rgba(120,110,90,.14);
+       padding:1px 5px;border-radius:3px}
+  hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:14.5px;border-bottom:2px solid var(--ink);
+     white-space:nowrap}
+  td:first-child{white-space:nowrap;font-weight:600}
+  blockquote{margin:20px 0;padding:12px 18px;border-left:3px solid var(--gold);
+             background:rgba(184,145,47,.07);color:var(--ink2);font-size:14.5px}
+  blockquote p:last-child{margin-bottom:0}
+  .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:2px;
+      vertical-align:1px}
+  .sw.r{background:#a84b2f}.sw.b{background:#1f4b57}.sw.y{background:#b8912f}
+  figure.plate{margin:28px 0;background:#f6f2e8;border:1px solid var(--line)}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px 11px;line-height:1.7;
+             border-top:1px solid var(--line);background:rgba(246,242,232,.02)}
+  @media (max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;
+    border-right:0;border-bottom:1px solid var(--line)}main{padding:0 20px}}
+  @media print{aside{display:none}.shell{display:block}main{padding:0}.wrap{padding:0}}
+</style></head>
+<body><div class="shell">
+<aside><div class="bk">第三辑设计 · 历史 / 政治 / 法律<small>历史 / 政治 / 法律</small></div>
+<ol><li><a class="" href="#s4">0 一句话</a></li><li><a class="" href="#s9">1 这批书补的是什么缺口</a></li><li><a class="" href="#s18">2 三册总表</a></li><li><a class="" href="#s29">3 划界表（防重复，逐条写死）</a></li><li><a class="" href="#s41">4 历史册《你怎么知道唐朝发生过什么？》八章</a></li><li><a class="" href="#s60">5 政治册《为什么总要有人说了算？》八章</a></li><li><a class="" href="#s79">6 法律册《凭什么这样判？》八章</a></li><li><a class="" href="#s99">7 图版规划（108 张，三个 36）</a></li><li><a class="" href="#s115">8 人物卡名单（各 30，共 90，不重复）</a></li><li><a class="" href="#s131">9 三条红线（比第二辑更紧）</a></li><li><a class="" href="#s137">10 体例与产物</a></li><li><a class="" href="#s153">11 批次与工作量</a></li><li><a class="" href="#s163">12 待拍板（不阻塞开工，先按默认走）</a></li></ol></aside>
+<main><div class="wrap">
+<h1>系列设计 · 卷二至卷五</h1>
+<blockquote><p>第十五稿起为「第三辑」，接在第一辑五卷（哲学/心理/经济/生物/天文）、第二辑八册（数学三/物理三/化学二）之后。</p><p>本文件先定规格，再逐册交付；与 <code>数理化八册设计方案.md</code> 同一套体例、同一把字数尺子。</p></blockquote>
+<h2 id="s4">0 一句话</h2>
+<p>前两辑讲「世界是什么」和「世界怎么算」，第三辑讲<strong>人怎么一起活</strong>——记住过去（历史）、分配权力（政治）、判定对错（法律）。 三册各 8 章、36 图、30 人物卡、约 3 万字、约 140 页；<strong>互不依赖，任何一册都能单独读</strong>。</p>
+<h2 id="s9">1 这批书补的是什么缺口</h2>
+<table><thead><tr><th>已有覆盖</th><th>缺口</th><th>第三辑怎么补</th></tr></thead><tbody><tr><td>天文讲 138 亿年、地球讲石头几岁</td><td>那是<strong>自然史</strong>的测年，不是「人的过去怎么被记住」</td><td>历史册只讲<strong>人的记录</strong>：谁写的、凭什么信、哪里断了</td></tr><tr><td>经济学讲代价与均衡</td><td>只讲<strong>自愿交换</strong>，不讲强制、服从、同意</td><td>政治册讲<strong>权力</strong>：它从哪来、凭什么正当、怎么被约束</td></tr><tr><td>哲学讲伦理、心理学讲判断</td><td>讲「应该怎样」，不讲「<strong>凭什么这样判</strong>」</td><td>法律册讲<strong>规则与理由</strong>：同一条规则怎么落到一个人身上</td></tr><tr><td>数学下册讲概率与四把刀</td><td>会算不等于会看<strong>证据</strong></td><td>三册共用一条方法：<strong>证据 → 推论 → 标出边界</strong></td></tr></tbody></table>
+<h2 id="s18">2 三册总表</h2>
+<table><thead><tr><th>序号</th><th>学科</th><th>书名</th><th>副标题</th><th>三线索</th><th>图号</th><th>预计</th></tr></thead><tbody><tr><td>十四</td><td>历史</td><td>《你怎么知道唐朝发生过什么？》</td><td>从一片竹简到一本史书 · 25 个关于「过去怎么被记住」的问题</td><td><span class="sw r" title="赭红"></span> 证据 / <span class="sw b" title="青"></span> 叙事 / <span class="sw y" title="金"></span> 边界</td><td>f1301—f1336</td><td>3.0 万字 / 36 图 / 30 卡 / 140 页</td></tr><tr><td>十五</td><td>政治</td><td>《为什么总要有人说了算？》</td><td>从一个人说了算到一群人说了算 · 25 个关于「权力凭什么」的问题</td><td><span class="sw r" title="赭红"></span> 权力 / <span class="sw b" title="青"></span> 正当 / <span class="sw y" title="金"></span> 代价</td><td>f1401—f1436</td><td>3.0 万字 / 36 图 / 30 卡 / 140 页</td></tr><tr><td>十六</td><td>法律</td><td>《凭什么这样判？》</td><td>从一条规矩到一次判决 · 25 个关于「理由」的问题</td><td><span class="sw r" title="赭红"></span> 规则 / <span class="sw b" title="青"></span> 理由 / <span class="sw y" title="金"></span> 程序</td><td>f1501—f1536</td><td>3.0 万字 / 36 图 / 30 卡 / 140 页</td></tr></tbody></table>
+<p>三册合起来，第三辑三线索其实是一条：<strong>你说的这件事，凭什么？</strong> 历史问「凭什么说你记得对」，政治问「凭什么你说了算」，法律问「凭什么这样判」。</p>
+<h2 id="s29">3 划界表（防重复，逐条写死）</h2>
+<table><thead><tr><th>本册</th><th>容易撞的已有册</th><th>划界</th></tr></thead><tbody><tr><td>历史</td><td>天文学（138 亿年）</td><td>天文讲「多远、多老」用<strong>物理测年</strong>；历史只在一处提碳十四，且只讲「它测什么、测不了什么」</td></tr><tr><td>历史</td><td>地球上册（石头几岁）</td><td>地球讲<strong>地层与放射性衰变</strong>；历史讲<strong>文字、实物、口述三类记录</strong>，不含自然测年方法</td></tr><tr><td>历史</td><td>心理学第二章（记忆不是录像）</td><td>心理讲<strong>个人记忆的重构</strong>；历史讲<strong>集体记录的制度</strong>（谁有权记、记完存哪儿、谁能改）</td></tr><tr><td>政治</td><td>经济学（代价与均衡）</td><td>经济讲<strong>自愿交换</strong>，价格由双方同意；政治讲<strong>不需要你同意也能发生的事</strong>（征税、征兵、判决）</td></tr><tr><td>政治</td><td>哲学第六章（谁在决定你的生活）</td><td>哲学讲<strong>自由意志</strong>；政治讲<strong>制度</strong>——同样不自由，是哪种机制造成的</td></tr><tr><td>法律</td><td>历史（证据）</td><td>历史问「过去发生了什么」；法律问「<strong>现在能不能证明到那个程度</strong>」，且证明标准分档</td></tr><tr><td>法律</td><td>心理学第八章（实验重复不出来）</td><td>心理讲<strong>结论可不可靠</strong>；法律讲<strong>证据可不可采</strong>，判错了怎么办</td></tr></tbody></table>
+<h2 id="s41">4 历史册《你怎么知道唐朝发生过什么？》八章</h2>
+<table><thead><tr><th>章</th><th>题目</th><th>核心问题</th><th>线索</th></tr></thead><tbody><tr><td>序</td><td>过去不是故事</td><td>为什么「知道过去」比「讲过去」难得多？</td><td>—</td></tr><tr><td>一</td><td>谁在写，写给谁看</td><td>同一天的事，为什么会有两种记法？</td><td><span class="sw b" title="青"></span></td></tr><tr><td>二</td><td>一片竹简能说多少话</td><td>没有文字的实物，凭什么能当证据？</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>三</td><td>三本书说法不一样</td><td>两份材料冲突时，信哪一个？</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>四</td><td>那个数字是后来算的</td><td>史书里的人口、赋税、里程，能信几成？</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>五</td><td>名册上少掉的人</td><td>谁的历史没被写下来，为什么？</td><td><span class="sw y" title="金"></span></td></tr><tr><td>六</td><td>时间是怎么排出来的</td><td>纪年、历法、断代：年份凭什么定得下来？</td><td><span class="sw b" title="青"></span></td></tr><tr><td>七</td><td>历史会不会重演</td><td>「以史为鉴」这句话，哪里能用、哪里不能用？</td><td><span class="sw y" title="金"></span></td></tr><tr><td>八</td><td>谁的历史算历史</td><td>国史、全球史、记忆与遗忘，今天在吵什么？</td><td><span class="sw y" title="金"></span></td></tr><tr><td>尾</td><td>历史不给答案，给可靠度</td><td>它能给你什么、不能给你什么？</td><td>—</td></tr><tr><td>附</td><td>年表 60 节点 / 25 问索引 / 25 术语 / 三类史料对照 / 延伸</td><td>—</td><td>—</td></tr></tbody></table>
+<p><strong>方法主轴</strong>：全书只教一件事——<strong>给一个说法标可靠度</strong>。每章末尾都回到同一个动作： 把「我确信 / 我倾向 / 我不知道」三档写清楚。这是这套书的 <code>:::status</code> 用在人文学科上的第一次。</p>
+<h2 id="s60">5 政治册《为什么总要有人说了算？》八章</h2>
+<table><thead><tr><th>章</th><th>题目</th><th>核心问题</th><th>线索</th></tr></thead><tbody><tr><td>序</td><td>人一多，就得有人说了算吗</td><td>权力是自然长出来的，还是被人造出来的？</td><td>—</td></tr><tr><td>一</td><td>你凭什么听他的</td><td>暴力、传统、同意：三种让人服从的理由</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>二</td><td>一个人、少数人、很多人</td><td>政体分类两千四百年：从亚里士多德到今天的指数</td><td><span class="sw b" title="青"></span></td></tr><tr><td>三</td><td>说错了话的人怎么下台</td><td>任期、选举、弹劾、分权：四种「下台机制」</td><td><span class="sw b" title="青"></span></td></tr><tr><td>四</td><td>一群人怎么开会</td><td>投票为什么会投出怪结果（阿罗不可能定理）</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>五</td><td>不用你同意也能收你的钱</td><td>公共品、搭便车、强制征收的正当边界</td><td><span class="sw y" title="金"></span></td></tr><tr><td>六</td><td>上面没有更高的裁判</td><td>主权、战争、国际组织：无政府状态下的规则</td><td><span class="sw y" title="金"></span></td></tr><tr><td>七</td><td>什么样的制度算好</td><td>效率、自由、平等：三角里只能选两条边</td><td><span class="sw y" title="金"></span></td></tr><tr><td>八</td><td>好制度会不会烂掉</td><td>腐化、极化、技术变迁：制度的寿命问题</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>尾</td><td>政治学不给「应该」，给「代价」</td><td>每个方案都有价签，看清价签再选</td><td>—</td></tr><tr><td>附</td><td>年表 / 25 问 / 25 术语 / 政体对照表 / 六种投票法算例</td><td>—</td><td>—</td></tr></tbody></table>
+<p><strong>红线</strong>：<strong>只讲机制与代价，不表态站队</strong>。凡涉及具体国家与当代政治，一律用「A 制 / B 制」抽象化处理； 历史案例只用已定型的历史事件（雅典、罗马、法国 1789、美国 1787 等），不作当代评价。</p>
+<h2 id="s79">6 法律册《凭什么这样判？》八章</h2>
+<table><thead><tr><th>章</th><th>题目</th><th>核心问题</th><th>线索</th></tr></thead><tbody><tr><td>序</td><td>「我觉得不公平」不是理由</td><td>为什么法律要说理，而不只说对错？</td><td>—</td></tr><tr><td>一</td><td>规矩是从哪儿长出来的</td><td>习惯、道德、法律：三者怎么分开</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>二</td><td>它凭什么管你</td><td>属地、属人、管辖：一条规则的生效范围</td><td><span class="sw r" title="赭红"></span></td></tr><tr><td>三</td><td>一条规则怎么落到一个人身上</td><td>三段论、涵摄、四种解释方法</td><td><span class="sw b" title="青"></span></td></tr><tr><td>四</td><td>事实是怎么认定的</td><td>举证责任、证明标准、非法证据</td><td><span class="sw y" title="金"></span></td></tr><tr><td>五</td><td>程序为什么这么啰嗦</td><td>正当程序、对抗制、纠错机制的成本</td><td><span class="sw y" title="金"></span></td></tr><tr><td>六</td><td>罚多少才算公平</td><td>罪刑法定、比例原则、量刑区间</td><td><span class="sw b" title="青"></span></td></tr><tr><td>七</td><td>两个人吵架，用谁的法</td><td>冲突法、条约、国际仲裁</td><td><span class="sw y" title="金"></span></td></tr><tr><td>八</td><td>法律会不会判错</td><td>冤案、修法、恶法非法：法的自我修正</td><td><span class="sw b" title="青"></span></td></tr><tr><td>尾</td><td>法律不给「好人」，给「可预期」</td><td>它保证的不是结果公平，是过程可预期</td><td>—</td></tr><tr><td>附</td><td>年表 / 25 问 / 25 术语 / 六种解释方法对照 / 三个真实改判</td><td>—</td><td>—</td></tr></tbody></table>
+<p><strong>红线</strong>：<strong>不提供法律意见、不评价在审案件、不引用未生效条文</strong>。 案例只用已生效的公开判决与教科书级经典案例（如 1803 马伯里诉麦迪逊、1949 纽伦堡后的拉德布鲁赫公式）， 且一律注明「这是历史案例，不构成对任何现行案件的判断」。</p>
+<h2 id="s99">7 图版规划（108 张，三个 36）</h2>
+<p>每册 36 张，按「章各 4 张 + 序 2 + 尾 1 + 附 1」分布，图号连续：</p>
+<table><thead><tr><th>册</th><th>图号</th><th>分布</th></tr></thead><tbody><tr><td>历史</td><td>f1301—f1336</td><td>序 2 / 一—八各 4 / 尾 1 / 附 1</td></tr><tr><td>政治</td><td>f1401—f1436</td><td>同上</td></tr><tr><td>法律</td><td>f1501—f1536</td><td>同上</td></tr></tbody></table>
+<p><strong>图型语言沿用第二辑</strong>：<code>box</code>（方框）+ <code>arrow</code>（箭头）+ <code>axis</code>（轴）+ <code>grid</code>（格）+ <code>badge</code>（编号）， 三色 <code>red / teal / gold</code> 与正文线索一一对应。人文学科的图不画「流程」，画<strong>对照</strong>与<strong>分布</strong>：</p>
+<ul><li>对照型（史料三方对勘、政体二维定位、解释方法四栏）</li><li>分布型（名册人数密度、投票结果分布、量刑区间）</li><li>时间型（年表、断代叠压、制度寿命）</li></ul>
+<h2 id="s115">8 人物卡名单（各 30，共 90，不重复）</h2>
+<p><strong>历史（30）</strong>：司马迁、班固、刘知几、司马光、章学诚、王国维、顾颉刚、陈寅恪、傅斯年、钱穆、李济、董作宾、夏鼐、谭其骧、 希罗多德、修昔底德、塔西佗、吉本、兰克、布洛赫、费弗尔、布罗代尔、科林伍德、爱德华·卡尔、霍布斯鲍姆、E.P. 汤普森、 勒华拉杜里、娜塔莉·戴维斯、顾颉刚（并入）、沟口雄三（说明「他者视角」）、斯皮瓦克（庶民研究）。</p>
+<p><strong>政治（30）</strong>：柏拉图、亚里士多德、孔子、孟子、韩非、马基雅维利、霍布斯、洛克、卢梭、孟德斯鸠、托克维尔、密尔、 马克思、韦伯、熊彼特、阿伦特、伯林、哈耶克、罗尔斯、诺齐克、阿罗、奥尔森、奥斯特罗姆、罗伯特·达尔、亨廷顿、福山、 黄宗羲、梁启超、萧公权、汉娜·皮特金（代表制）。</p>
+<p><strong>法律（30）</strong>：汉谟拉比、商鞅、西塞罗、查士丁尼、格劳秀斯、贝卡里亚、边沁、奥斯丁、萨维尼、梅因、凯尔森、哈特、 富勒、德沃金、拉德布鲁赫、霍姆斯、卡多佐、波斯纳、沈家本、梅汝璈、王宠惠、张彭春、江平、佟柔、马歇尔（大法官）、 丹宁、贝弗里奇（法律援助）、罗尔斯（重叠，改：马里旦）、耶林、埃利希。</p>
+<blockquote><p>交叉处只允许「同一人只在一册有卡」：韩非归政治、罗尔斯归政治，法律册改用马里旦与耶林。</p></blockquote>
+<h2 id="s131">9 三条红线（比第二辑更紧）</h2>
+<ol><li><strong>历史册：不知道就说不知道。</strong> 全书的 <code>:::status</code> 只用在「这条结论站得稳不稳」，不许出现"据传""据说"当证据。凡推断必标「推测」并给出推测依据。</li><li><strong>政治册：不表态。</strong> 只写机制与代价，不写"应该选哪种"。所有当代制度抽象成 A/B/C，不落国名。</li><li><strong>法律册：不提供法律意见。</strong> 不评在审案件、不引未生效条文、不给"你该怎么办"。案例一律标为历史案例。</li></ol>
+<h2 id="s137">10 体例与产物</h2>
+<p>与第二辑完全一致，不 fork 构建链：</p>
+<p>``<code>text hist-kids/   polit-kids/   law-kids/ src/00_preface.md … 10_appendix.md   （11 个文件：序 + 八章 + 尾 + 附） assets/f13xx_*.svg × 36 book.json    （书名、副标题、三色、30 人物卡） build.py     （六行，调 ../tools/bookkit.py） &lt;out&gt;.html / &lt;out&gt;.md / &lt;out&gt;.pdf tools/figs_hist.py / figs_polit.py / figs_law.py </code>``</p>
+<p>字数口径不变：<code>src/*.md</code> 汉字，剔除 front matter、<code>{{FIG:}}</code> 图注、<code>{{PEOPLE:}}</code> 人名。</p>
+<h2 id="s153">11 批次与工作量</h2>
+<table><thead><tr><th>批</th><th>内容</th><th>规模</th></tr></thead><tbody><tr><td>第三批（本批）</td><td>历史 + 政治 + 法律</td><td>3 册 / 9 万字 / 108 图 / 90 卡 / 约 420 页</td></tr><tr><td>第四批</td><td>金融 + 计算机 + 人工智能（重脉络，允许观点过时）</td><td>3 册</td></tr><tr><td>第五批</td><td>语言 + 艺术 + 音乐（全部按历史沿革讲）</td><td>3 册</td></tr></tbody></table>
+<p>第三批做完，全书 <strong>16 册 / 约 49 万字 / 583 图 / 529 卡 / 约 2,300 页</strong>。</p>
+<h2 id="s163">12 待拍板（不阻塞开工，先按默认走）</h2>
+<ol><li>历史册是否收中国史为主、世界史为对照？<strong>默认：中国史为主线，世界史做对照章，比例约 7:3。</strong></li><li>政治册是否写当代制度？<strong>默认：不写，一律 A/B/C 抽象。</strong></li><li>法律册法系取哪一支？<strong>默认：大陆法系为主（与中文读者经验一致），英美法系做对照。</strong></li><li>三册是否共用一张「三册总图」（人怎么一起活）？<strong>默认：各册末尾各留一小节互指，不做合订。</strong></li></ol>
+</div></main></div></body></html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">同一个人，两个版本</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">墓志写给家族看，正史写给朝廷看；两处都真，两处都挑。</text>
+<rect x="56" y="92" width="530" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="101.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h"></text>
+<text x="256.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">墓志</text>
+<text x="476.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">正史</text>
+<path d="M56,152 L586,152" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="101.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">生卒</text>
+<text x="256.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">精确到日</text>
+<text x="476.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">常只记年</text>
+<rect x="56" y="152" width="530" height="30" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,182 L586,182" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="101.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">官职</text>
+<text x="256.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">把所有虚衔都列上</text>
+<text x="476.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">只记实职</text>
+<path d="M56,212 L586,212" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="101.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">过错</text>
+<text x="256.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">基本不写</text>
+<text x="476.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">可能写</text>
+<rect x="56" y="212" width="530" height="30" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,242 L586,242" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="101.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">家世</text>
+<text x="256.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">往上追很多代</text>
+<text x="476.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">看是否重要</text>
+<rect x="56" y="92" width="530" height="150" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="56" y="268" font-size="12" text-anchor="start" fill="#4a443c">两版对读，能看出「一个人怎样被两种制度记住」。</text>
+<text x="56" y="290" font-size="12" text-anchor="start" fill="#a67f28" class="h">这也是一种史料：它暴露了当时的体面标准。</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="308" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">「百万大军」怎么核</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">不靠嘴，靠后勤反算：人要吃、马要料、粮要运。</text>
+<rect x="56" y="92" width="550" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="121.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">项目</text>
+<text x="281.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">一个兵一天</text>
+<text x="491.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">十万人一个月</text>
+<path d="M56,152 L606,152" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="121.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">口粮</text>
+<text x="281.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">约 2 升</text>
+<text x="491.0" y="141.5" font-size="11.0" text-anchor="middle" fill="#4a443c">约 6,000 石</text>
+<rect x="56" y="152" width="550" height="30" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,182 L606,182" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="121.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">民夫（运粮）</text>
+<text x="281.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">按路途 1:3 起</text>
+<text x="491.0" y="171.5" font-size="11.0" text-anchor="middle" fill="#4a443c">路上吃掉大头</text>
+<path d="M56,212 L606,212" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="121.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">马料</text>
+<text x="281.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">约 5 升 + 草</text>
+<text x="491.0" y="201.5" font-size="11.0" text-anchor="middle" fill="#4a443c">骑兵比例决定总量</text>
+<rect x="56" y="212" width="550" height="30" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,242 L606,242" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="121.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">损耗</text>
+<text x="281.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">路远则耗高</text>
+<text x="491.0" y="231.5" font-size="11.0" text-anchor="middle" fill="#4a443c">千里运粮常十不存一</text>
+<rect x="56" y="92" width="550" height="150" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="56" y="264" font-size="11.5" text-anchor="start" fill="#4a443c">所以「百万」通常是把民夫、随军家属、号称都算进去了。</text>
+<text x="56" y="286" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">反算法不能定准确数，但能定「不可能超过多少」。</text>
+</svg>

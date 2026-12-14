@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="286" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">伪造的书，也有用处</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">假的东西不会凭空出现——它一定反映了造它的那个时代。</text>
+<rect x="56" y="90" width="560" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="166.0" y="109.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">问法</text>
+<text x="446.0" y="109.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">能得到的答案</text>
+<path d="M56,152 L616,152" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="166.0" y="140.5" font-size="11.0" text-anchor="middle" fill="#4a443c">它讲的事是真的吗</text>
+<text x="446.0" y="140.5" font-size="11.0" text-anchor="middle" fill="#4a443c">通常不能，除非另有旁证</text>
+<rect x="56" y="152" width="560" height="32" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,184 L616,184" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="166.0" y="172.5" font-size="11.0" text-anchor="middle" fill="#4a443c">它是什么时候造的</text>
+<text x="446.0" y="172.5" font-size="11.0" text-anchor="middle" fill="#4a443c">能——用纸、字、避讳、内容</text>
+<path d="M56,216 L616,216" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="166.0" y="204.5" font-size="11.0" text-anchor="middle" fill="#4a443c">为什么要造</text>
+<text x="446.0" y="204.5" font-size="11.0" text-anchor="middle" fill="#4a443c">能——反映当时的争论与需求</text>
+<rect x="56" y="216" width="560" height="32" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,248 L616,248" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="166.0" y="236.5" font-size="11.0" text-anchor="middle" fill="#4a443c">它被谁相信过</text>
+<text x="446.0" y="236.5" font-size="11.0" text-anchor="middle" fill="#4a443c">能——看它被引用、抄录的次数</text>
+<rect x="56" y="90" width="560" height="158" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="56" y="264" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">辨伪的目的，不是把材料扔掉，是把它放回正确的位置。</text>
+</svg>

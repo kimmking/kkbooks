@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">教科书里的页数，就是一次投票</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">谁占的页多，谁就被认为是「重要」——这是最直白的筛选。</text>
+<text x="70" y="112" font-size="11.5" text-anchor="start" fill="#4a443c">王朝政治</text>
+<rect x="180" y="100" width="336" height="18" rx="0" fill="#8a3a24" stroke="none" stroke-width="0"/>
+<text x="526" y="113" font-size="10.5" text-anchor="start" fill="#8a3a24" class="h">42%</text>
+<text x="70" y="146" font-size="11.5" text-anchor="start" fill="#4a443c">思想文化</text>
+<rect x="180" y="134" width="176" height="18" rx="0" fill="#2c4f5a" stroke="none" stroke-width="0"/>
+<text x="366" y="147" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="h">22%</text>
+<text x="70" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">经济社会</text>
+<rect x="180" y="168" width="128" height="18" rx="0" fill="#a67f28" stroke="none" stroke-width="0"/>
+<text x="318" y="181" font-size="10.5" text-anchor="start" fill="#a67f28" class="h">16%</text>
+<text x="70" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">对外交流</text>
+<rect x="180" y="202" width="96" height="18" rx="0" fill="#8b8272" stroke="none" stroke-width="0"/>
+<text x="286" y="215" font-size="10.5" text-anchor="start" fill="#8b8272" class="h">12%</text>
+<text x="70" y="248" font-size="11.5" text-anchor="start" fill="#4a443c">科技</text>
+<rect x="180" y="236" width="64" height="18" rx="0" fill="#8b8272" stroke="none" stroke-width="0"/>
+<text x="254" y="249" font-size="10.5" text-anchor="start" fill="#8b8272" class="h">8%</text>
+<text x="70" y="290" font-size="11.5" text-anchor="start" fill="#4a443c">换个国家的教科书，这张图会完全不同——两边都不是「真相」。</text>
+</svg>

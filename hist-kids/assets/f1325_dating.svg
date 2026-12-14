@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 258" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="258" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">定一个年代，要几种手段一起上</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">单一手段只给区间，交叉之后才敢写「某年」。</text>
+<rect x="96" y="110" width="108" height="70" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="150" y="138" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">层位</text>
+<text x="150" y="160" font-size="10.5" text-anchor="middle" fill="#4a443c">相对早晚</text>
+<path d="M204,145 L240,145" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="148" y="110" width="108" height="70" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="202" y="138" font-size="13" text-anchor="middle" fill="#a67f28" class="h">器型</text>
+<text x="202" y="160" font-size="10.5" text-anchor="middle" fill="#4a443c">文化归属</text>
+<path d="M256,145 L292,145" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="200" y="110" width="108" height="70" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="254" y="138" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">碳十四</text>
+<text x="254" y="160" font-size="10.5" text-anchor="middle" fill="#4a443c">绝对区间</text>
+<path d="M308,145 L344,145" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="252" y="110" width="108" height="70" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.4"/>
+<text x="306" y="138" font-size="13" text-anchor="middle" fill="#8b8272" class="h">文献</text>
+<text x="306" y="160" font-size="10.5" text-anchor="middle" fill="#4a443c">精确年份</text>
+<text x="60" y="214" font-size="12" text-anchor="start" fill="#4a443c">四种手段的可靠区间重叠处，才是可以写进书的年代。</text>
+<text x="60" y="236" font-size="12" text-anchor="start" fill="#8a3a24" class="h">重叠不了，就写「约」——写「约」不丢人，硬写才丢人。</text>
+</svg>

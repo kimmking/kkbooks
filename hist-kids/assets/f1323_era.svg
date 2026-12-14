@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 302" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="302" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">同一个年份，四种写法</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">换算不是算术题，是找对齐点。</text>
+<rect x="56" y="92" width="550" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">系统</text>
+<text x="281.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">写法</text>
+<text x="501.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">起点</text>
+<path d="M56,154 L606,154" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#4a443c">干支</text>
+<text x="281.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#4a443c">甲子、乙丑……</text>
+<text x="501.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#4a443c">60 年一轮，无绝对起点</text>
+<rect x="56" y="154" width="550" height="32" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,186 L606,186" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#4a443c">年号</text>
+<text x="281.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#4a443c">贞观元年、天宝三载</text>
+<text x="501.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#4a443c">每位皇帝改元</text>
+<path d="M56,218 L606,218" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#4a443c">公元</text>
+<text x="281.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#4a443c">618 年</text>
+<text x="501.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#4a443c">传教士定的基准</text>
+<rect x="56" y="218" width="550" height="32" rx="0" fill="#faf6ea" stroke="none" stroke-width="1.1"/>
+<path d="M56,250 L606,250" fill="none" stroke="#d9d0bd" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#4a443c">民国 / 其他</text>
+<text x="281.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#4a443c">元年、xxx 年</text>
+<text x="501.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#4a443c">政权更替重设</text>
+<rect x="56" y="92" width="550" height="158" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="56" y="280" font-size="12" text-anchor="start" fill="#8a3a24" class="h">对齐点找错一年，整条推论就歪一年——这是硬功夫。</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="308" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">地层：谁压在谁上面</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">考古断代的第一条铁律：没被扰动过的堆积，下面的早、上面的晚。</text>
+<rect x="90" y="250" width="300" height="32" rx="0" fill="#eee7d6" stroke="#c9bfa5" stroke-width="1"/>
+<text x="104" y="271" font-size="11" text-anchor="start" fill="#4a443c">表土（扰动）</text>
+<rect x="90" y="218" width="300" height="32" rx="0" fill="#eee4cd" stroke="#c9bfa5" stroke-width="1"/>
+<text x="104" y="239" font-size="11" text-anchor="start" fill="#4a443c">晚期堆积</text>
+<rect x="90" y="186" width="300" height="32" rx="0" fill="#e8dfc6" stroke="#c9bfa5" stroke-width="1"/>
+<text x="104" y="207" font-size="11" text-anchor="start" fill="#4a443c">含瓷片</text>
+<rect x="90" y="154" width="300" height="32" rx="0" fill="#e2d8bd" stroke="#c9bfa5" stroke-width="1"/>
+<text x="104" y="175" font-size="11" text-anchor="start" fill="#4a443c">含陶片、灰坑</text>
+<rect x="90" y="122" width="300" height="32" rx="0" fill="#dcd0b2" stroke="#c9bfa5" stroke-width="1"/>
+<text x="104" y="143" font-size="11" text-anchor="start" fill="#4a443c">生土</text>
+<text x="84" y="104" font-size="11" text-anchor="end" fill="#8b8272">晚</text>
+<text x="84" y="268" font-size="11" text-anchor="end" fill="#8b8272">早</text>
+<text x="420" y="120" font-size="12" text-anchor="start" fill="#8a3a24" class="h">被挖破的地层</text>
+<text x="420" y="142" font-size="11.5" text-anchor="start" fill="#4a443c">＝ 有晚期活动，</text>
+<text x="420" y="160" font-size="11.5" text-anchor="start" fill="#4a443c">　 这一段的年代</text>
+<text x="420" y="178" font-size="11.5" text-anchor="start" fill="#4a443c">　 只能定上限。</text>
+<text x="420" y="214" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="h">层位不乱，才谈得上</text>
+<text x="420" y="232" font-size="11.5" text-anchor="start" fill="#2c4f5a">「同出即同时」。</text>
+</svg>

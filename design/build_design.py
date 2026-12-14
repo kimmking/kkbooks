@@ -262,15 +262,22 @@ TPL = """<!DOCTYPE html>
 
 
 def main():
-    md = open(SRC, encoding="utf-8").read()
+    import sys
+    src = sys.argv[1] if len(sys.argv) > 1 else SRC
+    out_path = sys.argv[2] if len(sys.argv) > 2 else OUT
+    title = sys.argv[3] if len(sys.argv) > 3 else "系列设计 · 卷二至卷五"
+    aside = sys.argv[4] if len(sys.argv) > 4 else "心理学 / 经济学 / 生物学 / 天文学"
+    md = open(src, encoding="utf-8").read()
     # 去掉 h1 之后的重复标题
     body = re.sub(r"^#\s+.*\n", "", md, count=1)
     content = blocks(body.split("\n"))
-    out = (TPL.replace("{{TITLE}}", "系列设计 · 卷二至卷五")
+    out = (TPL.replace("{{TITLE}}", title)
               .replace("{{TOC}}", build_toc(body))
               .replace("{{CONTENT}}", content))
-    open(OUT, "w", encoding="utf-8").write(out)
-    print("built %s  %.1f KB" % (OUT, len(out.encode("utf-8")) / 1024))
+    out = out.replace("系列设计 · 卷二至卷五<small>心理学 / 经济学 / 生物学 / 天文学</small>",
+                      "%s<small>%s</small>" % (title, aside))
+    open(out_path, "w", encoding="utf-8").write(out)
+    print("built %s  %.1f KB" % (out_path, len(out.encode("utf-8")) / 1024))
 
 
 if __name__ == "__main__":
