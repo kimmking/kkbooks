@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 278" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="278" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">信用崩塌是一条陡坡</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">认的人减一成，价值掉三成；再减，就不是钱了。</text>
+<polyline points="80,90 220,108 360,150 500,196 620,214" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="90" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="220" cy="108" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="360" cy="150" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="500" cy="196" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="620" cy="214" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="350" y="76" font-size="11" text-anchor="middle" fill="#8b8272" class="h">价值</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#8a3a24" class="h">朱元璋的宝钞、约翰·劳的纸币，都走过这条坡——只是速度不同。</text>
+</svg>

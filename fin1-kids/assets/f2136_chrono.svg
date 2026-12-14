@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 218" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="218" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="18" text-anchor="start" fill="#201c18" class="h serif">五千年，三十个坐标</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">只标与「钱凭什么值钱」有关的节点。</text>
+<circle cx="95" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="95" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="h">吕底亚铸币</text>
+<circle cx="210" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="210" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="h">官交子</text>
+<circle cx="330" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="330" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="h">英格兰银行</text>
+<circle cx="450" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="450" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="h">金本位鼎盛</text>
+<circle cx="540" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="540" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="h">布雷顿森林</text>
+<circle cx="615" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="615" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="h">脱钩</text>
+<text x="80" y="196" font-size="11" text-anchor="start" fill="#4a443c">轴上的间隔不等比：离今天越近，事件越密，争论也越细。</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">维克塞尔的滚雪球</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">利率低于它该有的水平，涨价一圈一圈滚下去。</text>
+<polyline points="95,150 235,138 375,122 515,100 600,80" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="150" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="235" cy="138" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="375" cy="122" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="515" cy="100" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="600" cy="80" r="4.5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="150" y="96" font-size="11" text-anchor="start" fill="#8a3a24" class="h">物价一圈比一圈高</text>
+<text x="80" y="236" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">转下去的唯一出口：把利率提到它该有的水平——雪球才会停。</text>
+</svg>

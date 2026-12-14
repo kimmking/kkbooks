@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 254" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="254" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">同一笔借款的两本账</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">你的负债，是别人的资产——钱在账本之间流动。</text>
+<rect x="56" y="96" width="560" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="196.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">借方的账</text>
+<text x="476.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">贷方的账</text>
+<rect x="56" y="126" width="560" height="34" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="196.0" y="148.0" font-size="11.5" text-anchor="middle" fill="#4a443c">＋现金一百（今天）</text>
+<text x="476.0" y="148.0" font-size="11.5" text-anchor="middle" fill="#4a443c">－现金一百</text>
+<rect x="56" y="160" width="560" height="34" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="196.0" y="182.0" font-size="11.5" text-anchor="middle" fill="#4a443c">－现金一百一十（明年）</text>
+<text x="476.0" y="182.0" font-size="11.5" text-anchor="middle" fill="#4a443c">＋现金一百一十</text>
+<rect x="56" y="194" width="560" height="34" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="196.0" y="216.0" font-size="11.5" text-anchor="middle" fill="#4a443c">净付十块：买「现在用」</text>
+<text x="476.0" y="216.0" font-size="11.5" text-anchor="middle" fill="#4a443c">净得十块：卖「等待」</text>
+<text x="56" y="232" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="h">借贷不是一方赢一方输，是两边各买了一样东西：一个买现在，一个买未来。</text>
+</svg>
