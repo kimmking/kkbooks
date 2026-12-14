@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 342" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="342" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">巴塞尔三版：给全球银行定「垫子厚度」</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">资本要求（示意口径）：损失来了，先用自己的垫子顶着。</text>
+<rect x="90" y="190" width="130" height="60" rx="2" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="155" y="268" font-size="11.5" text-anchor="middle" fill="#4a443c" class="h">巴塞尔 I  1988</text>
+<text x="155" y="180" font-size="10" text-anchor="middle" fill="#2c4f5a">信用风险 8%</text>
+<rect x="260" y="160" width="130" height="90" rx="2" fill="#eee7d6" stroke="#a67f28" stroke-width="1.3"/>
+<text x="325" y="268" font-size="11.5" text-anchor="middle" fill="#4a443c" class="h">巴塞尔 II  2004</text>
+<text x="325" y="150" font-size="10" text-anchor="middle" fill="#a67f28">风险自评</text>
+<rect x="430" y="100" width="130" height="150" rx="2" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="495" y="268" font-size="11.5" text-anchor="middle" fill="#4a443c" class="h">巴塞尔 III  2010</text>
+<text x="495" y="90" font-size="10" text-anchor="middle" fill="#8a3a24">更厚垫子+流动性</text>
+<text x="60" y="298" font-size="12" text-anchor="start" fill="#201c18">垫子越厚，银行越扛得住亏——但放贷能力也越受限：</text>
+<text x="60" y="320" font-size="12" text-anchor="start" fill="#a67f28">安全与活跃是一对永久矛盾，巴塞尔的每一次改版都是重新找平衡。</text>
+</svg>

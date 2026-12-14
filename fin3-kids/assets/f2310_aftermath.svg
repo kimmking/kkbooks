@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">崩盘之后：两个国家的分岔路</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同样一场崩盘，处置不同，信用的重建速度完全不同。</text>
+<rect x="60" y="92" width="270" height="170" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="195" y="118" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">英国：快刀与追责</text>
+<text x="74" y="150" font-size="11" text-anchor="start" fill="#4a443c">· 董事财产充公赔偿股东</text>
+<text x="74" y="177" font-size="11" text-anchor="start" fill="#4a443c">· 南海案写入议会记录</text>
+<text x="74" y="204" font-size="11" text-anchor="start" fill="#4a443c">· 沃波尔接管收拾残局</text>
+<text x="74" y="231" font-size="11" text-anchor="start" fill="#4a443c">· 二十年后国债信用恢复</text>
+<rect x="370" y="92" width="270" height="170" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="505" y="118" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">法国：一朝被蛇咬</text>
+<text x="384" y="150" font-size="11" text-anchor="start" fill="#4a443c">· 约翰·劳连夜出逃</text>
+<text x="384" y="177" font-size="11" text-anchor="start" fill="#4a443c">· 「银行」与「纸」成脏词</text>
+<text x="384" y="204" font-size="11" text-anchor="start" fill="#4a443c">· 半个世纪拒绝纸币试验</text>
+<text x="384" y="231" font-size="11" text-anchor="start" fill="#4a443c">· 金融创新长期停滞</text>
+<text x="60" y="288" font-size="12" text-anchor="start" fill="#201c18">崩盘的代价不只在于亏掉的钱，还在于「再也不敢」——</text>
+<text x="60" y="310" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">过度惩罚让市场长出恐惧，恐惧也是要付利息的。</text>
+</svg>

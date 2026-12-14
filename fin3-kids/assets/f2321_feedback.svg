@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">托底循环：每一次救市，都埋下一颗种子</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">风险被接住 → 大胆加倍 → 更大的风险 → 更不得不接。</text>
+<rect x="80" y="100" width="115" height="50" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="137" y="130" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="h">危机发生</text>
+<rect x="215" y="100" width="115" height="50" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="272" y="130" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">央行救场</text>
+<rect x="350" y="100" width="115" height="50" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="407" y="130" font-size="12.5" text-anchor="middle" fill="#a67f28" class="h">市场松口气</text>
+<rect x="485" y="100" width="115" height="50" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="542" y="130" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="h">杠杆回升</text>
+<path d="M195,125 L215,125" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M330,125 L350,125" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M465,125 L485,125" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="560" y="228" font-size="11" text-anchor="middle" fill="#8a3a24" class="h">下一轮更大</text>
+<text x="80" y="190" font-size="11.5" text-anchor="start" fill="#4a443c">1998 LTCM 救了 → 2000 互联网泡沫更大</text>
+<text x="80" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">2001 放水救了 → 2008 房贷泡沫更大</text>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#201c18">救市没有错——见死不救更糟。难的是救完之后的收与管，</text>
+<text x="60" y="290" font-size="12" text-anchor="start" fill="#8a3a24">「格林斯潘卖权」：市场把托底当成免费的保险，风险定价从此失真。</text>
+</svg>

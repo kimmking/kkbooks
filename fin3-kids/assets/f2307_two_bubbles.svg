@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="322" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">1720 年的两场实验：同一套药方，两个国家</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">左边法国密西西比（约翰·劳），右边英国南海。</text>
+<rect x="60" y="92" width="580" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h"></text>
+<text x="287.5" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">密西西比（法）</text>
+<text x="522.5" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">南海（英）</text>
+<rect x="60" y="122" width="580" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">药方</text>
+<text x="287.5" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">印钞银行 + 殖民公司</text>
+<text x="522.5" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">承接国债的公司</text>
+<rect x="60" y="148" width="580" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">燃料</text>
+<text x="287.5" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">钞票与股价互相抬</text>
+<text x="522.5" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">分期付款买股票</text>
+<rect x="60" y="174" width="580" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">顶点</text>
+<text x="287.5" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">股价一年翻二十倍上下</text>
+<text x="522.5" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">一年涨近十倍</text>
+<rect x="60" y="200" width="580" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">崩法</text>
+<text x="287.5" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">纸币挤兑，股价跟崩</text>
+<text x="522.5" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">高档出货，消息走漏</text>
+<rect x="60" y="226" width="580" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="244.0" font-size="11.5" text-anchor="middle" fill="#4a443c">后遗症</text>
+<text x="287.5" y="244.0" font-size="11.5" text-anchor="middle" fill="#4a443c">法国半个世纪不敢提「纸」</text>
+<text x="522.5" y="244.0" font-size="11.5" text-anchor="middle" fill="#4a443c">英国慢火重建信用</text>
+<text x="60" y="276" font-size="12" text-anchor="start" fill="#201c18">药方一样、剂量不同：一个把印钞机和股价焊在一起（更猛），</text>
+<text x="60" y="298" font-size="12" text-anchor="start" fill="#8a3a24" class="h">一个只借了半个印钞机（稍缓）。崩的原理完全一致。</text>
+</svg>

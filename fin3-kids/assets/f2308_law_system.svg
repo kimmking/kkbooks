@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">约翰·劳的闭环：转得越快，崩得越响</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">纸币、国债、股价咬成一个圈——每一环都在给下一环打气。</text>
+<rect x="80" y="96" width="150" height="62" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="155" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">印钞银行</text>
+<text x="155" y="144" font-size="10.5" text-anchor="middle" fill="#4a443c">发纸币换国债</text>
+<rect x="280" y="96" width="150" height="62" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="355" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">殖民公司</text>
+<text x="355" y="144" font-size="10.5" text-anchor="middle" fill="#4a443c">接管国债换股权</text>
+<rect x="480" y="96" width="150" height="62" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.5"/>
+<text x="555" y="122" font-size="13" text-anchor="middle" fill="#a67f28" class="h">股价预期</text>
+<text x="555" y="144" font-size="10.5" text-anchor="middle" fill="#4a443c">殖民地的黄金梦</text>
+<rect x="280" y="210" width="150" height="62" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="355" y="236" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">回笼纸币</text>
+<text x="355" y="258" font-size="10.5" text-anchor="middle" fill="#4a443c">买股票=买未来</text>
+<path d="M230,127 L280,127" fill="none" stroke="#8a3a24" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M430,127 L480,127" fill="none" stroke="#2c4f5a" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M555,158 L555,226" fill="none" stroke="#a67f28" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M480,241 L430,241" fill="none" stroke="#8a3a24" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M280,241 L155,241" fill="none" stroke="#2c4f5a" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M155,210 L155,158" fill="none" stroke="#8a3a24" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="60" y="292" font-size="12" text-anchor="start" fill="#8a3a24" class="h">闭环的隐患只有一个：预期得一直涨。某天预期停了，四环一起倒转。</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 296" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="296" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">泡沫法案：灭火的火柴</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">1720 年 6 月英国立法限制无特许权公司——本意降温，实际引爆。</text>
+<rect x="60" y="92" width="170" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="145" y="118" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">之前</text>
+<text x="74" y="148" font-size="10.5" text-anchor="start" fill="#4a443c">· 上百个影子公司在募资</text>
+<text x="74" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 南海自己也在放款给它们</text>
+<text x="74" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 彼此抬轿，一起涨</text>
+<rect x="280" y="92" width="120" height="120" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="340" y="118" font-size="12.5" text-anchor="middle" fill="#a67f28" class="h">6 月立法</text>
+<text x="292" y="148" font-size="10.5" text-anchor="start" fill="#4a443c">无特许权公司</text>
+<text x="292" y="168" font-size="10.5" text-anchor="start" fill="#4a443c">一律取缔</text>
+<rect x="430" y="92" width="170" height="120" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="515" y="118" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="h">之后</text>
+<text x="444" y="148" font-size="10.5" text-anchor="start" fill="#4a443c">· 小公司被迫解散</text>
+<text x="444" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 借出去的钱要收回</text>
+<text x="444" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 抛售传染到南海自己</text>
+<path d="M230,152 L280,152" fill="none" stroke="#a67f28" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M400,152 L430,152" fill="none" stroke="#8a3a24" stroke-width="1.8" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="60" y="248" font-size="12" text-anchor="start" fill="#201c18">教训：紧缩可以灭火，也可能把火引到最大的那栋楼上——</text>
+<text x="60" y="270" font-size="12" text-anchor="start" fill="#8a3a24">要看清楚钱从哪里流向哪里，再决定什么时候拉闸。</text>
+</svg>

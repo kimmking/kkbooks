@@ -1,0 +1,546 @@
+{
+ "title": "泡沫为什么总会破？",
+ "sub": "从一朵郁金香到一次全球危机 · 25 个关于「崩盘」的问题",
+ "vol": "第二十四册 · 金融下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "泡沫为什么",
+ "coverB": "总会破？",
+ "meta": "第二十四册 · 金融下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 四百年",
+ "out": "fin3",
+ "footer": "<b>《泡沫为什么总会破？》</b>· 第二十四册 金融下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "mackay": {
+   "nm": "查尔斯·麦基",
+   "en": "CHARLES MACKAY",
+   "yr": "1814 — 1889",
+   "robe": "#4a3a30",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "人们成群结队地发疯，可醒过来，总是一步一步地醒。",
+   "qs": "1841 大众幻想",
+   "kw": [
+    "群众性癫狂",
+    "郁金香狂热",
+    "醒得慢"
+   ]
+  },
+  "lebon": {
+   "nm": "古斯塔夫·勒庞",
+   "en": "GUSTAVE LE BON",
+   "yr": "1841 — 1931",
+   "robe": "#3f4038",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "进了群体的人，把自己的脑子寄存在了门口。",
+   "qs": "1895 乌合之众",
+   "kw": [
+    "群体心理",
+    "匿名性",
+    "暗示"
+   ]
+  },
+  "walpole": {
+   "nm": "罗伯特·沃波尔",
+   "en": "ROBERT WALPOLE",
+   "yr": "1676 — 1745",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "receding",
+   "q": "把泡沫的碎片扫进昏暗的角落，是政治家的本分。",
+   "qs": "1721 南海案收场",
+   "kw": [
+    "首席财政大臣",
+    "议会问责",
+    "丑闻灭火"
+   ]
+  },
+  "morgan": {
+   "nm": "约翰·皮尔庞特·摩根",
+   "en": "JOHN PIERPONT MORGAN",
+   "yr": "1837 — 1913",
+   "robe": "#2b2b2b",
+   "disc": "#e2d3b6",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "receding",
+   "q": "钱不听指挥，信用听——把互不信任的人按在一张桌上，恐慌就没座位。",
+   "qs": "1907 撮合救市",
+   "kw": [
+    "私人救市",
+    "银行信托",
+    "晚年的痛"
+   ]
+  },
+  "rothschild": {
+   "nm": "梅耶·罗斯柴尔德",
+   "en": "MAYER A. ROTHSCHILD",
+   "yr": "1744 — 1812",
+   "robe": "#38322a",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "q": "把儿子派到五个都城，消息比马跑得快。",
+   "qs": "1809 公债经纪",
+   "kw": [
+    "跨国债券",
+    "情报网络",
+    "五支箭"
+   ]
+  },
+  "jaycooke": {
+   "nm": "杰伊·库克",
+   "en": "JAY COOKE",
+   "yr": "1821 — 1905",
+   "robe": "#4a3f36",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "卖战争债券的手艺搬去卖铁路债券，买主却不在了。",
+   "qs": "1873 铁路债券",
+   "kw": [
+    "战争债券",
+    "北太平洋铁路",
+    "1873 恐慌"
+   ]
+  },
+  "biddle": {
+   "nm": "尼古拉斯·比德尔",
+   "en": "NICHOLAS BIDDLE",
+   "yr": "1786 — 1844",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "receding",
+   "q": "银行扛得住坏账，扛不住被当成靶子。",
+   "qs": "1836 银行战争",
+   "kw": [
+    "第二银行",
+    "杰克逊",
+    "1837 恐慌"
+   ]
+  },
+  "morris": {
+   "nm": "罗伯特·莫里斯",
+   "en": "ROBERT MORRIS",
+   "yr": "1734 — 1806",
+   "robe": "#423a32",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "q": "我用签名借来一个国家的军饷，也用签名把自己签进了债务监狱。",
+   "qs": "1781 财务总监",
+   "kw": [
+    "大陆财务总监",
+    "土地投机",
+    "债务人"
+   ]
+  },
+  "whitney": {
+   "nm": "理查德·惠特尼",
+   "en": "RICHARD WHITNEY",
+   "yr": "1888 — 1974",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "那天上午我买下的每一股，都在替所有人装出镇定的样子。",
+   "qs": "1929 交易所买手",
+   "kw": [
+    "救市买手",
+    "五年后挪用",
+    "体面的尽头"
+   ]
+  },
+  "pecora": {
+   "nm": "费迪南德·皮科拉",
+   "en": "FERDINAND PECORA",
+   "yr": "1882 — 1971",
+   "robe": "#3c3a44",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "receding",
+   "q": "我不是要羞辱谁，我是要问清每一笔钱去了哪。",
+   "qs": "1933 听证会",
+   "kw": [
+    "听证十日",
+    "摊开账本",
+    "证券立法"
+   ]
+  },
+  "landis": {
+   "nm": "詹姆斯·兰迪斯",
+   "en": "JAMES LANDIS",
+   "yr": "1899 — 1964",
+   "robe": "#343a3e",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "证券法不承诺你看清未来，只承诺有人先把底牌摊开。",
+   "qs": "1934 SEC",
+   "kw": [
+    "证券法起草",
+    "SEC 主席",
+    "披露制度"
+   ]
+  },
+  "glass": {
+   "nm": "卡特·格拉斯",
+   "en": "CARTER GLASS",
+   "yr": "1858 — 1946",
+   "robe": "#403a34",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "receding",
+   "q": "拿储户的钱赌自己的收益，储户就得替赌注买单——拆开，天塌不下来。",
+   "qs": "1933 银行法",
+   "kw": [
+    "格拉斯-斯蒂格尔",
+    "分业",
+    "存款保险"
+   ]
+  },
+  "burns": {
+   "nm": "阿瑟·伯恩斯",
+   "en": "ARTHUR BURNS",
+   "yr": "1904 — 1987",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "把通胀怪到工会头上容易，管住钱袋难。",
+   "qs": "1970 美联储",
+   "kw": [
+    "联储主席",
+    "滞胀年代",
+    "数据会说话"
+   ]
+  },
+  "bernanke": {
+   "nm": "本·伯南克",
+   "en": "BEN BERNANKE",
+   "yr": "1953 —",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "我研究了半辈子大萧条，就为了今天别把同一道错题再做一遍。",
+   "qs": "2006 美联储",
+   "kw": [
+    "大萧条学者",
+    "流动性工具",
+    "2008 决策"
+   ]
+  },
+  "greenspan": {
+   "nm": "艾伦·格林斯潘",
+   "en": "ALAN GREENSPAN",
+   "yr": "1926 —",
+   "robe": "#3c3630",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "receding",
+   "q": "整个智识体系垮了下来——四十年的证据，突然不成立了。",
+   "qs": "1987 美联储",
+   "kw": [
+    "非理性繁荣",
+    "模型有洞",
+    "听证认错"
+   ]
+  },
+  "galbraith": {
+   "nm": "约翰·肯尼斯·加尔布雷思",
+   "en": "J. K. GALBRAITH",
+   "yr": "1908 — 2006",
+   "robe": "#42362e",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "经济预测的唯一作用，是让占星术看起来受人尊敬。",
+   "qs": "1955 大崩溃",
+   "kw": [
+    "1929 史",
+    "价格管制",
+    "毒舌"
+   ]
+  },
+  "minsky": {
+   "nm": "海曼·明斯基",
+   "en": "HYMAN MINSKY",
+   "yr": "1919 — 1996",
+   "robe": "#3a3430",
+   "disc": "#e9dfc9",
+   "hair": "wild",
+   "beard": "wide",
+   "face": "wide",
+   "q": "稳定本身孕育不稳定——日子越好过，人们越敢借。",
+   "qs": "1986 稳定不稳定",
+   "kw": [
+    "金融不稳定假说",
+    "三态",
+    "被冷落的人"
+   ]
+  },
+  "kindleberger": {
+   "nm": "查尔斯·金德尔伯格",
+   "en": "CHARLES KINDLEBERGER",
+   "yr": "1910 — 2003",
+   "robe": "#343a3c",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "恐慌不是意外，是日程表上的常客。",
+   "qs": "1978 狂热恐慌崩溃",
+   "kw": [
+    "马歇尔计划",
+    "五阶段",
+    "最后贷款人"
+   ]
+  },
+  "taleb": {
+   "nm": "纳西姆·塔勒布",
+   "en": "NASSIM TALEB",
+   "yr": "1960 —",
+   "robe": "#2b2b2b",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "别问未来会发生什么，问自己出了事还站得住吗。",
+   "qs": "2007 黑天鹅",
+   "kw": [
+    "黑天鹅",
+    "反脆弱",
+    "杠铃策略"
+   ]
+  },
+  "stigler": {
+   "nm": "乔治·施蒂格勒",
+   "en": "GEORGE STIGLER",
+   "yr": "1911 — 1991",
+   "robe": "#3a352f",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "receding",
+   "q": "行业往往不是被监管治好的，是被监管保护起来的。",
+   "qs": "1971 俘获理论",
+   "kw": [
+    "监管俘获",
+    "信息经济学",
+    "诺奖 82"
+   ]
+  },
+  "north": {
+   "nm": "道格拉斯·诺斯",
+   "en": "DOUGLASS NORTH",
+   "yr": "1920 — 2015",
+   "robe": "#3f3a34",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "wide",
+   "face": "wide",
+   "q": "制度是游戏规则；规则碎一次，代价表就长一截。",
+   "qs": "1990 制度变迁",
+   "kw": [
+    "制度经济学",
+    "路径依赖",
+    "诺奖 93"
+   ]
+  },
+  "eichengreen": {
+   "nm": "巴里·埃希格林",
+   "en": "BARRY EICHENGREEN",
+   "yr": "1952 —",
+   "robe": "#343a42",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "金本位没有防住大萧条，它把萧条从一国扛到了全球。",
+   "qs": "1992 黄金镣铐",
+   "kw": [
+    "金本位史",
+    "国际传导",
+    "汇率制度"
+   ]
+  },
+  "hawtrey": {
+   "nm": "拉尔夫·霍特里",
+   "en": "RALPH HAWTREY",
+   "yr": "1879 — 1975",
+   "robe": "#3a3a34",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "信贷是货币的脉搏：银行收紧一寸，全城打摆子。",
+   "qs": "1919 货币与信用",
+   "kw": [
+    "财政部",
+    "信用周期",
+    "银行学派"
+   ]
+  },
+  "cassel": {
+   "nm": "古斯塔夫·卡塞尔",
+   "en": "GUSTAV CASSEL",
+   "yr": "1866 — 1945",
+   "robe": "#423a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "short",
+   "face": "wide",
+   "q": "把汇率钉死在战前的金价上，等于让全世界的工资替金价还债。",
+   "qs": "1925 金本位复位",
+   "kw": [
+    "购买力平价",
+    "金价高估",
+    "紧缩预言"
+   ]
+  },
+  "gorton": {
+   "nm": "加里·戈顿",
+   "en": "GARY GORTON",
+   "yr": "1950 —",
+   "robe": "#3c3a3a",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "这次挤兑的柜台上没有排队的人——排队的是银行自己。",
+   "qs": "2010 隐形银行",
+   "kw": [
+    "回购市场",
+    "影子银行",
+    "安全资产"
+   ]
+  },
+  "lefevre": {
+   "nm": "埃德温·勒菲弗",
+   "en": "EDWIN LEFÈVRE",
+   "yr": "1871 — 1943",
+   "robe": "#38322c",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "华尔街没有新鲜事，因为人性从不更新。",
+   "qs": "1923 作手回忆录",
+   "kw": [
+    "利弗莫尔传",
+    "投机实录",
+    "采访体"
+   ]
+  },
+  "livermore": {
+   "nm": "杰西·利弗莫尔",
+   "en": "JESSE LIVERMORE",
+   "yr": "1877 — 1940",
+   "robe": "#2f2f2f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "short",
+   "face": "wide",
+   "q": "我在崩溃那天赚到的钱，是几十次破产教训攒下的学费。",
+   "qs": "1929 空头",
+   "kw": [
+    "四起四落",
+    "五小时赚一亿",
+    "不祥的胜利"
+   ]
+  },
+  "baruch": {
+   "nm": "伯纳德·巴鲁克",
+   "en": "BERNARD BARUCH",
+   "yr": "1870 — 1965",
+   "robe": "#423c34",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "receding",
+   "q": "我卖得太早了——可我活着等来了第二天的早上。",
+   "qs": "1929 逃顶者",
+   "kw": [
+    "卖得太早",
+    "顾问",
+    "教人认错"
+   ]
+  },
+  "brady": {
+   "nm": "尼古拉斯·布雷迪",
+   "en": "NICHOLAS BRADY",
+   "yr": "1930 — 2021",
+   "robe": "#2f3a44",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "q": "那天砸出窟窿的机器是我们自己装上的，报告只是把安装图纸交了回去。",
+   "qs": "1988 布雷迪报告",
+   "kw": [
+    "1987 股灾",
+    "组合保险",
+    "断路器"
+   ]
+  },
+  "samuelson": {
+   "nm": "保罗·萨缪尔森",
+   "en": "PAUL SAMUELSON",
+   "yr": "1915 — 2009",
+   "robe": "#3a3f42",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "q": "股市预测了过去五次衰退里的九次。",
+   "qs": "1966 萨缪尔森箴言",
+   "kw": [
+    "指标悖论",
+    "经济学教科书",
+    "冷静的玩笑"
+   ]
+  }
+ }
+}

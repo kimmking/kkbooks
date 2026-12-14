@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 292" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="292" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">AAA 是怎么变成垃圾的</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一批资产的评级变化（示意）：标签没变，世界变了。</text>
+<rect x="60" y="92" width="560" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">时点</text>
+<text x="225.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">评级</text>
+<text x="450.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">口径</text>
+<rect x="60" y="122" width="560" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">2006 年中</text>
+<text x="225.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">AAA</text>
+<text x="450.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">「分散得很好，历史违约率极低」</text>
+<rect x="60" y="148" width="560" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">2007 年中</text>
+<text x="225.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">AA / A</text>
+<text x="450.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">「房价走弱，下调观察」</text>
+<rect x="60" y="174" width="560" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">2007 年末</text>
+<text x="225.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">BBB 以下</text>
+<text x="450.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">「模型基于的历史区间失效」</text>
+<rect x="60" y="200" width="560" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="115.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">2008 年</text>
+<text x="225.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">CCC / 违约</text>
+<text x="450.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">「实质性损失」</text>
+<text x="60" y="246" font-size="12" text-anchor="start" fill="#201c18">评级滞后不是懒惰：模型的「历史数据」里根本没装进「全国房价一起跌」这个情形。</text>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#8a3a24" class="h">这就是塔勒布说的：风险模型最怕的，是从没发生过的那种发生。</text>
+</svg>

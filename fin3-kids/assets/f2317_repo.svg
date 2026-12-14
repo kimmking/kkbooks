@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 318" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="318" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">没有队伍的挤兑</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">2008 年的银行不缺储户，缺的是愿意隔夜借钱给它的同行。</text>
+<rect x="60" y="92" width="270" height="150" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="195" y="118" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">传统挤兑 1933</text>
+<text x="74" y="150" font-size="11" text-anchor="start" fill="#4a443c">· 储户排队取现</text>
+<text x="74" y="177" font-size="11" text-anchor="start" fill="#4a443c">· 报纸拍照，人人看得见</text>
+<text x="74" y="204" font-size="11" text-anchor="start" fill="#4a443c">· 几天到几周</text>
+<text x="74" y="231" font-size="11" text-anchor="start" fill="#4a443c">· 柜台是跑道</text>
+<rect x="370" y="92" width="270" height="150" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="505" y="118" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">回购挤兑 2008</text>
+<text x="384" y="150" font-size="11" text-anchor="start" fill="#4a443c">· 同行不再续借隔夜钱</text>
+<text x="384" y="177" font-size="11" text-anchor="start" fill="#4a443c">· 电子竞价，几分钟清空</text>
+<text x="384" y="204" font-size="11" text-anchor="start" fill="#4a443c">· 一夜之间</text>
+<text x="384" y="231" font-size="11" text-anchor="start" fill="#4a443c">· 银行自己是取款人</text>
+<text x="60" y="274" font-size="12" text-anchor="start" fill="#201c18">戈顿：挤兑没有消失，只是搬进了不排队的房间——</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#8a3a24">所以 2008 的恐慌更像一场断电，而不是一场火灾：瞬间、安静、全面。</text>
+</svg>

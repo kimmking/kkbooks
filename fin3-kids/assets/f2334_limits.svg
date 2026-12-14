@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">为什么时点无法预测</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同样的病因，崩在哪一天取决于一条看不见的引信。</text>
+<rect x="60" y="92" width="572" height="60" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="76" y="118" font-size="11.5" text-anchor="start" fill="#4a443c">病因（可查）：杠杆、估值、庞氏占比、新买家……都是慢变量，公开数据可跟踪。</text>
+<text x="76" y="140" font-size="11.5" text-anchor="start" fill="#8a3a24">引信（不可查）：某个具体时点谁先抽贷、哪条消息捅破哪层窗户纸。</text>
+<text x="60" y="186" font-size="12.5" text-anchor="start" fill="#201c18">慢变量决定「会不会」，引信决定「哪一天」——</text>
+<text x="76" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 明斯基：不稳定积累时没人报警，因为每个人都按自己的理性行事；</text>
+<text x="76" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 塔勒布：与其预测，不如让自己活在「崩了也站得住」的结构里。</text>
+<text x="60" y="278" font-size="12" text-anchor="start" fill="#a67f28" class="h">这本书教的是数慢变量；谁要是向你推销「引信时刻表」，先让他把上一单亮出来。</text>
+</svg>
