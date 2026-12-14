@@ -71,6 +71,85 @@ FIG_CAP = {
     "matrix": "同一个骨架，五套镜头：每卷三条线索各带哪几章，一眼看清。",
 }
 
+# ---------------- mermaid LR 流程图 → 内联 SVG（零 JS） ----------------
+_MM_SEQ = [0]
+
+
+def mermaid_svg(src):
+    """只支持这套设计文档用到的 flowchart LR 子集：节点 [标签] + --> / -.文字.-> 边。"""
+    nodes, edges, order = {}, [], []
+    for raw in src.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("flowchart", "graph", "subgraph")) or line == "end":
+            continue
+        parts = re.split(r"(\s*-\.[^\n]*?\.\->\s*|\s*-->\s*)", line)
+        segs, seps = parts[0::2], parts[1::2]
+        ids = []
+        for seg in segs:
+            m = re.match(r"^(\w+)(?:\[([^\]]*)\])?$", seg.strip())
+            if not m:
+                continue
+            nid, label = m.group(1), m.group(2) or m.group(1)
+            if nid not in nodes:
+                order.append(nid)
+                nodes[nid] = label.replace("<br>", "\n")
+            elif m.group(2):
+                nodes[nid] = label.replace("<br>", "\n")
+            ids.append(nid)
+        for k, sep in enumerate(seps):
+            if k + 1 >= len(ids):
+                continue
+            d = re.search(r"-\.(.*?)\.\->", sep)
+            edges.append((ids[k], ids[k + 1], "dotted" if d else "solid",
+                          d.group(1).strip() if d else ""))
+    if not nodes:
+        return ""
+    col = {k: 0 for k in nodes}
+    for _ in range(len(nodes)):
+        for a, b, _, _ in edges:
+            col[b] = max(col[b], col[a] + 1)
+    bycol = {}
+    for nid in order:
+        bycol.setdefault(col[nid], []).append(nid)
+    pos = {nid: (c, i) for c, ns in bycol.items() for i, nid in enumerate(ns)}
+    maxc, maxr = max(bycol), max(len(v) for v in bycol.values())
+    CW, RH = 232, 92
+    width, height = 100 + (maxc + 1) * CW, 70 + maxr * RH
+    _MM_SEQ[0] += 1
+    mk = "mm%d" % _MM_SEQ[0]
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="流程关系图">'
+         % (width, height),
+         '<defs><marker id="%s_ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
+         '<path d="M0,0 L9,3 L0,6 z" fill="#8a8478"/></marker></defs>' % mk]
+    for a, b, style, lab in edges:
+        if a not in pos or b not in pos:
+            continue
+        ca, ra = pos[a]; cb, rb = pos[b]
+        x1, y1 = 70 + ca * CW + 196, 34 + ra * RH + 24
+        x2, y2 = 70 + cb * CW, 34 + rb * RH + 24
+        dash = ' stroke-dasharray="5 4"' if style == "dotted" else ""
+        o.append('<path d="M%d,%d C%d,%d %d,%d %d,%d" fill="none" stroke="#8a8478" '
+                 'stroke-width="1.4" marker-end="url(#%s_ar)"%s/>'
+                 % (x1, y1, (x1 + x2) // 2, y1, (x1 + x2) // 2, y2, x2, y2, mk, dash))
+        if lab:
+            o.append('<text x="%d" y="%d" text-anchor="middle" font-size="11" fill="#a09a8c">%s</text>'
+                     % ((x1 + x2) // 2, min(y1, y2) - 9, html.escape(lab)))
+    pal = ["#a84b2f", "#1f4b57", "#b8912f"]
+    for nid, label in nodes.items():
+        c, r = pos[nid]
+        x, y = 70 + c * CW, 34 + r * RH
+        lines = label.split("\n")
+        h = 40 + (len(lines) - 1) * 17
+        colr = pal[c % 3]
+        o.append('<rect x="%d" y="%d" width="196" height="%d" rx="3" fill="#fcfbf7" stroke="%s" stroke-width="1.6"/>'
+                 % (x, y, h, colr))
+        for k, ln in enumerate(lines):
+            o.append('<text x="%d" y="%d" text-anchor="middle" font-size="13" font-weight="600" fill="#1b1a17">%s</text>'
+                     % (x + 98, y + 24 + k * 17, html.escape(ln)))
+    o.append("</svg>")
+    return "".join(o)
+
+
 # ---------------- Markdown 子集解析 ----------------
 DOTS = {"\U0001F7E5": ("r", "赭红"), "\U0001F7E6": ("b", "青"), "\U0001F7E8": ("y", "金")}
 
@@ -111,6 +190,18 @@ def blocks(lines):
             else:
                 out.append('<h%d id="%s">%s</h%d>' % (lvl, slug(txt, i), inline(txt), lvl))
             i += 1; continue
+        if s.startswith("```"):
+            lang = s[3:].strip().lower()
+            j = i + 1
+            buf = []
+            while j < n and not lines[j].strip().startswith("```"):
+                buf.append(lines[j].strip()); j += 1
+            if lang == "mermaid":
+                svg = mermaid_svg("\n".join(buf))
+                if svg:
+                    out.append('<figure class="plate">%s<figcaption>关系图（源码以 mermaid 内嵌于 MD）。</figcaption></figure>' % svg)
+            i = j + 1
+            continue
         m = re.match(r"^\{\{FIG:(\w+)\|(.*)\}\}$", s)
         if m:
             nm, cap = m.group(1), m.group(2)
