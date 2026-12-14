@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="300" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">最重的刑，争论在哪</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">这本书不表态，只把两边的理由摆出来。</text>
+<rect x="60" y="96" width="260" height="150" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.3"/>
+<text x="190" y="122" font-size="12.5" text-anchor="middle" fill="#7a4a2b" class="h">保留的理由</text>
+<text x="78" y="152" font-size="10.5" text-anchor="start" fill="#464c47">· 最严重罪行的对应报应</text>
+<text x="78" y="175" font-size="10.5" text-anchor="start" fill="#464c47">· 对极端犯罪的威慑</text>
+<text x="78" y="198" font-size="10.5" text-anchor="start" fill="#464c47">· 防止再犯</text>
+<text x="78" y="221" font-size="10.5" text-anchor="start" fill="#464c47">· 部分民意支持</text>
+<rect x="360" y="96" width="260" height="150" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.3"/>
+<text x="490" y="122" font-size="12.5" text-anchor="middle" fill="#2f5a45" class="h">废除的理由</text>
+<text x="378" y="152" font-size="10.5" text-anchor="start" fill="#464c47">· 错判不可挽回</text>
+<text x="378" y="175" font-size="10.5" text-anchor="start" fill="#464c47">· 威慑效果缺乏证据</text>
+<text x="378" y="198" font-size="10.5" text-anchor="start" fill="#464c47">· 国家不应杀人</text>
+<text x="378" y="221" font-size="10.5" text-anchor="start" fill="#464c47">· 与人的尊严冲突</text>
+<text x="60" y="278" font-size="11" text-anchor="start" fill="#464c47">两边都能说出道理——所以这是一个价值选择，不是事实问题。</text>
+</svg>

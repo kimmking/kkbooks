@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="338" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#1c201d" class="h serif">三段论：判决的基本骨架</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#868d87">大前提是规则，小前提是事实，结论是处理。</text>
+<rect x="60" y="96" width="560" height="54" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.3"/>
+<text x="80" y="128" font-size="12" text-anchor="start" fill="#2f5a45" class="h">大前提：故意毁坏他人财物，应赔偿损失。</text>
+<rect x="60" y="158" width="560" height="54" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.3"/>
+<text x="80" y="190" font-size="12" text-anchor="start" fill="#7a4a2b" class="h">小前提：甲故意砸坏了乙的手机。</text>
+<path d="M60,224 L620,224" fill="none" stroke="#868d87" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<rect x="60" y="236" width="560" height="54" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.4"/>
+<text x="80" y="268" font-size="12" text-anchor="start" fill="#97772c" class="h">结论：甲应赔偿乙的损失。</text>
+<text x="60" y="316" font-size="11" text-anchor="start" fill="#464c47">看起来简单，难的是：小前提里的「故意」怎么证明？</text>
+</svg>

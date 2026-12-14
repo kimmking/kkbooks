@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="284" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">三者的边界在哪里</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">用四个问题切：谁定的、怎么执行、违反怎样、能不能改。</text>
+<rect x="56" y="92" width="590" height="30" rx="2" fill="#e9eae5" stroke="#d6d9d3" stroke-width="1.1"/>
+<text x="111.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h"></text>
+<text x="246.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">习惯</text>
+<text x="406.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">道德</text>
+<text x="566.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">法律</text>
+<path d="M56,153 L646,153" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="142.0" font-size="11.0" text-anchor="middle" fill="#464c47">谁定的</text>
+<text x="246.0" y="142.0" font-size="11.0" text-anchor="middle" fill="#464c47">长期形成</text>
+<text x="406.0" y="142.0" font-size="11.0" text-anchor="middle" fill="#464c47">共同体共识</text>
+<text x="566.0" y="142.0" font-size="11.0" text-anchor="middle" fill="#464c47">有权机关</text>
+<rect x="56" y="153" width="590" height="31" rx="0" fill="#f9f8f4" stroke="none" stroke-width="1.1"/>
+<path d="M56,184 L646,184" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="173.0" font-size="11.0" text-anchor="middle" fill="#464c47">怎么执行</text>
+<text x="246.0" y="173.0" font-size="11.0" text-anchor="middle" fill="#464c47">舆论、侧目</text>
+<text x="406.0" y="173.0" font-size="11.0" text-anchor="middle" fill="#464c47">谴责、疏远</text>
+<text x="566.0" y="173.0" font-size="11.0" text-anchor="middle" fill="#464c47">国家强制</text>
+<path d="M56,215 L646,215" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="204.0" font-size="11.0" text-anchor="middle" fill="#464c47">违反后果</text>
+<text x="246.0" y="204.0" font-size="11.0" text-anchor="middle" fill="#464c47">不便</text>
+<text x="406.0" y="204.0" font-size="11.0" text-anchor="middle" fill="#464c47">内疚、被排斥</text>
+<text x="566.0" y="204.0" font-size="11.0" text-anchor="middle" fill="#464c47">责任、处罚</text>
+<rect x="56" y="215" width="590" height="31" rx="0" fill="#f9f8f4" stroke="none" stroke-width="1.1"/>
+<path d="M56,246 L646,246" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="235.0" font-size="11.0" text-anchor="middle" fill="#464c47">能不能改</text>
+<text x="246.0" y="235.0" font-size="11.0" text-anchor="middle" fill="#464c47">慢慢变</text>
+<text x="406.0" y="235.0" font-size="11.0" text-anchor="middle" fill="#464c47">争论中变</text>
+<text x="566.0" y="235.0" font-size="11.0" text-anchor="middle" fill="#464c47">按程序改</text>
+<rect x="56" y="92" width="590" height="154" rx="2" fill="none" stroke="#d6d9d3" stroke-width="1.1"/>
+<text x="56" y="262" font-size="11.5" text-anchor="start" fill="#2f5a45" class="h">最关键的区分是第三条：法律背后有强制，另两层没有。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#858c95"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a3b3b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#96762a"/></marker></defs><rect width="680" height="270" fill="#f3f4f2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454b54}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1f25}.m{fill:#858c95}.f{fill:#858c95}.r{fill:#2b4a6f}.t{fill:#7a3b3b}.g{fill:#96762a}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1b1f25" class="h serif">为什么总有人不出力</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#858c95">两个人一起修桥：出了力大家都能走，不出力也能走。</text>
+<rect x="56" y="96" width="550" height="30" rx="2" fill="#e8eae7" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="111.0" y="115.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h"></text>
+<text x="271.0" y="115.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">对方出力</text>
+<text x="491.0" y="115.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">对方不出</text>
+<path d="M56,162 L606,162" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="148.5" font-size="11.0" text-anchor="middle" fill="#454b54">你出力</text>
+<text x="271.0" y="148.5" font-size="11.0" text-anchor="middle" fill="#454b54">都受益（各 3）</text>
+<text x="491.0" y="148.5" font-size="11.0" text-anchor="middle" fill="#454b54">你亏（你 1，他 4）</text>
+<rect x="56" y="162" width="550" height="36" rx="0" fill="#f7f8f6" stroke="none" stroke-width="1.1"/>
+<path d="M56,198 L606,198" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="184.5" font-size="11.0" text-anchor="middle" fill="#454b54">你不出</text>
+<text x="271.0" y="184.5" font-size="11.0" text-anchor="middle" fill="#454b54">你赚（你 4，他 1）</text>
+<text x="491.0" y="184.5" font-size="11.0" text-anchor="middle" fill="#454b54">都不受益（各 0）</text>
+<rect x="56" y="96" width="550" height="102" rx="2" fill="none" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="56" y="226" font-size="11.5" text-anchor="start" fill="#2b4a6f" class="h">不管对方怎么做，「不出」都比「出」划算——这就是搭便车。</text>
+<text x="56" y="248" font-size="11" text-anchor="start" fill="#454b54">破法只有两种：让人看得出谁没出（监督），或者给出力的人单独的好处（选择性激励）。</text>
+</svg>

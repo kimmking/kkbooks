@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="290" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">两个国家都说管得着</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">常见的四种处理，各有代价。</text>
+<rect x="56" y="92" width="530" height="30" rx="2" fill="#e9eae5" stroke="#d6d9d3" stroke-width="1.1"/>
+<text x="111.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">处理方式</text>
+<text x="281.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">做法</text>
+<text x="491.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2f5a45" class="h">代价</text>
+<path d="M56,154 L586,154" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#464c47">先受理</text>
+<text x="281.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#464c47">谁先立案谁管</text>
+<text x="491.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#464c47">抢立案</text>
+<rect x="56" y="154" width="530" height="32" rx="0" fill="#f9f8f4" stroke="none" stroke-width="1.1"/>
+<path d="M56,186 L586,186" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#464c47">引渡</text>
+<text x="281.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#464c47">把人交给一方审</text>
+<text x="491.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#464c47">政治犯常例外</text>
+<path d="M56,218 L586,218" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#464c47">平行审判</text>
+<text x="281.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#464c47">各审各的</text>
+<text x="491.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#464c47">判决打架</text>
+<rect x="56" y="218" width="530" height="32" rx="0" fill="#f9f8f4" stroke="none" stroke-width="1.1"/>
+<path d="M56,250 L586,250" fill="none" stroke="#d6d9d3" stroke-width="0.8" stroke-linecap="round"/>
+<text x="111.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#464c47">协商</text>
+<text x="281.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#464c47">按条约分工</text>
+<text x="491.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#464c47">慢，且要双方愿意</text>
+<rect x="56" y="92" width="530" height="158" rx="2" fill="none" stroke="#d6d9d3" stroke-width="1.1"/>
+<text x="56" y="268" font-size="11.5" text-anchor="start" fill="#464c47">没有一种能彻底解决——因为上面没有世界法院强制分配管辖权。</text>
+</svg>

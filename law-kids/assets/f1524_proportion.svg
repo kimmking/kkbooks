@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="298" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">比例原则：三步检验</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">手段要管用、要必要、要不过分。</text>
+<rect x="60" y="104" width="150" height="56" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.3"/>
+<text x="135.0" y="136.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">① 适当</text>
+<path d="M210,132.0 L247,132.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="250" y="104" width="150" height="56" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.3"/>
+<text x="325.0" y="136.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">② 必要</text>
+<path d="M400,132.0 L437,132.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="440" y="104" width="150" height="56" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.3"/>
+<text x="515.0" y="136.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">③ 均衡</text>
+<text x="60" y="200" font-size="11" text-anchor="start" fill="#464c47">① 这个手段能达到目的吗？</text>
+<text x="60" y="222" font-size="11" text-anchor="start" fill="#464c47">② 有没有更轻的办法？</text>
+<text x="60" y="244" font-size="11" text-anchor="start" fill="#464c47">③ 代价和收益相称吗？</text>
+<text x="60" y="276" font-size="11.5" text-anchor="start" fill="#2f5a45" class="h">三步里任何一步不过，这个手段就站不住。</text>
+</svg>

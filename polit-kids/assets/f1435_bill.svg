@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#858c95"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a3b3b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#96762a"/></marker></defs><rect width="680" height="298" fill="#f3f4f2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454b54}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1f25}.m{fill:#858c95}.f{fill:#858c95}.r{fill:#2b4a6f}.t{fill:#7a3b3b}.g{fill:#96762a}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1b1f25" class="h serif">每种设计，都有一张价签</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#858c95">政治学能做的，是把价签翻过来给你看。</text>
+<rect x="56" y="92" width="560" height="30" rx="2" fill="#e8eae7" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="116.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">设计</text>
+<text x="286.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">买到</text>
+<text x="506.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">付掉</text>
+<path d="M56,154 L616,154" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="116.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">集中决策</text>
+<text x="286.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">速度、执行</text>
+<text x="506.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">纠错慢、风险集中</text>
+<rect x="56" y="154" width="560" height="32" rx="0" fill="#f7f8f6" stroke="none" stroke-width="1.1"/>
+<path d="M56,186 L616,186" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="116.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">分散决策</text>
+<text x="286.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">纠错快、试错多</text>
+<text x="506.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">协调难、标准不一</text>
+<path d="M56,218 L616,218" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="116.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">强监督</text>
+<text x="286.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">少滥用</text>
+<text x="506.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">决策慢、成本高</text>
+<rect x="56" y="218" width="560" height="32" rx="0" fill="#f7f8f6" stroke="none" stroke-width="1.1"/>
+<path d="M56,250 L616,250" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="116.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">弱监督</text>
+<text x="286.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">效率高</text>
+<text x="506.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">滥用风险大</text>
+<rect x="56" y="92" width="560" height="158" rx="2" fill="none" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="56" y="276" font-size="11.5" text-anchor="start" fill="#7a3b3b" class="h">没有哪张价签是免费送的。选之前，先看清谁付账。</text>
+</svg>

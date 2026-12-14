@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 294" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#858c95"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a3b3b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#96762a"/></marker></defs><rect width="680" height="294" fill="#f3f4f2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454b54}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1f25}.m{fill:#858c95}.f{fill:#858c95}.r{fill:#2b4a6f}.t{fill:#7a3b3b}.g{fill:#96762a}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1b1f25" class="h serif">别问「是不是」，问「到哪一档」</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#858c95">达尔：把制度当成一条连续的尺子，看它满足几条。</text>
+<path d="M80,150 L610,150" fill="none" stroke="#454b54" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M80,145 L80,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<text x="80" y="139" font-size="10.5" text-anchor="middle" fill="#858c95">A 型</text>
+<path d="M190,145 L190,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<text x="190" y="139" font-size="10.5" text-anchor="middle" fill="#858c95">B 型</text>
+<path d="M300,145 L300,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<text x="300" y="139" font-size="10.5" text-anchor="middle" fill="#858c95">C 型</text>
+<path d="M410,145 L410,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M520,145 L520,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M610,145 L610,155" fill="none" stroke="#454b54" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="110" y="168" width="140" height="54" rx="3" fill="#fbfbf9" stroke="#2b4a6f" stroke-width="1.3"/>
+<text x="180" y="199" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">单一中心</text>
+<rect x="280" y="168" width="140" height="54" rx="3" fill="#fbfbf9" stroke="#96762a" stroke-width="1.3"/>
+<text x="350" y="199" font-size="11.5" text-anchor="middle" fill="#96762a" class="h">竞争性选拔</text>
+<rect x="460" y="168" width="140" height="54" rx="3" fill="#fbfbf9" stroke="#7a3b3b" stroke-width="1.3"/>
+<text x="530" y="199" font-size="11.5" text-anchor="middle" fill="#7a3b3b" class="h">多头参与</text>
+<text x="80" y="250" font-size="11.5" text-anchor="start" fill="#454b54">五条标准：选举产生、自由竞争、广泛参与、表达自由、信息多元。</text>
+<text x="80" y="272" font-size="11.5" text-anchor="start" fill="#858c95">满足几条，就走到哪一档——没有非黑即白。</text>
+</svg>

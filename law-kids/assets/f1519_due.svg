@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 402" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="402" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">正当程序：五个要素</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">「怎么办」和「办得对不对」一样重要。</text>
+<circle cx="74" cy="106" r="11" fill="#2f5a45" opacity=".12"/><circle cx="74" cy="106" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="74" y="109.6" font-size="10" text-anchor="middle" fill="#2f5a45" class="h">1</text>
+<text x="96" y="104" font-size="12" text-anchor="start" fill="#2f5a45" class="h">告知</text>
+<text x="150" y="104" font-size="11" text-anchor="start" fill="#464c47">你知道被指控什么</text>
+<circle cx="74" cy="162" r="11" fill="#2f5a45" opacity=".12"/><circle cx="74" cy="162" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="74" y="165.6" font-size="10" text-anchor="middle" fill="#2f5a45" class="h">2</text>
+<text x="96" y="160" font-size="12" text-anchor="start" fill="#2f5a45" class="h">听证</text>
+<text x="150" y="160" font-size="11" text-anchor="start" fill="#464c47">你有机会说话</text>
+<circle cx="74" cy="218" r="11" fill="#2f5a45" opacity=".12"/><circle cx="74" cy="218" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="74" y="221.6" font-size="10" text-anchor="middle" fill="#2f5a45" class="h">3</text>
+<text x="96" y="216" font-size="12" text-anchor="start" fill="#2f5a45" class="h">中立</text>
+<text x="150" y="216" font-size="11" text-anchor="start" fill="#464c47">决定的人不偏袒</text>
+<circle cx="74" cy="274" r="11" fill="#2f5a45" opacity=".12"/><circle cx="74" cy="274" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="74" y="277.6" font-size="10" text-anchor="middle" fill="#2f5a45" class="h">4</text>
+<text x="96" y="272" font-size="12" text-anchor="start" fill="#2f5a45" class="h">证据</text>
+<text x="150" y="272" font-size="11" text-anchor="start" fill="#464c47">你能看到对方的证据</text>
+<circle cx="74" cy="330" r="11" fill="#2f5a45" opacity=".12"/><circle cx="74" cy="330" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="74" y="333.6" font-size="10" text-anchor="middle" fill="#2f5a45" class="h">5</text>
+<text x="96" y="328" font-size="12" text-anchor="start" fill="#2f5a45" class="h">救济</text>
+<text x="150" y="328" font-size="11" text-anchor="start" fill="#464c47">不服可以往上走</text>
+<text x="60" y="380" font-size="11" text-anchor="start" fill="#7a4a2b" class="h">五个都做到，结果未必对；但少一个，结果就很难被接受。</text>
+</svg>

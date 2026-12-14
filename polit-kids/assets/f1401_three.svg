@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#858c95"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a3b3b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#96762a"/></marker></defs><rect width="680" height="282" fill="#f3f4f2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454b54}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1f25}.m{fill:#858c95}.f{fill:#858c95}.r{fill:#2b4a6f}.t{fill:#7a3b3b}.g{fill:#96762a}</style>
+<text x="56" y="50" font-size="19" text-anchor="start" fill="#1b1f25" class="h serif">一个人凭什么让别人听他的</text>
+<text x="56" y="72" font-size="12" text-anchor="start" fill="#858c95">人类试过的路，说到底只有三条：让你怕、让你习惯、让你同意。</text>
+<rect x="60" y="106" width="140" height="96" rx="3" fill="#fbfbf9" stroke="#2b4a6f" stroke-width="1.6"/>
+<text x="130" y="138" font-size="15" text-anchor="middle" fill="#2b4a6f" class="h">让你怕</text>
+<text x="130" y="164" font-size="10.5" text-anchor="middle" fill="#858c95">武力、惩罚、封锁</text>
+<rect x="270" y="106" width="140" height="96" rx="3" fill="#fbfbf9" stroke="#96762a" stroke-width="1.6"/>
+<text x="340" y="138" font-size="15" text-anchor="middle" fill="#96762a" class="h">让你习惯</text>
+<text x="340" y="164" font-size="10.5" text-anchor="middle" fill="#858c95">祖制、传统、身份</text>
+<rect x="480" y="106" width="140" height="96" rx="3" fill="#fbfbf9" stroke="#7a3b3b" stroke-width="1.6"/>
+<text x="550" y="138" font-size="15" text-anchor="middle" fill="#7a3b3b" class="h">让你同意</text>
+<text x="550" y="164" font-size="10.5" text-anchor="middle" fill="#858c95">选举、协商、契约</text>
+<text x="60" y="236" font-size="12" text-anchor="start" fill="#454b54">三种都管用，代价不同：怕要一直花钱，习惯会过时，同意最慢。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#2b4a6f" class="h">真实的政治，几乎总是三种混着用。</text>
+</svg>

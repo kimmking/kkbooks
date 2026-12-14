@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="268" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">国际商事仲裁，为什么更常用</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">因为它的裁决，能在很多国家被执行。</text>
+<rect x="60" y="104" width="100" height="52" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.3"/>
+<text x="110.0" y="134.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">约定</text>
+<path d="M160,130.0 L172,130.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="175" y="104" width="100" height="52" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.3"/>
+<text x="225.0" y="134.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">组庭</text>
+<path d="M275,130.0 L287,130.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="290" y="104" width="100" height="52" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.3"/>
+<text x="340.0" y="134.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">审理</text>
+<path d="M390,130.0 L402,130.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="405" y="104" width="100" height="52" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.3"/>
+<text x="455.0" y="134.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">裁决</text>
+<path d="M505,130.0 L517,130.0" fill="none" stroke="#868d87" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="520" y="104" width="100" height="52" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.3"/>
+<text x="570.0" y="134.0" font-size="11" text-anchor="middle" fill="#1c201d" class="h">执行</text>
+<text x="60" y="196" font-size="10.5" text-anchor="start" fill="#464c47">关键在最后一步：一份仲裁裁决，能依据公约在多数国家申请承认与执行。</text>
+<text x="60" y="218" font-size="10.5" text-anchor="start" fill="#868d87">法院判决反而常常卡在「承认」这一关。</text>
+<text x="60" y="246" font-size="11.5" text-anchor="start" fill="#2f5a45" class="h">这就是为什么跨境合同，多半写「仲裁」而不是「诉讼」。</text>
+</svg>

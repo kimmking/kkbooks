@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="322" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">为什么非要写下来</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">口口相传的规则，有三个绕不过去的毛病。</text>
+<rect x="60" y="96" width="560" height="50" rx="3" fill="#fcfbf7" stroke="#d6d9d3" stroke-width="1"/>
+<text x="78" y="126" font-size="12" text-anchor="start" fill="#2f5a45" class="h">① 记不全</text>
+<text x="190" y="126" font-size="11.5" text-anchor="start" fill="#464c47">越传越短，细节先丢</text>
+<rect x="60" y="158" width="560" height="50" rx="3" fill="#fcfbf7" stroke="#d6d9d3" stroke-width="1"/>
+<text x="78" y="188" font-size="12" text-anchor="start" fill="#2f5a45" class="h">② 说不清</text>
+<text x="190" y="188" font-size="11.5" text-anchor="start" fill="#464c47">「祖上就是这么办的」无法核对</text>
+<rect x="60" y="220" width="560" height="50" rx="3" fill="#fcfbf7" stroke="#d6d9d3" stroke-width="1"/>
+<text x="78" y="250" font-size="12" text-anchor="start" fill="#2f5a45" class="h">③ 改得悄悄</text>
+<text x="190" y="250" font-size="11.5" text-anchor="start" fill="#464c47">谁掌握讲述，谁就能改规则</text>
+<text x="60" y="300" font-size="11.5" text-anchor="start" fill="#7a4a2b" class="h">写下来不等于公平，但它让「改了什么」变得可查。</text>
+</svg>

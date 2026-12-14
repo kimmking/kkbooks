@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="260" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1c201d" class="h serif">从刻在石头上，到写进法典</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#868d87">一条主线：从「谁记得」到「谁都能查」。</text>
+<path d="M80,150 L610,150" fill="none" stroke="#464c47" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="90" cy="150" r="5" fill="#f4f3ee" stroke="#2f5a45" stroke-width="1.6" fill-opacity="1.8"/>
+<text x="90" y="132" font-size="10.5" text-anchor="middle" fill="#2f5a45" class="h">前 1750</text>
+<text x="90" y="176" font-size="10.5" text-anchor="middle" fill="#464c47">刻石公布</text>
+<circle cx="240" cy="150" r="5" fill="#f4f3ee" stroke="#7a4a2b" stroke-width="1.6" fill-opacity="1.8"/>
+<text x="240" y="132" font-size="10.5" text-anchor="middle" fill="#7a4a2b" class="h">前 450</text>
+<text x="240" y="176" font-size="10.5" text-anchor="middle" fill="#464c47">十二铜表</text>
+<circle cx="390" cy="150" r="5" fill="#f4f3ee" stroke="#97772c" stroke-width="1.6" fill-opacity="1.8"/>
+<text x="390" y="132" font-size="10.5" text-anchor="middle" fill="#97772c" class="h">534</text>
+<text x="390" y="176" font-size="10.5" text-anchor="middle" fill="#464c47">国法大全</text>
+<circle cx="540" cy="150" r="5" fill="#f4f3ee" stroke="#2f5a45" stroke-width="1.6" fill-opacity="1.8"/>
+<text x="540" y="132" font-size="10.5" text-anchor="middle" fill="#2f5a45" class="h">1804</text>
+<text x="540" y="176" font-size="10.5" text-anchor="middle" fill="#464c47">民法典</text>
+<text x="80" y="216" font-size="11" text-anchor="start" fill="#464c47">每一次「写下来」，都在做同一件事：把规则从人的记忆里拿出来，放到所有人都能查的地方。</text>
+<text x="80" y="238" font-size="11" text-anchor="start" fill="#7a4a2b" class="h">能不能查，决定了权力能不能被约束。</text>
+</svg>

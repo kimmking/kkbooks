@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#858c95"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a3b3b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#96762a"/></marker></defs><rect width="680" height="284" fill="#f3f4f2"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#454b54}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1b1f25}.m{fill:#858c95}.f{fill:#858c95}.r{fill:#2b4a6f}.t{fill:#7a3b3b}.g{fill:#96762a}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#1b1f25" class="h serif">让说错话的人下台，四种机制</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#858c95">关键不在「能不能换」，在「换的时候要不要流血」。</text>
+<rect x="56" y="92" width="570" height="30" rx="2" fill="#e8eae7" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="106.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">机制</text>
+<text x="296.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">怎么运作</text>
+<text x="531.0" y="111.5" font-size="11.5" text-anchor="middle" fill="#2b4a6f" class="h">代价</text>
+<path d="M56,154 L626,154" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="106.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">任期</text>
+<text x="296.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">到点就走，不得连任</text>
+<text x="531.0" y="142.5" font-size="11.0" text-anchor="middle" fill="#454b54">低：可预期</text>
+<rect x="56" y="154" width="570" height="32" rx="0" fill="#f7f8f6" stroke="none" stroke-width="1.1"/>
+<path d="M56,186 L626,186" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="106.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">选举</text>
+<text x="296.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">定期由选民决定去留</text>
+<text x="531.0" y="174.5" font-size="11.0" text-anchor="middle" fill="#454b54">低—中：有竞争</text>
+<path d="M56,218 L626,218" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="106.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">弹劾</text>
+<text x="296.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">议会按程序追责</text>
+<text x="531.0" y="206.5" font-size="11.0" text-anchor="middle" fill="#454b54">中：需证据</text>
+<rect x="56" y="218" width="570" height="32" rx="0" fill="#f7f8f6" stroke="none" stroke-width="1.1"/>
+<path d="M56,250 L626,250" fill="none" stroke="#d5d9d6" stroke-width="0.8" stroke-linecap="round"/>
+<text x="106.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">分权</text>
+<text x="296.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">另两个机构互相制约</text>
+<text x="531.0" y="238.5" font-size="11.0" text-anchor="middle" fill="#454b54">中：常僵持</text>
+<rect x="56" y="92" width="570" height="158" rx="2" fill="none" stroke="#d5d9d6" stroke-width="1.1"/>
+<text x="56" y="262" font-size="11.5" text-anchor="start" fill="#2b4a6f" class="h">四种叠加，才叫「制度化更替」；只剩一种，迟早退回流血。</text>
+</svg>

@@ -290,11 +290,18 @@ def parse_blocks(body, ctx, heads=None):
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 buf.append("<li>%s</li>" % inline(re.sub(r"^\d+\.\s+", "", lines[i].strip()))); i += 1
             out.append("<ol>%s</ol>" % "".join(buf)); continue
+        # 孤立的收尾围栏：解析已失衡时跳过，避免死循环
+        if s.startswith(":::"):
+            i += 1
+            continue
         # 段落
         buf = []
         while i < n and lines[i].strip() and not re.match(
                 r"^(#{2,4}\s|:::|>|\{\{|\||[-*]\s|\d+\.\s)", lines[i].strip()):
             buf.append(lines[i].strip()); i += 1
+        if not buf:
+            i += 1
+            continue
         para = " ".join(buf)
         cls = ' class="drop"' if para.startswith("!") else ""
         para = para.lstrip("!")

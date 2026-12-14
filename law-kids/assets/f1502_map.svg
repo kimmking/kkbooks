@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#868d87"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4a2b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#97772c"/></marker></defs><rect width="680" height="272" fill="#f4f3ee"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#464c47}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#1c201d}.m{fill:#868d87}.f{fill:#868d87}.r{fill:#2f5a45}.t{fill:#7a4a2b}.g{fill:#97772c}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#1c201d" class="h serif">八章：从「哪来的」到「会不会错」</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#868d87">绿＝规则　赭＝理由　金＝程序</text>
+<rect x="60" y="96" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.6"/>
+<circle cx="82" cy="118" r="11" fill="#2f5a45" opacity=".12"/><circle cx="82" cy="118" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="82" y="121.96" font-size="11" text-anchor="middle" fill="#2f5a45" class="h">一</text>
+<text x="100" y="123" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">规矩从哪来</text>
+<rect x="212" y="96" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#2f5a45" stroke-width="1.6"/>
+<circle cx="234" cy="118" r="11" fill="#2f5a45" opacity=".12"/><circle cx="234" cy="118" r="11" fill="none" stroke="#2f5a45" stroke-width="1.4"/><text x="234" y="121.96" font-size="11" text-anchor="middle" fill="#2f5a45" class="h">二</text>
+<text x="252" y="123" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">它凭什么管你</text>
+<rect x="364" y="96" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.6"/>
+<circle cx="386" cy="118" r="11" fill="#7a4a2b" opacity=".12"/><circle cx="386" cy="118" r="11" fill="none" stroke="#7a4a2b" stroke-width="1.4"/><text x="386" y="121.96" font-size="11" text-anchor="middle" fill="#7a4a2b" class="h">三</text>
+<text x="404" y="123" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">规则怎么落地</text>
+<rect x="516" y="96" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.6"/>
+<circle cx="538" cy="118" r="11" fill="#97772c" opacity=".12"/><circle cx="538" cy="118" r="11" fill="none" stroke="#97772c" stroke-width="1.4"/><text x="538" y="121.96" font-size="11" text-anchor="middle" fill="#97772c" class="h">四</text>
+<text x="556" y="123" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">事实怎么认定</text>
+<rect x="60" y="180" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.6"/>
+<circle cx="82" cy="202" r="11" fill="#97772c" opacity=".12"/><circle cx="82" cy="202" r="11" fill="none" stroke="#97772c" stroke-width="1.4"/><text x="82" y="205.96" font-size="11" text-anchor="middle" fill="#97772c" class="h">五</text>
+<text x="100" y="207" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">程序为什么啰嗦</text>
+<rect x="212" y="180" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.6"/>
+<circle cx="234" cy="202" r="11" fill="#7a4a2b" opacity=".12"/><circle cx="234" cy="202" r="11" fill="none" stroke="#7a4a2b" stroke-width="1.4"/><text x="234" y="205.96" font-size="11" text-anchor="middle" fill="#7a4a2b" class="h">六</text>
+<text x="252" y="207" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">罚多少算公平</text>
+<rect x="364" y="180" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#97772c" stroke-width="1.6"/>
+<circle cx="386" cy="202" r="11" fill="#97772c" opacity=".12"/><circle cx="386" cy="202" r="11" fill="none" stroke="#97772c" stroke-width="1.4"/><text x="386" y="205.96" font-size="11" text-anchor="middle" fill="#97772c" class="h">七</text>
+<text x="404" y="207" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">用谁的法</text>
+<rect x="516" y="180" width="136" height="62" rx="3" fill="#fcfbf7" stroke="#7a4a2b" stroke-width="1.6"/>
+<circle cx="538" cy="202" r="11" fill="#7a4a2b" opacity=".12"/><circle cx="538" cy="202" r="11" fill="none" stroke="#7a4a2b" stroke-width="1.4"/><text x="538" y="205.96" font-size="11" text-anchor="middle" fill="#7a4a2b" class="h">八</text>
+<text x="556" y="207" font-size="11.5" text-anchor="start" fill="#1c201d" class="h">法律会不会错</text>
+</svg>
