@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="310" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">护栏三件：查证、拒答、人在环上</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">承认会错之后，工程学的三板斧。</text>
+<rect x="60" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="147" y="126" font-size="14" text-anchor="middle" fill="#2c4f5a" class="h">查证</text>
+<text x="147" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">答案挂上出处，可核对</text>
+<rect x="255" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="342" y="126" font-size="14" text-anchor="middle" fill="#8a3a24" class="h">拒答</text>
+<text x="342" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">没把握就说不知道</text>
+<rect x="450" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="537" y="126" font-size="14" text-anchor="middle" fill="#a67f28" class="h">人在环上</text>
+<text x="537" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">关键决定留给人的签字</text>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#201c18">三板斧的共同前提：承认边界——「它可能错」不是免责声明，是设计输入。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#4a443c">「人在环上」的位置，下一册整册讨论——这里只立路标。</text>
+<text x="60" y="286" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="h">诚实的系统比自信的系统有用：说不知道是一种能力。</text>
+</svg>

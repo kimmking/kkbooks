@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">感知机：一台会自己画线的机器</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">输入乘上权重、加起来过阈值——线在自己调整。</text>
+<rect x="70" y="96" width="170" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="155" y="120" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">输入特征</text>
+<text x="155" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">（有胡须？有尾巴？）</text>
+<rect x="300" y="96" width="160" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="380" y="120" font-size="12" text-anchor="middle" fill="#a67f28" class="h">加权求和</text>
+<text x="380" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">× 权重 再相加</text>
+<rect x="520" y="96" width="110" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="575" y="120" font-size="12" text-anchor="middle" fill="#8a3a24" class="h">过阈值</text>
+<text x="575" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">是猫 / 不是</text>
+<path d="M240,126 L300,126" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M460,126 L520,126" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="60" y="190" font-size="12.5" text-anchor="start" fill="#201c18">学习=改权重：答错了，把每个权重往「对」的方向挪一点。</text>
+<text x="60" y="216" font-size="12" text-anchor="start" fill="#2c4f5a">赫布法则的机器版：一起出现的输入，权重一起涨。</text>
+<text x="60" y="244" font-size="11.5" text-anchor="start" fill="#8b8272">报纸曾预言它将走路说话——过誉的代价见本章末。</text>
+</svg>

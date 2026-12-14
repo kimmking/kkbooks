@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 274" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="274" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">错的种类：三种错，三种对策</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">错认、错答、错配——治理各不相同。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">错的种类</text>
+<text x="325.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">长什么样</text>
+<text x="545.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">对策方向</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错认</text>
+<text x="325.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">把 A 认成 B（图像）</text>
+<text x="545.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">更多更好的数据</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错答</text>
+<text x="325.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">接龙接出了虚构</text>
+<text x="545.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">查证、拒答、检索</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错配</text>
+<text x="325.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">回答对、场合错</text>
+<text x="545.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">语境判断、人在环上</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">共同点：三种错都不「随机」——它们有模式、可预测、可预防。</text>
+<text x="60" y="222" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="h">这也是「错得有规律」的深意：错法本身就是它工作原理的证词。</text>
+</svg>

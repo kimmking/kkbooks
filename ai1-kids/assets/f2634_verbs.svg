@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">三档用法：把它放在哪一格</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一册机器，三档授权——按三轴定位选档。</text>
+<rect x="60" y="92" width="600" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">档位</text>
+<text x="340.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">三轴特征</text>
+<text x="565.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">典型任务</text>
+<rect x="60" y="122" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">它干（抽检）</text>
+<text x="340.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">规律稳、错误可验、代价低</text>
+<text x="565.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">发票归类、照片整理</text>
+<rect x="60" y="148" width="600" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">它干我查</text>
+<text x="340.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">生成便宜、验证贵</text>
+<text x="565.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">草稿、翻译初稿、摘要</text>
+<rect x="60" y="174" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">人做它帮</text>
+<text x="340.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子少、错不起、难验证</text>
+<text x="565.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">关键决策、事实承诺</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">授权不是立场，是定位：三轴一变，档位跟着变。</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#8a3a24">跨档的纪律只有一条：从「它干我查」升到「它干」，必须先有验证手段。</text>
+<text x="60" y="290" font-size="12" text-anchor="start" fill="#2c4f5a">本表的用法与清单同款：贴在墙上，按任务逐格填写。</text>
+</svg>

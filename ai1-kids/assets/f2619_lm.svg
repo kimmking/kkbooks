@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">语言模型：一次接龙的解剖</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">输入一段话 → 算下一个词块的概率 → 选一个 → 循环。</text>
+<rect x="70" y="96" width="540" height="56" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="118" font-size="12" text-anchor="start" fill="#4a443c">输入：「今天早上天气很好，我想去」</text>
+<text x="90" y="140" font-size="12" text-anchor="start" fill="#2c4f5a">输出概率（示意）：公园 34%　散步 21%　打球 15%　……</text>
+<text x="60" y="180" font-size="12" text-anchor="start" fill="#201c18">循环：选「公园」接上 → 再算下一个 → 直到收尾符。</text>
+<text x="76" y="206" font-size="11.5" text-anchor="start" fill="#4a443c">· 它只有这一个动作——不管问题多深，动作都是「算下一个」。</text>
+<text x="76" y="232" font-size="11.5" text-anchor="start" fill="#4a443c">· 「说得像人」=接龙接得顺；「答得对」是另一件事（第六章）。</text>
+<text x="76" y="258" font-size="11.5" text-anchor="start" fill="#4a443c">· 贾里尼克的名言可以当本节校训：数据多一分，语言懂一分。</text>
+<text x="60" y="300" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">机制上一句话：**它不会「回答」，它只会「续写」**——问答是续写的伪装。</text>
+</svg>

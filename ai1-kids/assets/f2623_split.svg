@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">切三份：训练、验证、测试</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">考试之前，先把「没见过的题」锁进保险柜。</text>
+<rect x="60" y="96" width="280" height="50" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="200" y="127" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">训练集：练习册（大多半）</text>
+<rect x="360" y="96" width="130" height="50" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="425" y="127" font-size="12" text-anchor="middle" fill="#a67f28" class="h">验证：调参</text>
+<rect x="510" y="96" width="110" height="50" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="565" y="127" font-size="12" text-anchor="middle" fill="#8a3a24" class="h">测试：大考</text>
+<text x="60" y="176" font-size="12.5" text-anchor="start" fill="#201c18">规矩铁打的三条：</text>
+<text x="76" y="202" font-size="11.5" text-anchor="start" fill="#4a443c">· 测试集绝不参与训练——开考之前不能拆封；</text>
+<text x="76" y="228" font-size="11.5" text-anchor="start" fill="#4a443c">· 验证集用来调配置，测试集只许碰一次；</text>
+<text x="76" y="254" font-size="11.5" text-anchor="start" fill="#4a443c">· 两套集子必须「同一分布、不同题目」。</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">这套流程是「学还是背」的唯一裁判：没见过的题才作数。</text>
+</svg>

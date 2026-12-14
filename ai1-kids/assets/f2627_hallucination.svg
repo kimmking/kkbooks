@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="340" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">幻觉：接龙接出来的虚构</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">它不是撒谎——它在算「下一个最像的词」。</text>
+<rect x="70" y="96" width="540" height="110" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">问：某位古代学者的生卒年？</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">模型在接龙：名人的名字常连着「数字年份」的模式——</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">于是它流畅地输出一组听起来极合理的年份——可惜是编的。</text>
+<text x="60" y="234" font-size="12.5" text-anchor="start" fill="#201c18">机制在表示层：模型学的是「像不像」，不是「是不是」——</text>
+<text x="60" y="260" font-size="12" text-anchor="start" fill="#4a443c">流畅与真实是两个维度，接龙冠军不自动是事实专家。</text>
+<text x="60" y="288" font-size="12" text-anchor="start" fill="#2c4f5a">护栏：联网查证、只答训练里见过的、学会说「不知道」——三招各有代价。</text>
+<text x="60" y="316" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">使用者的对策：重要的数字自己核对——这条纪律永不过时。</text>
+</svg>

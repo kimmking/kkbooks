@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="310" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">接龙游戏的规则</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">给一句开头，模型算「下一个词块的概率」。</text>
+<rect x="80" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="126" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">今天</text>
+<rect x="178" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="224" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">早上</text>
+<rect x="276" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="322" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">我</text>
+<rect x="374" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="420" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">吃了</text>
+<rect x="472" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="518" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">一个</text>
+<rect x="570" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="616" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="h">……</text>
+<text x="60" y="170" font-size="12" text-anchor="start" fill="#201c18">模型做的事：给定前面所有块，算出下一个块的概率分布——</text>
+<text x="76" y="196" font-size="11" text-anchor="start" fill="#8a3a24">「面包」 45%　「鸡蛋」 20%　「包子」 12%　……（示意）</text>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#4a443c">选一个 → 接在后面 → 再算下一个 → 直到收尾。</text>
+<text x="60" y="258" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">「说得像人」的全部秘密：接龙接得好——机制简单，数据海量。</text>
+<text x="60" y="286" font-size="12" text-anchor="start" fill="#a67f28">它懂不懂自己在说什么？第七章与下一册专门处理这个问题。</text>
+</svg>

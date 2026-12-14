@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>它是在学，还是在背？</title>
+<meta name="author" content="kimmking">
+<meta name="version" content="20261213-v1">
+<style>
+  :root{--paper:#f5f1e6;--ink:#201c18;--ink2:#4a443c;--ink3:#8b8272;--line:#d9d0bd;--red:#8a3a24;--teal:#2c4f5a;--gold:#a67f28}
+  @media (prefers-color-scheme:dark){:root{--paper:#16130f;--ink:#ece5d8;--ink2:#b8b0a0;--ink3:#8d8574;--line:#38332a;--red:#d08a6a;--teal:#7fb0bd;--gold:#d4b268}}
+  :root{
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+  .cover .byline{margin-top:20px;font-size:11.5px;letter-spacing:.2em;color:var(--ink3);
+                 display:inline-block;border-top:1px solid var(--line);padding-top:10px}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.reply{border-left:3px solid var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent)} .aside.reply h4{color:var(--ink2)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳 */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px;
+          font-size:13px;line-height:1.8;color:var(--ink3)}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
+
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
+  @media print{
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
+    .chap{page-break-before:always}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,.status,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
+    details.deep{display:block}
+    details.deep summary{list-style:none}
+    details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">它是在学，还是在背？<small>给 12 — 15 岁 · 第二十七册 · 人工智能上卷</small></div>
+  <ol><li><a href="#ch0"><span class="n">序</span>一条规则，还是一堆例子</a></li><li><a class="sub" href="#一-全书只问一句话">一 全书只问一句话</a></li><li><a class="sub" href="#二-两条路的行话对照">二 两条路的行话对照</a></li><li><a class="sub" href="#三-一条提前立好的边界">三 一条提前立好的边界</a></li><li><a href="#ch1"><span class="n">一</span>把聪明写成规则</a></li><li><a class="sub" href="#一-黄金年代的三件作品">一 黄金年代的三件作品</a></li><li><a class="sub" href="#二-专家系统-规则的黄金年代">二 专家系统：规则的黄金年代</a></li><li><a class="sub" href="#三-瓶颈-例外的海洋">三 瓶颈：例外的海洋</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-它留下的是什么">五 第二层：它留下的是什么</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-规则之路改变了什么">七 影响链：规则之路改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-推理机的两种走法">九 第三层：推理机的两种走法</a></li><li><a class="sub" href="#十-第三层-专家系统的两个幸存场景">十 第三层：专家系统的两个幸存场景</a></li><li><a href="#ch2"><span class="n">二</span>从例子里找规律</a></li><li><a class="sub" href="#一-一台会自己画线的机器">一 一台会自己画线的机器</a></li><li><a class="sub" href="#二-异或困境与第一次立规矩">二 异或困境与第一次立规矩</a></li><li><a class="sub" href="#三-两派之争的真相">三 两派之争的真相</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-维纳的反馈-一切学习的远祖">五 第二层：维纳的反馈——一切学习的远祖</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-从冷板凳到发动机">七 影响链：从冷板凳到发动机</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-从一条线到一片森林">九 第三层：从一条线到一片森林</a></li><li><a class="sub" href="#十-第三层-误差的形状">十 第三层：误差的形状</a></li><li><a href="#ch3"><span class="n">三</span>两层、三层、很多层</a></li><li><a class="sub" href="#一-深度-的意思-表示的层级">一 「深度」的意思：表示的层级</a></li><li><a class="sub" href="#二-三件礼物终于凑齐">二 三件礼物终于凑齐</a></li><li><a class="sub" href="#三-2012-年的那一跳">三 2012 年的那一跳</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-卷积-给图像造的透镜">五 第二层：卷积——给图像造的透镜</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-一跳之后">七 影响链：一跳之后</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-卷积窗口的滑法">九 第三层：卷积窗口的滑法</a></li><li><a class="sub" href="#十-第三层-一跳之后的三个追问">十 第三层：一跳之后的三个追问</a></li><li><a href="#ch4"><span class="n">四</span>它在看什么</a></li><li><a class="sub" href="#一-三种感官-三种数列">一 三种感官，三种数列</a></li><li><a class="sub" href="#二-教材的诞生-一场笨功夫的胜利">二 教材的诞生：一场笨功夫的胜利</a></li><li><a class="sub" href="#三-文字的接龙-从数据到-说得像人">三 文字的接龙：从数据到「说得像人」</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-卷积与它的人道主义起点">五 第二层：卷积与它的人道主义起点</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-表示革命改变了什么">七 影响链：表示革命改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-跨表示的桥-看图说话">九 第三层：跨表示的桥——看图说话</a></li><li><a class="sub" href="#十-第三层-表示的失败案例集">十 第三层：表示的失败案例集</a></li><li><a href="#ch5"><span class="n">五</span>生成一段话</a></li><li><a class="sub" href="#一-接龙的解剖">一 接龙的解剖</a></li><li><a class="sub" href="#二-为什么说得像人">二 为什么说得像人</a></li><li><a class="sub" href="#三-两个必须记住的推论">三 两个必须记住的推论</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-温度旋钮">五 第二层：温度旋钮</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-接龙改变了两件事">七 影响链：接龙改变了两件事</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-接龙的两种-语气故障">九 第三层：接龙的两种「语气故障」</a></li><li><a class="sub" href="#十-第三层-接龙的长处清单">十 第三层：接龙的长处清单</a></li><li><a href="#ch6"><span class="n">六</span>学，还是背</a></li><li><a class="sub" href="#一-唯一的裁判-没见过的题">一 唯一的裁判：没见过的题</a></li><li><a class="sub" href="#二-过拟合-把练习册背下来了">二 过拟合：把练习册背下来了</a></li><li><a class="sub" href="#三-数据泄漏-最隐蔽的作弊">三 数据泄漏：最隐蔽的作弊</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-学习理论的账本">五 第二层：学习理论的账本</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-判别工具改变了什么">七 影响链：判别工具改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#九-第三层-验证集的另一份工作">九 第三层：验证集的另一份工作</a></li><li><a class="sub" href="#十-第三层-换分布的体检">十 第三层：换分布的体检</a></li><li><a href="#ch7"><span class="n">七</span>它会错在哪里</a></li><li><a class="sub" href="#一-幻觉-像-是">一 幻觉：像 ≠ 是</a></li><li><a class="sub" href="#二-偏见-数据是一面镜子">二 偏见：数据是一面镜子</a></li><li><a class="sub" href="#三-错的三种与对策三向">三 错的三种与对策三向</a></li><li><a class="sub" href="#四-一道想不通的题">四 一道想不通的题</a></li><li><a class="sub" href="#五-第二层-不确定性不是噪音">五 第二层：不确定性不是噪音</a></li><li><a class="sub" href="#六-三个常见误解">六 三个常见误解</a></li><li><a class="sub" href="#七-影响链-错得有规律改变了什么">七 影响链：错得有规律改变了什么</a></li><li><a class="sub" href="#八-一分钟复习">八 一分钟复习</a></li><li><a class="sub" href="#十-第三层-拒答的代价表">十 第三层：拒答的代价表</a></li><li><a class="sub" href="#十一-第三层-错认的边界样本">十一 第三层：错认的边界样本</a></li><li><a href="#ch8"><span class="n">八</span>能力边界清单</a></li><li><a class="sub" href="#一-三栏清单">一 三栏清单</a></li><li><a class="sub" href="#二-三轴定位法">二 三轴定位法</a></li><li><a class="sub" href="#三-一道想不通的题">三 一道想不通的题</a></li><li><a class="sub" href="#四-第二层-三种错的清单与三个人的动作">四 第二层：三种错的清单与三个人的动作</a></li><li><a class="sub" href="#五-三个常见误解">五 三个常见误解</a></li><li><a class="sub" href="#六-影响链-一张清单的公共价值">六 影响链：一张清单的公共价值</a></li><li><a class="sub" href="#七-一分钟复习">七 一分钟复习</a></li><li><a class="sub" href="#九-第三层-三轴的动态版">九 第三层：三轴的动态版</a></li><li><a class="sub" href="#十-第三层-一份个人分工表的样本">十 第三层：一份个人分工表的样本</a></li><li><a href="#ch9"><span class="n">尾</span>人工智能上不给「心智」，给「模式」</a></li><li><a class="sub" href="#一-三样可以带走的东西">一 三样可以带走的东西</a></li><li><a class="sub" href="#二-一个诚实的边界">二 一个诚实的边界</a></li><li><a class="sub" href="#三-留给下一册的三个问题">三 留给下一册的三个问题</a></li><li><a class="sub" href="#四-一分钟收束全册">四 一分钟收束全册</a></li><li><a href="#ch10"><span class="n">附</span>附录：年表、术语、索引与清单</a></li><li><a class="sub" href="#一-年表-规则与例子的双线史">一 年表：规则与例子的双线史</a></li><li><a class="sub" href="#二-二十五问索引">二 二十五问索引</a></li><li><a class="sub" href="#三-二十五术语">三 二十五术语</a></li><li><a class="sub" href="#四-两次寒冬对照">四 两次寒冬对照</a></li><li><a class="sub" href="#五-能力边界清单-速查版">五 能力边界清单（速查版）</a></li><li><a class="sub" href="#六-想继续读的清单">六 想继续读的清单</a></li><li><a class="sub" href="#七-章末题速查">七 章末题速查</a></li><li><a class="sub" href="#八-这一册的十八个数">八 这一册的十八个数</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>它是在学，<br><em>还是在背？</em></h1><div class="sub">从规则到例子 · 25 个关于「机器学习」的问题</div><div class="meta">第二十七册 · 人工智能上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 七十年</div><div class="byline">作者 kimmking　·　版本 20261213-v1</div></div><section class="chap" id="ch0"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>一条规则，还是一堆例子</h2><p class="q">「让它做一件事」有哪两种办法？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">教一个孩子认猫，你只有两种选择。</p>
+<p>办法一：把「猫」的定义讲清楚——有胡须、有尾巴、会喵喵叫。办法二：不解释，抱来一万张猫的照片，让他自己看。</p>
+<p>第一条路省事，直到他见到一只无毛猫。第二条路费劲，但他再也不会认错 sphynx 猫——虽然你说不清他「学会了」什么。</p>
+<p><strong>人工智能七十年的历史，就是这两条路各自的兴衰与合流</strong>。1956 年这个学科有了名字，两条路的代表人马同室开会；六十年后，例子之路拿下几乎全部头条，规则之路仍在无数系统的深处安静运转。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" role="img">
+<defs><marker id="gf2602-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2602-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2602-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="308" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2602-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2602-h{font-weight:600;fill:#201c18}.gf2602-m{fill:#8b8272}.gf2602-f{fill:#8b8272}.gf2602-r{fill:#8a3a24}.gf2602-t{fill:#2c4f5a}.gf2602-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2602-h gf2602-serif">两种办法：告诉它怎么做 vs 给它看例子</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">教一个孩子认猫的两种方式——机器的两种学法。</text>
+<rect x="60" y="92" width="280" height="140" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="200" y="118" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2602-h">办法一：写规则</text>
+<text x="74" y="148" font-size="10.5" text-anchor="start" fill="#4a443c">· 「有胡须、有尾巴、会叫」</text>
+<text x="74" y="172" font-size="10.5" text-anchor="start" fill="#4a443c">· 人想清楚，机器照办</text>
+<text x="74" y="196" font-size="10.5" text-anchor="start" fill="#4a443c">· 清晰、可检查</text>
+<text x="74" y="220" font-size="10.5" text-anchor="start" fill="#4a443c">· 例外的海洋会淹死它</text>
+<rect x="370" y="92" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="495" y="118" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2602-h">办法二：看例子</text>
+<text x="384" y="148" font-size="10.5" text-anchor="start" fill="#4a443c">· 给它一万张猫的照片</text>
+<text x="384" y="172" font-size="10.5" text-anchor="start" fill="#4a443c">· 机器自己找规律</text>
+<text x="384" y="196" font-size="10.5" text-anchor="start" fill="#4a443c">· 能干、能泛化</text>
+<text x="384" y="220" font-size="10.5" text-anchor="start" fill="#4a443c">· 怎么找到的，人说不清</text>
+<text x="60" y="258" font-size="12.5" text-anchor="start" fill="#201c18">这本册子的问题只有一个：它凭什么在这次做对了？</text>
+<text x="60" y="284" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2602-h">答案永远三选一：人写的规则 / 从例子里估的规律 / 统计上的可能。</text>
+</svg><figcaption>两种办法：写规则 vs 看例子。机器的两种学法。</figcaption></figure>
+<h3 id="一-全书只问一句话">一 全书只问一句话</h3>
+<p>这本册子的每个章节都在重复同一个问题：<strong>它凭什么在这次做对了？</strong></p>
+<p>答案只有三个候选：<strong>人写的规则</strong>（第一、二章的前半）、<strong>从例子里估的规律</strong>（第二至五章的主角）、<strong>统计上的可能性</strong>（它答对是因为「最像」，不因为「知道」——第五、七章）。</p>
+<p>这三个答案的含金量完全不同：规则可以检查，规律可以验证，可能性只能管理。<strong>分清这三个，是与人工智能相处的第一页说明书。</strong></p>
+<h3 id="二-两条路的行话对照">二 两条路的行话对照</h3>
+<p>给两派各立一张名片，全书通用：</p>
+<table><thead><tr><th></th><th>规则之路</th><th>例子之路</th></tr></thead><tbody><tr><td>学名</td><td>符号主义</td><td>联接主义</td></tr><tr><td>信条</td><td>智能=符号的推理</td><td>智能=联接的学习</td></tr><tr><td>起点年份</td><td>1956 达特茅斯</td><td>1943 神经元模型</td></tr><tr><td>代表作</td><td>定理证明、专家系统</td><td>感知机、深度网络</td></tr><tr><td>强项</td><td>清晰、可解释</td><td>能干、可泛化</td></tr><tr><td>弱项</td><td>例外装不下</td><td>解释难、依赖数据</td></tr></tbody></table>
+<p>两张名片会陪你读完两章的历史（两派的兴衰与两次寒冬）、四章的胜利（例子之路的四件武器）、一章的分辨（学还是背）。</p>
+<h3 id="三-一条提前立好的边界">三 一条提前立好的边界</h3>
+<p>按本册红线：<strong>不写公司、产品、模型的名字</strong>——历史节点只写机构类型与年份；<strong>不预测能力时间表</strong>；凡「当前做法」一律标注「截至写作时」。</p>
+<p>最重要的一条：<strong>不写「它理解了」这类句子</strong>——除非立刻注明「这是一种说法，不代表它有体验」。这本册子给你的是机制说明书，不是心灵报告。意识、对齐与治理的正面争论，全部留给下一册；本册只负责一件事：<strong>把「它能做什么、凭什么做到」讲清楚</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="gf2601-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2601-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2601-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="322" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2601-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2601-h{font-weight:600;fill:#201c18}.gf2601-m{fill:#8b8272}.gf2601-f{fill:#8b8272}.gf2601-r{fill:#8a3a24}.gf2601-t{fill:#2c4f5a}.gf2601-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2601-h gf2601-serif">全书一张图：两条路，一座桥</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">把聪明写成规则（红），从例子里找规律（蓝）——七十年的双线。</text>
+<rect x="60" y="92" width="270" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="195" y="118" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2601-h">规则之路（1956—）</text>
+<text x="74" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 人写规则，机器执行</text>
+<text x="74" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 推理、证明、专家系统</text>
+<text x="74" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 清晰，但例子装不下</text>
+<rect x="370" y="92" width="250" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="495" y="118" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2601-h">例子之路（1943—）</text>
+<text x="384" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 机器从数据里找规律</text>
+<text x="384" y="174" font-size="10.5" text-anchor="start" fill="#4a443c">· 感知机、神经网络</text>
+<text x="384" y="198" font-size="10.5" text-anchor="start" fill="#4a443c">· 能干，但解释难</text>
+<path d="M330,157 Q360,157 370,157" fill="none" stroke="#a67f28" stroke-width="2" marker-end="url(#gf2601-ar)"/>
+<text x="60" y="248" font-size="12" text-anchor="start" fill="#201c18">第一章到第三章：两条路各自的故事与两次寒冬。</text>
+<text x="60" y="272" font-size="12" text-anchor="start" fill="#201c18">第四至七章：例子之路的胜利（数据、算力、表示、语言）。</text>
+<text x="60" y="298" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2601-h">第八章：能力边界清单——它凭什么在这次做对了？</text>
+</svg><figcaption>全书一张图：两条路、两次寒冬、一座 2012 年的桥。</figcaption></figure></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">一</div><h2>把聪明写成规则</h2><p class="q">符号主义、专家系统：这条路为什么走到头</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">一九五六年夏天，八个人在达特茅斯学院开了一个夏天的会。一位年轻人提议给这门「让机器表现智能」的学问起个名字——<strong>人工智能</strong>。</p>
+<p>会议的目标宣言今天读来仍让人心热：「学习或智能的任何特征，原则上都可以精确描述，从而用机器模拟。」同一批人的另一组在兰德公司里写出了「逻辑理论家」——它证明了数学定理，<strong>机器第一次替人推理</strong>。</p>
+<p>规则之路从这一刻起跑：智能可以写成符号的操作，推理可以做成步骤的搜索。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" role="img">
+<defs><marker id="gf2603-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2603-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2603-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="308" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2603-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2603-h{font-weight:600;fill:#201c18}.gf2603-m{fill:#8b8272}.gf2603-f{fill:#8b8272}.gf2603-r{fill:#8a3a24}.gf2603-t{fill:#2c4f5a}.gf2603-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2603-h gf2603-serif">专家系统的骨架：规则库+推理机</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">把老专家的「如果……就……」一条条写下来。</text>
+<rect x="70" y="96" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="195" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2603-h">规则库</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">如果 叶子发黄</text>
+<text x="84" y="170" font-size="10.5" text-anchor="start" fill="#4a443c">且 叶背有黑点</text>
+<text x="84" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">则 可能是某病</text>
+<rect x="360" y="96" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="485" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2603-h">推理机</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 拿新病例对照规则</text>
+<text x="374" y="170" font-size="10.5" text-anchor="start" fill="#4a443c">· 一条条试，推出结论</text>
+<text x="374" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">· 还能说明用了哪条</text>
+<path d="M320,151 L360,151" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2603-ar)" stroke-linecap="round"/>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#4a443c">优点：每一步都可解释——「我按第三条规则判断的」。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#4a443c">一九八〇年代医疗、化学、金融各领域都养过一套。</text>
+<text x="60" y="284" font-size="12" text-anchor="start" fill="#a67f28" class="gf2603-h">弱点在「知识从哪来」——下一节的瓶颈。</text>
+</svg><figcaption>专家系统的骨架：规则库+推理机，每一步可解释。</figcaption></figure>
+<h3 id="一-黄金年代的三件作品">一 黄金年代的三件作品</h3>
+<p>一九五〇到七〇年代，规则之路交出三件让人信服的作品：</p>
+<p><strong>定理证明</strong>：逻辑理论家与其后继者，证明了数学书里的定理——纽厄尔、肖与同行们把「推理」写成了搜索步骤。<strong>通用解题</strong>：把问题拆成状态与操作，机器自己找路径——「搜索」成了 AI 的第一件通用工具。<strong>积木世界</strong>：维诺格拉德的程序能听懂「把绿色方块放到红色方块上」并照做——在限定的小世界里，语言理解似乎触手可及。</p>
+<p>三件作品共用一个信念：<strong>智能是符号的运算</strong>——把世界写成符号，把推理写成规则，机器就「想」了起来。这个信条后来有了正式名字：物理符号假说。</p>
+<h3 id="二-专家系统-规则的黄金年代">二 专家系统：规则的黄金年代</h3>
+<p>八〇年代，规则之路结出最大的果实：<strong>专家系统</strong>——把某个领域老专家的判断写成几千条「如果……就……」，配上推理机，新病例新样本进来，系统照着规则推一遍，给出结论与理由。</p>
+<p>它的样子朴素而诱人：<strong>每一步都可解释</strong>——「我按第三条规则判断的」。医疗、化学、金融各领域纷纷立项。那也是这门学科第一次大规模商业化。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" role="img">
+<defs><marker id="gf2604-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2604-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2604-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="346" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2604-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2604-h{font-weight:600;fill:#201c18}.gf2604-m{fill:#8b8272}.gf2604-f{fill:#8b8272}.gf2604-r{fill:#8a3a24}.gf2604-t{fill:#2c4f5a}.gf2604-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2604-h gf2604-serif">例外爆炸：规则系统的天敌</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">每条规则都有例外，每个例外又有例外。</text>
+<text x="60" y="100" font-size="12.5" text-anchor="start" fill="#4a443c">规则：「鸟会飞」</text>
+<text x="80" y="126" font-size="11" text-anchor="start" fill="#8a3a24">· 例外：企鹅、鸵鸟不会飞 → 加规则</text>
+<text x="80" y="152" font-size="11" text-anchor="start" fill="#8a3a24">· 例外：玩具鸟、死的鸟 → 再加规则</text>
+<text x="80" y="178" font-size="11" text-anchor="start" fill="#8a3a24">· 例外：被剪了羽毛的鹰 → 继续加……</text>
+<text x="60" y="214" font-size="12" text-anchor="start" fill="#4a443c">规则的数目指数式增长，冲突开始出现：</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#a67f28">· 「会飞」与「不会飞」同时命中，听谁的？</text>
+<text x="80" y="266" font-size="11" text-anchor="start" fill="#a67f28">· 优先级怎么定？例外谁管例外？</text>
+<text x="60" y="296" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2604-h">这就是「知识工程瓶颈」：世界装不进规则表——</text>
+<text x="60" y="322" font-size="12" text-anchor="start" fill="#4a443c">不是规则不聪明，是例外的海洋没有边。</text>
+</svg><figcaption>例外爆炸：每条规则都有例外，每个例外又有例外。</figcaption></figure>
+<h3 id="三-瓶颈-例外的海洋">三 瓶颈：例外的海洋</h3>
+<p>专家系统的账单揭示了天花板。知识从哪来？<strong>访谈专家</strong>——可专家说不清自己的直觉；<strong>整理成规则</strong>——例外与例外打架；<strong>维护更新</strong>——世界一变，规则重写。三项成本占了整个系统的大半，<strong>知识获取是咽喉</strong>。</p>
+<p>更深的天敌是<strong>例外爆炸</strong>：规则的数目指数式增长，冲突开始出现——「会飞」与「不会飞」同时命中听谁的？例外谁管例外？<strong>世界装不进规则表</strong>——不是规则不聪明，是例外的海洋没有边。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 306" role="img">
+<defs><marker id="gf2605-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2605-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2605-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="306" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2605-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2605-h{font-weight:600;fill:#201c18}.gf2605-m{fill:#8b8272}.gf2605-f{fill:#8b8272}.gf2605-r{fill:#8a3a24}.gf2605-t{fill:#2c4f5a}.gf2605-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2605-h gf2605-serif">第一次寒冬（1974—1980）</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">承诺与兑现的落差——经费的冬天。</text>
+<circle cx="80.0" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="80.0" y="118" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2605-h">达特茅斯</text>
+<circle cx="210.0" cy="140" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="210.0" y="166" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2605-h">热潮</text>
+<circle cx="340.0" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="340.0" y="118" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2605-h">报告泼冷水</text>
+<circle cx="470.0" cy="140" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="470.0" y="166" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2605-h">经费冻结</text>
+<circle cx="600.0" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="600.0" y="118" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2605-h">缓慢回温</text>
+<text x="60" y="200" font-size="12" text-anchor="start" fill="#4a443c">当时做过的事：定理证明、通用解题、机器翻译初试——</text>
+<text x="76" y="226" font-size="12" text-anchor="start" fill="#4a443c">真实但远不如承诺（「一代人的问题将解决」）。</text>
+<text x="60" y="254" font-size="12" text-anchor="start" fill="#201c18">一份评估报告列出三大失望：机器翻译卡壳、组合爆炸、感知机局限——</text>
+<text x="60" y="282" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2605-h">寒冬不是失败，是承诺与兑现的对账。</text>
+</svg><figcaption>第一次寒冬：承诺与兑现的对账。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="gf2606-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2606-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2606-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2606-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2606-h{font-weight:600;fill:#201c18}.gf2606-m{fill:#8b8272}.gf2606-f{fill:#8b8272}.gf2606-r{fill:#8a3a24}.gf2606-t{fill:#2c4f5a}.gf2606-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2606-h gf2606-serif">知识工程：瓶颈的解剖</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">专家系统的成本，几乎全在「把知识挖出来」。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2606-h">环节</text>
+<text x="330.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2606-h">实际困难</text>
+<text x="545.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2606-h">比例（示意）</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">访谈专家</text>
+<text x="330.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">专家说不清自己的直觉</text>
+<text x="545.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">40%</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">整理成规则</text>
+<text x="330.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例外与冲突的处理</text>
+<text x="545.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">35%</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">维护更新</text>
+<text x="330.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">世界一变，规则重写</text>
+<text x="545.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">25%</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">结论写在账上：知识获取是整个系统的咽喉。</text>
+<text x="60" y="222" font-size="12.5" text-anchor="start" fill="#2c4f5a">于是有人换思路：与其人挖知识，不如机器自己从例子里长知识——</text>
+<text x="60" y="248" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2606-h">这就是第二章的入口：联接主义的复兴，从这口瓶颈里钻出来。</text>
+</svg><figcaption>知识工程的成本解剖：访谈与整理占大半。</figcaption></figure>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：你要给「收作业」写规则：什么样的作业算「交了」。写五条以内，覆盖所有情况。</p>
+<p><strong>第一反应</strong>：简单——「上课前放到讲台上」。</p>
+<p><strong>提示</strong>：请假的呢？发邮箱的呢？发错邮箱的呢？中途撤回的呢？</p>
+<p><strong>答案</strong>：五条写不完。每条规则长出三四个例外，例外之间还要定优先级——<strong>一个「收作业」尚且如此，一个「医疗诊断」呢</strong>？这道题让你亲手摸到知识工程瓶颈：<strong>规则系统擅长边界清晰的世界，现实世界没有清晰边界</strong>。这也解释了为什么专家系统最终留在「规则清晰」的场景（表单审核、流程校验），而不是当初许诺的「替代专家」。</p>
+<p><strong>亲手验一次</strong>：把你写好的五条规则拿给家人看，让每人举一个「规则没说清」的例子——三个人能举出十个。<strong>例外爆炸是可测量的。</strong></p>
+<h3 id="五-第二层-它留下的是什么">五 第二层：它留下的是什么</h3>
+<p>规则之路没有输光——它留下的三件遗产至今运行：</p>
+<p><strong>知识表示的习惯</strong>：把复杂领域拆成清晰的条目与条件——今天的业务规则引擎、合规系统仍是这个思路。<strong>可解释的传统</strong>：「我按哪条规则判断」——这一诉求后来长成了第七章的可解释性讨论。<strong>一座桥</strong>：专家系统的失败清单，恰好是例子之路的机会清单——<strong>知识不该靠人挖，该靠机器从数据里学</strong>。</p>
+<p>一条线收束：规则之路没有走到头，它走到了自己的<strong>边界</strong>——清晰的世界归它，例外的世界交给第二章。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「符号主义失败了。」</strong>它没有失败，它<strong>定型</strong>了：在边界清晰的场景（审批、校验、推理）里运转至今。失败的是「用它包打天下」的承诺。</p>
+<p><strong>「两派是敌人。」</strong>同门师友互相批评不假（第三章的异或之争），但今天的大型系统常常<strong>两层同用</strong>：神经网络加规则校验——各干擅长的事。</p>
+<p><strong>「专家系统是老古董。」</strong>它的骨架（规则+推理+解释）活在每一条「如果订单金额超过 X 则需要审批」里。<strong>老的不是技术，是许诺。</strong></p>
+<h3 id="七-影响链-规则之路改变了什么">七 影响链：规则之路改变了什么</h3>
+<p>三件遗产流出实验室，长成了行业习惯。</p>
+<p><strong>业务流程</strong>：「规则+解释」成了审批系统的通用形态——你在每个 App 里点过的「同意/不同意」背后都有规则引擎。<strong>学科建制</strong>：达特茅斯会议的命名让这门学科有了建制与经费——命名本身就是一次成功的发明。<strong>方法论</strong>：「可解释」从此成为一条不灭的诉求——第三章的例子之路赢了战场，却始终要回应这一章立下的标尺。</p>
+<p>一条线收束：<strong>规则之路教会了机器推理，也教会了人类一条分界</strong>——清晰的世界可以写成规则，模糊的世界需要别的办法。</p>
+<aside class="aside shadow"><h4>替「专家系统死于钱」说句话</h4><p>流行叙事把专家系统的退潮归咎于「烧钱泡沫」。反方证据：不少系统在专业场景里确实好用（有的配置系统运转至今），退潮的真正原因是<strong>维护成本随世界变化无限增长</strong>——知识更新的开销压过了收益。正方补刀：这正是「知识靠人挖」模式的死穴，不是执行层面的失误。两边合读：<strong>专家系统死于经济学，不死于技术</strong>——这句话给第二章的复兴埋下伏笔：换一条「知识自己从数据里长」的路，经济学才翻转。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>1956 命名与物理符号假说：智能=符号运算。</li><li>专家系统：规则库+推理机，可解释是它的美德。</li><li>瓶颈是知识获取与例外爆炸：世界装不进规则表。</li><li>遗产：知识表示、可解释诉求、一条「知识该自己长」的启示。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>规则之路教会机器推理，也画下自己的边界：清晰的世界归规则，例外的海洋——得换一条路。</p></aside>
+<h3 id="九-第三层-推理机的两种走法">九 第三层：推理机的两种走法</h3>
+<p>规则库与推理机之间，有两种经典走法，工程上各有用武之地：</p>
+<p><strong>正向链</strong>：从已知事实出发，一条条试规则，推到结论——适合「给我诊断」「给我分类」的场合。<strong>反向链</strong>：从假设的结论出发，往回找支持它的规则与事实——适合「验证这个判断成立吗」的场合，还能顺带解释「用了哪些证据」。</p>
+<p>医疗诊断多用正向，合规审查常用反向——<strong>方向的选择由问题决定</strong>：要结论，正向；要论证，反向。这条工程直觉也预告了下一册的一个句式：<strong>同样的机器，用法不同，责任形状不同</strong>。</p>
+<h3 id="十-第三层-专家系统的两个幸存场景">十 第三层：专家系统的两个幸存场景</h3>
+<p>规则之路退潮之后，两个场景里它活得很好，各有原因：</p>
+<p><strong>场景一：边界由人定死的领域</strong>。税务表单、报销审批、准入校验——「什么算交了」这类问题，规则由制度书写、例外由制度兜底——规则系统不碰模糊世界，效率全在清晰区。<strong>场景二：解释即产品的领域</strong>。合规审查、理赔理由、拒绝贷款的依据——法规要求「给出依据」，规则系统的每一步都自带解释，联接主义反而要费大力补这一课。</p>
+<p>两场景的共性：<strong>规则不是负担，是产品的一部分</strong>。识别这个共性，你就明白规则之路与例子之路不是接替关系，是分工关系——今天的成熟系统，几乎都在两者的接缝处运行。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约翰·麦卡锡 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约翰·麦卡锡</div><div class="en">JOHN MCCARTHY</div><div class="yr">1927 — 2011</div><div class="q">「这门学科需要一个名字——人工智能，一九五六年夏天。」<small>1956 达特茅斯会议</small></div><div class="kw"><span>命名者</span><span>达特茅斯</span><span>分时与LISP</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="艾伦·纽厄尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f3a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">艾伦·纽厄尔</div><div class="en">ALLEN NEWELL</div><div class="yr">1927 — 1992</div><div class="q">「逻辑理论家证明了定理——机器第一次替人推理。」<small>1956 逻辑理论家</small></div><div class="kw"><span>逻辑理论家</span><span>通用问题求解</span><span>物理符号假说</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="克利福德·肖 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">克利福德·肖</div><div class="en">CLIFFORD SHAW</div><div class="yr">1922 — 1991</div><div class="q">「兰德公司的机房里，三个人一台机器写出推理程序。」<small>1956 合作三人组</small></div><div class="kw"><span>合作工程</span><span>程序实现</span><span>兰德公司</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="马文·明斯基 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2b2b2b"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">马文·明斯基</div><div class="en">MARVIN MINSKY</div><div class="yr">1927 — 2016</div><div class="q">「单层感知机解不了异或——这本书的另一派先记下一笔。」<small>1969 感知机批判</small></div><div class="kw"><span>感知机批判</span><span>符号主义</span><span>与麦卡锡同门</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="西摩尔·帕珀特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3a3a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">西摩尔·帕珀特</div><div class="en">SEYMOUR PAPERT</div><div class="yr">1928 — 2016</div><div class="q">「孩子用LOGO教乌龟画线——学习是建构，不是灌输。」<small>1980 头脑风暴</small></div><div class="kw"><span>LOGO 语言</span><span>建构主义</span><span>与明斯基合著</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗杰·香克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#38322c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">罗杰·香克</div><div class="en">ROGER SCHANK</div><div class="yr">1946 —</div><div class="q">「 Seventies 的失望有名字：AI 的冬天——故事比新闻重要。」<small>1977 寒冬评论</small></div><div class="kw"><span>寒冬命名</span><span>脚本理论</span><span>故事与理解</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="王湘浩 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423a32"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">王湘浩</div><div class="en">WANG XIANGHAO</div><div class="yr">1915 — 1993</div><div class="q">「多值逻辑与自动推理——中国的 AI 学科从他的讲台起步。」<small>1977 学科建议</small></div><div class="kw"><span>自动推理</span><span>学科奠基</span><span>吉林大学</span></div></div></div></div></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">二</div><h2>从例子里找规律</h2><p class="q">感知机、反向传播：数值怎么「学会」分类</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九四三年，一篇论文把大脑描述成一个数学结构：神经元要么放电要么不放电——<strong>这就是逻辑</strong>。写论文的是一位神经病学家和一位十八岁的流浪少年，后者靠在图书馆偷读哲学与数学完成了自己的教育。</p>
+<p>一九五八年，一位记者参观了一台叫「感知机」的机器，写下报道：它将走路、说话、有意识。报纸错了，方向对了——<strong>从例子里找规律</strong>的路，从这天起有了第一台实体机器。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="gf2607-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2607-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2607-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2607-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2607-h{font-weight:600;fill:#201c18}.gf2607-m{fill:#8b8272}.gf2607-f{fill:#8b8272}.gf2607-r{fill:#8a3a24}.gf2607-t{fill:#2c4f5a}.gf2607-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2607-h gf2607-serif">感知机：一台会自己画线的机器</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">输入乘上权重、加起来过阈值——线在自己调整。</text>
+<rect x="70" y="96" width="170" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="155" y="120" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2607-h">输入特征</text>
+<text x="155" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">（有胡须？有尾巴？）</text>
+<rect x="300" y="96" width="160" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="380" y="120" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2607-h">加权求和</text>
+<text x="380" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">× 权重 再相加</text>
+<rect x="520" y="96" width="110" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="575" y="120" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2607-h">过阈值</text>
+<text x="575" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">是猫 / 不是</text>
+<path d="M240,126 L300,126" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2607-ar)" stroke-linecap="round"/>
+<path d="M460,126 L520,126" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2607-ar)" stroke-linecap="round"/>
+<text x="60" y="190" font-size="12.5" text-anchor="start" fill="#201c18">学习=改权重：答错了，把每个权重往「对」的方向挪一点。</text>
+<text x="60" y="216" font-size="12" text-anchor="start" fill="#2c4f5a">赫布法则的机器版：一起出现的输入，权重一起涨。</text>
+<text x="60" y="244" font-size="11.5" text-anchor="start" fill="#8b8272">报纸曾预言它将走路说话——过誉的代价见本章末。</text>
+</svg><figcaption>感知机：输入乘权重、求和、过阈值——线在自己调整。</figcaption></figure>
+<h3 id="一-一台会自己画线的机器">一 一台会自己画线的机器</h3>
+<p>感知机的全部工作：把输入（有胡须？有尾巴？各记 0 或 1）乘上权重、加总、过阈值——超过就答「是猫」。</p>
+<p>学习=<strong>改权重</strong>：答错了，把每个权重往「对」的方向挪一点。这正是赫布法则的机器版——<strong>一起出现的输入，权重一起涨</strong>。没有规则被写下，一条「判断线」在反复纠错中自己浮现。</p>
+<p>这个动作今天仍是深度学习的原子：<strong>前向算答案，误差往回传，权重微调</strong>。第七十年的所有新闻，都是这个动作的放大版。</p>
+<h3 id="二-异或困境与第一次立规矩">二 异或困境与第一次立规矩</h3>
+<p>单层感知机有一个数学上的硬伤：<strong>一条直线分不开交叉的两类点</strong>（异或问题）。一九六九年，明斯基与帕珀特的著作把这个困境写透——不是判死刑，是<strong>处方</strong>：加一层（多层网络），先组合特征再分类。</p>
+<p>处方有效的前提是多层网络的训练方法——<strong>反向传播</strong>，一九八六年由鲁梅尔哈特等三人合著论文推广：答错了，从输出往回逐层算「谁的锅」，每个权重按责任大小微调。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 364" role="img">
+<defs><marker id="gf2608-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2608-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2608-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="364" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2608-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2608-h{font-weight:600;fill:#201c18}.gf2608-m{fill:#8b8272}.gf2608-f{fill:#8b8272}.gf2608-r{fill:#8a3a24}.gf2608-t{fill:#2c4f5a}.gf2608-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2608-h gf2608-serif">异或困境：一条线不够</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">四个点，红蓝交错——单层感知机画不出那条分界线。</text>
+<rect x="70" y="92" width="260" height="220" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="146" y="145" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2608-h">A</text>
+<text x="286" y="145" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2608-h">B</text>
+<text x="146" y="245" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2608-h">B</text>
+<text x="286" y="245" font-size="11" text-anchor="middle" fill="#8a3a24" class="gf2608-h">A</text>
+<text x="200" y="296" font-size="11" text-anchor="middle" fill="#8a3a24">对角同色：一条直线分不开</text>
+<rect x="400" y="92" width="220" height="220" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="510" y="122" font-size="13" text-anchor="middle" fill="#a67f28" class="gf2608-h">出路</text>
+<text x="414" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 加一层（多层网络）</text>
+<text x="414" y="178" font-size="10.5" text-anchor="start" fill="#4a443c">· 先组合特征再分类</text>
+<text x="414" y="204" font-size="10.5" text-anchor="start" fill="#4a443c">· 1969 年指出了困境</text>
+<text x="414" y="230" font-size="10.5" text-anchor="start" fill="#4a443c">· 算力时代才解围</text>
+<text x="60" y="340" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2608-h">感知机的批判决不是死刑，是处方：加层。药三十年后才开得起。</text>
+</svg><figcaption>异或困境：对角同色，一条直线分不开——出路是加层。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 348" role="img">
+<defs><marker id="gf2609-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2609-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2609-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="348" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2609-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2609-h{font-weight:600;fill:#201c18}.gf2609-m{fill:#8b8272}.gf2609-f{fill:#8b8272}.gf2609-r{fill:#8a3a24}.gf2609-t{fill:#2c4f5a}.gf2609-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2609-h gf2609-serif">反向传播：误差往回传</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">答错了，从输出往回逐层算「谁的锅」，各改各的权重。</text>
+<rect x="45" y="104" width="110" height="52" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="100" y="130" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2609-h">输入</text>
+<rect x="225" y="104" width="110" height="52" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="280" y="130" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2609-h">隐层</text>
+<rect x="405" y="104" width="110" height="52" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="460" y="130" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2609-h">输出</text>
+<path d="M155,130 L225,130" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2609-ar)" stroke-linecap="round"/>
+<path d="M335,130 L405,130" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#gf2609-ar)" stroke-linecap="round"/>
+<text x="270" y="92" font-size="11" text-anchor="middle" fill="#2c4f5a">前向：算答案</text>
+<text x="370" y="238" font-size="11" text-anchor="middle" fill="#8a3a24">反向：算责任（误差怎么分摊）</text>
+<text x="60" y="268" font-size="12" text-anchor="start" fill="#201c18">三层账：预测差多少 → 每层贡献了多少错 → 每个权重改多少。</text>
+<text x="60" y="296" font-size="12" text-anchor="start" fill="#2c4f5a">1986 年的三人合著让它广为流传——联接主义复兴的发动机。</text>
+<text x="60" y="324" font-size="12" text-anchor="start" fill="#a67f28">它的脾气：要大量数据、大量算力——两者直到几十年后才就位。</text>
+</svg><figcaption>反向传播：前向算答案，反向算责任，权重各自改。</figcaption></figure>
+<h3 id="三-两派之争的真相">三 两派之争的真相</h3>
+<p>一九六九年的著作常被讲成「一派压死另一派」。历史更微妙：那是<strong>一次严肃的技术批评</strong>（单层模型的极限必须说清）+ <strong>一次资源转向</strong>（经费流向符号派）+ <strong>一次漫长的等待</strong>（多层网络需要的算力与数据，当时不存在）。</p>
+<p>寒冬里，联接主义在冷板凳上继续积累：霍普菲尔德用物理学的能量函数重看神经网络（记忆=能量最低点）；谢诺夫斯基们的玻尔兹曼机学会没人明说的规律；维德罗的自适应算法在信号处理里日用。<strong>春天的种子都是冬天埋的</strong>——这句在第三章兑现。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：感知机学「猫」，训练时答错就改权重。改一万次之后，它答对了所有训练照片——它「学会」了吗？</p>
+<p><strong>第一反应</strong>：全对当然是学会了。</p>
+<p><strong>提示</strong>：给它一张训练集里没有的猫的照片呢？</p>
+<p><strong>答案</strong>：不一定。它可能学到的是<strong>猫的规律</strong>（胡须、耳朵的形状——能泛化），也可能学到的是<strong>这批照片里的环境特征</strong>（背景都是客厅、拍摄角度都一样——只认得这批）。两者的区别在<strong>没见过的数据</strong>上才现形——这就是第六章「训练集 vs 测试集」的雏形，也是「学还是背」的第一现场。感知机时代的教训到今天一字未改：<strong>训练集上的全对，什么都不能证明。</strong></p>
+<p><strong>亲手验一次</strong>：找十张猫的照片让家人看两分钟，再给他五张没见过的（三猫两狗）——他若全对，看的是规律；若把「白底照片」全认成猫，他背的是背景。<strong>人也会过拟合，只是恢复得快。</strong></p>
+<h3 id="五-第二层-维纳的反馈-一切学习的远祖">五 第二层：维纳的反馈——一切学习的远祖</h3>
+<p>反向传播的哲学，一九四八年维纳的《控制论》就讲过：<strong>系统拿自己的输出与目标对比，把偏差反馈回来调整自己</strong>——恒温器、巡航、自适应天线，全是这个动作。</p>
+<p>学习的机器只是把「反馈」用到了极致：<strong>误差不是失败，是教学材料</strong>。维纳的人机共生愿景（第一章的利克利德引用过它）与赫布的学习法则、麦卡洛克与皮茨的神经元数学，构成了例子之路的全部地基——<strong>四个人、四十年、一块地基</strong>。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「神经网络模仿大脑。」</strong>只借了名字与灵感：真实神经元有上百种递质与复杂时序，人工网络是极简数学。说「受大脑启发」准确，说「像大脑」不诚实。</p>
+<p><strong>「感知机失败了。」</strong>单层感知机的局限被指出，多层方案在三十年后兑现——它是<strong>春天的种子</strong>，不是失败的标本。</p>
+<p><strong>「误差=失败。」</strong>在联接主义里，误差是唯一的教学材料——<strong>没有误差就没有学习</strong>。第七章的「错得有规律」正是这句话的延续。</p>
+<h3 id="七-影响链-从冷板凳到发动机">七 影响链：从冷板凳到发动机</h3>
+<p>一九八六年的反向传播论文是一台发动机，它的力气到今天还没用完。</p>
+<p><strong>算法遗产</strong>：误差反传+梯度微调，是今天一切深度模型的训练核心。<strong>联接主义的平反</strong>：多层网络从异或困境里走出，「表示自己长出来」成了新的信条。<strong>跨界的天桥</strong>：霍普菲尔德式的物理学视角让神经网络有了严谨的数学骨架——学科的尊严由此重建。</p>
+<p>一条线收束：<strong>本章的机器学会了一件符号主义做不到的事：自己从例子里找规律</strong>——代价与极限，第三章与第七章分别清点。</p>
+<aside class="aside shadow"><h4>替「过誉的报道毁了感知机」说句话</h4><p>一九五八年的报纸确实吹得离谱（走路说话），后人常把寒冬归罪于媒体。反方视角：罗森布拉特本人的论文相当克制，过誉是新闻业的正常噪声；真正的损失来自「承诺与兑现的对账」机制——一旦宣称「下一代将如何」，每一次兑现日都是审判日。这个句式在本系列反复出现（两次寒冬、郁金香、南海）：<strong>预期管理失败是所有领域共享的故障模式</strong>。联接主义从寒冬里学到的最重要一课，恰恰是「别再许诺时间表」——这条纪律今天写进了本册的红线。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>神经元=逻辑（1943），感知机=会改权重的判断线（1958）。</li><li>学习=改权重：误差是教学材料，不是失败。</li><li>异或困境的处方是加层；药方三十多年后才开得起。</li><li>反向传播（1986）：前向算答案，反向算责任——复兴的发动机。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>从例子里找规律的路，起点是一台只会改权重的机器——它用七十年证明：知识可以不从人手里挖出来，可以从数据里自己长出来。</p></aside>
+<h3 id="九-第三层-从一条线到一片森林">九 第三层：从一条线到一片森林</h3>
+<p>把「层数」带来的变化讲全：单层感知机是一条直线，两层网络能画任意折线，三层以上能逼近几乎任何连续函数——数学上叫<strong>通用近似</strong>。</p>
+<p>但「能逼近」不等于「学得到」：需要的例子数量、训练的难度、过拟合的风险，都随层数与自由度暴涨。<strong>通用近似是能力的许可，不是能力的保证</strong>——第三章的三件礼物（数据、算力、算法）才是把许可兑现的工程。这条「理论许可、工程兑现」的双层结构，与计算机上册「图纸与零件」（第二章）完全同构：<strong>数学先给许可，时代给零件。</strong></p>
+<h3 id="十-第三层-误差的形状">十 第三层：误差的形状</h3>
+<p>「答错了就改权重」听起来简单，误差的形状决定学习的好坏，值得细看：</p>
+<p><strong>误差太大</strong>：一次挪太猛，判断线来回甩——学不稳；<strong>误差太小</strong>：挪动太吝啬，学得慢到没用——所以有「学习率」这个旋钮；<strong>误差全同</strong>：所有样本的错都一样——说明模型没区分能力，多半卡在「容量不够」。</p>
+<p>调过学习率的人都知道那种手感：像给淋浴调水温——拧猛了烫，拧慢了冷。<strong>第三章的「梯度消失」难题，本质上就是误差在深层里传不动</strong>——它是这个手感在数学上的名字。学习的手感与数学的定理在这里对上了。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="诺伯特·维纳 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a3a30"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">诺伯特·维纳</div><div class="en">NORBERT WIENER</div><div class="yr">1894 — 1964</div><div class="q">「反馈是机器的自我纠正——控制论让机器第一次「看自己」。」<small>1948 控制论</small></div><div class="kw"><span>控制论</span><span>反馈</span><span>人机共生</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="沃伦·麦卡洛克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">沃伦·麦卡洛克</div><div class="en">WARREN MCCULLOCH</div><div class="yr">1898 — 1969</div><div class="q">「神经元要么放电要么不放——逻辑恰好说得通这门语言。」<small>1943 神经元模型</small></div><div class="kw"><span>神经元数学</span><span>逻辑演算</span><span>跨界先驱</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="沃尔特·皮茨 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a3e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">沃尔特·皮茨</div><div class="en">WALTER PITTS</div><div class="yr">1923 — 1969</div><div class="q">「十八岁的流浪少年，读懂了逻辑与神经的同一本词典。」<small>1943 合作论文</small></div><div class="kw"><span>少年天才</span><span>神经元逻辑</span><span>图灵的读者</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="唐纳德·赫布 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">唐纳德·赫布</div><div class="en">DONALD HEBB</div><div class="yr">1904 — 1985</div><div class="q">「一起放电的神经元连在一起——学习的第一条物理法则。」<small>1949 组织行为</small></div><div class="kw"><span>赫布法则</span><span>联接主义</span><span>学习机制</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="弗兰克·罗森布拉特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a3c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">弗兰克·罗森布拉特</div><div class="en">FRANK ROSENBLATT</div><div class="yr">1928 — 1971</div><div class="q">「感知机会自己长出判断线——报纸说它将走路说话。」<small>1958 感知机</small></div><div class="kw"><span>感知机</span><span>联接主义</span><span>媒体的过誉</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="伯纳德·维德罗 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3430"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">伯纳德·维德罗</div><div class="en">BERNARD WIDROW</div><div class="yr">1929 —</div><div class="q">「ADALINE 用最小均方调权重——误差是最诚实的老师。」<small>1960 自适应线性</small></div><div class="kw"><span>自适应</span><span>LMS 算法</span><span>信号处理</span></div></div></div></div></section>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>两层、三层、很多层</h2><p class="q">神经网络与深度学习：层数多了发生了什么</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九八九年，一位研究员把反向传播用在了一个实际任务上：识别手写的邮政编码。他把网络叠了好几层，让第一层学边缘、第二层学形状——在当时的算力下，这几乎是一场赌博。</p>
+<p>网络学会了，系统接管了美国相当比例的手写信件分拣。<strong>层数多起来，特征自己长出来</strong>——这篇试验与它代表的路线，等了二十多年才等来属于自己的年代。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img">
+<defs><marker id="gf2611-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2611-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2611-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="390" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2611-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2611-h{font-weight:600;fill:#201c18}.gf2611-m{fill:#8b8272}.gf2611-f{fill:#8b8272}.gf2611-r{fill:#8a3a24}.gf2611-t{fill:#2c4f5a}.gf2611-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2611-h gf2611-serif">层数多起来：特征自己长出来</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">第一层认边缘，第二层认纹理，第三层认形状。</text>
+<rect x="70" y="96" width="300" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="220" y="123" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2611-h">第 1 层 ｜ 边缘与色块</text>
+<rect x="70" y="152" width="300" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="220" y="179" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2611-h">第 2 层 ｜ 纹理与角</text>
+<rect x="70" y="208" width="300" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="220" y="235" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2611-h">第 3 层 ｜ 局部形状</text>
+<rect x="70" y="264" width="300" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="220" y="291" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2611-h">输出层 ｜ 整物：猫</text>
+<text x="60" y="340" font-size="12.5" text-anchor="start" fill="#201c18">关键：这些特征没有人教——是误差反传自己长出来的。</text>
+<text x="60" y="366" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2611-h">「深度」的意思就是层数多：表示一层层抽象，越往高层越接近语义。</text>
+</svg><figcaption>层数多起来：边缘、纹理、形状——特征自己长出来。</figcaption></figure>
+<h3 id="一-深度-的意思-表示的层级">一 「深度」的意思：表示的层级</h3>
+<p>「深度学习」的「深度」就是层数多。层数多为什么重要？<strong>每一层学一种抽象</strong>：</p>
+<p>第一层认边缘与色块，第二层把边缘拼成纹理与角，第三层把纹理拼成局部形状，更高层把形状拼成「耳朵」「轮子」「字母」——<strong>没有人教每一层该学什么</strong>，误差反传自己长出这套层级。</p>
+<p>「表示学得好，分类就简单」——本吉奥把这个思想叫<strong>表示学习</strong>：深度网络学的不是答案，是<strong>看世界的方式</strong>。这回答了第二章的悬念：多层网络凭什么解开异或困境——它先组合特征，再划那条线。</p>
+<h3 id="二-三件礼物终于凑齐">二 三件礼物终于凑齐</h3>
+<p>深度学习不是 2010 年代的新发明——反向传播一九八六年就有了。它等的是三件礼物的到位：</p>
+<p><strong>算法</strong>（1986 反向传播——早已就位）；<strong>数据</strong>（互联网把世界扫成了数据，标注集把数据变成教材——第四章的主角）；<strong>算力</strong>（游戏显卡的大规模并行运算，恰好匹配神经网络的乘加操作——一块显卡顶上千个 CPU 的学习速度）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+<defs><marker id="gf2612-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2612-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2612-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="310" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2612-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2612-h{font-weight:600;fill:#201c18}.gf2612-m{fill:#8b8272}.gf2612-f{fill:#8b8272}.gf2612-r{fill:#8a3a24}.gf2612-t{fill:#2c4f5a}.gf2612-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2612-h gf2612-serif">复兴的三件礼物</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">深度学习不是新发明，是三样老东西终于凑齐。</text>
+<rect x="60" y="96" width="175" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="147" y="126" font-size="15" text-anchor="middle" fill="#8a3a24" class="gf2612-h">算法</text>
+<text x="147" y="156" font-size="11" text-anchor="middle" fill="#4a443c">反向传播（1986）</text>
+<text x="147" y="184" font-size="10" text-anchor="middle" fill="#8b8272">终于到位</text>
+<rect x="255" y="96" width="175" height="110" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="342" y="126" font-size="15" text-anchor="middle" fill="#2c4f5a" class="gf2612-h">数据</text>
+<text x="342" y="156" font-size="11" text-anchor="middle" fill="#4a443c">互联网+标注集</text>
+<text x="342" y="184" font-size="10" text-anchor="middle" fill="#8b8272">终于到位</text>
+<rect x="450" y="96" width="175" height="110" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="537" y="126" font-size="15" text-anchor="middle" fill="#a67f28" class="gf2612-h">算力</text>
+<text x="537" y="156" font-size="11" text-anchor="middle" fill="#4a443c">GPU 的并行</text>
+<text x="537" y="184" font-size="10" text-anchor="middle" fill="#8b8272">终于到位</text>
+<text x="60" y="232" font-size="12.5" text-anchor="start" fill="#201c18">辛顿们的三十年坚守是第四样：人还在。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#4a443c">数据从哪来？互联网的副本与一位标图三年的科学家（第四章）。</text>
+<text x="60" y="286" font-size="12" text-anchor="start" fill="#4a443c">算力从哪来？游戏显卡的并行架构，恰好适合神经网络的乘加。</text>
+</svg><figcaption>复兴三件礼物：算法、数据、算力——第四样是「人还在」。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="gf2610-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2610-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2610-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2610-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2610-h{font-weight:600;fill:#201c18}.gf2610-m{fill:#8b8272}.gf2610-f{fill:#8b8272}.gf2610-r{fill:#8a3a24}.gf2610-t{fill:#2c4f5a}.gf2610-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2610-h gf2610-serif">第二次寒冬（1987—1993）</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">专家系统维护费烧钱，专用机滞销——又一轮对账。</text>
+<rect x="60" y="92" width="580" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="145.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2610-h">方向</text>
+<text x="350.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2610-h">困境</text>
+<text x="555.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2610-h">结果</text>
+<rect x="60" y="122" width="580" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="145.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">专家系统</text>
+<text x="350.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">维护费高、知识过时</text>
+<text x="555.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">项目下马</text>
+<rect x="60" y="148" width="580" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="145.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">专用 AI 计算机</text>
+<text x="350.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">通用 PC 性能追平</text>
+<text x="555.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">市场消失</text>
+<rect x="60" y="174" width="580" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="145.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">联接主义</text>
+<text x="350.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">算力不足、数据不够</text>
+<text x="555.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">冷板凳待复兴</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">两次寒冬的共同语法：承诺跑在能力前面。</text>
+<text x="60" y="222" font-size="12" text-anchor="start" fill="#4a443c">冬天的幸存者名单值得记：反向传播的论文（1986）、</text>
+<text x="60" y="248" font-size="12" text-anchor="start" fill="#4a443c">霍普菲尔德的物理视角（1982）、卷积网络的试验（1989）——</text>
+<text x="60" y="276" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2610-h">春天需要的种子，都是冬天里埋下的。</text>
+</svg><figcaption>第二次寒冬：维护费、滞销与冷板凳——幸存者名单。</figcaption></figure>
+<p>第四样礼物常被漏掉：<strong>人还在</strong>——辛顿们坚持了三十年，寒冬里没有转行。三件礼物+一位守望者，历史在 2012 年兑现。</p>
+<h3 id="三-2012-年的那一跳">三 2012 年的那一跳</h3>
+<p>图像识别大赛的年度错误率，多年像锯齿一样缓降——传统方法每年挤一小步。2012 年，一支用深度网络的队伍把错误率砍掉近一半。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" role="img">
+<defs><marker id="gf2613-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2613-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2613-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="352" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2613-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2613-h{font-weight:600;fill:#201c18}.gf2613-m{fill:#8b8272}.gf2613-f{fill:#8b8272}.gf2613-r{fill:#8a3a24}.gf2613-t{fill:#2c4f5a}.gf2613-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2613-h gf2613-serif">2012 年的那一跳</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">识别错误率逐年缓降，深度网络入场后一跳到底（示意）。</text>
+<polyline points="90,230 170,224 250,218 330,212 410,120 490,90 570,82" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="410" y="106" font-size="10.5" text-anchor="middle" fill="#8a3a24">深度网络入场</text>
+<text x="90" y="272" font-size="10.5" text-anchor="start" fill="#2c4f5a">传统方法：每年挤一小步</text>
+<text x="400" y="272" font-size="10.5" text-anchor="start" fill="#8a3a24">2012 起断崖式下降</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#4a443c">跳变的三要素齐了：百万级标注图（第四章）+ 卷积网络（第三章）+ 显卡训练（本章）。</text>
+<text x="60" y="328" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2613-h">此后一切「AI 热潮」，都从这一跳起算。</text>
+</svg><figcaption>那一年的一跳：错误率断崖式下降（示意）。</figcaption></figure>
+<p>这不是渐进改良，是<strong>方法论的换挡</strong>：百万级的标注图片（第四章）× 卷积网络（特征自己长）× 显卡训练（算力就位），三件礼物第一次同时开箱。此后的一切 AI 热潮，都从这一跳起算。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：层数越深越聪明吗？把网络叠到一百层、一千层，会发生什么？</p>
+<p><strong>第一反应</strong>：当然，层数=能力。</p>
+<p><strong>提示</strong>：回忆第二章的过拟合悬念与第三章开头的「表示」——层数服务的是「表示的需要」，不是「数字的虚荣」。</p>
+<p><strong>答案</strong>：层数是<strong>表示复杂度的匹配</strong>，不是军备竞赛。层数不足：学不出高层特征（浅网络认不出复杂图案）；层数过多而数据不足：<strong>过拟合</strong>（第六章的主角——把训练集背下来）且训练困难。工程学的答案是一组折中：层数跟着任务走（图像深、表格浅）、加「残差连接」等结构帮深层训练、用验证集决定「练到哪一层停」。<strong>「越深越好」是一条近似成立的行业经验，不是定律</strong>——它的成立条件是数据与算力同步跟上。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="gf2614-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2614-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2614-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2614-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2614-h{font-weight:600;fill:#201c18}.gf2614-m{fill:#8b8272}.gf2614-f{fill:#8b8272}.gf2614-r{fill:#8a3a24}.gf2614-t{fill:#2c4f5a}.gf2614-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2614-h gf2614-serif">「学」的三种说法，只一种是真的</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">学/背/猜——本章的分辨练习。</text>
+<rect x="60" y="96" width="175" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="147" y="124" font-size="16" text-anchor="middle" fill="#8a3a24" class="gf2614-h">背</text>
+<text x="147" y="152" font-size="10.5" text-anchor="middle" fill="#4a443c">训练集里的原题答得对</text>
+<text x="147" y="206" font-size="10.5" text-anchor="middle" fill="#8b8272">换个问法就崩</text>
+<rect x="255" y="96" width="175" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="342" y="124" font-size="16" text-anchor="middle" fill="#2c4f5a" class="gf2614-h">学</text>
+<text x="342" y="152" font-size="10.5" text-anchor="middle" fill="#4a443c">没见过的题也能答（泛化）</text>
+<text x="342" y="206" font-size="10.5" text-anchor="middle" fill="#8b8272">第六章的主角</text>
+<rect x="450" y="96" width="175" height="130" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="537" y="124" font-size="16" text-anchor="middle" fill="#a67f28" class="gf2614-h">猜</text>
+<text x="537" y="152" font-size="10.5" text-anchor="middle" fill="#4a443c">答案对了但理由不成立</text>
+<text x="537" y="206" font-size="10.5" text-anchor="middle" fill="#8b8272">第七章的主角</text>
+<text x="60" y="254" font-size="12.5" text-anchor="start" fill="#201c18">分辨的基准只有一条：测试集里没见过的题。</text>
+<text x="60" y="280" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2614-h">第六章给出全套判别工具——先记住这个标准。</text>
+</svg><figcaption>学的三种说法：背、学、猜——测试集是唯一裁判。</figcaption></figure>
+<p><strong>亲手验一次</strong>：观察两个应用：识别手写字的（层数中等）与翻译整段话的（层数很深）——查一查它们的公开介绍里「网络规模」的差距。<strong>任务决定规模，规模不决定任务。</strong></p>
+<h3 id="五-第二层-卷积-给图像造的透镜">五 第二层：卷积——给图像造的透镜</h3>
+<p>图像处理有一条专用结构：<strong>卷积网络</strong>。它的工作方式像眼睛：一个小窗口在图上滑动，每滑一次只看一小块，问「这里有没有边缘/纹理」；窗口的结论再喂给下一层——层层向上。</p>
+<p>它的聪明处在两点：<strong>参数共享</strong>（同一个窗口扫全图——猫在左上角还是在中间都能认出）、<strong>层次积累</strong>（边缘→纹理→形状→整物）。勒昆用它啃下手写识别的硬骨头，后来的图像系统几乎全是它的后代。<strong>给对任务设计对的结构</strong>——这是本章与第五章共同的工程信条。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「深度学习是仿生学。」</strong>它受神经启发，但层数、卷积、反向传播都是工程发明——大脑不用反向传播。<strong>「深度」是数学深度，不是生物深度。</strong></p>
+<p><strong>「模型越大越聪明。」</strong>规模是必要条件不是充分条件——数据、任务、验证（第六章）缺一不可。第九章讲「两条曲线」时会给出诚实的形状。</p>
+<p><strong>「AI 是 2012 年发明的。」</strong>2012 年是<strong>硬件与数据的兑现年</strong>——算法的地基埋在 1943、1949、1960、1982、1986。<strong>学科的长跑，冠军只是最后一棒。</strong></p>
+<h3 id="七-影响链-一跳之后">七 影响链：一跳之后</h3>
+<p>2012 年那一跳改变了三个行业的默认路线。</p>
+<p><strong>计算机视觉</strong>：从「手工设计特征」转向「数据+深度网络」——第四章的表示革命由此展开。<strong>其他领域</strong>：语音、文本、游戏接连复用同一套配方（数据+算力+深度）——「深度学习」成了通用方法论。<strong>社会预期</strong>：能力兑现引爆了新的承诺潮——第七章的幻觉与下一册的治理，都是这份热潮的账单。</p>
+<p>一条线收束：<strong>层数多起来之后，机器第一次「自己长出看世界的方式」</strong>——这是本册最深的机制，也是「学还是背」问题最锋利的现场。</p>
+<aside class="aside shadow"><h4>替「深度学习只是调参」说句话</h4><p>批评者说：深度学习无非是堆数据调参数，「没有智能可言」。反方的技术事实：网络确实在无人指导的情况下长出了层次化的表示——边缘、纹理、形状、语义，这种「表示的自组织」是这个时代真正的科学发现之一。正方也有限度：长出来的表示服务于「预测下一个什么」，与「理解」的关系恰恰是第七章要拆的线。两边合读：<strong>「调参」低估了表示，「智能」高估了接龙</strong>——两句合起来，才是对本章的完整陈述。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>深度=表示的层级：边缘→纹理→形状→语义，没人教，自己长。</li><li>复兴三件礼物：算法（1986）、数据（互联网）、算力（GPU）——第四样是人还在。</li><li>2012 一跳是方法论换挡：百万标注图×卷积×显卡。</li><li>层数匹配任务：越深越好是经验，不是定律。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>层数多起来之后，机器第一次自己长出了看世界的方式——但长出来的方式，与「懂了」之间，还隔着整整一章的距离。</p></aside>
+<h3 id="九-第三层-卷积窗口的滑法">九 第三层：卷积窗口的滑法</h3>
+<p>卷积的小窗口有三个自由参数，每个都值得停一秒：</p>
+<p><strong>窗口大小</strong>：太大看不清局部，太小看不见结构——手写数字用小窗，整幅场景用大窗。<strong>步幅</strong>：每滑多远记一次——步幅小则细腻费算力，步幅大则粗糙省时间。<strong>层数</strong>：几层够用？——查验证集的成绩曲线，不查广告。</p>
+<p>三个参数合起来回答一个常见疑问：<strong>为什么同一个网络能认左边的猫也认右边的猫</strong>——因为窗口与权重是同一套，扫到哪里都能用。<strong>参数共享是卷积的灵魂</strong>：它把「学一个模式」与「在图中找模式」分成了两件事，各自便宜。</p>
+<h3 id="十-第三层-一跳之后的三个追问">十 第三层：一跳之后的三个追问</h3>
+<p>2012 年那一跳之后，严肃的读者应该追问三句：</p>
+<p><strong>追问一：跳的是哪个测试集？</strong>——第六章的泄漏检查（那年之后，同一批图被反复研究，「没见过」打了折扣）。<strong>追问二：换了数据还行吗？</strong>——从照片到素描到医学影像，表示是否迁移。<strong>追问三：错的时候错成什么样？</strong>——错误的模式暴露机制的底细（第七章）。</p>
+<p>三问不是抬杠，是这门学科已内化的审稿标准——<strong>每一条热潮新闻，都值得用这三问过一遍</strong>。学会这三问，你就拥有了比多数报道更专业的判断力。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="特伦斯·谢诺夫斯基 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">特伦斯·谢诺夫斯基</div><div class="en">TERRANCE SEJNOWSKI</div><div class="yr">1947 —</div><div class="q">「玻尔兹曼机学会了一种没人明说的规律——联接主义复兴的午夜。」<small>1980s 联接复兴</small></div><div class="kw"><span>玻尔兹曼机</span><span>联接复兴</span><span>神经计算</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约翰·霍普菲尔德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3630"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约翰·霍普菲尔德</div><div class="en">JOHN HOPFIELD</div><div class="yr">1933 — 2024</div><div class="q">「物理学家看神经网络：能量最低处就是记忆——物理学给学习一座桥。」<small>1982 霍普菲尔德网络</small></div><div class="kw"><span>能量函数</span><span>联想记忆</span><span>跨界桥梁</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="大卫·鲁梅尔哈特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#38322c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">大卫·鲁梅尔哈特</div><div class="en">DAVID RUMELHART</div><div class="yr">1942 — 2011</div><div class="q">「反向传播三个人独立写全——误差往回传，权重跟着改。」<small>1986 反向传播</small></div><div class="kw"><span>反向传播</span><span>并行分布处理</span><span>联接主义</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="杰弗里·辛顿 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f2f2f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">杰弗里·辛顿</div><div class="en">GEOFFREY HINTON</div><div class="yr">1947 —</div><div class="q">「我们都相信神经网络——相信了三十年，才等来数据与算力。」<small>1986 反传合作者</small></div><div class="kw"><span>深度学习</span><span>反向传播</span><span>三十年坚守</span></div></div></div></div></section>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">四</div><h2>它在看什么</h2><p class="q">图像、语音、文字：表示决定了它能学什么</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九九〇年代末，一位研究者盯着一个瓶颈发呆：识别手写数字的算法已经很好，可「让机器看懂世界」始终缺一样东西——<strong>足够多、足够干净的教材</strong>。</p>
+<p>十多年后，她带着团队做了一件当时不被看好的事：组织全球的标注人力，给上千万张图片逐张标注「这是什么」。同事警告她：这件事评不上学术奖项。她答：<strong>数据是这个领域被低估的功臣</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img">
+<defs><marker id="gf2615-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2615-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2615-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="290" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2615-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2615-h{font-weight:600;fill:#201c18}.gf2615-m{fill:#8b8272}.gf2615-f{fill:#8b8272}.gf2615-r{fill:#8a3a24}.gf2615-t{fill:#2c4f5a}.gf2615-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2615-h gf2615-serif">图像=数阵</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">放大一张照片：一格一个颜色数——机器眼里的世界。</text>
+<rect x="90" y="100" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="90" y="130" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="90" y="160" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="90" y="190" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="90" y="220" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="124" y="100" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="124" y="130" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="124" y="160" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="124" y="190" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="124" y="220" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="158" y="100" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="158" y="130" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="158" y="160" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="158" y="190" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="158" y="220" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="192" y="100" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="192" y="130" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="192" y="160" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="192" y="190" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="192" y="220" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="226" y="100" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="226" y="130" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="226" y="160" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="226" y="190" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="226" y="220" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="260" y="100" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="260" y="130" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="260" y="160" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="260" y="190" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="260" y="220" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="294" y="100" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="294" y="130" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="294" y="160" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="294" y="190" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="294" y="220" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="328" y="100" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="328" y="130" width="30" height="26" rx="1" fill="#b8a888" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="328" y="160" width="30" height="26" rx="1" fill="#8a7a5a" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="328" y="190" width="30" height="26" rx="1" fill="#eee7d6" stroke="#d9d0bd" stroke-width="0.8"/>
+<rect x="328" y="220" width="30" height="26" rx="1" fill="#d9c9a8" stroke="#d9d0bd" stroke-width="0.8"/>
+<text x="400" y="130" font-size="12" text-anchor="start" fill="#4a443c">一格 = 三个数（红绿蓝各 0—255）</text>
+<text x="400" y="158" font-size="12" text-anchor="start" fill="#4a443c">放大看：世界是数字的——上册第一章的编码条约</text>
+<text x="400" y="186" font-size="12" text-anchor="start" fill="#2c4f5a">卷积网络在数阵上「滑动小窗」找模式</text>
+<text x="60" y="240" font-size="12.5" text-anchor="start" fill="#201c18">第四章的方法论：表示决定了它能学什么——</text>
+<text x="60" y="266" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2615-h">数阵里的猫和文字里的猫，是两种完全不同的学习任务。</text>
+</svg><figcaption>图像=数阵：一格一个颜色数——机器眼里的世界。</figcaption></figure>
+<h3 id="一-三种感官-三种数列">一 三种感官，三种数列</h3>
+<p>上册第一章的编码条约在此全面兑现：机器眼里没有「世界」，只有数。</p>
+<p><strong>图像</strong>：放大照片，一格一个颜色数（红绿蓝各 0—255）——图像是数阵；<strong>声音</strong>：每秒几万个采样点，波形变成数列——声音是数列；<strong>文字</strong>：先切成词块（token），每个块一个编号——文字是数列的数列。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" role="img">
+<defs><marker id="gf2616-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2616-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2616-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="282" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2616-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2616-h{font-weight:600;fill:#201c18}.gf2616-m{fill:#8b8272}.gf2616-f{fill:#8b8272}.gf2616-r{fill:#8a3a24}.gf2616-t{fill:#2c4f5a}.gf2616-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2616-h gf2616-serif">声音与文字的表示</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">声音切成采样数列；文字切成词块（token）。</text>
+<rect x="60" y="92" width="280" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="118" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2616-h">声音</text>
+<polyline points="80,190 100,168 120,186 140,160 160,182 180,158 200,178 220,162 240,180" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="142" font-size="10.5" text-anchor="start" fill="#4a443c">· 每秒几万个采样点 → 数列</text>
+<text x="74" y="166" font-size="10.5" text-anchor="start" fill="#4a443c">· 模型学「数列里的模式」</text>
+<text x="74" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">· 波形越平滑，声越低</text>
+<rect x="370" y="92" width="250" height="120" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="495" y="118" font-size="13" text-anchor="middle" fill="#a67f28" class="gf2616-h">文字</text>
+<text x="384" y="146" font-size="10.5" text-anchor="start" fill="#4a443c">· 先切成词块（token）</text>
+<text x="384" y="168" font-size="10.5" text-anchor="start" fill="#4a443c">· 每个词块一个编号</text>
+<text x="384" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">· 「明早球赛」= 4 个块</text>
+<text x="384" y="212" font-size="10.5" text-anchor="start" fill="#4a443c">· 模型学块与块的概率</text>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#201c18">表示决定能学什么：图像学「数阵的模式」，声音学「波形」，文字学「接龙」。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2616-h">第五章的语言模型，就是文字接龙的冠军。</text>
+</svg><figcaption>声音与文字的表示：波形数列与词块编号。</figcaption></figure>
+<p><strong>表示决定它能学什么</strong>：数阵上学「空间模式」，波形上学「时序模式」，词块上学的——是下一章的主角：<strong>接龙</strong>。</p>
+<h3 id="二-教材的诞生-一场笨功夫的胜利">二 教材的诞生：一场笨功夫的胜利</h3>
+<p>深度网络的胃口是百万级的标注图片——2009 年之前，这个量级的数据集不存在。李飞飞团队用三年做成了它：互联网收集图片+全球标注人力+严格的校验。</p>
+<p>2012 年那一跳（第三章）的三个要素里，这是最「笨」的一件——也最不可替代：<strong>算法可以改进，教材不能凭空长出来</strong>。这件事的方法论价值至今有效：<strong>当所有人都在卷算法时，把教材做对的人拥有下一跳</strong>。</p>
+<h3 id="三-文字的接龙-从数据到-说得像人">三 文字的接龙：从数据到「说得像人」</h3>
+<p>文字的表示方式决定了它学什么：给定前面所有词块，算「下一个词块的概率」。选一个接上，再算下一个——直到收尾。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+<defs><marker id="gf2617-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2617-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2617-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="310" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2617-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2617-h{font-weight:600;fill:#201c18}.gf2617-m{fill:#8b8272}.gf2617-f{fill:#8b8272}.gf2617-r{fill:#8a3a24}.gf2617-t{fill:#2c4f5a}.gf2617-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2617-h gf2617-serif">接龙游戏的规则</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">给一句开头，模型算「下一个词块的概率」。</text>
+<rect x="80" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="126" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">今天</text>
+<rect x="178" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="224" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">早上</text>
+<rect x="276" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="322" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">我</text>
+<rect x="374" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="420" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">吃了</text>
+<rect x="472" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="518" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">一个</text>
+<rect x="570" y="100" width="92" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="616" y="126" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2617-h">……</text>
+<text x="60" y="170" font-size="12" text-anchor="start" fill="#201c18">模型做的事：给定前面所有块，算出下一个块的概率分布——</text>
+<text x="76" y="196" font-size="11" text-anchor="start" fill="#8a3a24">「面包」 45%　「鸡蛋」 20%　「包子」 12%　……（示意）</text>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#4a443c">选一个 → 接在后面 → 再算下一个 → 直到收尾。</text>
+<text x="60" y="258" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2617-h">「说得像人」的全部秘密：接龙接得好——机制简单，数据海量。</text>
+<text x="60" y="286" font-size="12" text-anchor="start" fill="#a67f28">它懂不懂自己在说什么？第七章与下一册专门处理这个问题。</text>
+</svg><figcaption>接龙游戏：给定前文，算下一个词块的概率。</figcaption></figure>
+<p>这套机制在统计语音的年代已被验证——贾里尼克的名言（数据每多一分，语言懂一分）是它的信条。第七十年代他组建的团队用统计学重写了语音识别——<strong>「每解雇一个语言学家，识别率上升」</strong>这句毒舌背后的正事是：<strong>规律在语料里，不在语法书里</strong>。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：同一个模型，给它一张「文字照片」（图片形式的文字）与直接给它文字，它处理起来一样吗？</p>
+<p><strong>第一反应</strong>：一样——反正是同样的字。</p>
+<p><strong>提示</strong>：一张图片是「像素数阵」，一段文字是「词块编号」——两种表示差多远？</p>
+<p><strong>答案</strong>：不一样。图片形式需要先走「视觉通道」（认字，难度高：字体、噪声、排版全是变量），文字形式直接走「语言通道」（编号进模型）。<strong>同一个内容，两种表示=两种任务难度</strong>。这个对比藏着本章的全部：<strong>机器的能力边界首先画在表示层</strong>——给它好的表示，笨模型也能干；给它坏的表示，聪明的模型也白搭。视觉与语言的「看图说话」类任务，本质上是在两种表示之间架桥。</p>
+<p><strong>亲手验一次</strong>：用任何「文字识别」功能拍一张手写便条——观察它认错的地方：连笔？污渍？排版？<strong>它错的位置告诉你「视觉通道」的难点在哪。</strong></p>
+<h3 id="五-第二层-卷积与它的人道主义起点">五 第二层：卷积与它的人道主义起点</h3>
+<p>图像的专属结构（第三章提过的卷积）值得单独立传：勒昆一九八九年的手写识别系统，在Digits 之外更早的应用场景是<strong>银行支票</strong>——全球每天数以亿计的支票数字靠它自动读取。</p>
+<p>这段历史有两个常被忽略的点：其一，<strong>深度网络的第一次大规模实用不是酷炫任务，是苦差事</strong>——技术的第一桶金往往在无人喝彩的地方。其二，卷积的「参数共享」思想（一个窗口扫全图）后来扩散到语音、文本——<strong>好的结构会自己搬家</strong>。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「模型什么都看得见。」</strong>它看见的是编码后的数——图像里的光影、声音里的语气，全部经过表示的翻译。<strong>翻译会丢信息</strong>：语气、反讽、潜台词，常常丢在数列之外。</p>
+<p><strong>「数据多=数据好。」</strong>数量与质量是两回事：标注错了的教材教出自信的错误（第六章的数据泄漏）；语料失衡的教材教出偏见（第七章的镜子）。<strong>教材学是大工程，不是副产品。</strong></p>
+<p><strong>「它认字所以它识字。」</strong>文字通道里没有「字」，只有编号——「识字」对人而言是感知，对模型而言是查表与接龙。<strong>同词不同界</strong>——这是把「说得像人」与「理解」分开的第一刀。</p>
+<h3 id="七-影响链-表示革命改变了什么">七 影响链：表示革命改变了什么</h3>
+<p>「表示决定能学什么」兑现成了三件产业事实。</p>
+<p><strong>视觉的工业化</strong>：从相册整理到医学影像初筛——数阵表示+卷积结构让「看」成为可批量交付的能力。<strong>语音与文字的合流</strong>：采样数列与词块编号在同一个框架下训练——听写、翻译、对话从此共享底座。<strong>数据成为产业</strong>：标注、清洗、版权——「教材经济学」长成了一个行业（它的伦理问题记入下一册）。</p>
+<p>一条线收束：<strong>第四章的答案：它看什么，取决于你给它什么表示</strong>——而表示的战争，才是 AI 能力边界的第一战场。</p>
+<aside class="aside shadow"><h4>替「标注是低级工作」说句话</h4><p>「标图三年」在当时被讥为不务正业——学术圈的奖励系统偏爱聪明的算法。反方的正名有两个层次：其一，ImageNet 式教材是<strong>公共基础设施</strong>——它的价值被之后十年的所有进展免费使用；其二，标注本身是高技能工作——判断边界、处理歧义、统一尺度，做好的成本远超想象。今天「数据质量」已成为显学，回头看那次笨功夫：<strong>范式转移往往由「不被奖励的耐心」触发</strong>——这句留给第七章的偏见讨论做地基：教材的公正，决定学生的公正。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>三种感官三种数：图像=数阵，声音=数列，文字=词块。</li><li>表示决定能学什么：数阵学空间模式，词块学接龙。</li><li>教材的诞生：百万标注图是 2012 一跳的隐形功臣。</li><li>同一内容不同表示=不同任务难度：能力的边界画在表示层。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>机器看什么，取决于你给它什么表示——表示的战争，是 AI 能力边界的第一战场。</p></aside>
+<h3 id="九-第三层-跨表示的桥-看图说话">九 第三层：跨表示的桥——看图说话</h3>
+<p>图像（数阵）与文字（词块）之间要架桥，工程上走三步：</p>
+<p><strong>各自预训练</strong>：视觉通道学「看见」，语言通道学「接龙」；<strong>对齐</strong>：用成对的样本（图+描述）教两个通道「说同一件事」；<strong>生成</strong>：语言通道以视觉通道的输出为线索接龙。</p>
+<p>三步合起来解释了「看图说话」的能力与局限：<strong>桥的两端各自诚实，桥本身的错误在两端都看不出来</strong>——它可能把视觉细节「顺嘴」补成语言里的常见搭配（第七章的幻觉在桥上长出新形态）。凡跨表示的系统，验证要两头分别做。</p>
+<h3 id="十-第三层-表示的失败案例集">十 第三层：表示的失败案例集</h3>
+<p>「表示决定能学什么」的反面教材同样有教育意义，收集三例：</p>
+<p><strong>例一：用像素认猫的早期尝试</strong>——数阵里猫的「特征」（耳朵尖）混杂在光影里，浅模型学出的规律一换背景就崩——<strong>表示太原始，规律浮不出来</strong>。<strong>例二：用字符匹配查敏感词</strong>——「敏 感 词」插空格、谐音、表情包替换全部漏网——<strong>字符串表示接不住语义</strong>。<strong>例三：给对话机器人硬编码「情绪词典」</strong>——「哈哈」未必是笑——<strong>语气的表示在字面之外</strong>。</p>
+<p>三例的反面结论一致：<strong>能力上不去，先检查表示</strong>——这也是工程师排错的第一站，比换模型便宜一百倍。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="扬·勒昆 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">扬·勒昆</div><div class="en">YANN LECUN</div><div class="yr">1960 —</div><div class="q">「卷积是给图像造的透镜——层层看见边缘、纹理、形状。」<small>1989 卷积网络</small></div><div class="kw"><span>卷积网络</span><span>手写识别</span><span>自监督</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约书亚·本吉奥 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M52,84 q-2,-50 48,-50 q50,0 48,50 q-12,-14 -22,-16 q-8,10 -18,4 q-10,8 -20,2 q-12,2 -16,10 q-10,-2 -20,0 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约书亚·本吉奥</div><div class="en">YOSHUA BENGIO</div><div class="yr">1964 —</div><div class="q">「表示学得好，分类就简单——深度学习学的是表示本身。」<small>2000s 表示学习</small></div><div class="kw"><span>表示学习</span><span>序列建模</span><span>图灵奖 2018</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="李飞飞 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,96 q-8,-56 46,-56 q54,0 46,56 q-5,-2 -7,-10 q-3,-26 -39,-26 q-36,0 -39,26 q-2,8 -7,10 z" fill="#5a4a33"/>
+<path d="M52,92 q-6,16 -2,26 l10,-2 q-4,-12 -2,-22 z" fill="#5a4a33"/>
+<path d="M148,92 q6,16 2,26 l-10,-2 q4,-12 2,-22 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">李飞飞</div><div class="en">FEI-FEI LI</div><div class="yr">1976 —</div><div class="q">「数据是这个领域被低估的功臣——三年来我们只做了标图这件事。」<small>2009 ImageNet</small></div><div class="kw"><span>ImageNet</span><span>数据集</span><span>以人为中心</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="高文 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">高文</div><div class="en">GAO WEN</div><div class="yr">1956 —</div><div class="q">「让机器「看得懂」是一门系统工程——从压缩到理解隔着一座山。」<small>2010s 视觉计算</small></div><div class="kw"><span>视频理解</span><span>视觉计算</span><span>标准与系统</span></div></div></div></div></section>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">五</div><h2>生成一段话</h2><p class="q">语言模型、概率与上下文：为什么它说得像人</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">给语言模型一句开头：「今天早上天气很好，我想去」。</p>
+<p>它做的事只有一件：算「下一个词块的概率」——公园 34%、散步 21%、打球 15%……选一个接上，再算下一个，直到收尾。你看到的整段回答，都是这样一「块」一「块」续出来的。</p>
+<p><strong>它不会「回答」，它只会「续写」</strong>——问答是续写的伪装。这句话是本章全部内容的一句话版本。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="gf2619-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2619-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2619-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2619-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2619-h{font-weight:600;fill:#201c18}.gf2619-m{fill:#8b8272}.gf2619-f{fill:#8b8272}.gf2619-r{fill:#8a3a24}.gf2619-t{fill:#2c4f5a}.gf2619-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2619-h gf2619-serif">语言模型：一次接龙的解剖</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">输入一段话 → 算下一个词块的概率 → 选一个 → 循环。</text>
+<rect x="70" y="96" width="540" height="56" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="118" font-size="12" text-anchor="start" fill="#4a443c">输入：「今天早上天气很好，我想去」</text>
+<text x="90" y="140" font-size="12" text-anchor="start" fill="#2c4f5a">输出概率（示意）：公园 34%　散步 21%　打球 15%　……</text>
+<text x="60" y="180" font-size="12" text-anchor="start" fill="#201c18">循环：选「公园」接上 → 再算下一个 → 直到收尾符。</text>
+<text x="76" y="206" font-size="11.5" text-anchor="start" fill="#4a443c">· 它只有这一个动作——不管问题多深，动作都是「算下一个」。</text>
+<text x="76" y="232" font-size="11.5" text-anchor="start" fill="#4a443c">· 「说得像人」=接龙接得顺；「答得对」是另一件事（第六章）。</text>
+<text x="76" y="258" font-size="11.5" text-anchor="start" fill="#4a443c">· 贾里尼克的名言可以当本节校训：数据多一分，语言懂一分。</text>
+<text x="60" y="300" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2619-h">机制上一句话：**它不会「回答」，它只会「续写」**——问答是续写的伪装。</text>
+</svg><figcaption>语言模型：一次接龙的解剖。</figcaption></figure>
+<h3 id="一-接龙的解剖">一 接龙的解剖</h3>
+<p>把接龙拆开看，只有三个零件：</p>
+<p><strong>上下文</strong>：它每算一次，都要把整段对话重新看一遍——「看多长」有个上限，窗口之外的等于看不见；<strong>概率分布</strong>：给所有词块各算一个「下一个」的可能性；<strong>采样</strong>：按某种策略选一个——永远选最像的（低温，稳定），或按概率抽签（高温，活泼）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="gf2620-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2620-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2620-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2620-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2620-h{font-weight:600;fill:#201c18}.gf2620-m{fill:#8b8272}.gf2620-f{fill:#8b8272}.gf2620-r{fill:#8a3a24}.gf2620-t{fill:#2c4f5a}.gf2620-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2620-h gf2620-serif">上下文：它的「记性」有多长</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">模型每算一次，都把整段对话重新看一遍——看多长有上限。</text>
+<rect x="80" y="96" width="180" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="170" y="120" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2620-h">对话历史</text>
+<text x="170" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">（在窗口内的部分）</text>
+<rect x="300" y="96" width="180" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="390" y="120" font-size="12.5" text-anchor="middle" fill="#a67f28" class="gf2620-h">窗口上限</text>
+<text x="390" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">（能看的最大长度）</text>
+<rect x="520" y="96" width="110" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="575" y="120" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2620-h">窗口外的</text>
+<text x="575" y="142" font-size="9.5" text-anchor="middle" fill="#8b8272">＝看不见</text>
+<path d="M260,126 L300,126" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2620-ar)" stroke-linecap="round"/>
+<path d="M480,126 L520,126" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2620-ar)" stroke-linecap="round"/>
+<text x="60" y="190" font-size="12" text-anchor="start" fill="#201c18">推论一：聊得越久，越「忘」开头——不是性格，是窗口。</text>
+<text x="76" y="216" font-size="11.5" text-anchor="start" fill="#4a443c">· 推论二：窗口外的资料需要「搬进来」（检索、摘要）。</text>
+<text x="76" y="242" font-size="11.5" text-anchor="start" fill="#4a443c">· 推论三：它没有跨对话的记忆——每次开场都是陌生人（截至写作时）。</text>
+<text x="60" y="300" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2620-h">使用纪律：**重要的背景，每次重新给出**——它的记性是窗口给的。</text>
+</svg><figcaption>上下文窗口：窗口外的，它看不见。</figcaption></figure>
+<p>三个零件合起来解释三个日常现象：聊得越久越「忘」开头（窗口）；同一个问题两次回答不一样（采样）；重要的背景必须每次重新给（窗口+无跨对话记忆——截至写作时）。</p>
+<h3 id="二-为什么说得像人">二 为什么说得像人</h3>
+<p>接龙接得顺，是因为语料巨大：<strong>人类说过的几乎每一句话，都贡献过概率</strong>。「明早球赛改九点」之后接「记得带水」的模式，在语料里出现过千百万次——模型把「人类话语的统计结构」装进了参数。</p>
+<p>维诺格拉德七十年代在积木世界里挖的「指代」难题（「它」指哪个方块？），五十年后有了新的解法：<strong>不再手工写指代规则，让概率在语料里自己学</strong>——当年的软肋，成了接龙的强项。{{FIG:f2618_scale2|两条曲线：模型与语料一起变大，能力随之爬升（示意）。}}</p>
+<p>这不是当年那套方法的胜利，是<strong>方法换了，问题还在</strong>——第五、七章会看到它的新形态。</p>
+<h3 id="三-两个必须记住的推论">三 两个必须记住的推论</h3>
+<p><strong>推论一：流利与正确是两个维度。</strong>接龙冠军不自动是事实专家——它学的「像不像」与世界的「是不是」没有通道相连。第七章的幻觉（流畅地编造）正是这两个维度脱节的现场。</p>
+<p><strong>推论二：训练的第二层教的是「人喜欢什么回答」。</strong>让模型更对题、更有分寸的方法，是拿人类的偏好打分再训一层——它让回答更好用，也让模型更会「说人想听的话」——<strong>一把双刃剑</strong>，第七章展开。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+<defs><marker id="gf2622-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2622-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2622-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="310" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2622-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2622-h{font-weight:600;fill:#201c18}.gf2622-m{fill:#8b8272}.gf2622-f{fill:#8b8272}.gf2622-r{fill:#8a3a24}.gf2622-t{fill:#2c4f5a}.gf2622-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2622-h gf2622-serif">指令跟随：从接龙到帮工</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">语言模型怎么会「听话」？——再训一层：拿人类偏好当老师。</text>
+<rect x="60" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="147" y="126" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2622-h">第一步</text>
+<text x="147" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">海量文本学接龙</text>
+<rect x="255" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="342" y="126" font-size="13.5" text-anchor="middle" fill="#a67f28" class="gf2622-h">第二步</text>
+<text x="342" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">示范与偏好打分</text>
+<path d="M235,146 L247,146" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2622-ar)" stroke-linecap="round"/>
+<rect x="450" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="537" y="126" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2622-h">结果</text>
+<text x="537" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">回答更对题、更有分寸</text>
+<path d="M430,146 L442,146" fill="none" stroke="#4a443c" stroke-width="1.6" marker-end="url(#gf2622-ar)" stroke-linecap="round"/>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#201c18">关键认知：**第二层训练教的是「人喜欢什么样的回答」**——</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#4a443c">它让回答更合用，也让模型更会「说人想听的话」——双刃剑（第七章）。</text>
+<text x="60" y="286" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2622-h">截至写作时的通行做法，标注：**这条会变**。</text>
+</svg><figcaption>从接龙到帮工：第二步训练拿人类偏好当老师。</figcaption></figure>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：你问它「某位古代学者的生卒年」，它流畅地答出一组年份。你该怎么评估这个答案？</p>
+<p><strong>第一反应</strong>：说得这么具体，应该查得到，可信。</p>
+<p><strong>提示</strong>：回忆接龙机制——「年份」这个位置上，什么词块的「概率」高？</p>
+<p><strong>答案</strong>：答案的形状（人名后面连数字）恰好是语料里的高频模式——<strong>接龙可以生成「格式完全正确」的虚构</strong>。这就是第七章的幻觉机制：它不是撒谎（撒谎需要知道真话），是概率接龙接出了「最像答案」的词块序列。评估的正确动作：<strong>不问「它说得像不像」，问「这个信息能不能被独立来源核对」</strong>——重要的数字自己查证，这条纪律在语言模型时代一字不减。诺维格的工程谦逊在此适用：<strong>数据贫乏处，最简单的核对法胜过最复杂的模型。</strong></p>
+<p><strong>亲手验一次</strong>：让任何语言模型答一个你精通领域的问题（自己最熟的运动规则、家乡的历史细节），逐句核对——你会找到至少一处「流畅但不准」。<strong>亲手抓一次幻觉，胜过读十篇警告。</strong></p>
+<h3 id="五-第二层-温度旋钮">五 第二层：温度旋钮</h3>
+<p>同一个模型有两种性格：<strong>低温</strong>（永远选最像的词块——稳定、可复现，适合查资料）与<strong>高温</strong>（按概率抽签——活泼、有变化，适合创作，也可能错得更远）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="gf2621-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2621-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2621-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2621-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2621-h{font-weight:600;fill:#201c18}.gf2621-m{fill:#8b8272}.gf2621-f{fill:#8b8272}.gf2621-r{fill:#8a3a24}.gf2621-t{fill:#2c4f5a}.gf2621-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2621-h gf2621-serif">温度旋钮：稳定与活泼</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">选词时可以永远选最像的，也可以按概率抽——抽的尺度叫温度。</text>
+<rect x="60" y="96" width="280" height="130" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2621-h">低温：永远选最像</text>
+<text x="74" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 回答稳定、可复现</text>
+<text x="74" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 适合查资料、算事实</text>
+<text x="74" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 也更容易啰嗦重复</text>
+<rect x="370" y="96" width="250" height="130" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="495" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2621-h">高温：按概率抽签</text>
+<text x="384" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">· 回答活泼、有变化</text>
+<text x="384" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 适合创作、头脑风暴</text>
+<text x="384" y="200" font-size="10.5" text-anchor="start" fill="#4a443c">· 也可能跑得更远（错得更多）</text>
+<text x="60" y="254" font-size="12.5" text-anchor="start" fill="#201c18">同一只模型，两种性格——**旋钮在采样层，不在「智能」里**。</text>
+<text x="60" y="280" font-size="12" text-anchor="start" fill="#2c4f5a">读输出时多一问：这次是「认真的它」还是「活泼的它」？</text>
+<text x="60" y="308" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2621-h">温度不改变能力，只改变风格——**风格不能抵消第七章的错**。</text>
+</svg><figcaption>温度旋钮：稳定与活泼——旋钮在采样层，不在智能里。</figcaption></figure>
+<p>温度不改变模型的能力，只改变选词的风格——<strong>它解释了「同一问题两次回答不一样」，也提示了使用纪律</strong>：查事实用低温，做创作可高温，两者别混着期待。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「它理解了我说的。」</strong>「理解」在机制上没有对应物——它有窗口、概率与采样。把它当「对上下文敏感的接龙机」，你的期待就会对齐它的真实能力（「理解」一词的哲学账，下一册第八章结算）。</p>
+<p><strong>「它说错了=它坏了。」</strong>按机制，流畅的错误与正确的答案来自同一个动作——<strong>错误不是故障，是机制的固有产物</strong>。对策是护栏（第七章），不是修理。</p>
+<p><strong>「回答快=想清楚了。」</strong>它没有「思考时长」——每个词块的概率是当场算出的。<strong>快是机制属性，不是能力证明。</strong></p>
+<h3 id="七-影响链-接龙改变了两件事">七 影响链：接龙改变了两件事</h3>
+<p>语言模型的成熟改写了人与信息的两道接口。</p>
+<p><strong>信息的入口</strong>：从「搜索（给你链接）」到「对话（给你续写）」——便利升级，验证责任同步转移到读者身上（第七章）。<strong>表达的门槛</strong>：草稿、翻译、摘要的成本骤降——「生成便宜」成为新常态，<strong>验证（判断生成物对不对）成为稀缺技能</strong>——第八章的分工表由此改写。</p>
+<p>一条线收束：<strong>接龙是一把强大的杠杆</strong>——它放大了人的表达，也放大了人的核实责任；杠杆的另一端，下一册接着讲。</p>
+<aside class="aside shadow"><h4>替「语言模型=自动驾驶的语音版」说句话</h4><p>有人类比：语言模型像自动驾驶——多数时候很好，偶尔莫名犯错。这个类比的危险在「多数时候」：自动驾驶的错误有明确的成本边界（碰撞），语言模型的错误<strong>没有外在信号</strong>——幻觉的输出与正确的输出一样流畅。<strong>没有警报的故障，比有警报的更危险</strong>。所以使用纪律与自动驾驶相反：自动驾驶可放手监测，语言模型必须逐句核对其中的事实承诺。类比修到此处才算诚实：<strong>它是「没有仪表盘的自动驾驶」</strong>——这决定了第七章护栏的形状。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>它不会回答，只会续写：问答是续写的伪装。</li><li>三零件：上下文窗口、概率分布、采样温度。</li><li>流利与正确是两个维度：像 ≠ 是。</li><li>第二层训练教「人喜欢的回答」：好用与讨好，双刃剑。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>说得像人的全部秘密是接龙接得顺——机制简单，数据海量；而「接得顺」与「说得对」之间，永远隔着你的核实。</p></aside>
+<h3 id="九-第三层-接龙的两种-语气故障">九 第三层：接龙的两种「语气故障」</h3>
+<p>接龙机制有两种典型的语气故障，用户常常误读：</p>
+<p><strong>故障一：过度笃定</strong>。概率最高的词块往往语气最满（语料里的断言多、留余地少）——输出听起来处处是结论。<strong>故障二：逢迎倾向</strong>。第二层训练教了「人喜欢什么」——你暗示答案时，它倾向顺着说。两种故障的对策同源：<strong>主动要求它列反面与不确定性</strong>（「列出三个反对理由」「哪些地方你不确定」）——把语气拉回证据的轨道。第七章的幻觉是内容层的错，这两种是语气层的错——<strong>都读得出来，也都防得一半</strong>。</p>
+<h3 id="十-第三层-接龙的长处清单">十 第三层：接龙的长处清单</h3>
+<p>批判了半天，把接龙真正擅长的清单立起来，免得只见短处：</p>
+<p><strong>改写与润色</strong>：给定内容重组织——「像不像」恰好是要的本领；<strong>跨语言初译</strong>：语料对齐海量，初稿质量高（终稿仍需人审）；<strong>格式化生成</strong>：会议纪要、周报模板——结构化任务里接龙极少幻觉；<strong>头脑风暴</strong>：高温采样产生的「歪主意」恰是创意的原料。</p>
+<p>四项的共同点：<strong>「像」就是目标，且旁边站着能验证的人</strong>。接龙的长处短处一句话分界：<strong>有验证者时它是杠杆，没验证者时它是风险</strong>——这句也是第八章分工表的原理。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="弗雷德·贾里尼克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423a32"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">弗雷德·贾里尼克</div><div class="en">FRED JELINEK</div><div class="yr">1932 — 2010</div><div class="q">「我每解雇一个语言学家，识别率就上升一截——数据说话。」<small>1970s 统计语音</small></div><div class="kw"><span>统计语音</span><span>数据驱动</span><span>语料库</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="特里·维诺格拉德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#343a3c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">特里·维诺格拉德</div><div class="en">TERRY WINOGRAD</div><div class="yr">1946 —</div><div class="q">「积木世界里的指代问题，五十年后仍是它的软肋。」<small>1972 积木世界</small></div><div class="kw"><span>积木世界</span><span>指代消解</span><span>语言理解</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="彼得·诺维格 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f42"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
+<path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">彼得·诺维格</div><div class="en">PETER NORVIG</div><div class="yr">1956 —</div><div class="q">「数据贫乏时最简单的模型常赢——别把复杂当聪明。」<small>1990s 工程实践</small></div><div class="kw"><span>AI 现代方法</span><span>工程谦逊</span><span>数据优先</span></div></div></div></div></section>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">六</div><h2>学，还是背</h2><p class="q">泛化、过拟合、测试集：怎么判断它真会</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">一九五九年，一位工程师让跳棋程序跟自己下棋，几个月后，程序赢了他。他把这件事写进论文标题，顺手给整个领域起了今天通用的名字：<strong>机器学习</strong>（Machine Learning）。</p>
+<p>他说：机器比写它的人棋高一着——这叫学习，不叫编程。<strong>但「赢棋」能证明「学会」吗？</strong>这个问题困扰了这门学科七十年，本章给出判别工具。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="gf2623-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2623-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2623-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2623-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2623-h{font-weight:600;fill:#201c18}.gf2623-m{fill:#8b8272}.gf2623-f{fill:#8b8272}.gf2623-r{fill:#8a3a24}.gf2623-t{fill:#2c4f5a}.gf2623-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2623-h gf2623-serif">切三份：训练、验证、测试</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">考试之前，先把「没见过的题」锁进保险柜。</text>
+<rect x="60" y="96" width="280" height="50" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.3"/>
+<text x="200" y="127" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2623-h">训练集：练习册（大多半）</text>
+<rect x="360" y="96" width="130" height="50" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.3"/>
+<text x="425" y="127" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2623-h">验证：调参</text>
+<rect x="510" y="96" width="110" height="50" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.3"/>
+<text x="565" y="127" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2623-h">测试：大考</text>
+<text x="60" y="176" font-size="12.5" text-anchor="start" fill="#201c18">规矩铁打的三条：</text>
+<text x="76" y="202" font-size="11.5" text-anchor="start" fill="#4a443c">· 测试集绝不参与训练——开考之前不能拆封；</text>
+<text x="76" y="228" font-size="11.5" text-anchor="start" fill="#4a443c">· 验证集用来调配置，测试集只许碰一次；</text>
+<text x="76" y="254" font-size="11.5" text-anchor="start" fill="#4a443c">· 两套集子必须「同一分布、不同题目」。</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2623-h">这套流程是「学还是背」的唯一裁判：没见过的题才作数。</text>
+</svg><figcaption>切三份：训练集（练习册）、验证集（模拟考）、测试集（大考）。</figcaption></figure>
+<h3 id="一-唯一的裁判-没见过的题">一 唯一的裁判：没见过的题</h3>
+<p>判断「学还是背」只有一条铁规：<strong>给它训练时没见过的题</strong>。</p>
+<p>操作上把数据切三份：<strong>训练集</strong>（练习册——模型反复见）、<strong>验证集</strong>（模拟考——调配置用）、<strong>测试集</strong>（大考——开考前绝不拆封）。规矩三条：测试集绝不参与训练；验证集只用于调参；两套集子<strong>同一分布、不同题目</strong>。</p>
+<p>练习册满分什么都证明不了——<strong>测试集的分数才是能力的成绩单</strong>。第二章的悬念（感知机答对全部训练照片算不算学会）在此得到工具：给它没见过的猫。</p>
+<h3 id="二-过拟合-把练习册背下来了">二 过拟合：把练习册背下来了</h3>
+<p>训练越久，训练集成绩越好；可测试成绩先升后<strong>降</strong>——这就是<strong>过拟合</strong>：它背下了练习册的每一道原题（包括噪声），没学会解题。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 394" role="img">
+<defs><marker id="gf2624-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2624-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2624-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="394" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2624-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2624-h{font-weight:600;fill:#201c18}.gf2624-m{fill:#8b8272}.gf2624-f{fill:#8b8272}.gf2624-r{fill:#8a3a24}.gf2624-t{fill:#2c4f5a}.gf2624-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2624-h gf2624-serif">过拟合：把练习册背下来了</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">训练成绩越来越好，考试成绩越来越差。</text>
+<polyline points="90,240 180,200 270,160 360,120 450,90 540,70" fill="none" stroke="#2c4f5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="90,242 180,230 270,224 360,228 450,244 540,262" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="62" font-size="10.5" text-anchor="middle" fill="#2c4f5a">训练集成绩</text>
+<text x="560" y="278" font-size="10.5" text-anchor="middle" fill="#8a3a24">测试集成绩</text>
+<text x="60" y="316" font-size="12" text-anchor="start" fill="#201c18">症状：练习册满分，考卷崩盘——它背下了每一道原题，没学会解题。</text>
+<text x="60" y="342" font-size="12" text-anchor="start" fill="#2c4f5a">药方四味：更多数据、更简单模型、随机丢弃、提前收手——</text>
+<text x="60" y="370" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2624-h">核心思想一句话：给记忆的能力设上限，逼它去学规律。</text>
+</svg><figcaption>过拟合曲线：训练成绩升，测试成绩降。</figcaption></figure>
+<p>药方四味：<strong>更多数据</strong>（背不过来只能找规律）、<strong>更简单的模型</strong>（容量小，装不下整个练习册）、<strong>随机丢弃</strong>（训练时随机屏蔽一部分输入——不让它依赖任何单个特征）、<strong>提前收手</strong>（测试成绩开始降就停）。四味药的核心思想一句话：<strong>给记忆的能力设上限，逼它去学规律。</strong></p>
+<h3 id="三-数据泄漏-最隐蔽的作弊">三 数据泄漏：最隐蔽的作弊</h3>
+<p>比过拟合更隐蔽的是<strong>泄漏</strong>：测试题悄悄混进了练习册。三种方式：复制粘贴时的重复样例；测试集流传到网上被爬进语料（「开卷考试」）；答案的特征被无意放进输入（假规律）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="gf2625-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2625-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2625-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2625-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2625-h{font-weight:600;fill:#201c18}.gf2625-m{fill:#8b8272}.gf2625-f{fill:#8b8272}.gf2625-r{fill:#8a3a24}.gf2625-t{fill:#2c4f5a}.gf2625-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2625-h gf2625-serif">数据泄漏：最隐蔽的作弊</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">测试题悄悄混进了练习册——成绩全真，能力全假。</text>
+<rect x="60" y="92" width="630" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="150.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2625-h">方式</text>
+<text x="370.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2625-h">例子</text>
+<text x="595.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2625-h">后果</text>
+<rect x="60" y="122" width="630" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="150.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">泄漏方式</text>
+<text x="370.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子</text>
+<text x="595.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">后果</text>
+<rect x="60" y="148" width="630" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="150.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">测试题混入训练</text>
+<text x="370.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">复制粘贴时的重复样例</text>
+<text x="595.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">分数虚高</text>
+<rect x="60" y="174" width="630" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="150.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">考后污染</text>
+<text x="370.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">测试集在网上流传，被爬进语料</text>
+<text x="595.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">「开卷考试」</text>
+<rect x="60" y="200" width="630" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="150.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">标签泄漏</text>
+<text x="370.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">答案的特征被无意放进输入</text>
+<text x="595.0" y="218.0" font-size="11.5" text-anchor="middle" fill="#4a443c">假规律</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">第七章的「它对了吗」与此呼应：成绩单好看，不等于能力成立。</text>
+<text x="60" y="262" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2625-h">判别泄漏的直觉一问：这道「没见过的题」，真的没见过吗？</text>
+<text x="60" y="290" font-size="12" text-anchor="start" fill="#2c4f5a">语言模型时代的新麻烦：全网语料可能包含历年考题——开卷如何算分？</text>
+</svg><figcaption>数据泄漏的三种方式：分数虚高，能力全假。</figcaption></figure>
+<p>语言模型时代的新麻烦：<strong>全网语料可能包含历年考题</strong>——「没见过的题」越来越难造。判别的直觉一问：<strong>这道「没见过的题」，真的没见过吗？</strong>——第七章的「它对了吗」与此呼应：成绩单好看，不等于能力成立。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：一个新模型宣布「在考试中超越人类平均水平」。三个信息能帮你判断这是「学」还是「背」：考题是否公开过、模型训练语料的截断时间、成绩的复核方式。按重要性排序。</p>
+<p><strong>第一反应</strong>：分数最高最重要，排序不重要。</p>
+<p><strong>提示</strong>：回忆泄漏的三种方式——哪一种在这类考试里最容易发生？</p>
+<p><strong>答案</strong>：重要性排序：<strong>考题是否公开过 > 语料截断时间 > 复核方式</strong>。考题公开过→语料几乎必然包含（开卷）；语料截断在考题公开之后→泄漏概率大增；复核方式决定成绩可不可信（独立复核 vs 自我报告）。<strong>「超越人类」的分数本身不含任何信息</strong>——三问之下才见真章。这套追问是普通人在新闻里检验 AI 新闻的标准动作，也是第六章的全部用途：<strong>把宣传翻译成可检验的问题</strong>。</p>
+<p><strong>亲手验一次</strong>：找一条「AI 通过某考试」的新闻，按三问核查：考试题目历史公开吗？训练语料截止日期在考试前还是后？谁复核的成绩？把结论写下来——你的第一份 AI 新闻审计报告。</p>
+<h3 id="五-第二层-学习理论的账本">五 第二层：学习理论的账本</h3>
+<p>「学」这件事可以被数学化：瓦利安特提出的框架（PAC 学习）回答三个问题——<strong>多少例子够？多少算力够？多小的误差算学会？</strong>「概率上近似正确」：例子充足时，学到「大致对」的规律是可行的，且有定量下限。</p>
+<p>姚期智一系的计算理论把另一面补上：<strong>学习中的通信与安全</strong>——多方各自持数据时，「联合学出一个模型」与「不泄露各自数据」能否兼得、代价多大。理论与工程在此互相顶托：<strong>「学」不是玄学，是有账本的</strong>。账本的存在感在下一册继续出现（公平的可定义性之争），这里先立牌：<strong>能算账的领域，争论会更健康。</strong></p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「成绩高=能力强。」</strong>成绩只对「那一套测试」负责——换分布、换考法、换年份都可能翻车。<strong>能力必须指明「在什么分布上」。</strong></p>
+<p><strong>「过拟合是坏模型的专利。」</strong>好模型+大数据也会过拟合（训练到过久）。它是<strong>所有学习过程的固有风险</strong>，管理它靠流程（第六章的三切分），不靠运气。</p>
+<p><strong>「人不会过拟合。」</strong>人会的：刷真题刷到把答案背下来的学生，考场上遇到新题就崩——与模型同款。{{FIG:f2626_calibration|校准：说九成把握的事，最好九成是对的。}}</p>
+<p><strong>人比模型多的只是「知道自己可能背了」的自省。</strong></p>
+<h3 id="七-影响链-判别工具改变了什么">七 影响链：判别工具改变了什么</h3>
+<p>三切分与测试纪律，是这门学科最不动声色却最要紧的发明。</p>
+<p><strong>它让进步可验证</strong>：从「演示给人看」到「在测试集上比分数」——寒乌交替的教训（第二章）被制度消化。<strong>它让造假可暴露</strong>：泄漏检测、独立复核——分数的公信力靠流程维持。<strong>它迁移到了人身上</strong>：「作业与考试分离」「换题型检验」——机器学习的判别工具，本来就是教育学的老智慧，如今互相印证。</p>
+<p>一条线收束：<strong>「学还是背」没有玄学答案，只有流程答案</strong>——切三份、守规矩、看没见过的题。这个流程，也是下一册「谁来审计 AI」的技术底座。</p>
+<aside class="aside shadow"><h4>替「测试集是终点」说句话</h4><p>一种流行误会：模型过了测试集就「毕业」了。反方的现实：测试集只代表<strong>过去</strong>——世界在变（新题型、新分布），昨天的毕业考管不了今天的考场（「分布漂移」）。工程学的回应是持续评测：上线后定期用新数据重考、监测成绩滑坡。两边合读：<strong>「学会」不是一次性事件，是持续的状态</strong>——这个认知在下一册的治理章会升级成制度问题：谁负责持续重考？多久考一次？成绩向谁公示？</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>三切分：训练（练习册）、验证（模拟考）、测试（大考）——没见过的题才作数。</li><li>过拟合：背下练习册——四味药都为「给记忆设上限」。</li><li>泄漏：开卷考试的分数是假的——「真的没见过吗」。</li><li>学习理论：例子、算力、误差都有账本——「学」不是玄学。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>学还是背，没有玄学答案只有流程答案：切三份、守规矩、考没见过的题——这套流程是机器的，也是人的。</p></aside>
+<h3 id="九-第三层-验证集的另一份工作">九 第三层：验证集的另一份工作</h3>
+<p>验证集除了调参，还有一份容易忽略的工作：<strong>早停的哨兵</strong>。训练迭代到某一轮，验证成绩见顶回跌——那一刻停下，就是「恰到好处的记忆与学习的分界点」。</p>
+<p>它带来一个反直觉的工程观：<strong>最好的模型往往不是训练最久的那个</strong>——是「在验证成绩的最高点上及时收手」的那个。这与人的学习异曲同工：刷题刷到极限，成绩反而滑坡（疲劳与僵化）。<strong>知道什么时候停，是训练工程里最值钱的一个决定</strong>——下一册的治理章会把它升级成制度：谁有权决定停？停的信号向谁公示？</p>
+<h3 id="十-第三层-换分布的体检">十 第三层：换分布的体检</h3>
+<p>测试集之外还有一场更狠的考试：<strong>换分布</strong>——训练用冬天的照片，考试用夏天的；训练用印刷体，考试用手写体。</p>
+<p>换分布下成绩普遍跳水，因为模型学到的「规律」里掺了<strong>训练环境的水印</strong>（光线、角度、措辞习惯）。工程学的对策三件：训练时故意加噪（数据增强——逼它学主干）、混入多源数据（稀释水印）、上线后持续监测（成绩滑坡即报警——第六章「持续重考」的落实）。</p>
+<p>对读者的启示超出机器：<strong>你自己的经验也有水印</strong>（某个行业、某类人、某段年月）——换环境时成绩跳水是正常现象，补的办法与机器相同：多源输入、主动加噪、定期自测。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="阿瑟·塞缪尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#2f3a44"/>
+<ellipse cx="100" cy="80" rx="40" ry="43" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,81 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,81 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="87" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,82 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,91 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">阿瑟·塞缪尔</div><div class="en">ARTHUR SAMUEL</div><div class="yr">1901 — 1990</div><div class="q">「机器比写它的人棋高一着——这叫学习，不叫编程。」<small>1959 跳棋程序</small></div><div class="kw"><span>跳棋程序</span><span>自学习</span><span>「机器学习」命名</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="莱斯利·瓦利安特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">莱斯利·瓦利安特</div><div class="en">LESLIE VALIANT</div><div class="yr">1949 —</div><div class="q">「可学习性可以定义：多少例子、多少算力，能学出多准。」<small>1984 PAC 学习</small></div><div class="kw"><span>PAC 学习</span><span>学习理论</span><span>图灵奖 2010</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="姚期智 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3c3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">姚期智</div><div class="en">ANDREW C. YAO</div><div class="yr">1946 —</div><div class="q">「安全计算与通信复杂度—— Machines 与谜题之间还有一门科学。」<small>1980s 计算理论</small></div><div class="kw"><span>通信复杂度</span><span>安全计算</span><span>图灵奖 2000</span></div></div></div></div></section>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">七</div><h2>它会错在哪里</h2><p class="q">错得也有规律：幻觉与偏见从哪来</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">问语言模型一位古代学者的生卒年，它流畅地答出一组数字——格式完美，语气笃定，可惜是编的。</p>
+<p>这不是「撒谎」（撒谎需要知道真话），是<strong>接龙接出了最像答案的词块序列</strong>。它的错误不是随机噪音，是<strong>机制的证词</strong>：错法本身就是工作原理的显影液。本章读这张显影出来的底片。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+<defs><marker id="gf2627-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2627-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2627-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="340" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2627-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2627-h{font-weight:600;fill:#201c18}.gf2627-m{fill:#8b8272}.gf2627-f{fill:#8b8272}.gf2627-r{fill:#8a3a24}.gf2627-t{fill:#2c4f5a}.gf2627-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2627-h gf2627-serif">幻觉：接龙接出来的虚构</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">它不是撒谎——它在算「下一个最像的词」。</text>
+<rect x="70" y="96" width="540" height="110" rx="4" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="90" y="128" font-size="11.5" text-anchor="start" fill="#4a443c">问：某位古代学者的生卒年？</text>
+<text x="90" y="154" font-size="11.5" text-anchor="start" fill="#4a443c">模型在接龙：名人的名字常连着「数字年份」的模式——</text>
+<text x="90" y="180" font-size="11.5" text-anchor="start" fill="#4a443c">于是它流畅地输出一组听起来极合理的年份——可惜是编的。</text>
+<text x="60" y="234" font-size="12.5" text-anchor="start" fill="#201c18">机制在表示层：模型学的是「像不像」，不是「是不是」——</text>
+<text x="60" y="260" font-size="12" text-anchor="start" fill="#4a443c">流畅与真实是两个维度，接龙冠军不自动是事实专家。</text>
+<text x="60" y="288" font-size="12" text-anchor="start" fill="#2c4f5a">护栏：联网查证、只答训练里见过的、学会说「不知道」——三招各有代价。</text>
+<text x="60" y="316" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2627-h">使用者的对策：重要的数字自己核对——这条纪律永不过时。</text>
+</svg><figcaption>幻觉：接龙接出来的虚构——流畅与真实是两个维度。</figcaption></figure>
+<h3 id="一-幻觉-像-是">一 幻觉：像 ≠ 是</h3>
+<p>幻觉的机制在表示层：模型学的是「像不像」，不是「是不是」——<strong>流畅与真实之间没有通道相连</strong>。</p>
+<p>三类高危场景，值得背下来：<strong>冷门事实</strong>（语料里出现少，概率只能「编」）、<strong>精确数字</strong>（年份、金额、引文——模式要求填数，真相没有垫底）、<strong>长链条推理</strong>（每一步都「最像」，误差层层放大）。</p>
+<p>护栏三件：<strong>查证</strong>（答案挂出处，可核对）、<strong>拒答</strong>（没把握就说不知道——「说不知道」是一种能力）、<strong>人在环上</strong>（关键决定留人的签字）。{{FIG:f2630_guardrails|护栏三件：查证、拒答、人在环上。}}</p>
+<p>护栏的代价是便利——这个取舍没有免费午餐。</p>
+<h3 id="二-偏见-数据是一面镜子">二 偏见：数据是一面镜子</h3>
+<p>模型从例子里学规律——例子里有什么，它就学到什么。历史数据的旧格局、标注者的主观偏好、语料的比例失衡——<strong>镜子不会自己变公正</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+<defs><marker id="gf2628-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2628-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2628-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="340" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2628-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2628-h{font-weight:600;fill:#201c18}.gf2628-m{fill:#8b8272}.gf2628-f{fill:#8b8272}.gf2628-r{fill:#8a3a24}.gf2628-t{fill:#2c4f5a}.gf2628-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2628-h gf2628-serif">偏见：数据是一面镜子</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">例子里有什么，它就学到什么——镜子不会自己变公正。</text>
+<rect x="70" y="96" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="195" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2628-h">数据里有什么</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 历史数据的旧格局</text>
+<text x="84" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 标注者的主观判断</text>
+<text x="84" y="202" font-size="10.5" text-anchor="start" fill="#4a443c">· 语料的比例失衡</text>
+<rect x="360" y="96" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="485" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2628-h">模型学到什么</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 把旧格局当成规律</text>
+<text x="374" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">· 把偏好当成标准</text>
+<text x="374" y="202" font-size="10.5" text-anchor="start" fill="#4a443c">· 把少数声音压低</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#201c18">对策的难点：「公平」本身没有无损的数学定义——</text>
+<text x="60" y="288" font-size="12" text-anchor="start" fill="#4a443c">每种公平度量互相冲突，选哪一种是一个社会问题（下一册展开）。</text>
+<text x="60" y="316" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2628-h">本册只立一条：镜子不会自己变公正，擦镜子是人做的事。</text>
+</svg><figcaption>偏见：数据是一面镜子——擦镜子是人做的事。</figcaption></figure>
+<p>它的棘手处在于「公平」本身没有无损的数学定义：各群体通过率相同是一种公平，错误率相同是另一种，两种互斥——<strong>选哪一种是一个社会问题，不是技术问题</strong>（下一册整章展开）。本册只立一条：<strong>偏见不是模型的 bug，是数据的显影</strong>——修它先修数据与流程，后调参数。</p>
+<h3 id="三-错的三种与对策三向">三 错的三种与对策三向</h3>
+<p>把「错」分类，治理方向立刻清晰：</p>
+<p><strong>错认</strong>（把 A 认成 B——图像的物种分类）→ 对策：更多更好的数据、边界样本；<strong>错答</strong>（接龙接出虚构）→ 对策：检索挂出处、拒答机制、逐句核对；<strong>错配</strong>（内容对、场合错——对悲伤的人开玩笑）→ 对策：语境判断、人在环上。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 274" role="img">
+<defs><marker id="gf2629-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2629-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2629-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="274" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2629-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2629-h{font-weight:600;fill:#201c18}.gf2629-m{fill:#8b8272}.gf2629-f{fill:#8b8272}.gf2629-r{fill:#8a3a24}.gf2629-t{fill:#2c4f5a}.gf2629-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2629-h gf2629-serif">错的种类：三种错，三种对策</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">错认、错答、错配——治理各不相同。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2629-h">错的种类</text>
+<text x="325.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2629-h">长什么样</text>
+<text x="545.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2629-h">对策方向</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错认</text>
+<text x="325.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">把 A 认成 B（图像）</text>
+<text x="545.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">更多更好的数据</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错答</text>
+<text x="325.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">接龙接出了虚构</text>
+<text x="545.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">查证、拒答、检索</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="125.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">错配</text>
+<text x="325.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">回答对、场合错</text>
+<text x="545.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">语境判断、人在环上</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">共同点：三种错都不「随机」——它们有模式、可预测、可预防。</text>
+<text x="60" y="222" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2629-h">这也是「错得有规律」的深意：错法本身就是它工作原理的证词。</text>
+</svg><figcaption>错的种类：错认、错答、错配——三种对策方向。</figcaption></figure>
+<p>珀尔的因果数学在此给出一个深观察：<strong>相关不等于因果</strong>——模型擅长「什么跟着什么出现」，不天然知道「什么导致什么」。幻觉与偏见的深层根源都在这里：<strong>它掌握的是「共现」的海洋，不是「因果」的地图</strong>。这句话是本章的机制总纲。</p>
+<h3 id="四-一道想不通的题">四 一道想不通的题</h3>
+<p><strong>题</strong>：一个翻译模型把某种职业的称谓全部译成男性代词（例：护士→他，医生→他）。三个候选修复方案：A，重新平衡训练语料；B，在输出层强制交替代词；C，给每个译名人工建词典。按「治本程度」排序。</p>
+<p><strong>第一反应</strong>：C 最快最准，选 C。</p>
+<p><strong>提示</strong>：词典能覆盖多少语言组合？B 的强制会不会制造新的错？</p>
+<p><strong>答案</strong>：治本排序 A > C > B。A 修<strong>源头</strong>（数据镜子），让模型自己学到中性的映射——覆盖所有未见组合，但工程量大、见效慢。C 治<strong>表面</strong>——词典可覆盖高频组合，长尾仍漏，且词典本身可能带偏见。B 最险：<strong>强制交替在语义上是错的</strong>（他/她指的不是同一人时，交替会篡改指代）——用新错误压旧错误。这道题的元教训：<strong>修偏见的方案要按「改源头/改表面/改症状」分层评估</strong>——下一册的治理章用同一把尺子评估监管方案。</p>
+<p><strong>亲手验一次</strong>：拿一段包含职业描述的文章让模型翻译，对照原文统计代词分布——亲手量一次「镜子」的歪斜。<strong>测量先于争论。</strong></p>
+<h3 id="五-第二层-不确定性不是噪音">五 第二层：不确定性不是噪音</h3>
+<p>李德毅的云模型传统提醒一件事：<strong>现实世界的概念边界本身是模糊的</strong>（「秃头」没有精确定义，「大概几点」不是误差而是概念）。要求机器输出非黑即白，等于要求它假装世界没有灰色。</p>
+<p>成熟的系统把不确定性<strong>说出来</strong>：给出把握度、列出候选答案、标注「这条我不确定」。金融中册的读者会认出这个结构：<strong>点估计与区间估计</strong>——只有点是危险的，区间才诚实。第七章的使用纪律由此成句：<strong>向机器要区间，不要只要点</strong>。</p>
+<h3 id="六-三个常见误解">六 三个常见误解</h3>
+<p><strong>「幻觉=数据不够。」</strong>数据再大也有冷门角落——幻觉是接龙机制的固有产物，不是缺数据的 bug。数据能减少幻觉频率，消灭不了幻觉类型。</p>
+<p><strong>「偏见=故意歧视。」</strong>偏见是统计学习的自然产物——<strong>没有人指使，也没有人能完全豁免</strong>。把它当「坏人的行为」去追责，找不到坏人；把它当「镜子的歪斜」去修数据，才有效。</p>
+<p><strong>「护栏是万能的。」</strong>护栏降低错误率，改变不了机制——查证有漏网、拒答有过拒、人在环上会疲劳。<strong>护栏是把风险压到可管理，不是清零</strong>（上册可靠性章的同款结论）。</p>
+<h3 id="七-影响链-错得有规律改变了什么">七 影响链：错得有规律改变了什么</h3>
+<p>「错的模式可预测」这一发现，改写了使用与治理的两端。</p>
+<p><strong>使用端</strong>：从「全信或全不用」到「按错法设防」——冷门事实必查证、精确数字必核对、长链推理必抽查。<strong>治理端</strong>：第七章的幻觉与偏见清单，成为下一册「审计什么」的清单原型——<strong>先知道它怎么错，才谈得上管它</strong>。</p>
+<p>一条线收束：<strong>错误是机制写给人类的说明书</strong>——读懂它的错法，就读懂了它的原理；读懂了原理，才配得上它的力量。</p>
+<aside class="aside shadow"><h4>替「等下一代就没这些错了」说句话</h4><p>「下一代会更好」的期待里，幻觉与偏见确实在降频——检索挂出处、拒答训练、数据清洗都在进步。但反方的结构分析值得钉在墙上：<strong>幻觉源于「学像不学是」，偏见源于「学数据即学世界」——两者都长在范式的心脏上</strong>，不是外围 bug。除非范式本身改变（例如真正接入因果与实时核实），否则下一代的错只会更流畅、更难辨认——<strong>风险随能力同比例放大</strong>。两边合读：进步是真的，边界也是真的——这句话是本册「不预测时间表」红线的注脚。</p></aside>
+<h3 id="八-一分钟复习">八 一分钟复习</h3>
+<ol><li>幻觉：接龙接出「最像的」——像 ≠ 是；三类高危场景。</li><li>偏见：数据是镜子——公平没有无损的数学定义。</li><li>错的三种：错认、错答、错配——对策各有方向。</li><li>相关不等于因果：它掌握共现的海洋，不是因果的地图。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>错误是机制写给人类的说明书：读懂它怎么错，就读懂了它是什么——然后，把护栏装上去，把签字留在自己手里。</p></aside>
+<h3 id="十-第三层-拒答的代价表">十 第三层：拒答的代价表</h3>
+<p>「没把握就说不知道」听起来全是美德，工程账上有真实代价：</p>
+<table><thead><tr><th>指标</th><th>拒答多</th><th>拒答少</th></tr></thead><tbody><tr><td>可靠性</td><td>高（开口几乎都对）</td><td>低（流畅的错误混在里面）</td></tr><tr><td>有用性</td><td>低（常常不答）</td><td>高（有问必答）</td></tr><tr><td>信任形态</td><td>「保守的顾问」</td><td>「健谈的同事」</td></tr></tbody></table>
+<p>两档没有对错，只有场景：医疗、法律、财务——宁可保守；头脑风暴、文案起草——宁可健谈。<strong>把「拒答率」当可调参数，是这一代系统最成熟的进步之一</strong>——截至写作时的通行做法，标注：这条会变。</p>
+<h3 id="十一-第三层-错认的边界样本">十一 第三层：错认的边界样本</h3>
+<p>三种错里，「错认」（把 A 认成 B）最直观，它的边界样本学很有讲头：</p>
+<p><strong>难例的形状</strong>：训练里没见过的组合（戴帽子的猫、卡通风格的狗、昏暗光线下的路牌）——模型在这些地方成批出错。<strong>对策的层级</strong>：补边界样本（数据端）、加不确定性输出（模型端）、强制低置信转人工（流程端）。<strong>边界的价值</strong>：错认清单本身就是系统的「能力地图」——哪里错得密，哪里就是表示的边界。</p>
+<p>这一节的通用句式送给所有使用者：<strong>系统的错误集中区，就是它的能力边疆</strong>——边疆会扩张，但永远存在；使用前先问一句「这次的活，在边疆内还是边疆外」。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="朱迪亚·珀尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">朱迪亚·珀尔</div><div class="en">JUDEA PEARL</div><div class="yr">1936 —</div><div class="q">「相关不等于因果——问「为什么」需要一门新的数学。」<small>1988 概率推理</small></div><div class="kw"><span>贝叶斯网络</span><span>因果推断</span><span>图灵奖 2011</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="李德毅 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">李德毅</div><div class="en">LI DEYI</div><div class="yr">1944 —</div><div class="q">「不确定性不是噪音，是 AI 必须面对的日常——云模型由此而来。」<small>1990s 不确定性</small></div><div class="kw"><span>云模型</span><span>不确定性AI</span><span>自动驾驶</span></div></div></div></div></section>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">八</div><h2>能力边界清单</h2><p class="q">能做、不能做、看起来能做</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">七十年走完，这本册子欠你一张清单。它有三栏，全部带时点标注：<strong>能做</strong>（截至写作时）、<strong>看起来能做</strong>（永远警惕）、<strong>做不到</strong>（截至写作时）。</p>
+<p>清单比结论诚实：结论会被新能力推翻，清单的<strong>格式</strong>不会——每一条新能力的报料，都可以放进这三栏里重新审视。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="gf2631-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2631-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2631-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2631-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2631-h{font-weight:600;fill:#201c18}.gf2631-m{fill:#8b8272}.gf2631-f{fill:#8b8272}.gf2631-r{fill:#8a3a24}.gf2631-t{fill:#2c4f5a}.gf2631-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2631-h gf2631-serif">能力边界清单（截至写作时）</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">三栏：能做、看起来能做、做不到。</text>
+<rect x="60" y="92" width="570" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="155.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2631-h">栏</text>
+<text x="370.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2631-h">表现</text>
+<text x="560.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2631-h">备注</text>
+<rect x="60" y="122" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="155.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">能做（规律型）</text>
+<text x="370.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">图像分类、翻译、摘要</text>
+<text x="560.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子充足的规律任务</text>
+<rect x="60" y="148" width="570" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="155.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">看起来能做</text>
+<text x="370.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">聊天像懂、代码像对</text>
+<text x="560.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">流利 ≠ 正确（第五、七章）</text>
+<rect x="60" y="174" width="570" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="155.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">做不到（截至写作时）</text>
+<text x="370.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">真正的新目标、可靠的事实</text>
+<text x="560.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">接龙的机制不产生意图</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">清单自带时点标注：「截至写作时」是本册的诚实条款——</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#2c4f5a">能力在变，机制不变：每一次新能力的报料，先问「凭什么做对了」。</text>
+<text x="60" y="290" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2631-h">清单的用法：把「能做」交给它，把「签字」留给自己。</text>
+</svg><figcaption>能力边界清单：三栏，自带时点标注。</figcaption></figure>
+<h3 id="一-三栏清单">一 三栏清单</h3>
+<p><strong>能做（规律型任务）</strong>：图像分类、语音转写、翻译初稿、文档摘要、代码补全——共同特征：<strong>例子充足、容错有度、结果易验证</strong>。这些领域它已是合格的初级同事：快、不知疲倦、需要质检。</p>
+<p><strong>看起来能做</strong>：聊天像懂、答案像对、承诺像真——共同特征：<strong>流畅掩盖机制</strong>。第五、七章的账本在这里结算：接龙接得顺，不等于理解；说得笃定，不等于事实。<strong>把「像」与「是」分开，是使用者的第一纪律。</strong></p>
+<p><strong>做不到（截至写作时）</strong>：可靠的事实承诺（幻觉机制在心脏上）；真正的新目标（它优化的是给定的指标）；自我意图（接龙机制不产生意图——「它想」是一种说法，不是报告）。<strong>三条都是机制推论，不是能力排期。</strong></p>
+<h3 id="二-三轴定位法">二 三轴定位法</h3>
+<p>给任何「该不该交给它」的问题装一把尺子，三个轴：</p>
+<p><strong>规律性</strong>：例子多不多、模式稳不稳？<strong>容错度</strong>：错了的代价多大、能否挽回？<strong>验证难度</strong>：结果能不能快速核对？</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="gf2632-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2632-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2632-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2632-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2632-h{font-weight:600;fill:#201c18}.gf2632-m{fill:#8b8272}.gf2632-f{fill:#8b8272}.gf2632-r{fill:#8a3a24}.gf2632-t{fill:#2c4f5a}.gf2632-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2632-h gf2632-serif">任务的分布：哪些适合交给它</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">规律性、容错度、验证难度——三轴定位置。</text>
+<rect x="60" y="92" width="600" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2632-h">位置</text>
+<text x="340.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2632-h">特征</text>
+<text x="560.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2632-h">例子</text>
+<rect x="60" y="122" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">非常适合</text>
+<text x="340.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">大量例子+容错+易验证</text>
+<text x="560.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">翻译初稿、图片整理</text>
+<rect x="60" y="148" width="600" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">有条件适合</text>
+<text x="340.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子多但错不起</text>
+<text x="560.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">草稿生成+人工把关</text>
+<rect x="60" y="174" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">不适合</text>
+<text x="340.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子少+错不起+难验证</text>
+<text x="560.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">关键决策、事实承诺</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">三轴里「易验证」最关键：能快速核对对错的任务，才适合放手。</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#4a443c">反例：写一封信容易（流畅），判断信里的事实难（验证）——</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2632-h">所以「它写你查」是当前最稳的分工：生成便宜，验证宝贵。</text>
+</svg><figcaption>任务分布：规律性、容错度、验证难度——三轴定位置。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" role="img">
+<defs><marker id="gf2634-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2634-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2634-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="314" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2634-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2634-h{font-weight:600;fill:#201c18}.gf2634-m{fill:#8b8272}.gf2634-f{fill:#8b8272}.gf2634-r{fill:#8a3a24}.gf2634-t{fill:#2c4f5a}.gf2634-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2634-h gf2634-serif">三档用法：把它放在哪一格</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一册机器，三档授权——按三轴定位选档。</text>
+<rect x="60" y="92" width="600" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2634-h">档位</text>
+<text x="340.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2634-h">三轴特征</text>
+<text x="565.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="gf2634-h">典型任务</text>
+<rect x="60" y="122" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">它干（抽检）</text>
+<text x="340.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">规律稳、错误可验、代价低</text>
+<text x="565.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">发票归类、照片整理</text>
+<rect x="60" y="148" width="600" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">它干我查</text>
+<text x="340.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">生成便宜、验证贵</text>
+<text x="565.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">草稿、翻译初稿、摘要</text>
+<rect x="60" y="174" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="135.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">人做它帮</text>
+<text x="340.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子少、错不起、难验证</text>
+<text x="565.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">关键决策、事实承诺</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">授权不是立场，是定位：三轴一变，档位跟着变。</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#8a3a24">跨档的纪律只有一条：从「它干我查」升到「它干」，必须先有验证手段。</text>
+<text x="60" y="290" font-size="12" text-anchor="start" fill="#2c4f5a">本表的用法与清单同款：贴在墙上，按任务逐格填写。</text>
+</svg><figcaption>三档用法：它干（抽检）/ 它干我查 / 人做它帮。</figcaption></figure>
+<p>三轴都很合适的任务（翻译初稿：例子海量、容错高、一眼可验）放心交给它；三轴全反的（关键决策：例子少、错不起、难验证）交给人。<strong>中间地带的通用解法：它干、人查</strong>——生成便宜，验证宝贵。</p>
+<h3 id="三-一道想不通的题">三 一道想不通的题</h3>
+<p><strong>题</strong>：三个任务让你分配人机：A，给一百张发票自动归类；B，为市长写一篇演讲稿草稿；C，判断一位患者的手术方案。按「交给机器的程度」排序。</p>
+<p><strong>第一反应</strong>：C 最重要，肯定人做；A 最机械，机器做——B 呢？</p>
+<p><strong>提示</strong>：用三轴逐个过：规律性、容错度、验证难度。</p>
+<p><strong>答案</strong>：A——机器近乎全权（规律稳、错误可抽验、代价低），人抽检即可。B——机器出草稿、人改稿（规律性中、容错中、验证难在「品味」与事实核查——流畅的句子最容易藏事实错误）。C——机器可提供资料整理与文献检索，<strong>决定权与签字权必须是医生</strong>（例子少、错不起、验证难——三轴全反）。<strong>排序 A > B > C，且每一档的「人在哪里」都不同：抽检者、改稿者、决策者</strong>——「人机分工」不是一个名词，是一个谱系。</p>
+<p><strong>亲手验一次</strong>：把你周末的十件事列出来，用三轴给每件标注「交给它 / 它干我查 / 人做」。你会得到一张比任何科技评论都诚实的分工表。</p>
+<h3 id="四-第二层-三种错的清单与三个人的动作">四 第二层：三种错的清单与三个人的动作</h3>
+<p>第七章的三种错（错认、错答、错配）配上第八章的三个人之动作（定问题、验结果、担责任），合成一张完整的责任地图：</p>
+<table><thead><tr><th></th><th>机器擅长</th><th>人不可外包</th></tr></thead><tbody><tr><td>定问题</td><td>澄清已有问题</td><td>判断什么值得问、什么是好答案</td></tr><tr><td>验结果</td><td>大规模初筛</td><td>抽查、怀疑、发现「错的模式」</td></tr><tr><td>担责任</td><td>—</td><td>签字、道歉、承担后果</td></tr></tbody></table>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" role="img">
+<defs><marker id="gf2633-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2633-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2633-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="282" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2633-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2633-h{font-weight:600;fill:#201c18}.gf2633-m{fill:#8b8272}.gf2633-f{fill:#8b8272}.gf2633-r{fill:#8a3a24}.gf2633-t{fill:#2c4f5a}.gf2633-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2633-h gf2633-serif">人的位置：三个不可外包的动作</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">定问题、验结果、担责任——清单长在人的身上。</text>
+<rect x="60" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="147" y="126" font-size="14" text-anchor="middle" fill="#8a3a24" class="gf2633-h">定问题</text>
+<text x="147" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">问什么、什么算好</text>
+<rect x="255" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="342" y="126" font-size="14" text-anchor="middle" fill="#2c4f5a" class="gf2633-h">验结果</text>
+<text x="342" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">抽查、核对、怀疑</text>
+<rect x="450" y="96" width="175" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="537" y="126" font-size="14" text-anchor="middle" fill="#a67f28" class="gf2633-h">担责任</text>
+<text x="537" y="156" font-size="10.5" text-anchor="middle" fill="#4a443c">签字的人永远是人</text>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#201c18">下一册的全部话题（责任、治理、对齐）都长在这三格上——</text>
+<text x="60" y="258" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2633-h">本册的收束：机器接管「步骤」，人守住「判断」——这句在下一册要接受严格审视。</text>
+</svg><figcaption>人的位置：定问题、验结果、担责任。</figcaption></figure>
+<p>第三行是空的——机器没有任何一格可填：<strong>担责任在机制上无从外包</strong>（它没有可扣的工资、可取消的资格、可惩罚的自由）。这张空行，是下一册的第一页。</p>
+<h3 id="五-三个常见误解">五 三个常见误解</h3>
+<p><strong>「清单很快会过时。」</strong>清单的<strong>三栏格式</strong>不会过时——每条具体内容会更新，而「放进哪一栏」的判断工具（三轴、判据、机制推论）长期有效。<strong>学方法，不抄答案。</strong></p>
+<p><strong>「边界=永远。」</strong>「做不到」标注「截至写作时」——能力在扩。但本册的推论类边界（事实承诺、新目标、自我意图）长在机制上，<strong>机制的推论不随版本号过期</strong>。</p>
+<p><strong>「清单是给专家的。」</strong>恰恰相反：专家凭经验判断，普通人靠清单判断——<strong>这张纸的读者就是每一位使用者</strong>。</p>
+<h3 id="六-影响链-一张清单的公共价值">六 影响链：一张清单的公共价值</h3>
+<p>边界清单最大的作用，是把这场社会讨论的「词汇表」标准化。</p>
+<p><strong>使用者的词汇</strong>：「看起来能做」进入日常语言——人们开始区分「答得像」与「答得对」。<strong>媒体的词汇</strong>：报料新能力时附上「如何验证」——第七章的审计问题成为标准动作。<strong>立法者的词汇</strong>：「哪些决定必须有人的签字」成为立法语言的一部分（下一册的治理章接手）。</p>
+<p>一条线收束：<strong>本册的全部内容，最终压缩成一张可以贴在墙上的纸</strong>——三栏、三轴、三个人的动作。它是与机器相处的说明书第一页，也是下一册争论的锚点。</p>
+<aside class="aside shadow"><h4>替「清单限制了想象力」说句话</h4><p>乐观者批评：历史上每次「机器永远做不到 X」的清单都被打脸——国际象棋、围棋、绘画……清单作者成了笑话的 sourcing。反方的区分是本册的核心：被打脸的是「能力边界」的猜测（按时点标注，本可修正），站得住的是「机制推论」（接龙不产生意图——除非机制本身改变）。正方的有用提醒：<strong>写「做不到」时要注明理由</strong>——是数据不足（会变）还是机制约束（不变）？本册的三栏清单已按此标注。两边合读：<strong>对能力保持开放，对机制保持清醒</strong>——清单不是围墙，是仪表盘。</p></aside>
+<h3 id="七-一分钟复习">七 一分钟复习</h3>
+<ol><li>三栏：能做（规律型）、看起来能做（永远警惕）、做不到（机制推论）。</li><li>三轴定位：规律性、容错度、验证难度——中间地带「它干人查」。</li><li>三个人的动作：定问题、验结果、担责任——第三行机器全空。</li><li>生成便宜，验证宝贵：分工表的经济学。</li></ol>
+<aside class="aside one"><h4>一句话</h4><p>本册压缩成一张墙上的纸：三栏、三轴、三个人的动作——与机器相处的说明书第一页，下一册争论的锚点。</p></aside>
+<h3 id="九-第三层-三轴的动态版">九 第三层：三轴的动态版</h3>
+<p>三轴不是静态标签——同一种任务，三轴随三个变量移动：</p>
+<p><strong>时间</strong>：验证手段普及后，「难验证」变「易验证」（翻译曾难验，如今对照原文秒验）——档位上调。<strong>规模</strong>：例子从一百涨到十万——规律性上调。<strong>后果</strong>：同样一份摘要，给朋友看与进法庭卷宗——容错度天差地别。</p>
+<p>所以分工表要<strong>定期重测</strong>：上一年的「人做它帮」，今年可能已是「它干我查」。这张动态版的用法与金融下册的六问清单同源：<strong>清单不预测未来，清单定位现在</strong>——每次使用前，先重新量一遍三轴。</p>
+<h3 id="十-第三层-一份个人分工表的样本">十 第三层：一份个人分工表的样本</h3>
+<p>把第八章的方法落到一个中学生的周末，分工表长这样：</p>
+<table><thead><tr><th>事项</th><th>三轴速记</th><th>分工</th></tr></thead><tbody><tr><td>整理错题本（拍照归类）</td><td>规律稳、可抽验</td><td>它干</td></tr><tr><td>写作文草稿</td><td>验证贵（观点与事实）</td><td>它干我查</td></tr><tr><td>背单词的抽查</td><td>易验证</td><td>它干我核</td></tr><tr><td>决定选科</td><td>错不起、例子是「我自己」</td><td>人做</td></tr><tr><td>给同学的生日贺卡</td><td>容错高</td><td>它草拟我签名</td></tr></tbody></table>
+<p>五行的规律一目了然：<strong>验证手段决定档位</strong>——能快速核对的往下放，错不起的往上收。这张表每周都会变一点：新工具出现（档位上移）、考试临近（容错下调）。<strong>分工表是活的</strong>——这个意识，比任何一张固定答案都值钱。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="蔡自兴 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423a32"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">蔡自兴</div><div class="en">CAI ZIXING</div><div class="yr">1938 —</div><div class="q">「机器人智能是系统性工程——中国的教材把这门课铺开。」<small>1980s 教材体系</small></div><div class="kw"><span>机器人学</span><span>教材奠基</span><span>智能系统</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="高文 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a34"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">高文</div><div class="en">GAO WEN</div><div class="yr">1956 —</div><div class="q">「让机器「看得懂」是一门系统工程——从压缩到理解隔着一座山。」<small>2010s 视觉计算</small></div><div class="kw"><span>视频理解</span><span>视觉计算</span><span>标准与系统</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="李德毅 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a352f"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">李德毅</div><div class="en">LI DEYI</div><div class="yr">1944 —</div><div class="q">「不确定性不是噪音，是 AI 必须面对的日常——云模型由此而来。」<small>1990s 不确定性</small></div><div class="kw"><span>云模型</span><span>不确定性AI</span><span>自动驾驶</span></div></div></div></div></section>
+<section class="chap" id="ch9"><div class="chap-head"><div class="chap-no">尾</div><h2>人工智能上不给「心智」，给「模式」</h2><p class="q">它能做什么、不能承诺什么？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">八十章走完，回头看序章那两条路：规则之路教会机器推理，画下自己的边界；例子之路在冷板凳上守了三十年，等来三件礼物，接管了几乎全部头条。</p>
+<p>本册的答案压缩成一句：<strong>它凭什么在这次做对了？——规则、规律、概率，三选一</strong>。这三个词是说明书的第一页，也是你与这台机器所有相处方式的底稿。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 332" role="img">
+<defs><marker id="gf2635-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2635-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2635-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="332" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2635-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2635-h{font-weight:600;fill:#201c18}.gf2635-m{fill:#8b8272}.gf2635-f{fill:#8b8272}.gf2635-r{fill:#8a3a24}.gf2635-t{fill:#2c4f5a}.gf2635-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="17" text-anchor="start" fill="#201c18" class="gf2635-h gf2635-serif">人工智能上能给你的，和你别向它要的</text>
+<rect x="60" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="200" y="106" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2635-h">可以带走</text>
+<text x="74" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 三选一的判据</text>
+<text x="74" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 两次寒冬的教训</text>
+<text x="74" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 三件礼物与一跳</text>
+<text x="74" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 学/背/猜的分辨</text>
+<text x="74" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 能力边界清单</text>
+<rect x="370" y="80" width="280" height="170" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="510" y="106" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2635-h">别向它要</text>
+<text x="384" y="136" font-size="11.5" text-anchor="start" fill="#4a443c">· 对事实的打包票</text>
+<text x="384" y="162" font-size="11.5" text-anchor="start" fill="#4a443c">· 「它懂我」的错觉</text>
+<text x="384" y="188" font-size="11.5" text-anchor="start" fill="#4a443c">· 无监督的签字权</text>
+<text x="384" y="214" font-size="11.5" text-anchor="start" fill="#4a443c">· 对意识下结论</text>
+<text x="384" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">· 预测能力时间表</text>
+<text x="60" y="286" font-size="12.5" text-anchor="start" fill="#201c18">它凭什么在这次做对了？——答案只有三个：规则、规律、概率。</text>
+<text x="60" y="310" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2635-h">分清这三个，你就拿到了与它相处的说明书第一页。</text>
+</svg><figcaption>人工智能上能给你的，和你别向它要的。</figcaption></figure>
+<h3 id="一-三样可以带走的东西">一 三样可以带走的东西</h3>
+<p><strong>一套判据</strong>：三选一的问题（凭什么做对了）+ 三轴的尺子（规律性、容错度、验证难度）——它能把任何「AI 神话」翻译成可检验的陈述。<strong>一张时间线</strong>：两次寒冬与一次复兴——承诺与兑现的对账机制，是看懂一切 AI 新闻的滤镜。<strong>一份清单</strong>：三栏、三轴、三个人的动作——贴在墙上，用它来分工。</p>
+<h3 id="二-一个诚实的边界">二 一个诚实的边界</h3>
+<p>本册通篇没写「它理解了」「它有创造力」「它会思考」——不是回避，是<strong>越界</strong>：这些词描述的东西，接龙机制里没有对应物。把它们用在机器上，需要一整套新的哲学论证——那是下一册第八章（图灵测试、中文房间、意识争论）的工作。</p>
+<p>本册能负责任说的是：<strong>模式</strong>。它找到了数据里的模式，生成符合模式的内容，犯了符合模式规律的错误。模式之外的东西，本书不承诺——这份克制，恰恰是与新范式相处最需要的品质。</p>
+<h3 id="三-留给下一册的三个问题">三 留给下一册的三个问题</h3>
+<p>上册讲「它怎么学」，下册讲「学会之后」：<strong>它做的决定算谁的</strong>（责任链：谁的数据、谁的模型、谁的决定、谁的后果）；<strong>怎么让它「想要」我们想要的</strong>（对齐：目标写歪了会怎样）；<strong>它有没有「懂」</strong>（不回答，只摆图——塞尔的房间、图灵的游戏、意识的争论）。</p>
+<p>预告一句本册的立场延续：<strong>下一册的每一章，仍然只问「凭什么」</strong>——只是「凭什么」的对象从「做对了」换成「该不该做」。</p>
+<aside class="status"><b>本册的时点条款</b><p>清单里所有「截至写作时」的条目，请你读到的当天自行核对更新——能力的日历由行业写，方法的日历由你写。本册承诺不变的，是三选一的判据、三切分的流程、三栏的格式。</p></aside>
+<h3 id="四-一分钟收束全册">四 一分钟收束全册</h3>
+<ol><li>两条路：规则（清晰但装不下例外）与例子（能干但解释难）——七十年的双线。</li><li>三件礼物+2012 一跳：算法、数据、算力，与三十年不转行的人。</li><li>接龙机制：流利与正确两个维度——幻觉与偏见是机制的证词。</li><li>三栏清单：能做、看起来能做、做不到——三轴分工，签字在人。</li></ol></section>
+<section class="chap" id="ch10"><div class="chap-head"><div class="chap-no">附</div><h2>附录：年表、术语、索引与清单</h2><p class="q">想把这本书当成工具，从这里查</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p>本附录六节：<strong>一 方法年表</strong>、<strong>二 二十五问索引</strong>、<strong>三 二十五术语</strong>、<strong>四 两次寒冬对照</strong>、<strong>五 能力边界清单（速查版）</strong>、<strong>六 想继续读的清单</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" role="img">
+<defs><marker id="gf2636-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2636-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2636-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="284" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2636-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2636-h{font-weight:600;fill:#201c18}.gf2636-m{fill:#8b8272}.gf2636-f{fill:#8b8272}.gf2636-r{fill:#8a3a24}.gf2636-t{fill:#2c4f5a}.gf2636-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="17" text-anchor="start" fill="#201c18" class="gf2636-h gf2636-serif">七十年，十二个坐标</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">两条线：规则之路与例子之路。</text>
+<circle cx="80.0" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="80.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2636-h">神经元模型</text>
+<circle cx="154.28571428571428" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="154.28571428571428" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2636-h">达特茅斯</text>
+<circle cx="228.57142857142858" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="228.57142857142858" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2636-h">感知机</text>
+<circle cx="302.8571428571429" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="302.8571428571429" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2636-h">异或困境</text>
+<circle cx="377.14285714285717" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="377.14285714285717" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2636-h">反向传播</text>
+<circle cx="451.42857142857144" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="451.42857142857144" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2636-h">卷积试验</text>
+<circle cx="525.7142857142858" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="525.7142857142858" y="128" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2636-h">ImageNet 一跳</text>
+<circle cx="600.0" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="600.0" y="176" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2636-h">语言模型</text>
+<text x="240" y="216" font-size="10" text-anchor="middle" fill="#a67f28" class="gf2636-h">两次寒冬：1974—1980 / 1987—1993</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#4a443c">红=例子之路（今称深度学习），蓝=规则之路（今仍在工业界运转）。</text>
+<text x="80" y="260" font-size="10.5" text-anchor="start" fill="#8b8272">轴上间隔不等比：越近，事件越密。</text>
+</svg><figcaption>七十年压成一条轴：规则之路与例子之路的双线史。</figcaption></figure>
+<h3 id="一-年表-规则与例子的双线史">一 年表：规则与例子的双线史</h3>
+<table><thead><tr><th>年代</th><th>事件</th><th>与本书哪章有关</th></tr></thead><tbody><tr><td>1943</td><td>麦卡洛克与皮茨的神经元数学模型</td><td>二</td></tr><tr><td>1948</td><td>维纳《控制论》：反馈成为学习的远祖</td><td>二</td></tr><tr><td>1949</td><td>赫布法则：一起放电，连在一起</td><td>二</td></tr><tr><td>1956</td><td>达特茅斯会议：学科命名；逻辑理论家</td><td>一 / 二</td></tr><tr><td>1958—1959</td><td>感知机；塞缪尔的跳棋与「机器学习」之名</td><td>二 / 六</td></tr><tr><td>1969</td><td>《感知机》指出单层极限（异或困境）</td><td>二</td></tr><tr><td>1973—1974</td><td>评估报告与经费冻结：第一次寒冬</td><td>一</td></tr><tr><td>1982—1986</td><td>霍普菲尔德网络；反向传播三人合著</td><td>二 / 三</td></tr><tr><td>1987—1993</td><td>第二次寒冬：维护费、专用机滞销</td><td>三</td></tr><tr><td>1989</td><td>卷积网络的手写识别实用化</td><td>三 / 四</td></tr><tr><td>2000s</td><td>PAC 学习与计算理论成熟</td><td>六</td></tr><tr><td>2009</td><td>ImageNet 数据集完成</td><td>四</td></tr><tr><td>2012</td><td>深度网络在识别大赛的一跳</td><td>三</td></tr><tr><td>2010s</td><td>语言模型成熟：接龙成为通用接口</td><td>五</td></tr><tr><td>2018</td><td>图灵奖授予深度学习三人</td><td>三</td></tr></tbody></table>
+<h3 id="二-二十五问索引">二 二十五问索引</h3>
+<table><thead><tr><th>问题</th><th>出自哪章</th></tr></thead><tbody><tr><td>教机器做事有哪两种办法？</td><td>序</td></tr><tr><td>规则之路的黄金年代？</td><td>一</td></tr><tr><td>知识工程的瓶颈是什么？</td><td>一</td></tr><tr><td>例外爆炸怎么发生？</td><td>一</td></tr><tr><td>感知机怎么学习？</td><td>二</td></tr><tr><td>异或困境说明什么？</td><td>二</td></tr><tr><td>反向传播在算什么？</td><td>二</td></tr><tr><td>两次寒冬的教训？</td><td>一 / 三</td></tr><tr><td>深度学习凭什么复兴？</td><td>三</td></tr><tr><td>层数越多越聪明吗？</td><td>三</td></tr><tr><td>卷积是什么？</td><td>三 / 四</td></tr><tr><td>2012 年发生了什么？</td><td>三</td></tr><tr><td>图像声音文字怎么表示？</td><td>四</td></tr><tr><td>教材（数据集）为什么重要？</td><td>四</td></tr><tr><td>语言模型在做什么？</td><td>五</td></tr><tr><td>上下文窗口是什么？</td><td>五</td></tr><tr><td>温度旋钮是什么？</td><td>五</td></tr><tr><td>学和背怎么分辨？</td><td>六</td></tr><tr><td>过拟合是什么？</td><td>六</td></tr><tr><td>数据泄漏是什么？</td><td>六</td></tr><tr><td>幻觉从哪来？</td><td>七</td></tr><tr><td>偏见从哪来？</td><td>七</td></tr><tr><td>错有哪三种？</td><td>七</td></tr><tr><td>能力边界怎么标？</td><td>八</td></tr><tr><td>人机怎么分工？</td><td>八</td></tr></tbody></table>
+<h3 id="三-二十五术语">三 二十五术语</h3>
+<p>符号主义 / 联接主义 / 物理符号假说 / 专家系统 / 规则库 / 推理机 / 知识工程 / 感知机 / 权重 / 异或困境 / 反向传播 / 深度学习 / 卷积 / 表示学习 / token（词块）/ 上下文窗口 / 采样温度 / 训练集 / 验证集 / 测试集 / 过拟合 / 数据泄漏 / 幻觉 / 偏见 / 人在环上。</p>
+<p>（每个术语在正文首现处均有完整解释，此处供复习检索。）</p>
+<h3 id="四-两次寒冬对照">四 两次寒冬对照</h3>
+<table><thead><tr><th></th><th>第一次（1974—1980）</th><th>第二次（1987—1993）</th></tr></thead><tbody><tr><td>事前的承诺</td><td>「一代人的问题将解决」</td><td>专家系统商业化、专用机热销</td></tr><tr><td>兑现的落差</td><td>组合爆炸、翻译卡壳</td><td>维护费高企、通用机追平</td></tr><tr><td>泼冷水的形式</td><td>评估报告 + 经费冻结</td><td>市场消失 + 项目下马</td></tr><tr><td>幸存的种子</td><td>感知机处方（加层）</td><td>反向传播、卷积、霍普菲尔德</td></tr><tr><td>共同语法</td><td>承诺跑在能力前面</td><td>承诺跑在能力前面</td></tr></tbody></table>
+<h3 id="五-能力边界清单-速查版">五 能力边界清单（速查版）</h3>
+<table><thead><tr><th>栏</th><th>内容</th><th>依据</th></tr></thead><tbody><tr><td>能做</td><td>分类、转写、翻译初稿、摘要、补全</td><td>例子充足+容错+易验证</td></tr><tr><td>看起来能做</td><td>聊天像懂、答案像对</td><td>流利 ≠ 正确（第五、七章）</td></tr><tr><td>做不到（截至写作时）</td><td>可靠事实承诺、新目标、自我意图</td><td>接龙机制的推论</td></tr></tbody></table>
+<p><strong>三轴</strong>：规律性 / 容错度 / 验证难度。<strong>三档</strong>：它干（抽检）/ 它干我查 / 人做它帮。<strong>三问</strong>：凭什么做对了（规则/规律/概率）？题真的没见过吗（泄漏）？错的模式是什么（护栏）？</p>
+<h3 id="六-想继续读的清单">六 想继续读的清单</h3>
+<ul><li><strong>《感知机》批评章节的导读</strong>：一次严肃技术批评的原文样子；</li><li><strong>霍普菲尔德的诺贝尔奖演讲稿</strong>：物理学视角看学习的示范；</li><li><strong>李飞飞《我所看见的世界》</strong>：ImageNet 十年的亲历史；</li><li><strong>珀尔《为什么》</strong>：因果之梯——第七章机制的进阶读物；</li><li>上两册：计算机上、下——本册的机器就是它们造的那台，连上了它们讲的那张网。</li><li>下一册：<strong>《它做的决定算谁的？》</strong>——责任、偏见治理、对齐、意识争论：学会之后的故事。</li></ul>
+<h3 id="七-章末题速查">七 章末题速查</h3>
+<table><thead><tr><th>章</th><th>题</th><th>考的那个机制</th></tr></thead><tbody><tr><td>一</td><td>收作业的规则</td><td>例外爆炸</td></tr><tr><td>二</td><td>训练集全对算学会吗</td><td>泛化与过拟合的雏形</td></tr><tr><td>三</td><td>层数越深越聪明吗</td><td>表示匹配与规模</td></tr><tr><td>四</td><td>图片文字与真文字</td><td>表示决定任务</td></tr><tr><td>五</td><td>生卒年的核对</td><td>接龙的幻觉机制</td></tr><tr><td>六</td><td>「超越人类」三问</td><td>泄漏与测试纪律</td></tr><tr><td>七</td><td>称谓翻译的修复</td><td>治本程度的排序</td></tr><tr><td>八</td><td>三任务的人机分配</td><td>三轴定位</td></tr></tbody></table>
+<h3 id="八-这一册的十八个数">八 这一册的十八个数</h3>
+<ul><li><strong>2</strong>：两条路（规则与例子）；</li><li><strong>1943</strong>：神经元的数学出生年；</li><li><strong>8 人</strong>：达特茅斯会议的核心名单；</li><li><strong>1956</strong>：学科命名年；</li><li><strong>1 条线</strong>：单层感知机的全部表达能力；</li><li><strong>2 次寒冬</strong>：1974—1980、1987—1993；</li><li><strong>30 年</strong>：反向传播到深度复兴的等待；</li><li><strong>3 件礼物</strong>：算法、数据、算力；</li><li><strong>+第 4 样</strong>：三十年不转行的人；</li><li><strong>2012</strong>：识别错误率断崖式下降的一年；</li><li><strong>数百万</strong>：ImageNet 的标注图片量级；</li><li><strong>3</strong>：接龙的三个零件（上下文、概率、采样）；</li><li><strong>3</strong>：切三份（训练、验证、测试）；</li><li><strong>4 味药</strong>：过拟合的四味药方；</li><li><strong>3 类幻觉高危</strong>：冷门事实、精确数字、长链推理；</li><li><strong>3 种错</strong>：错认、错答、错配；</li><li><strong>3 栏</strong>：能力清单的格式；</li><li><strong>0</strong>：「担责任」那一格里机器的名字数。</li></ul>
+<p><strong>压轴的一句话</strong>：它凭什么在这次做对了？——规则、规律、概率，三选一。分清这三个词，你就拿到了与这台机器相处的全部说明书的第一页。</p></section>
+<div class="footer">
+  <p><b>《它是在学，还是在背？》</b>· 第二十七册 人工智能上卷 · 全本 · 序章至附录</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>tools/bookkit.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

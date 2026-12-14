@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="308" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">专家系统的骨架：规则库+推理机</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">把老专家的「如果……就……」一条条写下来。</text>
+<rect x="70" y="96" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="195" y="122" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">规则库</text>
+<text x="84" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">如果 叶子发黄</text>
+<text x="84" y="170" font-size="10.5" text-anchor="start" fill="#4a443c">且 叶背有黑点</text>
+<text x="84" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">则 可能是某病</text>
+<rect x="360" y="96" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="485" y="122" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">推理机</text>
+<text x="374" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">· 拿新病例对照规则</text>
+<text x="374" y="170" font-size="10.5" text-anchor="start" fill="#4a443c">· 一条条试，推出结论</text>
+<text x="374" y="190" font-size="10.5" text-anchor="start" fill="#4a443c">· 还能说明用了哪条</text>
+<path d="M320,151 L360,151" fill="none" stroke="#4a443c" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="60" y="232" font-size="12" text-anchor="start" fill="#4a443c">优点：每一步都可解释——「我按第三条规则判断的」。</text>
+<text x="60" y="258" font-size="12" text-anchor="start" fill="#4a443c">一九八〇年代医疗、化学、金融各领域都养过一套。</text>
+<text x="60" y="284" font-size="12" text-anchor="start" fill="#a67f28" class="h">弱点在「知识从哪来」——下一节的瓶颈。</text>
+</svg>

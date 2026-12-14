@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="312" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">任务的分布：哪些适合交给它</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">规律性、容错度、验证难度——三轴定位置。</text>
+<rect x="60" y="92" width="600" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">位置</text>
+<text x="340.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">特征</text>
+<text x="560.0" y="112" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">例子</text>
+<rect x="60" y="122" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">非常适合</text>
+<text x="340.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">大量例子+容错+易验证</text>
+<text x="560.0" y="140.0" font-size="11.5" text-anchor="middle" fill="#4a443c">翻译初稿、图片整理</text>
+<rect x="60" y="148" width="600" height="26" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">有条件适合</text>
+<text x="340.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子多但错不起</text>
+<text x="560.0" y="166.0" font-size="11.5" text-anchor="middle" fill="#4a443c">草稿生成+人工把关</text>
+<rect x="60" y="174" width="600" height="26" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="140.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">不适合</text>
+<text x="340.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">例子少+错不起+难验证</text>
+<text x="560.0" y="192.0" font-size="11.5" text-anchor="middle" fill="#4a443c">关键决策、事实承诺</text>
+<text x="60" y="236" font-size="12.5" text-anchor="start" fill="#201c18">三轴里「易验证」最关键：能快速核对对错的任务，才适合放手。</text>
+<text x="60" y="262" font-size="12" text-anchor="start" fill="#4a443c">反例：写一封信容易（流畅），判断信里的事实难（验证）——</text>
+<text x="60" y="288" font-size="12.5" text-anchor="start" fill="#8a3a24" class="h">所以「它写你查」是当前最稳的分工：生成便宜，验证宝贵。</text>
+</svg>

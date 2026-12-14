@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="392" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="h serif">两条曲线：参数与语料</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">模型变大、语料变多——能力随两条曲线爬升（示意）。</text>
+<polyline points="90,240 180,232 270,216 360,188 450,150 540,104 600,84" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="282" font-size="10.5" text-anchor="start" fill="#2c4f5a">模型小：接龙常常不通</text>
+<text x="420" y="282" font-size="10.5" text-anchor="start" fill="#8a3a24">模型大：接龙渐渐像话</text>
+<text x="60" y="312" font-size="12" text-anchor="start" fill="#4a443c">曲线的解释有两派：量变引起质变 vs 依然是接龙，只是接得更顺——</text>
+<text x="60" y="340" font-size="12" text-anchor="start" fill="#2c4f5a">两派的分歧属于下一册（意识争论）；本册只记录曲线形状。</text>
+<text x="60" y="368" font-size="12.5" text-anchor="start" fill="#a67f28" class="h">本册的立场：无论曲线多陡，「凭什么做对了」的答案仍是三选一。</text>
+</svg>
