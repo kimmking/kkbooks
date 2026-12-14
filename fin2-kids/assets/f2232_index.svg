@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">指数基金：买下整个市场</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">不挑股票，只按标尺全部拿一点——挑错的风险就没了。</text>
+<rect x="56" y="96" width="530" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h"></text>
+<text x="271.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">主动挑选</text>
+<text x="481.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="h">指数持有</text>
+<rect x="56" y="126" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">动作</text>
+<text x="271.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">研究、选股、换仓</text>
+<text x="481.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">照标尺全买</text>
+<rect x="56" y="162" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">费用</text>
+<text x="271.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">研究费+换手费</text>
+<text x="481.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">几乎只有管理费</text>
+<rect x="56" y="198" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">输赢</text>
+<text x="271.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">可能赢市场也可能输</text>
+<text x="481.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">拿到市场平均</text>
+<text x="56" y="248" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="h">「平均」听起来平淡，长期看它跑赢大多数会挑的人——原因在下一条。</text>
+</svg>

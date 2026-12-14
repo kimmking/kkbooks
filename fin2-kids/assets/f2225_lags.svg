@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">周期为什么难治：三段时滞</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">认出来要时间，拍板要时间，药效要时间。</text>
+<rect x="70" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="150" y="130" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">认知时滞</text>
+<text x="150" y="154" font-size="10" text-anchor="middle" fill="#4a443c">数据要等，口径要核</text>
+<rect x="270" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<text x="350" y="130" font-size="13" text-anchor="middle" fill="#a67f28" class="h">决策时滞</text>
+<text x="350" y="154" font-size="10" text-anchor="middle" fill="#4a443c">要开会，要权衡</text>
+<rect x="470" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="550" y="130" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">生效时滞</text>
+<text x="550" y="154" font-size="10" text-anchor="middle" fill="#4a443c">传导要几个月到一两年</text>
+<path d="M232,150 L268,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M432,150 L468,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#8a3a24" class="h">三段加起来，药到病除变成「药到病缓」——周期因此一次次走过头。</text>
+</svg>

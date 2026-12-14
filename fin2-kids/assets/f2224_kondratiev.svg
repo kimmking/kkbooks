@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">长波：五十年一波的技术换血</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">蒸汽 → 铁路 → 电气 → 汽车 → 信息技术：每一波都重塑价格。</text>
+<polyline points="95,170 245,110 395,170 545,110 610,150" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="170" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="245" cy="110" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="395" cy="170" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="545" cy="110" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="610" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="100" y="94" font-size="10" text-anchor="start" fill="#2c4f5a" class="h">上升段：新技术铺开</text>
+<text x="300" y="200" font-size="10" text-anchor="start" fill="#8b8272">下降段：旧产能出清</text>
+<text x="80" y="240" font-size="10.5" text-anchor="start" fill="#4a443c">长波争了几十年：存在有数据，成因仍在吵——记住「有波」，别急着押「第几波」。</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 294" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="294" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">一般均衡：所有市场同时落座</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">粮价动了会推布价，布价动了又回头推粮价。</text>
+<rect x="134" y="116" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="200" y="146" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">粮市</text>
+<rect x="414" y="116" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="480" y="146" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">布市</text>
+<rect x="274" y="206" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="340" y="236" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">工钱</text>
+<rect x="274" y="56" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="340" y="86" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">利息</text>
+<path d="M266,140 L414,140" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M414,164 L372,206" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M308,206 L266,164" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M322,104 L240,118" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M358,104 L440,118" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<text x="60" y="274" font-size="12" text-anchor="start" fill="#8a3a24" class="h">一个市场的变化会一圈圈推到所有市场——均衡是全体同时安静下来。</text>
+</svg>

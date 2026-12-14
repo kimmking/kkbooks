@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">市场先生的两次报价</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">同一家工厂，同一个月，两种价——都是他报的。</text>
+<rect x="60" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="195" y="124" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">心情差的那天</text>
+<text x="80" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">报价腰斩：「工厂要完了」。听故</text>
+<text x="80" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">事的人，好像也说得通。</text>
+<rect x="350" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="485" y="124" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">心情好的那天</text>
+<text x="370" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">报价翻倍：「前途无量」。换个故</text>
+<text x="370" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">事，也说得通。</text>
+<text x="60" y="240" font-size="12" text-anchor="start" fill="#4a443c">工厂没变，变的是故事——格雷厄姆说：这是他的脾气，不是你的错。</text>
+</svg>

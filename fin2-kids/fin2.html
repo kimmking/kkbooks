@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明天的价格今天怎么定？</title>
+<meta name="author" content="kimmking">
+<meta name="version" content="20261213-v1">
+<style>
+  :root{--paper:#f5f1e6;--ink:#201c18;--ink2:#4a443c;--ink3:#8b8272;--line:#d9d0bd;--red:#8a3a24;--teal:#2c4f5a;--gold:#a67f28}
+  @media (prefers-color-scheme:dark){:root{--paper:#16130f;--ink:#ece5d8;--ink2:#b8b0a0;--ink3:#8d8574;--line:#38332a;--red:#d08a6a;--teal:#7fb0bd;--gold:#d4b268}}
+  :root{
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+  .cover .byline{margin-top:20px;font-size:11.5px;letter-spacing:.2em;color:var(--ink3);
+                 display:inline-block;border-top:1px solid var(--line);padding-top:10px}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.reply{border-left:3px solid var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent)} .aside.reply h4{color:var(--ink2)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳 */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px;
+          font-size:13px;line-height:1.8;color:var(--ink3)}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
+
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
+  @media print{
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
+    .chap{page-break-before:always}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,.status,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
+    details.deep{display:block}
+    details.deep summary{list-style:none}
+    details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">明天的价格今天怎么定？<small>给 12 — 15 岁 · 第二十三册 · 金融中卷</small></div>
+  <ol><li><a href="#ch0"><span class="n">序</span>同一个东西，三个价</a></li><li><a class="sub" href="#一-一张股票后面站着什么">一 一张股票后面站着什么</a></li><li><a class="sub" href="#二-定价的三块基石">二 定价的三块基石</a></li><li><a class="sub" href="#三-这本书怎么读">三 这本书怎么读</a></li><li><a class="sub" href="#四-一句要提前说的话">四 一句要提前说的话</a></li><li><a href="#ch1"><span class="n">一</span>价格是怎么被发现的</a></li><li><a class="sub" href="#一-规则决定谁说真话">一 规则决定谁说真话</a></li><li><a class="sub" href="#二-订单簿-两边报价相撞的那一声响">二 订单簿：两边报价相撞的那一声响</a></li><li><a class="sub" href="#三-边际-最后一口定全价">三 边际：最后一口定全价</a></li><li><a class="sub" href="#四-一般均衡-所有市场同时落座">四 一般均衡：所有市场同时落座</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张-定价规则-对照表">六 第二层：一张「定价规则」对照表</a></li><li><a class="sub" href="#影响链-价格发现改变了什么">影响链：价格发现改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch2"><span class="n">二</span>风险能不能拆开卖</a></li><li><a class="sub" href="#一-切薄的底气-人多出准">一 切薄的底气：人多出准</a></li><li><a class="sub" href="#二-更精细的切法-把-波动-单独标价">二 更精细的切法：把「波动」单独标价</a></li><li><a class="sub" href="#三-拆开卖的社会账">三 拆开卖的社会账</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张风险对照表">六 第二层：一张风险对照表</a></li><li><a class="sub" href="#影响链-风险切片改变了什么">影响链：风险切片改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch3"><span class="n">三</span>分散是不是免费的午餐</a></li><li><a class="sub" href="#一-分散的关键是搭配">一 分散的关键是搭配</a></li><li><a class="sub" href="#二-风险有价-夏普的线">二 风险有价：夏普的线</a></li><li><a class="sub" href="#三-押多少-凯利的提醒">三 押多少：凯利的提醒</a></li><li><a class="sub" href="#四-世上没有免费的午餐-除了这一份">四 世上没有免费的午餐——除了这一份</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张-风险的语言-翻译表">六 第二层：一张「风险的语言」翻译表</a></li><li><a class="sub" href="#影响链-组合思想改变了什么">影响链：组合思想改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch4"><span class="n">四</span>钱怎么越过国境</a></li><li><a class="sub" href="#一-汇率-两种钱的互相报价">一 汇率：两种钱的互相报价</a></li><li><a class="sub" href="#二-布雷顿森林-一座三层塔">二 布雷顿森林：一座三层塔</a></li><li><a class="sub" href="#三-特里芬难题-塔里住着一个死结">三 特里芬难题：塔里住着一个死结</a></li><li><a class="sub" href="#四-不可能三角-三样最多拿两样">四 不可能三角：三样最多拿两样</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张-锚-的谱系">六 第二层：一张「锚」的谱系</a></li><li><a class="sub" href="#影响链-货币体系改变了什么">影响链：货币体系改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch5"><span class="n">五</span>预期怎么自己实现</a></li><li><a class="sub" href="#一-预期嵌在价格里">一 预期嵌在价格里</a></li><li><a class="sub" href="#二-自我实现的循环">二 自我实现的循环</a></li><li><a class="sub" href="#三-预期是理性的吗">三 预期是理性的吗</a></li><li><a class="sub" href="#四-米勒的插曲-切法不改蛋糕">四 米勒的插曲：切法不改蛋糕</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-预期嵌在哪些-价-里">六 第二层：预期嵌在哪些「价」里</a></li><li><a class="sub" href="#影响链-预期理论改变了什么">影响链：预期理论改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch6"><span class="n">六</span>周期是怎么回事</a></li><li><a class="sub" href="#一-十年一波-朱格拉周期">一 十年一波：朱格拉周期</a></li><li><a class="sub" href="#二-五十年一波-长波">二 五十年一波：长波</a></li><li><a class="sub" href="#三-周期为什么治不好-三段时滞">三 周期为什么治不好：三段时滞</a></li><li><a class="sub" href="#四-格兰杰的提醒-先后不等于因果">四 格兰杰的提醒：先后不等于因果</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-周期的-家族表">六 第二层：周期的「家族表」</a></li><li><a class="sub" href="#影响链-周期研究改变了什么">影响链：周期研究改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch7"><span class="n">七</span>价格能预测吗</a></li><li><a class="sub" href="#一-随机游走与它的副产品">一 随机游走与它的副产品</a></li><li><a class="sub" href="#二-法玛的三档尺子">二 法玛的三档尺子</a></li><li><a class="sub" href="#三-打脸与修补">三 打脸与修补</a></li><li><a class="sub" href="#四-那些打败市场的人">四 那些打败市场的人</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张-该信多少-速查表">六 第二层：一张「该信多少」速查表</a></li><li><a class="sub" href="#影响链-有效市场改变了什么">影响链：有效市场改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch8"><span class="n">八</span>谁在市场里干活</a></li><li><a class="sub" href="#一-一张成交背后的流水线">一 一张成交背后的流水线</a></li><li><a class="sub" href="#二-指数基金-分工的意外产物">二 指数基金：分工的意外产物</a></li><li><a class="sub" href="#三-费用-复利账上的剪刀">三 费用：复利账上的剪刀</a></li><li><a class="sub" href="#四-干活的人也在进化">四 干活的人也在进化</a></li><li><a class="sub" href="#五-一道想不通的题">五 一道想不通的题</a></li><li><a class="sub" href="#六-第二层-一张-分工与费用-总表">六 第二层：一张「分工与费用」总表</a></li><li><a class="sub" href="#影响链-分工与费用改变了什么">影响链：分工与费用改变了什么</a></li><li><a class="sub" href="#七-三个常见误解">七 三个常见误解</a></li><li><a href="#ch9"><span class="n">尾</span>金融中不给确定性，给概率</a></li><li><a class="sub" href="#一-三样可以带走的东西">一 三样可以带走的东西</a></li><li><a class="sub" href="#二-带走五个数">二 带走五个数</a></li><li><a class="sub" href="#三-这本书也有立场">三 这本书也有立场</a></li><li><a href="#ch10"><span class="n">附</span>附录：年表、术语、索引与算例</a></li><li><a class="sub" href="#一-方法年表-定价的三百年">一 方法年表：定价的三百年</a></li><li><a class="sub" href="#二-二十五问索引">二 二十五问索引</a></li><li><a class="sub" href="#三-二十五术语">三 二十五术语</a></li><li><a class="sub" href="#四-组合算例与汇率机制对照">四 组合算例与汇率机制对照</a></li><li><a class="sub" href="#五-想继续读的清单">五 想继续读的清单</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>明天的价格<br><em>今天怎么定？</em></h1><div class="sub">从一次拍卖到一套体系 · 25 个关于「定价」的问题</div><div class="meta">第二十三册 · 金融中卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 三百年</div><div class="byline">作者 kimmking　·　版本 20261213-v1</div></div><section class="chap" id="ch0"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>同一个东西，三个价</h2><p class="q">一张纸怎么代表一个未来？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">同一个小区、同一栋楼、同一个户型，一天之内能拿到三个价：中介挂一个价，评估公司出一个价，真到了拍卖会上，落槌的又是另一个价。</p>
+<p>三个价都「有依据」，互相却对不齐。谁错了？——都对了一半。因为<strong>价格本来就不是东西自带的属性，它是一次次会面、一场场谈判、一页页算盘撞出来的结果</strong>。</p>
+<p>上册讲了钱的制度：钱凭什么值钱。这一册讲定价的机制：<strong>一个还没发生的东西，怎么今天就有一个价</strong>。股票、债券、保单、汇率、期权的价，背后是同一套问题。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 274" role="img">
+<defs><marker id="gf2201-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2201-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2201-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="274" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2201-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2201-h{font-weight:600;fill:#201c18}.gf2201-m{fill:#8b8272}.gf2201-f{fill:#8b8272}.gf2201-r{fill:#8a3a24}.gf2201-t{fill:#2c4f5a}.gf2201-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2201-h gf2201-serif">八章：从一次报价到一整套体系</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">红＝定价　蓝＝时间　金＝分散</text>
+<rect x="60" y="98" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="84" cy="118" r="11" fill="#8a3a24" opacity=".12"/><circle cx="84" cy="118" r="11" fill="none" stroke="#8a3a24" stroke-width="1.4"/><text x="84" y="121.78" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2201-h">一</text>
+<text x="98" y="142" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">价格怎么被发现</text>
+<rect x="212" y="98" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<circle cx="236" cy="118" r="11" fill="#a67f28" opacity=".12"/><circle cx="236" cy="118" r="11" fill="none" stroke="#a67f28" stroke-width="1.4"/><text x="236" y="121.78" font-size="10.5" text-anchor="middle" fill="#a67f28" class="gf2201-h">二</text>
+<text x="250" y="142" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">风险能不能拆开卖</text>
+<rect x="364" y="98" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<circle cx="388" cy="118" r="11" fill="#a67f28" opacity=".12"/><circle cx="388" cy="118" r="11" fill="none" stroke="#a67f28" stroke-width="1.4"/><text x="388" y="121.78" font-size="10.5" text-anchor="middle" fill="#a67f28" class="gf2201-h">三</text>
+<text x="402" y="142" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">分散是不是免费</text>
+<rect x="516" y="98" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<circle cx="540" cy="118" r="11" fill="#2c4f5a" opacity=".12"/><circle cx="540" cy="118" r="11" fill="none" stroke="#2c4f5a" stroke-width="1.4"/><text x="540" y="121.78" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2201-h">四</text>
+<text x="554" y="142" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">钱怎么越过国境</text>
+<rect x="60" y="182" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="84" cy="202" r="11" fill="#8a3a24" opacity=".12"/><circle cx="84" cy="202" r="11" fill="none" stroke="#8a3a24" stroke-width="1.4"/><text x="84" y="205.78" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2201-h">五</text>
+<text x="98" y="226" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">预期怎么自己实现</text>
+<rect x="212" y="182" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<circle cx="236" cy="202" r="11" fill="#2c4f5a" opacity=".12"/><circle cx="236" cy="202" r="11" fill="none" stroke="#2c4f5a" stroke-width="1.4"/><text x="236" y="205.78" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2201-h">六</text>
+<text x="250" y="226" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">周期是怎么回事</text>
+<rect x="364" y="182" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="388" cy="202" r="11" fill="#8a3a24" opacity=".12"/><circle cx="388" cy="202" r="11" fill="none" stroke="#8a3a24" stroke-width="1.4"/><text x="388" y="205.78" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2201-h">七</text>
+<text x="402" y="226" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">价格能预测吗</text>
+<rect x="516" y="182" width="136" height="62" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<circle cx="540" cy="202" r="11" fill="#a67f28" opacity=".12"/><circle cx="540" cy="202" r="11" fill="none" stroke="#a67f28" stroke-width="1.4"/><text x="540" y="205.78" font-size="10.5" text-anchor="middle" fill="#a67f28" class="gf2201-h">八</text>
+<text x="554" y="226" font-size="11" text-anchor="start" fill="#201c18" class="gf2201-h">谁在市场里干活</text>
+</svg><figcaption>八章一条链：从「价格怎么被发现」到「谁在市场里干活」。红＝定价，蓝＝时间，金＝分散。</figcaption></figure>
+<h3 id="一-一张股票后面站着什么">一 一张股票后面站着什么</h3>
+<p>一张股票是一张纸（如今是一行记录），它背后站着三层东西：</p>
+<ol><li><strong>实实在在的</strong>：厂房、设备、专利、会干活的人；</li><li><strong>还没发生的</strong>：明年、后年、十年后的利润——它们只存在于预期里；</li><li><strong>今天看到的</strong>：屏幕上每秒都在变的一个价。</li></ol>
+<p>定价，就是从第三层往回走：把预期折算回今天。所以价格天天变，不是因为工厂天天变，是因为<strong>预期天天变</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="gf2202-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2202-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2202-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2202-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2202-h{font-weight:600;fill:#201c18}.gf2202-m{fill:#8b8272}.gf2202-f{fill:#8b8272}.gf2202-r{fill:#8a3a24}.gf2202-t{fill:#2c4f5a}.gf2202-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2202-h gf2202-serif">一张股票后面站着什么</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">工厂 → 未来的利润 → 今天的一个价。三层之间全是预期。</text>
+<rect x="70" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="150" y="130" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2202-h">实实在在的</text>
+<text x="150" y="154" font-size="10.5" text-anchor="middle" fill="#4a443c">厂房、设备、人</text>
+<text x="150" y="180" font-size="9.5" text-anchor="middle" fill="#8b8272">看得见摸得着</text>
+<rect x="270" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<text x="350" y="130" font-size="13.5" text-anchor="middle" fill="#a67f28" class="gf2202-h">还没发生的</text>
+<text x="350" y="154" font-size="10.5" text-anchor="middle" fill="#4a443c">明年、后年的利润</text>
+<text x="350" y="180" font-size="9.5" text-anchor="middle" fill="#8b8272">全靠猜，全靠信</text>
+<rect x="470" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="550" y="130" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2202-h">今天看到的</text>
+<text x="550" y="154" font-size="10.5" text-anchor="middle" fill="#4a443c">屏幕上的一个价</text>
+<text x="550" y="180" font-size="9.5" text-anchor="middle" fill="#8b8272">天天在变</text>
+<path d="M232,150 L268,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2202-ar)" stroke-linecap="round"/>
+<path d="M432,150 L468,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2202-ar)" stroke-linecap="round"/>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2202-h">越往右，越靠近你；越往左，越靠近真相——定价就是往回走一遍。</text>
+</svg><figcaption>一张股票后面站着什么：实实在在的、还没发生的、今天看到的。</figcaption></figure>
+<h3 id="二-定价的三块基石">二 定价的三块基石</h3>
+<p>这一册的八章，其实只有三块基石：</p>
+<ul><li><strong>价格怎么被发现</strong>：报价的规则决定谁肯说真话（第一章）；</li><li><strong>风险怎么被切</strong>：不确定的东西切成小份才有人接（第二、三章）；</li><li><strong>预期怎么起作用</strong>：今天的价里已经嵌着大家的预期（第五、六章）。</li></ul>
+<p>第七章问一个扎心的问题：既然如此，价格能预测吗？第八章看看市场里那些「干活的人」。</p>
+<h3 id="三-这本书怎么读">三 这本书怎么读</h3>
+<p>每章结构一样：一个具体场景开场 → 讲清一个机制 → 两三段真实历史 → 一道「想不通的题」→ 一句话收束。每章末尾有「第二层」（带表带数的进阶节）和「三个常见误解」。</p>
+<p>三种读法，任选：</p>
+<ul><li><strong>顺着读</strong>：一至八章，从一次拍卖走到一整套分工。</li><li><strong>挑着读</strong>：想知道为什么规则那么重要，看第一章；想理解「别人贪婪我恐惧」，看第五章。</li><li><strong>带着问题读</strong>：如果你听过「低买高卖稳赚」，先看第七章——它会告诉你这句话漏了什么。</li></ul>
+<aside class="aside do"><h4>三个随身动作</h4><ol><li><strong>问规则</strong>：遇到任何报价，先问「这个价是怎么产生的」——谁出价、按什么规则、谁不能反悔。</li><li><strong>找预期</strong>：把价格拆成「已经发生的」和「还没发生的」两部分——后一部分才是波动的来源。</li><li><strong>算费用</strong>：任何一次买卖，把「看不见的费用」找出来——它们在复利面前不是小数。</li></ol></aside>
+<h3 id="四-一句要提前说的话">四 一句要提前说的话</h3>
+<p>本册不给投资建议，不预测任何价格，不出现任何在售产品；所有算例都是虚构示意，所有案例都是历史案例。上一册说过的话这里再说一遍：<strong>这本书教你看懂定价，不教你靠定价赚钱</strong>——这两件事的区别，正是本书最想让你记住的东西。</p>
+<p>下一章从最小的会场讲起：一场拍卖。</p></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">一</div><h2>价格是怎么被发现的</h2><p class="q">买卖双方怎么走到同一个数？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">拍卖师的木槌落下来之前，场下最后两个举牌人互相看了很久。</p>
+<p>后来拍卖行的人说：八万三这个数，其实在上一位举牌人放下牌的那一秒就定了一半——他算过自己的预算上限，最后那两次举牌是「面子」撑着。价格发现从来不是神仙术：它把几百个人的预算、偏好、底气，逼到一张桌子上现出原形。<strong>你看到的那个数，是一群人的底牌。</strong></p>
+<p>价格不是查出来的，是<strong>发现</strong>出来的。这一章看它怎么被发现。</p>
+<p>价格不是查出来的，是<strong>发现</strong>出来的。这一章看它怎么被发现。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="gf2203-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2203-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2203-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2203-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2203-h{font-weight:600;fill:#201c18}.gf2203-m{fill:#8b8272}.gf2203-f{fill:#8b8272}.gf2203-r{fill:#8a3a24}.gf2203-t{fill:#2c4f5a}.gf2203-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2203-h gf2203-serif">四种拍卖，四种说话方式</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">规则一变，报价的诚实程度就变。</text>
+<rect x="56" y="96" width="540" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="116.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2203-h">规则</text>
+<text x="261.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2203-h">怎么出价</text>
+<text x="471.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2203-h">谁最吃亏</text>
+<rect x="56" y="126" width="540" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="116.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">英式（加价）</text>
+<text x="261.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">举牌往上喊</text>
+<text x="471.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">低估的人眼睁睁看着被抢走</text>
+<rect x="56" y="162" width="540" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="116.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">荷式（减价）</text>
+<text x="261.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">灯一路往下跳</text>
+<text x="471.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">犹豫的人错过底价</text>
+<rect x="56" y="198" width="540" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="116.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">首价密封</text>
+<text x="261.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">写好一价同时开</text>
+<text x="471.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">出高的人多付冤枉钱</text>
+<rect x="56" y="234" width="540" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="116.0" y="257.0" font-size="11.5" text-anchor="middle" fill="#4a443c">次价密封</text>
+<text x="261.0" y="257.0" font-size="11.5" text-anchor="middle" fill="#4a443c">写好一价，次高价成交</text>
+<text x="471.0" y="257.0" font-size="11.5" text-anchor="middle" fill="#4a443c">可以照实写：出真话不吃亏</text>
+<text x="56" y="248" font-size="11.5" text-anchor="start" fill="#8a3a24" class="gf2203-h">最后一行的结论拿了诺贝尔奖：好规则让真话浮上来。</text>
+</svg><figcaption>四种拍卖，四种说话方式：规则一变，报价的诚实程度就变。</figcaption></figure>
+<h3 id="一-规则决定谁说真话">一 规则决定谁说真话</h3>
+<p>先做一道选择题：你要卖一幅画，四种规则任选——</p>
+<ul><li>英式拍卖：大家公开加价，价高者得；</li><li>荷式拍卖：从高价往下减，谁先喊停归谁；</li><li>首价密封：各自写一个价，同时开封，最高者按自己的价买；</li><li>次价密封：各自写价，最高者得，但只付<strong>第二高</strong>的价。</li></ul>
+<p>第四种最妙：按第二高价成交，意味着你写多高都不用担心多付——于是<strong>照实写就是最优策略</strong>。这个发现（与它的一系列推广）拿了 2020 年诺贝尔经济学奖，得主之一米尔格罗姆把它用在真金白银上：给无线电频谱这类「看不见摸不着」的资源设计拍卖会场，规则改一版，成交的效率大不一样。</p>
+<p><strong>规则是价格的土壤</strong>：土壤变了，长出来的价就变了。所以「这个值多少钱」永远要先补一句——「在什么规则下」。</p>
+<h3 id="二-订单簿-两边报价相撞的那一声响">二 订单簿：两边报价相撞的那一声响</h3>
+<p>现代市场把拍卖搬到了屏幕上，做成了「订单簿」：左边挂卖单，右边挂买单，中间隔着一档差价。</p>
+<p>买家想便宜，卖家想贵，两边各让一步、越凑越近，最后在某一档撞上——成交。撞上的那一声，就是「市场价」。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 246" role="img">
+<defs><marker id="gf2204-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2204-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2204-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="246" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2204-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2204-h{font-weight:600;fill:#201c18}.gf2204-m{fill:#8b8272}.gf2204-f{fill:#8b8272}.gf2204-r{fill:#8a3a24}.gf2204-t{fill:#2c4f5a}.gf2204-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2204-h gf2204-serif">订单簿：价是怎么「吵」出来的</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">左边想卖，右边想买，中间差的那一档就是成交处。</text>
+<rect x="90" y="104" width="180" height="20" rx="2" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.1"/>
+<text x="100" y="118" font-size="10.5" text-anchor="start" fill="#8a3a24">卖 103 元 × 10 手</text>
+<rect x="90" y="128" width="180" height="20" rx="2" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.1"/>
+<text x="100" y="142" font-size="10.5" text-anchor="start" fill="#8a3a24">卖 102 元 × 20 手</text>
+<rect x="90" y="152" width="180" height="20" rx="2" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.1"/>
+<text x="100" y="166" font-size="10.5" text-anchor="start" fill="#8a3a24">卖 101 元 × 30 手</text>
+<rect x="270" y="104" width="4" height="68" rx="0" fill="#8b8272" stroke="none" stroke-width="0"/>
+<rect x="410" y="104" width="180" height="20" rx="2" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.1"/>
+<text x="420" y="118" font-size="10.5" text-anchor="start" fill="#2c4f5a">买 99 元 × 30 手</text>
+<rect x="410" y="128" width="180" height="20" rx="2" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.1"/>
+<text x="420" y="142" font-size="10.5" text-anchor="start" fill="#2c4f5a">买 98 元 × 20 手</text>
+<rect x="410" y="152" width="180" height="20" rx="2" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.1"/>
+<text x="420" y="166" font-size="10.5" text-anchor="start" fill="#2c4f5a">买 97 元 × 10 手</text>
+<text x="380" y="92" font-size="10.5" text-anchor="middle" fill="#8b8272">差 1 元：没人成交</text>
+<text x="380" y="196" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="gf2204-h">有新买者出 101 元 → 跳过差价，立刻成交</text>
+<text x="60" y="226" font-size="12" text-anchor="start" fill="#4a443c">价格不是谁定的，是两边报价相撞的那一声响。</text>
+</svg><figcaption>订单簿：左边想卖，右边想买，中间差的那一档就是成交处。</figcaption></figure>
+<p>注意两个反直觉的细节：第一，成交价不是「最想买的人」出的价，而是<strong>两边刚好对上的那一档</strong>；第二，挂单撤走、新消息进来，那一档随时移动——市场价从来不是刻在石头上的数，是一直在呼吸的活物。</p>
+<h3 id="三-边际-最后一口定全价">三 边际：最后一口定全价</h3>
+<p>同一种东西，为什么不同的人愿付不同的价？杰文斯在 1871 年给出了那个改变经济学的词：<strong>边际</strong>。</p>
+<p>决定水价的不是第一杯水解的渴（那口渴无价），是最后一杯水的用处——对不太渴的那个人来说，它只值几个硬币。<strong>价格由「边际上」的那次交换决定</strong>：最想买的人里出价最低的那个，和最想卖的人里要价最高的那个，碰头的地方。</p>
+<p>萨伊早几十年说过一个相关的话（后人叫它萨伊定律）：东西卖不动，多半不是没人要，是没人拿得出能交换的东西——供给和需求本是一体两面。这话有它的边界（大萧条证明供给不会自动创造需求），但作为定价的直觉它有用：<strong>每一个价背后，都站着一批人，各有各的账。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2205-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2205-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2205-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2205-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2205-h{font-weight:600;fill:#201c18}.gf2205-m{fill:#8b8272}.gf2205-f{fill:#8b8272}.gf2205-r{fill:#8a3a24}.gf2205-t{fill:#2c4f5a}.gf2205-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2205-h gf2205-serif">边际定价：最后一口定全价</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">决定水价的，不是第一杯解的渴，是最后一杯的急。</text>
+<text x="142" y="82" font-size="10" text-anchor="middle" fill="#8b8272">渴极了</text>
+<text x="404" y="182" font-size="10" text-anchor="middle" fill="#8b8272">不太渴</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">同一种东西，不同的人、不同的时刻，值不同——成交价落在边际那一档。</text>
+</svg><figcaption>边际定价：最后一口定全价。</figcaption></figure>
+<h3 id="四-一般均衡-所有市场同时落座">四 一般均衡：所有市场同时落座</h3>
+<p>粮价涨了，布价跟着涨（织布工人要吃饭）；布价涨了，工钱谈判变了；工钱变了，粮价又被推一把——<strong>市场是连成一片的，牵一发而动全身</strong>。</p>
+<p>有没有一个「所有市场同时安静下来」的状态？德布鲁在 1959 年用严格的数学证明：在一定条件下，这个「一般均衡」存在。注意措辞——<strong>存在，不等于此刻就在</strong>：现实的市场永远在路上，价格的功能不是躺在均衡里，是朝着均衡爬。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 294" role="img">
+<defs><marker id="gf2206-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2206-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2206-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="294" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2206-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2206-h{font-weight:600;fill:#201c18}.gf2206-m{fill:#8b8272}.gf2206-f{fill:#8b8272}.gf2206-r{fill:#8a3a24}.gf2206-t{fill:#2c4f5a}.gf2206-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2206-h gf2206-serif">一般均衡：所有市场同时落座</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">粮价动了会推布价，布价动了又回头推粮价。</text>
+<rect x="134" y="116" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="200" y="146" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2206-h">粮市</text>
+<rect x="414" y="116" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="480" y="146" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2206-h">布市</text>
+<rect x="274" y="206" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="340" y="236" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2206-h">工钱</text>
+<rect x="274" y="56" width="132" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="340" y="86" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2206-h">利息</text>
+<path d="M266,140 L414,140" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M414,164 L372,206" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M308,206 L266,164" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M322,104 L240,118" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M358,104 L440,118" fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round"/>
+<text x="60" y="274" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2206-h">一个市场的变化会一圈圈推到所有市场——均衡是全体同时安静下来。</text>
+</svg><figcaption>一般均衡：所有市场同时落座——一个市场的变化，一圈圈推到所有市场。</figcaption></figure>
+<aside class="aside do"><h4>给一次真实交易做体检</h4><p>回忆（或旁听）家里最近一次大件买卖。找出三样东西：规则（怎么出价、能不能还价）、边际（最后拍板的人在乎什么）、网络（这个价受谁影响——同小区、同平台、同款）。你会发现，三个词不用学就能用。</p></aside>
+<details class="deep"><summary>德布鲁的尺子用法</summary><div class="in"><p>德布鲁的证明不预测任何具体价格——它是把「均衡存在」从一种盼头升级成一条定理。它的用处是反着的：既然理想条件下均衡都存在，那现实里价格迟迟不出清，就说明<strong>哪个条件被现实打折了</strong>——信息不通、流动不畅、价格卡住（工资、房租很难降）。经济学家拿它当探伤仪用。</p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：班级义卖会，你负责卖全班做的手工。有人提议「直接标价，不还价」；有人提议「学拍卖，举牌竞价」。哪种规则更可能把东西送到最想要的人手里？</p>
+<p><strong>第一反应</strong>：标价省事，拍卖麻烦——省事肯定更好。</p>
+<p><strong>提示</strong>：标价是谁定的？定的人知道自己定错了吗？</p>
+<p><strong>答案</strong>：拍卖规则让「最想要的人」用行动投票——愿意一路举到最高的人，就是边际上估值最高的那个；标价则把命运押在定价人的判断上，定低了被秒抢（该得的没多收），定高了卖不掉（该得的没得到）。<strong>价格发现的价值，就在于定价人不必全知</strong>——让出价的过程替你搜集信息。当然拍卖也有代价：耗时、需要凑人数，小摊位用标价更合理。</p>
+<p><strong>为什么值得做</strong>：这道题让你把「规则决定发现质量」从论文落回日常生活——以后看到任何「定价机制」（网购的竞价、二手房挂牌、演唱会门票），都先问一句：这个规则在搜集谁的信息？</p>
+<p><strong>亲手验一次</strong>：找两个东西，一个挂闲鱼标价、一个设成竞价，同类、同新旧、同时挂——观察一周的成交差异。你的第一份「机制对比实验」就做完了。</p>
+<h3 id="六-第二层-一张-定价规则-对照表">六 第二层：一张「定价规则」对照表</h3>
+<p>生活里的定价规则远比四种拍卖丰富，把它们摆在一起：</p>
+<table><thead><tr><th>规则</th><th>例子</th><th>它在搜集谁的信息</th><th>典型毛病</th></tr></thead><tbody><tr><td>标价一口价</td><td>超市、网店</td><td>定价人的判断</td><td>定错没人纠正</td></tr><tr><td>议价</td><td>二手房、二手车</td><td>双方底线</td><td>看谁嘴硬</td></tr><tr><td>竞价</td><td>拍卖、招投标</td><td>边际买家的估值</td><td>围标、抬轿</td></tr><tr><td>做市报价</td><td>股票、外汇</td><td>做市商的库存与预期</td><td>恐慌时价差拉宽</td></tr><tr><td>政府定价</td><td>水电、公交</td><td>公平与兜底</td><td>信号失灵、补贴错位</td></tr></tbody></table>
+<p>这张表的读法：<strong>没有「最好的规则」，只有「适合这个市场信息结构的规则」</strong>——米尔格罗姆们的全部手艺，就是给每种资源配对的那一种。</p>
+<h3 id="影响链-价格发现改变了什么">影响链：价格发现改变了什么</h3>
+<p>价格发现不是抽象概念，它改写了两条历史的走向。</p>
+<p>第一条是<strong>市场的半径</strong>：中世纪一件货物的价由行会公议，十六世纪的交易所把它交给竞价，二十世纪的屏幕把它交给订单簿——每一次交接，能「发现价格」的人群都扩大一圈，贸易半径跟着扩大一圈。今天一份新疆的哈密瓜期货报价，背后是全世界的买家在出价。</p>
+<p>第二条是<strong>规则的专业化</strong>：米尔格罗姆们的拍卖设计从论文走进现实——无线电频谱拍卖累计为各国财政收回数千亿美元的频率使用费，电价、排放权、广告位也都住进了「吵出真话」的会场。<strong>定价规则成了一门可以出口的手艺</strong>——这是这一章最意外的产出。</p>
+<p>一条线收束：谁能让更多人诚实出价，谁的市场就更便宜、更准、更大。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「市场价就是公允价。」</strong> 市场价是「这批人、这套规则、这个时点」撞出来的数——换一批人、换一套规则，它会变。拍卖行价高不等于你是冤大头，网店低价也不等于你占了便宜——先看规则，再看价。</p>
+<p><strong>「竞价越多越公平。」</strong> 竞价只在买方彼此独立时才搜集真信息。围标、抬轿、托儿，都是给竞价规则灌水的办法——所以拍卖设计的难点从来不是「要不要竞价」，是怎么防止竞价被串通。</p>
+<p><strong>「边际定价是商家的诡计。」</strong> 倒了：边际定价恰恰是「对不同的人给不同的估值」的诚实表达。 airline 提前订票便宜、现场买贵，不是宰客，是把同一张座位卖给「边际估值不同」的两种人——这套定价让航班飞得起，也让你飞得起。</p>
+<aside class="aside shadow"><h4>替「拍卖有输家」说句话</h4><p>拍卖常被批评「赢家诅咒」：出价最高的人往往高估最多，赢的同时埋雷。这个批评成立，尤其是对矿业、油田这类估值极不确定的标的——竞得者常常是「最乐观的人」，事后多半后悔。米尔格罗姆们的解法不是取消拍卖，是在规则里加「共同价值」的信息环节（先联合勘估再竞标），让乐观者先看到别人的证据。<strong>赢家诅咒治不了，能治的是盲目乐观——信息环节就是解药。</strong></p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="让-巴蒂斯特·萨伊 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c3"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3548"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">让-巴蒂斯特·萨伊</div><div class="en">JEAN-BAPTISTE SAY</div><div class="yr">1767 — 1832</div><div class="q">「东西卖不动，多半不是没人要，是没人拿得出交换的东西。」<small>1803 政治经济学概论</small></div><div class="kw"><span>萨伊定律</span><span>供给与需求</span><span>市场出清</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="威廉·斯坦利·杰文斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#413a30"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">威廉·斯坦利·杰文斯</div><div class="en">W. S. JEVONS</div><div class="yr">1835 — 1882</div><div class="q">「价值看的是最后一单位：决定水价的，是最渴的那个人肯付多少。」<small>1871 政治经济学理论</small></div><div class="kw"><span>边际效用</span><span>边际革命</span><span>周期与太阳黑子</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="热拉尔·德布鲁 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a35"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">热拉尔·德布鲁</div><div class="en">GERARD DEBREU</div><div class="yr">1921 — 2004</div><div class="q">「把条件写清楚，均衡就能被证明存在——至于现实，是条件打折的样子。」<small>1959 价值理论</small></div><div class="kw"><span>一般均衡</span><span>存在性</span><span>数理经济学</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="保罗·米尔格罗姆 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">保罗·米尔格罗姆</div><div class="en">PAUL MILGROM</div><div class="yr">1948 —</div><div class="q">「规则设计得好，价格自己会说话——拍卖是让真话浮上来的机器。」<small>2020 拍卖理论</small></div><div class="kw"><span>拍卖理论</span><span>机制设计</span><span>频谱拍卖</span></div></div></div></div></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">二</div><h2>风险能不能拆开卖</h2><p class="q">把不确定性切开，会发生什么？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">中世纪意大利的海港里，一艘船出海前，船长和几十个商人围着一张纸签字。</p>
+<p>船和货是一位船主的，去亚历山大利亚一趟要四个月，遇上风暴血本无归。在场的每个商人认领一小份「如果船沉了我赔你多少」，各付各的那一份。这张契约有个后来才被学术界注意到的妙处：签名的商人彼此并不熟识，也不需要信任船长的人品——他们只需要确认「风险是独立的、份额是写死的」。四百年后精算师把它写成公式，四百年前它已经在热那亚的码头上一单一单地跑着。<strong>好制度总是先于理论出生。</strong></p>
+<p><strong>这就是保险最早的样子</strong>——不是谁发明了什么神奇公式，是人们发现了一个朴素的事实：风险被切薄之后，是可以定价、可以买卖的。</p>
+<p><strong>这就是保险最早的样子</strong>——不是谁发明了什么神奇公式，是人们发现了一个朴素的事实：风险被切薄之后，是可以定价、可以买卖的。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="gf2207-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2207-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2207-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2207-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2207-h{font-weight:600;fill:#201c18}.gf2207-m{fill:#8b8272}.gf2207-f{fill:#8b8272}.gf2207-r{fill:#8a3a24}.gf2207-t{fill:#2c4f5a}.gf2207-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2207-h gf2207-serif">风险切薄了才敢接</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">一人扛一艘船的风险扛不动；一百人各扛一板，就扛得动。</text>
+<rect x="70" y="96" width="200" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="170" y="126" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2207-h">不切</text>
+<text x="90" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">船主一人扛：一条船沉了，全</text>
+<text x="90" y="169" font-size="10.5" text-anchor="start" fill="#4a443c">家破产。没人敢接。</text>
+<rect x="410" y="96" width="200" height="110" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="510" y="126" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2207-h">切成一百份</text>
+<text x="430" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">一百个货主各担一份：谁家都</text>
+<text x="430" y="169" font-size="10.5" text-anchor="start" fill="#4a443c">伤不到筋骨，有人愿意接。</text>
+<path d="M272,151 L408,151" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2207-ar)" stroke-linecap="round"/>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2207-h">保险、期货、期权，全是「切」的手艺——切的对象各不相同。</text>
+</svg><figcaption>风险切薄了才敢接：一人扛一艘船扛不动，一百人各扛一板就扛得动。</figcaption></figure>
+<h3 id="一-切薄的底气-人多出准">一 切薄的底气：人多出准</h3>
+<p>一个人哪年出事故没法说；一千个人哪年出多少事故，是能算的。伯恩斯坦在《与天为敌》里把这条线索追了五百年：人类驯服风险的历史，就是不断把「不知道」变成「可以算」的历史——概率表、大数定律、精算表，每一步都让「切风险」更精确。</p>
+<p>参保的人越多，赔付越像一张确定的账单。<strong>保险公司的底气不是先知，是人数。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="gf2208-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2208-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2208-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2208-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2208-h{font-weight:600;fill:#201c18}.gf2208-m{fill:#8b8272}.gf2208-f{fill:#8b8272}.gf2208-r{fill:#8a3a24}.gf2208-t{fill:#2c4f5a}.gf2208-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2208-h gf2208-serif">大数定律的直觉：人多出准</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">一个人哪年出事没法说，一千个人哪年出几个，很能说。</text>
+<text x="134" y="84" font-size="10" text-anchor="middle" fill="#8b8272">极端</text>
+<text x="482" y="184" font-size="10" text-anchor="middle" fill="#2c4f5a" class="gf2208-h">几乎可以预算</text>
+<text x="80" y="236" font-size="11.5" text-anchor="start" fill="#4a443c">参保的人越多，赔付越像一张确定的账单——保险公司的底气全在这。</text>
+</svg><figcaption>大数定律的直觉：一个人没法说，一千个人很能说。</figcaption></figure>
+<h3 id="二-更精细的切法-把-波动-单独标价">二 更精细的切法：把「波动」单独标价</h3>
+<p>保险切的是「坏事发生的风险」。二十世纪七十年代，金融学家找到了更精细的刀：把「价格波动本身」切成可买卖的小份——这就是<strong>期权</strong>。</p>
+<p>一张看涨期权=用一笔小钱（权利金），买一个权利：将来某个日期，有权按约定的价买东西，但<strong>不是义务</strong>。行情大涨，赚头不封顶；行情不动或下跌，损失的只有那笔小钱。卖家则收下权利金，担起义务。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2209-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2209-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2209-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2209-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2209-h{font-weight:600;fill:#201c18}.gf2209-m{fill:#8b8272}.gf2209-f{fill:#8b8272}.gf2209-r{fill:#8a3a24}.gf2209-t{fill:#2c4f5a}.gf2209-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2209-h gf2209-serif">期权：把「权利」单卖</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">买家买的是权利不是义务；卖家收钱担义务。</text>
+<rect x="60" y="96" width="280" height="116" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="200" y="124" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2209-h">买家：付一笔小钱</text>
+<text x="80" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">买到「将来按约定价买」的权利。行</text>
+<text x="80" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">情不利，最多损失那笔小钱；行情</text>
+<text x="80" y="184" font-size="10.5" text-anchor="start" fill="#4a443c">有利，赚头不封顶。</text>
+<rect x="340" y="96" width="280" height="116" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<text x="480" y="124" font-size="13.5" text-anchor="middle" fill="#a67f28" class="gf2209-h">卖家：收一笔小钱</text>
+<text x="360" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">收下权利费，担起「对方要买就得</text>
+<text x="360" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">卖」的义务。行情大动，赔起来不</text>
+<text x="360" y="184" font-size="10.5" text-anchor="start" fill="#4a443c">封顶。</text>
+<text x="60" y="240" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2209-h">权利与义务拆开卖，是金融里最干净的一次分工。</text>
+</svg><figcaption>期权：把「权利」单卖——买家买权利，卖家收钱担义务。</figcaption></figure>
+<p>期权值多少钱？布莱克与斯科尔斯在 1973 年给出了那个著名公式，默顿把它推得更严。他们的洞见干净利落：<strong>期权的价格不取决于你猜涨还是跌——它取决于「波动有多大」</strong>。因为理论上可以用持有现货加借款的方式复制出同样的损益，复制成本就是价格；而复制成本里真正起作用的是波动率。换句话说：<strong>期权把波动本身标出了价。</strong></p>
+<aside class="status"><b>一条划界</b><p>本册不给公式、不讲希腊字母，期权只讲权利义务的形状（下图）。公式的原理一句话版：同样的损益不该有两个价——默顿称之为无套利，它是此后半个世纪金融定价的地基。</p></aside>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="gf2210-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2210-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2210-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2210-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2210-h{font-weight:600;fill:#201c18}.gf2210-m{fill:#8b8272}.gf2210-f{fill:#8b8272}.gf2210-r{fill:#8a3a24}.gf2210-t{fill:#2c4f5a}.gf2210-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2210-h gf2210-serif">一张看涨期权的损益</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">亏损有地板，收益没天花板——代价是先付的权利金。</text>
+<polyline points="80,176 300,176 380,150 620,60" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80,176 L620,176" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="5 3" stroke-linecap="round"/>
+<text x="180" y="192" font-size="10" text-anchor="middle" fill="#2c4f5a" class="gf2210-h">最多亏权利金</text>
+<text x="540" y="74" font-size="10" text-anchor="middle" fill="#8a3a24" class="gf2210-h">赚头不封顶</text>
+<circle cx="380" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="380" y="136" font-size="10" text-anchor="middle" fill="#8b8272">回本点</text>
+<text x="80" y="236" font-size="10.5" text-anchor="start" fill="#8b8272">示意：不含权利金利息等细节，形状本身才是重点。</text>
+</svg><figcaption>一张看涨期权的损益：亏损有地板，收益没天花板——代价是先付的权利金。</figcaption></figure>
+<h3 id="三-拆开卖的社会账">三 拆开卖的社会账</h3>
+<p>风险拆开卖这件事，两面都要看。</p>
+<p>正面：它让原本扛不动的事变得可以扛——船主敢出海、农人敢种新品种、航空公司敢锁定油价。<strong>风险去到了最愿意、最有能力扛它的人手里</strong>，这是分工的又一次胜利。历史账本也支持这一点：海上保险成熟后，远洋航线的数量与船的吨位同步放大——不是人们变得爱冒险了，是冒险的成本被切薄了。今天的创业、研发、基建，背后都站着一整套风险切片的行当。</p>
+<p>背面：切得太碎、转手太多，风险去了哪里会变得看不见。2008 年的教训（金融下册细讲）正是如此：风险被切成层层薄片卖出去，最后一问「到底谁扛着」，全场没人答得上来。<strong>工具没有善恶，透明度决定善恶。</strong></p>
+<aside class="aside do"><h4>给一份「风险清单」切片</h4><p>拿家里的一件不确定的事（比如明年搬家），把不确定性列成清单：搬的价格变、旧房出售快慢、新居装修工期。逐项问一句：这一条，有没有现成的「切片」工具（暂定价、临时租约、包工合同）？你会发现生活中到处是原始的期权与保险——只是没人这么叫它。</p></aside>
+<details class="deep"><summary>无套利：定价的地基为什么这么硬</summary><div class="in"><p>「同样的东西不能同时有两个价」听起来像废话，其实是金融定价的全部地基。因为一旦出现两个价，就有人能「低买高卖、稳赚不赔」——而这个动作本身会把两个价推回一处。所以定价公式不用猜人心里怎么想，只用盯住一个条件：<strong>不能留下免费的套利机会</strong>。布莱克—斯科尔斯公式、汇率定价、指数编制，地基都是这一条。</p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：村里的果园年年怕霜。霜冻一次，全村绝收；不冻，大丰收。有人提议全村凑钱建防霜风机，每家出一小份。这份「保险」，标的物是什么？谁在扮演保险公司？</p>
+<p><strong>第一反应</strong>：标的是果树吧——保险不就是保果树吗？</p>
+<p><strong>提示</strong>：风机建好了，保险公司还得存在吗？</p>
+<p><strong>答案</strong>：标的是「霜冻事件」本身，不是果树——风机一旦建好，风险就永久消失了，不需要任何人长期承担。所以这不是保险，是<strong>风险消除</strong>：全村用一次性投资，把重复出现的风险买断了。保险与消险的区别，在于风险是一次性的还是年年来的——年年来的风险，才值得有人长期收钱扛。</p>
+<p><strong>为什么值得做</strong>：这道题把「保险」从一个产品还原成一个动作——把不确定集中起来，或摊薄，或买断。看清动作，就不再被产品名迷惑。</p>
+<p><strong>亲手验一次</strong>：查一查你家的车险或医保：哪些条目是在「摊薄大概率小损失」（门诊），哪些是在「防小概率大损失」（大病、事故）？两种切法，定价逻辑完全不同。</p>
+<h3 id="六-第二层-一张风险对照表">六 第二层：一张风险对照表</h3>
+<table><thead><tr><th>工具</th><th>切的是什么</th><th>谁买单</th><th>什么时候吃亏</th></tr></thead><tbody><tr><td>保险</td><td>小概率大损失</td><td>投保人付保费</td><td>年年没事的那几年</td></tr><tr><td>期货</td><td>未来价格不确定</td><td>套保者付「锁价的余地」</td><td>价格朝舒服方向走时</td></tr><tr><td>期权</td><td>波动本身</td><td>买方付权利金</td><td>不动或慢动的行情</td></tr><tr><td>分散（下一章）</td><td>单一标的的风险</td><td>投资者付「放弃暴利」</td><td>别人都暴涨的时候</td></tr></tbody></table>
+<p>四样工具切的其实是同一个东西——不确定性，只是切的角度不同。<strong>记住这张表，你就能看懂大部分金融新闻在卖哪一种切片。</strong></p>
+<aside class="aside shadow"><h4>替「保险教唆大意」说句话</h4><p>经济学里有个著名的批评：买了保险的人可能更不小心（道德风险），于是保险反而制造了它要保的风险。这个批评有道理，所以真实保单里长满了「补丁」：免赔额（小损失自己扛）、共保比例（大损失也自担一部分）、既往症除外、观察期。<strong>保险设计的全部精巧，都在跟人性的反应赛跑</strong>——看懂这些补丁，你才算看懂一张保单的诚意与边界。</p></aside>
+<h3 id="影响链-风险切片改变了什么">影响链：风险切片改变了什么</h3>
+<p>切片的手艺改写了现代生活的底图。</p>
+<p>最直接的：<strong>大项目变得可行</strong>。没有海运保险，远洋贸易的规模小一个量级；没有农业期货，种粮人不敢投入新品种；没有再保险，一座核电站、一颗卫星的账没人敢接。现代世界的大基建，每一根桩下面都垫着风险切片。</p>
+<p>更深远的是<strong>风险的社会分工</strong>：愿意并擅长扛风险的人专门扛，不擅长的人花钱转移——这与「专业的人做专业的事」是同一条规律。养老保险、医保、存款保险，全是切片手艺的社会化版本。</p>
+<p>一条线收束：切片让「敢于尝试」的成本下降了一半——人类近代的加速，有它的一份。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「保险是稳赔的买卖。」</strong> 对个人单次看，多数保单用不上——这是设计使然（否则保费撑不起赔付）。它的价值不在「回本」，在把「破产级损失」换成「确定的小支出」。用赌局思路买保险，从头就问错了题。</p>
+<p><strong>「期权是赌博工具。」</strong> 期权既能赌，也能保——同一样工具，航空公司用它锁油价的每一单，和赌涨跌的每一单，是同一张纸。判断一个工具，看它被用来干什么，不看它长什么样。</p>
+<p><strong>「定价公式能算出未来。」</strong> 布莱克—斯科尔斯算的不是未来价格，是「今天这个权利值多少」。它依赖的条件（波动可估、交易连续）现实里都要打折——1987 与 2008 两次大波动都给了公式一巴掌。公式是地图，不是路。</p>
+<aside class="aside one"><h4>一句话</h4><p>风险本身不是灾难，扛不动的风险才是；金融的手艺，是把扛不动切成扛得动——并让每一片都有价。</p></aside>
+<p>下一章把「切片」推到极致：当篮子够多、搭配够好，风险还能再降一层——这层是不是免费的？</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="彼得·伯恩斯坦 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#463f35"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">彼得·伯恩斯坦</div><div class="en">PETER BERNSTEIN</div><div class="yr">1919 — 2009</div><div class="q">「人类驯服风险的历史，就是把「不知道」变成「可以算」的历史。」<small>1996 与天为敌</small></div><div class="kw"><span>风险史</span><span>与天为敌</span><span>风险管理</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="费雪·布莱克 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">费雪·布莱克</div><div class="en">FISHER BLACK</div><div class="yr">1938 — 1995</div><div class="q">「期权不押涨跌——它把「波动」本身标出了价。」<small>1973 期权定价</small></div><div class="kw"><span>期权定价</span><span>波动率</span><span>无套利</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="迈伦·斯科尔斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">迈伦·斯科尔斯</div><div class="en">MYRON SCHOLES</div><div class="yr">1941 —</div><div class="q">「能复制出来的损益，就不用猜——价格躲在复制成本里。」<small>1973 与布莱克合著</small></div><div class="kw"><span>期权定价</span><span>复制</span><span>诺奖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·默顿 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯特·默顿</div><div class="en">ROBERT C. MERTON</div><div class="yr">1944 —</div><div class="q">「定价的根基只有一条：同样的东西，不能同时有两个价。」<small>1973 连续时间金融</small></div><div class="kw"><span>无套利</span><span>连续时间金融</span><span>诺奖</span></div></div></div></div></section>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>分散是不是免费的午餐</h2><p class="q">不把鸡蛋放一个篮子，篮子怎么挑？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">1952 年，一个芝加哥大学的研究生在图书馆里读到一篇旧文章，突然意识到一件事：经济学讲了那么多「怎么挑最好的股票」，却几乎没人问过「怎么搭配一堆股票」。</p>
+<p>这篇论文后来给他带来了诺贝尔奖，也带来一个有点好笑的注脚：记者问他自己怎么配资产，他答——「我本该算一算最优解，但我只是让涨的那一半别让我太难过，跌的那一半别让我睡不着。」<strong>发明地图的人也在看图走路</strong>——这一章讲的就是这张地图怎么画、怎么用、哪里别走。</p>
+<p>他做的事，是把这句口头禅变成数学。这一章看它变成了什么。</p>
+<p>他做的事，是把这句口头禅变成数学。这一章看它变成了什么。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2211-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2211-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2211-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2211-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2211-h{font-weight:600;fill:#201c18}.gf2211-m{fill:#8b8272}.gf2211-f{fill:#8b8272}.gf2211-r{fill:#8a3a24}.gf2211-t{fill:#2c4f5a}.gf2211-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2211-h gf2211-serif">相关性决定分散的成色</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">一起涨跌的篮子，放多少个都等于一个篮子。</text>
+<rect x="60" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="195" y="124" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2211-h">同涨同跌（相关性高）</text>
+<text x="80" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">两个篮子其实是一条绳上的：一只</text>
+<text x="80" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">摔了另一只跟着摔。分散是假的。</text>
+<rect x="350" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="485" y="124" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2211-h">一涨一跌（相关性低）</text>
+<text x="370" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">一只摔时另一只稳住——总账被抹</text>
+<text x="370" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">平。分散是真的。</text>
+<text x="60" y="240" font-size="12" text-anchor="start" fill="#4a443c">马科维茨的贡献：把「搭配」变成可算的东西。</text>
+</svg><figcaption>相关性决定分散的成色：一起涨跌的篮子，放多少个都等于一个篮子。</figcaption></figure>
+<h3 id="一-分散的关键是搭配">一 分散的关键是搭配</h3>
+<p>直觉版的分散是「多买几只」。马科维茨的版本多了一个词：<strong>相关性</strong>。</p>
+<p>两只股票，一只涨另一只也涨、一只跌另一只跟着跌——把它们放进组合，等于把同一个篮子复制了两遍，风险一分没少。反过来，一涨一跌、互相补台的两个篮子，总账被抹平——风险实实在在降了。</p>
+<p><strong>分散的成色不看数量，看搭配。</strong> 这就是为什么「十个一起跌的」不如「一涨一跌的两个」——托宾那句名言的数学版，说的正是这件事。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2212-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2212-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2212-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2212-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2212-h{font-weight:600;fill:#201c18}.gf2212-m{fill:#8b8272}.gf2212-f{fill:#8b8272}.gf2212-r{fill:#8a3a24}.gf2212-t{fill:#2c4f5a}.gf2212-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2212-h gf2212-serif">篮子越多，波动越平</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">从 1 只到 20 只（相关性低时），波动一路下滑。</text>
+<polyline points="95,96 245,128 395,148 545,162 610,168" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="96" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="245" cy="128" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="395" cy="148" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="545" cy="162" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="610" cy="168" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="120" y="84" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2212-h">波动（风险）</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">下滑最快的段在前几只：分散的第一批篮子最值钱。</text>
+</svg><figcaption>篮子越多，波动越平：分散的第一批篮子最值钱。</figcaption></figure>
+<h3 id="二-风险有价-夏普的线">二 风险有价：夏普的线</h3>
+<p>马科维茨解决了「怎么搭」，夏普接着问「每一份风险值多少钱」。1964 年他给出一条线：从无风险的收益出发，往上是一条补偿线——<strong>想多拿一分收益，就得多扛一分波动</strong>，市场为波动付的那笔钱，叫风险溢价。</p>
+<p>这条线还有个实用的推论：有些风险是市场给的（整体起落，躲不掉），有些风险是自己挑的（单只股票的幺蛾子）。市场只为前一种付钱——<strong>自己挑出来的幺蛾子，市场不补偿</strong>。挑得不好的那部分风险，你白扛。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2213-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2213-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2213-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2213-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2213-h{font-weight:600;fill:#201c18}.gf2213-m{fill:#8b8272}.gf2213-f{fill:#8b8272}.gf2213-r{fill:#8a3a24}.gf2213-t{fill:#2c4f5a}.gf2213-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2213-h gf2213-serif">夏普的线：风险有价</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">从「白拿的无风险收益」出发，往上是一条补偿的斜线。</text>
+<polyline points="80,150 620,84" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="150" r="4.5" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="80" y="134" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="gf2213-h">无风险收益</text>
+<text x="420" y="108" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2213-h">波动每多一分，补偿多一分</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">线上的每一个点都是一个组合：想多赚，先量一量自己扛得住几分波动。</text>
+</svg><figcaption>夏普的线：从无风险收益出发，波动每多一分，补偿多一分。</figcaption></figure>
+<h3 id="三-押多少-凯利的提醒">三 押多少：凯利的提醒</h3>
+<p>知道了「挑什么」，还剩一个致命问题：<strong>押多少</strong>。</p>
+<p>贝尔实验室的凯利在 1956 年研究信息传输时，顺手算出一条下注法则：胜率和赔率已知时，存在一个押注比例，让长期增长最快；押得过少浪费优势，押得过多——哪怕你有优势——一次大幅回撤就能把长期复利砸断。</p>
+<p>这条法则后来被赌场上的数学家索普带进市场，成了仓位管理的祖师爷。它的精神一句话能说完：<strong>有优势也必须给错误留出余地</strong>——因为优势是长期的，出局是即时的。</p>
+<aside class="status"><b>划一条线</b><p>本册只给凯利法则的形状（押注比例与长期增长的峰），不给公式与算式；它与「下一章的汇率」一样，落到真实市场都带着折扣——真实世界的胜率本身就不确定，凯利公式对「估错的胜率」毫不宽容。所以实务界的共识是：按凯利打折着用。这也是全书「不构成投资建议」红线的技术版。</p></aside>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2214-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2214-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2214-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2214-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2214-h{font-weight:600;fill:#201c18}.gf2214-m{fill:#8b8272}.gf2214-f{fill:#8b8272}.gf2214-r{fill:#8a3a24}.gf2214-t{fill:#2c4f5a}.gf2214-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2214-h gf2214-serif">凯利的提醒：优势也会被押没</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">押太少浪费机会，押太多一次出局。</text>
+<polyline points="95,170 245,110 395,92 545,150 610,196" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="170" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="245" cy="110" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="395" cy="92" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="545" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="610" cy="196" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="395" y="76" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2214-h">长期增速的峰：押得恰到好处</text>
+<text x="80" y="240" font-size="10.5" text-anchor="start" fill="#8b8272">示意：胜率赔率固定时，长期增长随押注比例先升后坠。</text>
+</svg><figcaption>凯利的提醒：优势也会被押没——长期增长随押注比例先升后坠。</figcaption></figure>
+<h3 id="四-世上没有免费的午餐-除了这一份">四 世上没有免费的午餐——除了这一份</h3>
+<p>把三章合起来：分散降低了风险，夏普解释了补偿，凯利管住了手。三件事叠加，似乎真的存在「不增加风险就能降低风险」的操作——马科维茨自己说过一句话：<strong>分散是投资里唯一的免费午餐。</strong></p>
+<p>注意限定词：唯一的。它的「免费」只对「不减少收益的降风险」成立，而且有三个前提：相关性要真的低（危机来临时很多东西一起跌）、费用要真的低（篮子多了费用跟着涨）、时间要真的长（抹平需要年头）。三个前提缺一个，午餐就要收费了。</p>
+<p>马科维茨本人对「免费午餐」的提法其实很克制：他给的不是暴利方案，是一张「同等收益下风险最小、同等风险下收益最大」的地图。地图不替你选点——<strong>风险承受力是你自己的事</strong>，数学只负责让每个选择都不被浪费。</p>
+<aside class="aside do"><h4>给家里的「篮子」画一张图</h4><p>问一句：家里的钱放在几个篮子里？（存款、房产、理财、亲友借款……）再问一句：这几个篮子涨跌的时候，是同一批新闻让它们一起动吗？——如果是，用马科维茨的话说，你只有「一个篮子」的几个抽屉。</p></aside>
+<details class="deep"><summary>相关性在危机里会撒谎</summary><div class="in"><p>组合数学里最扎心的一条经验：平时相关性低的东西，暴跌那天会一起跌——因为抛售的人不分好坏，只卖「卖得掉的」。所以教科书的相关系数是用风平浪静的日子算的，用它预测风暴天，会系统性低估。马科维茨的数学没有错，错的是把「平时的相关」当成「永远的相关」。<strong>分散降低日常风险，不保证兜住极端日。</strong></p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：甲把全部积蓄买了同一只「稳赚」的基金；乙把钱分成五份：存款、指数基金、两只不相关行业的基金、国债。五年后，甲的组合涨得比乙快。谁的风险更大？</p>
+<p><strong>第一反应</strong>：甲赚得多还用问，当然是乙输了。</p>
+<p><strong>提示</strong>：风险看的不是过去五年谁涨得多，是「下一次坏事来的时候，谁先出局」。</p>
+<p><strong>答案</strong>：风险与收益要一起看。甲的组合是「单点押注」：五年顺周期里涨得快，恰恰因为它把所有鸡蛋押在同一种故事上——故事一旦反转，没有第二只篮子接住。乙的组合每一份都平庸，但坏消息来的时候总有一份在涨或稳住——<strong>他买的是「不出局」</strong>。长期复利的最大敌人不是收益低，是中途出局：凯利那章的道理，组合这一章再讲一遍。</p>
+<p><strong>为什么值得做</strong>：这道题训练「把风险和收益捆在一起看」的习惯——金融里没有单独存在的收益，每个百分点的背后都站着一份波动。</p>
+<p><strong>亲手验一次</strong>：找两段历史（比如 2008 年与 2020 年），查一查「单押一个行业」与「分散持有」在那几个月的回撤幅度对比。数字会替马科维茨说话。</p>
+<h3 id="六-第二层-一张-风险的语言-翻译表">六 第二层：一张「风险的语言」翻译表</h3>
+<p>现代基金的名字千奇百怪，拆到底都是本章的几个词：</p>
+<table><thead><tr><th>宣传语</th><th>本章语言</th></tr></thead><tbody><tr><td>「稳健组合」</td><td>低波动的分散配置</td></tr><tr><td>「进攻型配置」</td><td>高波动、押相关性</td></tr><tr><td>「对冲基金」</td><td>试图把某类波动对冲掉的组合</td></tr><tr><td>「年化收益」</td><td>不含波动信息的均值——最容易被误读的数字</td></tr><tr><td>「最大回撤」</td><td>历史上最狠的一次下跌幅度——凯利最在乎的数字</td></tr></tbody></table>
+<p>读任何一只基金的说明，先找两栏：波动与最大回撤。<strong>只报收益不报波动的宣传，等于只报一半的天气。</strong></p>
+<aside class="aside shadow"><h4>替「集中才能暴富」说句话</h4><p>反方有个响亮的事实：巴菲特、索普们都高度集中，分散派里没出过首富。这个批评成立，但要看清前提：集中是「有信息优势的人」的打法——他们押的是别人没有的证据；分散是「没有优势的人」的打法——承认自己没证据，所以不赌单一故事。<strong>两种打法都成立，错的是错配</strong>：没有信息优势却学集中，等于把运气当本事上满杠杆。凯利公式那节早就说过：押多少，取决于你的优势有多大、多可靠。</p></aside>
+<h3 id="影响链-组合思想改变了什么">影响链：组合思想改变了什么</h3>
+<p>1952 年那篇论文之后，投资从「手艺」变成了「工程」。</p>
+<p>第一层变化在<strong>行业</strong>：基金公司从「明星经理的作坊」变成「风险工程师的车间」——目标日期基金、平衡基金、风险平价，全是那张地图的后裔。第二层变化在<strong>个人</strong>：普通人第一次有了便宜、可算、不依赖天才的参与方式——指数基金只是组合思想的最简实现。</p>
+<p>第三层变化最容易被忽略：<strong>语言</strong>。「风险敞口」「相关性」「回撤」成了现代人的通用词——当我们说「别把鸡蛋放一个篮子」时，我们已经在用马科维茨的语言思考。</p>
+<p>一条线收束：好的思想会变成常识——组合思想用了七十年，完成了从论文到口头禅的旅程。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「分散就是多买几只。」</strong> 缺了「相关性」三个字。十个同涨同跌的篮子，风险一分没少——分散的真身是搭配，不是数量。</p>
+<p><strong>「风险高的收益一定高。」</strong> 倒因为果。夏普线说的是市场「为承担整体波动」付的补偿；至于你自己挑出来的幺蛾子风险，市场不付钱——高风险高收益是幸存者讲的段子，完整版本是「高风险<strong>可能</strong>高收益，也可能血本无归」。</p>
+<p><strong>「年轻人输得起，可以全押。」</strong> 年轻最大的资产是时间，而时间在复利里最怕的是「中途出局」。全押的结局分布是「要么大赚要么清零」——清零的那一条，时间再长也回不来。凯利法则的全部意义，就是给「再来一次」留出本钱。</p>
+<aside class="aside one"><h4>一句话</h4><p>分散是投资里唯一的免费午餐——但它的菜单上写满了条件：相关性、费用、时间，一样都不能少。</p></aside>
+<p>下一章把镜头拉远：钱不光在市场里流动，还要越过国境——那边的规则，比这边更少裁判。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="詹姆斯·托宾 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f3a35"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">詹姆斯·托宾</div><div class="en">JAMES TOBIN</div><div class="yr">1918 — 2002</div><div class="q">「不要把鸡蛋放在一个篮子里——这句老话，用数学写出来照样成立。」<small>1981 诺奖演说</small></div><div class="kw"><span>组合选择</span><span>鸡蛋与篮子</span><span>托宾Q</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="哈里·马科维茨 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#42424a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">哈里·马科维茨</div><div class="en">HARRY MARKOWITZ</div><div class="yr">1927 —</div><div class="q">「分散的关键不是数量，是搭配：一起跌的十个，不如一涨一跌的两个。」<small>1952 组合选择</small></div><div class="kw"><span>组合选择</span><span>均值方差</span><span>相关性</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="威廉·夏普 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">威廉·夏普</div><div class="en">WILLIAM SHARPE</div><div class="yr">1934 —</div><div class="q">「市场只付两笔钱：无风险的等待费，和承担波动的补偿。」<small>1964 CAPM</small></div><div class="kw"><span>CAPM</span><span>风险定价</span><span>贝塔</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约翰·凯利 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3548"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约翰·凯利</div><div class="en">JOHN KELLY</div><div class="yr">1923 — 1965</div><div class="q">「知道赔率的人，还得知道押多少——押过了头，优势会害死你。」<small>1956 信息的新解释</small></div><div class="kw"><span>凯利公式</span><span>仓位</span><span>信息率</span></div></div></div></div></section>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">四</div><h2>钱怎么越过国境</h2><p class="q">一个没有世界央行的体系怎么运转？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1944 年 7 月，新罕布什尔州一间山间旅馆里，四十多个国家的代表吵了一个月。</p>
+<p>他们要回答一个问题：刚刚打完的世界大战把各国货币搅成一团乱麻——汇率乱跳、贸易冻结、以邻为壑的贬值竞赛刚刚把世界拖进灾难。要不要给全世界的货币立一个共同的规矩？</p>
+<p>出席会议的美国代表团里有两位主角：一位是经济学泰斗凯恩斯（英国方），一位是财政部的怀特（美国方）。两个方案、两份蓝图，吵到最后，怀特的方案成了底稿——因为谁的钱包鼓，谁的建议就更响。这个细节提醒我们：国际金融秩序从出生那天起，就不只是经济学，还是实力谈判。<strong>货币体系的每一块砖，都刻着当时的力量对比。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="gf2215-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2215-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2215-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2215-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2215-h{font-weight:600;fill:#201c18}.gf2215-m{fill:#8b8272}.gf2215-f{fill:#8b8272}.gf2215-r{fill:#8a3a24}.gf2215-t{fill:#2c4f5a}.gf2215-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2215-h gf2215-serif">汇率：两张货币的兑换台</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">汇率不是价格表上的一个数，是两国出价相撞的响。</text>
+<rect x="70" y="100" width="240" height="106" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="190" y="128" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="gf2215-h">想要外币的人</text>
+<text x="90" y="154" font-size="10.5" text-anchor="start" fill="#4a443c">进口商、出境游客、买外国资产的</text>
+<text x="90" y="171" font-size="10.5" text-anchor="start" fill="#4a443c">人——他们拿本币换外币。</text>
+<rect x="370" y="100" width="240" height="106" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="490" y="128" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2215-h">想要本币的人</text>
+<text x="390" y="154" font-size="10.5" text-anchor="start" fill="#4a443c">出口商、入境游客、投资本国的人</text>
+<text x="390" y="171" font-size="10.5" text-anchor="start" fill="#4a443c">——他们拿外币换本币。</text>
+<path d="M312,153 L368,153" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2215-ar)" stroke-linecap="round"/>
+<text x="340" y="92" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2215-h">汇率</text>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#4a443c">谁的需求压过谁，汇率就往哪边走。</text>
+</svg><figcaption>汇率：两张货币的兑换台——谁的需求压过谁，汇率就往哪边走。</figcaption></figure>
+<h3 id="一-汇率-两种钱的互相报价">一 汇率：两种钱的互相报价</h3>
+<p>出口商把货卖到外国，收回来的是外币；进口商买外国货，要付外币；游客、留学生、投资者——每一种「跨国的钱」，最后都要在货币兑换台上换一次手。</p>
+<p>汇率就是这张兑换台上的价：两国各自的「钱多钱少」和「谁想要谁的钱」互相出价的结果。出口强的国家，想要它货币的人多，币值往上顶；进口多、印钱多的国家，它的货币往外流，币值往下沉。</p>
+<p>上一册的金本位是早期的「定锚」：各国货币按含金量固定比价。金本位稳定，但太死——危机时各国想放松银根救急，锚却拽着不让动，1929 年后的绞索就是这么勒紧的。</p>
+<h3 id="二-布雷顿森林-一座三层塔">二 布雷顿森林：一座三层塔</h3>
+<p>怀特领衔设计的方案，本质是一座塔：</p>
+<ul><li><strong>顶层黄金</strong>：美元承诺按 35 美元一盎司兑黄金；</li><li><strong>中层美元</strong>：各国货币钉住美元，波动有窄幅；</li><li><strong>底层各国</strong>：各国的钱与美元互相挂钩。</li></ul>
+<p>这座塔想同时要两样东西：金本位式的稳定，和金本位没有的灵活性（危机时可以小幅调整）。配套还立了两根柱子：国际货币基金组织（缺钱的成员国可以借）、世界银行（重建与发展的长期贷款）。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" role="img">
+<defs><marker id="gf2217-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2217-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2217-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="272" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2217-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2217-h{font-weight:600;fill:#201c18}.gf2217-m{fill:#8b8272}.gf2217-f{fill:#8b8272}.gf2217-r{fill:#8a3a24}.gf2217-t{fill:#2c4f5a}.gf2217-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2217-h gf2217-serif">布雷顿森林的塔</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">各国货币钉美元，美元钉黄金：一座三层塔。</text>
+<rect x="230" y="84" width="220" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.8"/>
+<text x="340" y="112" font-size="12" text-anchor="middle" fill="#a67f28" class="gf2217-h">黄金：35 美元一盎司（承诺）</text>
+<rect x="230" y="138" width="220" height="46" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.8"/>
+<text x="340" y="166" font-size="12" text-anchor="middle" fill="#8a3a24" class="gf2217-h">美元：储备货币</text>
+<rect x="110" y="192" width="104" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="162" y="216" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2217-h">各国 A</text>
+<rect x="234" y="192" width="104" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="286" y="216" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2217-h">各国 B</text>
+<rect x="358" y="192" width="104" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="410" y="216" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2217-h">各国 C</text>
+<rect x="482" y="192" width="104" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="534" y="216" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2217-h">各国 D</text>
+<path d="M162,192 L320,184" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M286,192 L320,184" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M410,192 L360,184" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M534,192 L360,184" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<text x="80" y="252" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2217-h">塔能站住，靠最上层的承诺撑得住——1971 年，承诺撤了。</text>
+</svg><figcaption>布雷顿森林的塔：各国货币钉美元，美元钉黄金。</figcaption></figure>
+<p>塔站了二十多年。战后的重建与增长，很大程度受益于「汇率不再乱跳」这个确定性——<strong>贸易和投资最怕的不是贵，是算不准。</strong></p>
+<p>配套的国际收支账本也别忘了看：一国的对外交易分两栏——经常账户（货、劳务、利息的当期进出）与资本账户（投资与借款的跨期进出），两栏加总必须对上。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2216-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2216-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2216-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2216-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2216-h{font-weight:600;fill:#201c18}.gf2216-m{fill:#8b8272}.gf2216-f{fill:#8b8272}.gf2216-r{fill:#8a3a24}.gf2216-t{fill:#2c4f5a}.gf2216-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2216-h gf2216-serif">国际收支：一张对折的大表</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">经常账户管货与劳务，资本账户管投资与借款。</text>
+<rect x="60" y="96" width="280" height="116" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="200" y="124" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="gf2216-h">经常账户</text>
+<text x="80" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">卖出去的货、运过去的劳务、收到</text>
+<text x="80" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">的利息——当期「挣」的部分。</text>
+<rect x="340" y="96" width="280" height="116" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<text x="480" y="124" font-size="13.5" text-anchor="middle" fill="#a67f28" class="gf2216-h">资本账户</text>
+<text x="360" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">买进来的债券、投进来的工厂、借</text>
+<text x="360" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">来的钱——跨期「借」的部分。</text>
+<text x="60" y="240" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2216-h">两栏加总必须对上：今天的逆差，就是别人今天借你的顺差。</text>
+</svg><figcaption>国际收支：经常账户管货与劳务，资本账户管投资与借款——两栏加总必须对上。</figcaption></figure>
+<h3 id="三-特里芬难题-塔里住着一个死结">三 特里芬难题：塔里住着一个死结</h3>
+<p>1960 年，比利时经济学家特里芬指出塔的致命处：全世界贸易越做越大，就需要越来越多的美元作储备——这些美元只能靠美国对外支付（进口、投资、援助）流出去。<strong>世界越需要美元，美元就越往外流，境外美元就越多；而境外美元越多，美国「随时兑黄金」的承诺就越悬</strong>——毕竟金库只有那么大。</p>
+<p>用世界，还是保承诺？两难无解。1971 年，美国宣布美元与黄金脱钩——塔顶撤了，塔改成自由浮动的新架构。特里芬难题并没有消失，只是换了宿主：今天美元仍是世界主要储备货币，同一个问题换上了新问法——<strong>世界需要储备货币，而储备货币的发行国只需对自己负责，这个矛盾从来没解。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" role="img">
+<defs><marker id="gf2218-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2218-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2218-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="284" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2218-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2218-h{font-weight:600;fill:#201c18}.gf2218-m{fill:#8b8272}.gf2218-f{fill:#8b8272}.gf2218-r{fill:#8a3a24}.gf2218-t{fill:#2c4f5a}.gf2218-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2218-h gf2218-serif">特里芬难题：一个死循环</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">世界越需要美元，美元就越往外流；流得越多，承诺越悬。</text>
+<rect x="90" y="96" width="500" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="110" y="122" font-size="12" text-anchor="start" fill="#2c4f5a" class="gf2218-h">世界要用美元结算</text>
+<text x="330" y="122" font-size="10.5" text-anchor="start" fill="#4a443c">美元必须流出美国</text>
+<rect x="110" y="152" width="500" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="130" y="178" font-size="12" text-anchor="start" fill="#a67f28" class="gf2218-h">流出越多，境外美元越多</text>
+<text x="350" y="178" font-size="10.5" text-anchor="start" fill="#4a443c">兑现黄金的潜在压力越大</text>
+<rect x="130" y="208" width="500" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="150" y="234" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2218-h">承诺越悬，信心越薄</text>
+<text x="370" y="234" font-size="10.5" text-anchor="start" fill="#4a443c">塔基松动，塔顶告急</text>
+<text x="90" y="264" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2218-h">矛盾无解，只能拆塔——1971 年拆的正是塔顶的黄金承诺。</text>
+</svg><figcaption>特里芬难题：世界越需要美元，承诺越悬——一个无解的循环。</figcaption></figure>
+<h3 id="四-不可能三角-三样最多拿两样">四 不可能三角：三样最多拿两样</h3>
+<p>蒙代尔在 1960 年代给出另一条刻骨的规律。一个国家在三个目标里挑：</p>
+<ol><li><strong>固定汇率</strong>（币值算得准，贸易安心）；</li><li><strong>资本自由流动</strong>（钱进出方便，投资好做）；</li><li><strong>独立的货币政策</strong>（自己调利率救自己的经济）。</li></ol>
+<p><strong>三样最多同时拿两样</strong>——这不是谁定的规矩，是逻辑：假如有国家想三样全要，利率一比外面高，钱就哗哗涌进来，汇率压不住；想压住，就得关资本的门，或者放弃自己的利率。米德在 1950 年代从政策搭配角度给出同一张地图：对内稳定、对外平衡，两套目标要配两套工具——工具不够，必有目标落空（丁伯根法则：目标数等于工具数，一个都不能少）。</p>
+<aside class="aside do"><h4>给三个国家对号入座</h4><p>凭新闻常识把三种典型归位：A 国资本自由流动+独立货币政策（汇率浮动）；B 国固定汇率+独立货币政策（资本管着）；C 国干脆用别国的钱。你会发现三个组合都有真实国家在用——<strong>没有谁选错，只是各自交出了不同的东西。</strong></p></aside>
+<details class="deep"><summary>汇率怎么「找」自己的位置</summary><div class="in"><p>浮动汇率像没有裁判的市场价：贸易盈余、利率差、通胀差、资本的偏好，全都揉进一个数里。它天天在动，动得让人心慌，但它有一个好处——<strong>出清得快</strong>：该贬的一直贬到供求对上为止，不留着慢性病。固定汇率像有裁判的球赛：算得准，但裁判（央行）得时刻拿储备接球，接不住的那天，往往一步到位地崩——跳变比阴跌更疼。两边的代价，各国用各自的教训付过学费。</p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：甲国出口暴增，外汇源源流入。三个声音：商人说「币值该稳住，别让我们的货变贵」；储户说「外币一直进来，本币要被推着升值，存款要不要换外币」；央行行长说「升就让它升一点，我们还有利率要顾」。谁的说法与不可能三角一致？</p>
+<p><strong>第一反应</strong>：当然是商人——出口不能被汇率害了。</p>
+<p><strong>提示</strong>：稳住币值要拿什么稳？拿储备去买本币？储备是无限的吗？</p>
+<p><strong>答案</strong>：按不可能三角核对：甲国若已选「资本自由流动＋独立货币政策」，就必然交出「固定汇率」——让它升是对的，硬扛要烧储备，储备烧完就是更猛的贬值。商人要的是稳定，可稳定正是甲国已经交出去的那一样。三个声音没谁错，他们只是在三角的不同顶点上说话——<strong>汇率之争从来不是对错之争，是「三选二」的选择之争</strong>。</p>
+<p><strong>为什么值得做</strong>：这道题让你拿到一把读国际财经新闻的钥匙：看到任何「保卫汇率」「资本管制」「跟着加息」的标题，先问一句——这个国家在三角里选了哪两边？</p>
+<p><strong>亲手验一次</strong>：查一查两个国家近十年的汇率走势：一个浮动、一个钉住。看浮动的那条的日常抖动，再看钉住的那条某一次「跳变」。你会亲眼看到「爬」与「跳」的差别。</p>
+<h3 id="六-第二层-一张-锚-的谱系">六 第二层：一张「锚」的谱系</h3>
+<p>各国给本币找的锚，五花八门——但拆到底就几种：</p>
+<table><thead><tr><th>锚</th><th>怎么定</th><th>谁在用（类型）</th><th>主要风险</th></tr></thead><tbody><tr><td>黄金</td><td>含金量固定</td><td>历史方案</td><td>经济被金矿卡死</td></tr><tr><td>美元</td><td>钉住美元</td><td>小型开放经济体</td><td>跟着别国利率走</td></tr><tr><td>一篮子</td><td>钉几种货币的加权</td><td>贸易多元的国家</td><td>仍然不是自己的锚</td></tr><tr><td>通胀目标</td><td>不钉币值，钉物价</td><td>多数大国</td><td>通胀测不准、预期难管</td></tr><tr><td>别国货币</td><td>直接用美元/欧元</td><td>极端失去信心的国家</td><td>交出全部货币主权</td></tr></tbody></table>
+<p>谱系的右端越来越「软」：从金子这种硬东西，一路软到「一个承诺」——通胀目标。软锚比硬锚灵活，但每一分灵活都靠「公信力」撑着。<strong>锚的历史，就是信用从实物一路走到承诺的历史</strong>——和上一册货币形态的演化，是同一条线。</p>
+<aside class="aside shadow"><h4>替「资本管制有点用」说句话</h4><p>把资本自由流动当成不可亵渎的自由，在学理上站不住——不可能三角本身就说明：管住资本这道门，是许多国家换得「汇率稳+利率自主」的合法选项。管制的真实代价也要看清：外资不敢来、居民换汇难、漏网的黑市价差大。<strong>管制不是免费的盾牌，是收费的盾牌</strong>——收的是效率，买的是稳定。它是否划算，取决于这个国家正处在信任的高点还是低谷。</p></aside>
+<h3 id="影响链-货币体系改变了什么">影响链：货币体系改变了什么</h3>
+<p>布雷顿森林的塔虽然拆了，它立下的三样东西至今站在那里。</p>
+<p>第一是<strong>机构</strong>：国际货币基金组织与世界银行从战时的应急设计，长成了常态化的国际金融基础设施。第二是<strong>共识</strong>：「贬值竞赛害人害己」从两次大战的血账里写进了各国的政策手册——此后八十年的国际协调，都建立在这条共识上。第三是<strong>词汇</strong>：储备、汇率、资本账户，从专业词汇变成了新闻词汇。</p>
+<p>蒙代尔的三角则成了政策制定者的随身尺：每一轮危机后的「资本管制之争」「汇率弹性之争」，都是在三角的三个顶点之间重新选址。</p>
+<p>一条线收束：没有世界央行，世界用「机构、共识、词汇」拼出了半套秩序——拼图缺的那一角，正是每次国际争端的策源地。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「汇率跌=国家完了。」</strong> 汇率是相对价，不是国力分：贬值让出口更便宜、游客更多，也进口更贵。判断好坏要看它是「有管理的缓慢调整」还是「信心崩塌的一步跳」——前者是呼吸，后者是骨折。</p>
+<p><strong>「储备越多越安全。」</strong> 储备是弹药，也是成本：攒储备等于把本国的钱借给别人用，攒得太多本身就是失衡的信号。安全看的是「弹药够不够应对真实的流出压力」，不是排行榜。</p>
+<p><strong>「美元锚定一切，所以美国说了算。」</strong> 只对一半。储备货币地位给了美国「铸币税」的便利，也给了它特里芬难题：全世界越依赖美元，美国的政策越被自己的双重角色捆住——它必须同时对内负责，又事实上对全世界负责。权力与包袱是一张纸的两面。</p>
+<aside class="aside one"><h4>一句话</h4><p>钱越过国境，就走进了裁判更少的世界——汇率、储备、三角取舍，全是没有标准答案的权衡；读懂它们的钥匙只有一把：问清楚谁交出了什么。</p></aside>
+<p>下一章回到价格最玄的部分：预期。它不光影响价格——它会自己实现自己。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·蒙代尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯特·蒙代尔</div><div class="en">ROBERT MUNDELL</div><div class="yr">1932 — 2021</div><div class="q">「固定汇率、资本流动、独立货币——三样最多拿两样，总有一样要交出去。」<small>1961 最优货币区</small></div><div class="kw"><span>不可能三角</span><span>最优货币区</span><span>欧元之父</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯托·特里芬 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d423a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯托·特里芬</div><div class="en">ROBERT TRIFFIN</div><div class="yr">1911 — 1993</div><div class="q">「世界要用你的钱，你就得不停往外送——送到最后，承诺会压垮你。」<small>1960 黄金与美元危机</small></div><div class="kw"><span>特里芬难题</span><span>储备货币</span><span>布雷顿森林</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="哈里·德克斯特·怀特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4238"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">哈里·德克斯特·怀特</div><div class="en">HARRY DEXTER WHITE</div><div class="yr">1892 — 1948</div><div class="q">「让美元站住，让各国钉住美元——世界就不再一个接一个贬值。」<small>1944 布雷顿森林</small></div><div class="kw"><span>布雷顿森林</span><span>怀特计划</span><span>国际基金</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="詹姆斯·米德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#423a38"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">詹姆斯·米德</div><div class="en">JAMES MEADE</div><div class="yr">1907 — 1995</div><div class="q">「对内要稳，对外要平——两套目标，得配两套工具。」<small>1951 国际收支</small></div><div class="kw"><span>内外平衡</span><span>政策搭配</span><span>诺奖</span></div></div></div></div></section>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">五</div><h2>预期怎么自己实现</h2><p class="q">涨价预期怎么变成真涨价？</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">格雷厄姆讲过一个故事，后来全世界都叫它「市场先生」。</p>
+<p>想象你的合伙人市场先生，每天雷打不动来敲门报一个价：要么买你的股份，要么卖给你股份。可他有病——情绪忽好忽坏。同一家工厂，他心情差的那天报价腰斩：「这家要完了」；心情好的那天报价翻倍：「前途无量」。</p>
+<p>格雷厄姆讲这个故事的本意是安慰：「别怕他——他的疯狂是你的机会。」但二十世纪后半叶的市场把这个故事的另一半讲得更清楚：当所有「你」都开始把他的情绪当成信号时，他的情绪就不再是个人的毛病，而是全市场的天气。<strong>一个人跟疯子对称做单是套利，一群人跟疯子对称做单是新的疯。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2219-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2219-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2219-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2219-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2219-h{font-weight:600;fill:#201c18}.gf2219-m{fill:#8b8272}.gf2219-f{fill:#8b8272}.gf2219-r{fill:#8a3a24}.gf2219-t{fill:#2c4f5a}.gf2219-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2219-h gf2219-serif">市场先生的两次报价</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">同一家工厂，同一个月，两种价——都是他报的。</text>
+<rect x="60" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="195" y="124" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2219-h">心情差的那天</text>
+<text x="80" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">报价腰斩：「工厂要完了」。听故</text>
+<text x="80" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">事的人，好像也说得通。</text>
+<rect x="350" y="96" width="270" height="116" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="485" y="124" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2219-h">心情好的那天</text>
+<text x="370" y="150" font-size="10.5" text-anchor="start" fill="#4a443c">报价翻倍：「前途无量」。换个故</text>
+<text x="370" y="167" font-size="10.5" text-anchor="start" fill="#4a443c">事，也说得通。</text>
+<text x="60" y="240" font-size="12" text-anchor="start" fill="#4a443c">工厂没变，变的是故事——格雷厄姆说：这是他的脾气，不是你的错。</text>
+</svg><figcaption>市场先生的两次报价：同一家工厂，同一个月，两种价。</figcaption></figure>
+<h3 id="一-预期嵌在价格里">一 预期嵌在价格里</h3>
+<p>第三章说过，价格里站着一批人。现在再进一步：价格里站着的与其说是「人」，不如说是<strong>预期</strong>。</p>
+<p>一张今天 10 元的股票，已经包含了所有人「明年它值多少」的平均判断。消息一出，变的不是工厂（工厂变要几年），是预期——所以价格对「消息的预期差」反应剧烈，对「已经发生的事」反应迟钝：<strong>已经发生的，早就在价里了。</strong></p>
+<h3 id="二-自我实现的循环">二 自我实现的循环</h3>
+<p>预期最玄的地方：它不只是预测，它会动手把预测变成真的。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" role="img">
+<defs><marker id="gf2220-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2220-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2220-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="272" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2220-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2220-h{font-weight:600;fill:#201c18}.gf2220-m{fill:#8b8272}.gf2220-f{fill:#8b8272}.gf2220-r{fill:#8a3a24}.gf2220-t{fill:#2c4f5a}.gf2220-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2220-h gf2220-serif">自我实现：预言怎么成真</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">预期 → 行动 → 现实 → 更强的预期，一圈比一圈紧。</text>
+<rect x="70" y="106" width="124" height="52" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="132" y="136" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="gf2220-h">预期涨价</text>
+<path d="M196,132 L214,132" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2220-ar)" stroke-linecap="round"/>
+<rect x="216" y="106" width="124" height="52" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.5"/>
+<text x="278" y="136" font-size="11.5" text-anchor="middle" fill="#a67f28" class="gf2220-h">抢在涨价前买</text>
+<path d="M342,132 L360,132" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2220-ar)" stroke-linecap="round"/>
+<rect x="362" y="106" width="124" height="52" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.5"/>
+<text x="424" y="136" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2220-h">真的涨价了</text>
+<path d="M488,132 L506,132" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2220-ar)" stroke-linecap="round"/>
+<rect x="508" y="106" width="124" height="52" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.5"/>
+<text x="570" y="136" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="gf2220-h">预期更笃定</text>
+<path d="M600,160 Q340,226 132,160" fill="none" stroke="#8b8272" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gf2220-ar)"/>
+<text x="340" y="226" font-size="11" text-anchor="middle" fill="#8b8272">转回第一格：一圈比一圈紧</text>
+<text x="70" y="252" font-size="12" text-anchor="start" fill="#4a443c">这个环没有固定的第一格——它可以从传言开始，也可以从一条真消息开始。</text>
+</svg><figcaption>自我实现：预期 → 行动 → 现实 → 更强的预期，一圈比一圈紧。</figcaption></figure>
+<p>涨价预期让人抢在涨价前买——抢购本身推高价格——价格一涨，预期更笃定——下一圈抢得更凶。银行挤兑、汇率崩盘、抢盐抢药，全是同一个环。这个环没有固定的起点：可以从一条假消息开始，也可以从一条真消息开始——<strong>它在乎的不是真假，是行动</strong>。举两个历史上的实拍：十七世纪荷兰的郁金香，经纪人酒馆里按「单位」报价，花还没挖出来就转了三手；1949 年上海，米价越管越涨，是因为人人预期「还会涨」，囤米的行为本身把米从市场里抽走了。两个现场隔着三百年，环的四个格子一模一样。</p>
+<p>希勒给这条环补了传播学的下半身：预期靠<strong>故事</strong>传播。故事跟传染病一样有传播曲线——冒头、发酵、人人都在讲、见顶、退潮。他把价格高峰与「人人都在讲」的重合画成了数据：<strong>当出租车司机都在给你荐股时，故事已经到了饱和点。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2221-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2221-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2221-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2221-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2221-h{font-weight:600;fill:#201c18}.gf2221-m{fill:#8b8272}.gf2221-f{fill:#8b8272}.gf2221-r{fill:#8a3a24}.gf2221-t{fill:#2c4f5a}.gf2221-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2221-h gf2221-serif">故事的传染曲线</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">故事跟传染病一样传播：听说的人越多，信的人越多。</text>
+<polyline points="80.0,202.59879797663095 93.5,199.60603077288414 107.0,195.70405749717392 120.5,190.74265738388846 134.0,184.59424416721987 147.5,177.1738400833891 161.0,168.46059799883366 174.5,158.51833339993019 188.0,147.5119239124002 201.5,135.71623493923255 215.0,123.5145876863849 228.5,111.38476568188524 242.0,99.87209945068251 255.5,89.55108080724321 269.0,80.97892592486056 282.5,74.64615511898401 296.0,70.93022912429518 309.5,70.05832118224328 323.0,72.08432845557124 336.5,76.88335739452151 350.0,84.16446759397478 363.5,93.49986607110957 377.0,104.36647885953104 390.5,116.19428741257664 404.0,128.41524466764145 417.5,140.50701891120443 431.0,152.0270944365263 444.5,162.6345801887968 458.0,172.09906598641484 471.5,180.29766221701828 485.0,187.20269282537242 498.5,192.86324184825153 512.0,197.38387502172853 525.5,200.90347545347475 539.0,203.5764189641258 552.5,205.55746235011512 566.0,206.9908958116874 579.5,208.0038391597255 593.0,208.7031013558005 606.5,209.17478191109234 620.0,209.48573894021914" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="110" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2221-h">讲的人密度</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">希勒的提醒：价格的高峰，常和「人人都在讲」重合——故事到了饱和点。</text>
+</svg><figcaption>故事的传染曲线：听说的人越多，信的人越多。</figcaption></figure>
+<h3 id="三-预期是理性的吗">三 预期是理性的吗</h3>
+<p>这里有一场持续半个世纪的争论，值得把两边都摆出来：</p>
+<ul><li><strong>理性派</strong>（法玛一系，下一章细讲）：价格由无数交易者出价撞成，个人的不理性无所谓，加总出来的价格大体是理性的。</li><li><strong>行为派</strong>（希勒一系）：加总不消灭偏误——人人都知道故事夸张，可「大家都会信」这件事本身就是买入理由。<strong>泡沫不是没有人看出来，是看出来的人先赚走了离场的钱。</strong></li></ul>
+<p>莫迪利安尼从另一头补了一刀：人连「理性安排一生」都做不到——他的生命周期假说说，人其实一直在拿「预期的未来收入」安排今天的消费，年轻人敢借钱是因为预期中年赚钱，中年拼命存是因为预期老年只花不赚。<strong>预期管的不只是价格，是你此刻的每一个钱包决定。</strong></p>
+<aside class="aside do"><h4>找一个身边的自我实现</h4><p>回忆一次「越传越真」的事：某年抢盐、某店排队、某课位秒空。找出链条的四格：谁先预期？谁跟着行动？现实哪一步被推动了？最后预期怎么「自我证明」？——画成一张四格环图，你会得到本章的完整复盘。</p></aside>
+<h3 id="四-米勒的插曲-切法不改蛋糕">四 米勒的插曲：切法不改蛋糕</h3>
+<p>预期主宰价格，但有一处例外值得单独立牌。1958 年，莫迪利安尼与米勒证明了一个反直觉的定理：<strong>公司值多少钱，不取决于它怎么融资</strong>——借的多还是股的多，只是切蛋糕的方式，不改变蛋糕大小（在无税、无摩擦的理想条件下）。</p>
+<p>MM 定理的真正价值是当尺子用：现实中融资方式确实影响价值，那一定是哪个「理想条件」被现实打折了——税、破产成本、信息差。于是这门「找打折」的学问长成了公司金融的半壁江山。<strong>一条「无差别」定理，成了测量一切差别的起点。</strong></p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2222-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2222-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2222-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2222-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2222-h{font-weight:600;fill:#201c18}.gf2222-m{fill:#8b8272}.gf2222-f{fill:#8b8272}.gf2222-r{fill:#8a3a24}.gf2222-t{fill:#2c4f5a}.gf2222-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2222-h gf2222-serif">一辈子摊平：生命周期的账</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">年轻借、中年存、老年花——用预期收入安排今天。</text>
+<polyline points="95,176 245,128 395,92 545,108 610,140" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<polyline points="95,196 245,168 395,140 545,158 610,186" fill="none" stroke="#a67f28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<text x="100" y="86" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="gf2222-h">收入曲线</text>
+<text x="100" y="200" font-size="10.5" text-anchor="start" fill="#a67f28" class="gf2222-h">消费曲线</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">收入起伏大，消费被熨平——中间那段差额，就是储蓄的来处。</text>
+</svg><figcaption>一辈子摊平：收入起伏大，消费被熨平——中间的差额就是储蓄。</figcaption></figure>
+<details class="deep"><summary>预期管理：央行的第二件兵器</summary><div class="in"><p>上一章说央行的第一件兵器是利率。它还有一件更玄的：<strong>说话</strong>。预期自己会实现自己——那么宣布「我们将在两年内把通胀压到目标」，本身就会让商家少涨价、工人少要涨薪，预言便宜事。这就是为什么现代央行极其在乎「说话的可信度」：说一次不算数，预期就再也不会帮你了。可信度是稀缺品，攒起来要十年，毁掉只要一次。</p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：某小区传出「旁边要建高铁站」的消息。房价应声涨了三成。半年后官方辟谣：没有规划。房价回落了一成五，没有回到原点。多出来的那一截，是谁付的？</p>
+<p><strong>第一反应</strong>：造谣的人吧——把造谣的抓起来就完了。</p>
+<p><strong>提示</strong>：半年里新买的房，是用什么价成交的？卖房的人拿着那笔钱去做了什么？</p>
+<p><strong>答案</strong>：涨上去的三成里，一部分是「新买家真金白银付掉的」——钱已经进了上一手卖房人的口袋，花掉了。辟谣只能修「预期」，修不回已经发生的交割。这就是自我实现最冷酷的一面：<strong>预期哪怕事后被证伪，它造成的转移已经落袋</strong>。泡沫里赚到的钱，是从更晚进来的人身上转走的——这不是谁的道德问题，是环的结构问题。</p>
+<p><strong>为什么值得做</strong>：这道题让你理解「预期差」为什么是金融里最值钱也最危险的东西——它既能创造（预期基建带来真投资），也能毁灭（预期破灭留下的窟窿是真实的）。</p>
+<p><strong>亲手验一次</strong>：查一查本地新闻里某次「规划传闻—辟谣」前后的二手房价走势。把曲线与四格环图对照着画在一张纸上——你会得到自己的第一份「预期考古报告」。</p>
+<h3 id="六-第二层-预期嵌在哪些-价-里">六 第二层：预期嵌在哪些「价」里</h3>
+<p>预期不只住在股市，它无处不在——只是穿了不同的衣服：</p>
+<table><thead><tr><th>价</th><th>里面嵌着的预期</th></tr></thead><tbody><tr><td>股价</td><td>未来利润的多少与久远</td></tr><tr><td>房价</td><td>地段的未来（学校、地铁、产业）</td></tr><tr><td>长期国债利率</td><td>未来几十年的通胀与增长</td></tr><tr><td>汇率</td><td>两国未来政策的相对方向</td></tr><tr><td>你的专业选择</td><td>四年后哪行缺人</td></tr></tbody></table>
+<p>第五行最值得停下来：<strong>你此刻的专业选择，本身就是一笔以「预期」计价的资产配置</strong>——它对未来行业下注，用四年时间结算。这么看，了解预期如何工作，不只关乎投资，关乎择业。</p>
+<aside class="aside shadow"><h4>替「反着做就能赢」说句话</h4><p>既然预期会自我实现，有人推出妙计：跟大众反着来，大众买我卖，必赢。这个策略的问题在「时点」：预期环可以比你想象的转得更久——2000 年看空互联网的人，对了方向，先两年赔光。反着做的前提是知道「环什么时候断」，而这恰恰是全章说不准的那件事。希勒自己的做法更诚实：他说不出顶在哪一天，只说「风险已到历史高位，请减少敞口」。<strong>看懂预期让人清醒，不让人开天眼。</strong></p></aside>
+<h3 id="影响链-预期理论改变了什么">影响链：预期理论改变了什么</h3>
+<p>「预期会自我实现」这个发现，悄悄改写了三样东西。</p>
+<p>第一是<strong>政策的手法</strong>：央行从「只调利率」变成「管理预期」——开会、声明、点阵图，全是往预期里投喂的锚。第二是<strong>市场的语言</strong>：「预期已被消化」成了交易员的第一句行话；「讲故事」「炒预期」从贬词变成了中性词。第三是<strong>个人的处境</strong>：你的房贷、你的职业选择、你的消费节奏，全被自己与他人的一生预期牵着走——莫迪利安尼的理论说的正是每个普通家庭的账本。</p>
+<p>一条线收束：预期理论最大的贡献，是把「信心」从玄学变成了可观测、可管理、可破坏的公共资产——管理它，是现代经济的一门必修课。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「预期错了就没影响。」</strong> 反了——预期哪怕错，它引发的动作是真的：钱真的换了手，货真的被囤了，价格真的动了。预期不需要成真也能改变世界，这是它与「愿望」的区别。</p>
+<p><strong>「看懂预期就能抄底逃顶。」</strong> 预期的自我实现环没有固定周期：它可以在第三圈转弱，也可以在第十圈才崩。希勒自己的原话都说不准顶在哪——他说的是「风险累积到了历史高位」，不是「明天会跌」。把叙事工具当择时工具用，是这一章最常见的翻车方式。</p>
+<p><strong>「市场先生情绪化，所以我们应该无视价格。」</strong> 格雷厄姆的完整版恰恰相反：市场先生的报价是<strong>服务</strong>——他疯狂时你可以行动（卖给他、买他的），平静时你可以不理。无视价格的人错过的不是行情，是价格与价值拉开时的机会。</p>
+<aside class="aside one"><h4>一句话</h4><p>预期是一支不需要命令就能行动的军队——它影响价格，价格反过来强化预期；看懂这个环，才算看懂了「明天」为什么能影响「今天」。</p></aside>
+<p>下一章看这个环在更长尺度上的形状：周期。十年一波、五十年一波——波动为什么有节奏？</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="本杰明·格雷厄姆 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">本杰明·格雷厄姆</div><div class="en">BENJAMIN GRAHAM</div><div class="yr">1894 — 1976</div><div class="q">「市场先生每天报价：他要是不讲理，那正合你意——别跟着他发疯就好。」<small>1949 聪明的投资者</small></div><div class="kw"><span>市场先生</span><span>安全边际</span><span>价值投资</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯特·希勒 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯特·希勒</div><div class="en">ROBERT SHILLER</div><div class="yr">1946 —</div><div class="q">「价格不只是预期的加总，还是故事的加总——故事会自己找证据。」<small>2013 非理性繁荣</small></div><div class="kw"><span>非理性繁荣</span><span>叙事经济学</span><span>诺奖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="弗兰科·莫迪利安尼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c3"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3548"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">弗兰科·莫迪利安尼</div><div class="en">FRANCO MODIGLIANI</div><div class="yr">1918 — 2003</div><div class="q">「人安排的不是今年的钱，是一辈子的钱——年轻借，中年存，老年花。」<small>1954 生命周期假说</small></div><div class="kw"><span>生命周期假说</span><span>消费平滑</span><span>诺奖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="默顿·米勒 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">默顿·米勒</div><div class="en">MERTON MILLER</div><div class="yr">1923 — 2000</div><div class="q">「切法不改变蛋糕的大小：公司怎么融资，不改变它值多少。」<small>1958 MM 定理</small></div><div class="kw"><span>MM 定理</span><span>资本结构</span><span>诺奖</span></div></div></div></div></section>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">六</div><h2>周期是怎么回事</h2><p class="q">波动为什么有节奏，谁在数拍子？</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">1862 年，法国医生出身的克莱芒·朱格拉翻遍了近百年的价格、利率、破产记录，发现了一件事：</p>
+<p>危机不是偶发的事故。它以差不多的间隔反复出现——繁荣几年，过热几年，收缩一两年，再复苏。他留下一句让同行坐立不安的话：<strong>危机是常态，不是意外</strong>；萧条来临时大家喊着「完了完了」，其实是经济自己的脉搏跳动。</p>
+<p>朱格拉给后人留了一个至今有效的提醒：经济学家在他生前就总问他「下一个危机几点来」，他的回答写在论文里——<strong>「我量的是脉搏，不是时刻表」</strong>。脉搏告诉医生这个人身体的总状态，但它不说不出病人哪天晕倒。一百六十年过去，这个回答仍然挡得住大多数追问。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2223-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2223-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2223-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2223-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2223-h{font-weight:600;fill:#201c18}.gf2223-m{fill:#8b8272}.gf2223-f{fill:#8b8272}.gf2223-r{fill:#8a3a24}.gf2223-t{fill:#2c4f5a}.gf2223-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2223-h gf2223-serif">朱格拉中周期：十年一个呼吸</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">繁荣 → 过热 → 收缩 → 复苏，周而复始。</text>
+<polyline points="95,120 230,84 365,150 500,178 610,120" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="120" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="230" cy="84" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="365" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="500" cy="178" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="610" cy="120" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="300" y="95" font-size="10.5" text-anchor="middle" fill="#8a3a24" class="gf2223-h">信心最满</text>
+<text x="500" y="196" font-size="10.5" text-anchor="middle" fill="#2c4f5a" class="gf2223-h">出清最狠</text>
+<text x="80" y="240" font-size="11.5" text-anchor="start" fill="#4a443c">朱格拉的发现：危机不是事故，是循环的一个固定相位。</text>
+</svg><figcaption>朱格拉中周期：繁荣 → 过热 → 收缩 → 复苏，周而复始。</figcaption></figure>
+<h3 id="一-十年一波-朱格拉周期">一 十年一波：朱格拉周期</h3>
+<p>朱格拉周期的驱动是<strong>投资</strong>：经济好的年头企业大举扩产，设备厂房三年建成；产能一起释放的那年，供过于求，价格掉头；亏损出清、弱者离场，供需重新对上——下一轮繁荣的种子埋在这一轮的废墟里。循环的主角是资本开支，节拍十年上下。</p>
+<p>它的可怕之处在于每轮的顶部都长得很像：信心最满、借贷最松、「这次不一样」说得最响。<strong>周期的形状从不重复，周期的结构次次相似</strong>——这也是研究它的价值所在。</p>
+<h3 id="二-五十年一波-长波">二 五十年一波：长波</h3>
+<p>1925 年，康德拉季耶夫用英法美的百年价格与产量数据指出：十年周期之外，还有五十年上下的大浪——<strong>长波</strong>。它的驱动力不是投资，是技术换血：蒸汽机、铁路、电气、汽车、信息技术，每一场技术革命都要几十年铺开：先是基建狂热与价格上行，随后产能过剩与漫长调整。</p>
+<p>长波在学界吵了一百年：数据上「有波」站得住，成因与预测性至今各执一词。本册取最保守的用法：<strong>记住「大浪存在」，别急着押「现在是第几浪」</strong>——长波预测史上翻车的巨人太多了。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2224-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2224-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2224-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2224-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2224-h{font-weight:600;fill:#201c18}.gf2224-m{fill:#8b8272}.gf2224-f{fill:#8b8272}.gf2224-r{fill:#8a3a24}.gf2224-t{fill:#2c4f5a}.gf2224-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2224-h gf2224-serif">长波：五十年一波的技术换血</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">蒸汽 → 铁路 → 电气 → 汽车 → 信息技术：每一波都重塑价格。</text>
+<polyline points="95,170 245,110 395,170 545,110 610,150" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="170" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="245" cy="110" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="395" cy="170" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="545" cy="110" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<circle cx="610" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="100" y="94" font-size="10" text-anchor="start" fill="#2c4f5a" class="gf2224-h">上升段：新技术铺开</text>
+<text x="300" y="200" font-size="10" text-anchor="start" fill="#8b8272">下降段：旧产能出清</text>
+<text x="80" y="240" font-size="10.5" text-anchor="start" fill="#4a443c">长波争了几十年：存在有数据，成因仍在吵——记住「有波」，别急着押「第几波」。</text>
+</svg><figcaption>长波：五十年一波的技术换血。</figcaption></figure>
+<h3 id="三-周期为什么治不好-三段时滞">三 周期为什么治不好：三段时滞</h3>
+<p>既然有节奏，为什么不能精准熨平？丁伯根式的答案冷酷而清晰——<strong>时滞</strong>。</p>
+<p>政策像在浴缸里调水温：认出过热要等数据（认知时滞）；开会拍板要过流程（决策时滞）；利率调了，传导到菜价要一年（生效时滞）。三段加起来，等药到时，病可能已经换了一种。于是经济周期一次次「治过头」——治衰退的药到的时候，复苏已经开始，药成了过热的燃料。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="gf2225-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2225-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2225-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2225-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2225-h{font-weight:600;fill:#201c18}.gf2225-m{fill:#8b8272}.gf2225-f{fill:#8b8272}.gf2225-r{fill:#8a3a24}.gf2225-t{fill:#2c4f5a}.gf2225-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2225-h gf2225-serif">周期为什么难治：三段时滞</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">认出来要时间，拍板要时间，药效要时间。</text>
+<rect x="70" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="150" y="130" font-size="13" text-anchor="middle" fill="#8a3a24" class="gf2225-h">认知时滞</text>
+<text x="150" y="154" font-size="10" text-anchor="middle" fill="#4a443c">数据要等，口径要核</text>
+<rect x="270" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.6"/>
+<text x="350" y="130" font-size="13" text-anchor="middle" fill="#a67f28" class="gf2225-h">决策时滞</text>
+<text x="350" y="154" font-size="10" text-anchor="middle" fill="#4a443c">要开会，要权衡</text>
+<rect x="470" y="100" width="160" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="550" y="130" font-size="13" text-anchor="middle" fill="#2c4f5a" class="gf2225-h">生效时滞</text>
+<text x="550" y="154" font-size="10" text-anchor="middle" fill="#4a443c">传导要几个月到一两年</text>
+<path d="M232,150 L268,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2225-ar)" stroke-linecap="round"/>
+<path d="M432,150 L468,150" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#gf2225-ar)" stroke-linecap="round"/>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#8a3a24" class="gf2225-h">三段加起来，药到病除变成「药到病缓」——周期因此一次次走过头。</text>
+</svg><figcaption>周期为什么难治：三段时滞。</figcaption></figure>
+<h3 id="四-格兰杰的提醒-先后不等于因果">四 格兰杰的提醒：先后不等于因果</h3>
+<p>周期研究最容易犯的错，被格兰杰一条法则钉在了墙上：<strong>A 总在 B 之前动，只是统计上的「先于」，不是逻辑上的「导致」。</strong></p>
+<p>公鸡总在日出前叫，太阳不是它叫起来的。经济指标里这种「公鸡」特别多：某个领先指标连续八次「先于」衰退，第九次你押上全部——却发现它是这次的公鸡，太阳照样升起，与它无关。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="gf2226-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2226-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2226-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2226-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2226-h{font-weight:600;fill:#201c18}.gf2226-m{fill:#8b8272}.gf2226-f{fill:#8b8272}.gf2226-r{fill:#8a3a24}.gf2226-t{fill:#2c4f5a}.gf2226-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2226-h gf2226-serif">先于，不等于导致</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">公鸡总在日出前叫——但太阳不是它叫起来的。</text>
+<polyline points="95,150 245,138 395,120 545,100" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="95,170 245,158 395,146 545,130" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<text x="110" y="136" font-size="10.5" text-anchor="start" fill="#8a3a24" class="gf2226-h">指标 A（先动）</text>
+<text x="110" y="186" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="gf2226-h">指标 B（后动）</text>
+<text x="80" y="236" font-size="11.5" text-anchor="start" fill="#4a443c">格兰杰因果只说「先后」，不说「因果」——把先后当因果，冤案就是这么来的。</text>
+</svg><figcaption>先于，不等于导致：格兰杰因果是筛选工具，不是定罪工具。</figcaption></figure>
+<p>格兰杰因果是筛选工具，不是定罪工具——<strong>用它缩小嫌疑范围可以，用它结案不行。</strong></p>
+<aside class="aside do"><h4>找一段身边的「小周期」</h4><p>找一个你熟悉的商品（猪肉、演唱会门票、盲盒、显卡），查它这三年的价格曲线，标出「缺货—涨价—扩产—过剩—跌价」的位置。你会发现一个完整的微型朱格拉周期——周期不是宏观经济独有，它是「供给追需求」这件事的固有形状。</p></aside>
+<details class="deep"><summary>周期研究为什么诱惑与陷阱并存</summary><div class="in"><p>周期最大的诱惑是「押韵」：看起来历史总在重演，找到节拍就能提前布局。最大的陷阱也在「押韵」：节拍存在，但每一次的强弱、长短、触发点都不同——<strong>用上一轮的精确时点押下一轮，等于用上一场战争的打法打下一场</strong>。靠谱的用法是把周期当「天气预警」：知道有雨季，带伞就好；谁声称知道某月某日几点下雨，你可以转身就走。</p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：某研究机构宣布：「我们统计了五十年，每逢 A 指标连涨三月，十八个月后必现衰退——无一例外，我们准备了做空方案。」这个结论最可疑的地方在哪？</p>
+<p><strong>第一反应</strong>：五十年、无一例外——数据这么硬，还能有错？</p>
+<p><strong>提示</strong>：「无一例外」的样本里，有几段是同一轮长周期里的同一种情况？</p>
+<p><strong>答案</strong>：三处可疑。其一，<strong>样本重叠</strong>：五十年里真正的独立周期可能只有五六个，五十年的月度数据高度连续，「无一例外」可能是「同一件事发生了六次」；其二，<strong>事后选择</strong>：A 指标是从几十个指标里挑出来的——总有一个会「碰巧」表现最好（数据挖掘的陷阱）；其三，<strong>时代变迁</strong>：五十年里经济结构换了血，旧规律未必迁居到新结构。三处合起来，结论的置信度要打一个大折扣。<strong>周期研究的第一课：先数清独立样本，再谈规律。</strong></p>
+<p><strong>为什么值得做</strong>：这道题给出评估任何「历史规律」的三件工具：独立样本数、挑选偏差、时代稳定性。它们不只用在金融，用在一切「大数据发现」上都成立。</p>
+<p><strong>亲手验一次</strong>：找一篇「某指标预示某结果」的新闻报道，用三件工具逐条检查。多数报道过不了第二关——这不是报道造假，是新闻天然偏爱「发现了规律」的故事。</p>
+<h3 id="六-第二层-周期的-家族表">六 第二层：周期的「家族表」</h3>
+<table><thead><tr><th>周期</th><th>长度</th><th>驱动力</th><th>观察窗口</th></tr></thead><tbody><tr><td>基钦（库存）</td><td>3—4 年</td><td>企业补货去库存</td><td>上下游订单</td></tr><tr><td>朱格拉（设备）</td><td>8—10 年</td><td>资本开支潮</td><td>制造业投资</td></tr><tr><td>库兹涅茨（建筑）</td><td>约 20 年</td><td>人口与地产</td><td>开工与人口数据</td></tr><tr><td>康德拉季耶夫（长波）</td><td>45—60 年</td><td>技术革命</td><td>基础技术与价格大势</td></tr></tbody></table>
+<p>四层波叠在一起，就是宏观的「海面」：长波定大方向，朱格拉定节奏，基钦起细浪。<strong>看清你脚下的浪是哪一层，比预测浪高更有用</strong>——这是所有周期研究者残存共识里最大的一条。</p>
+<h3 id="影响链-周期研究改变了什么">影响链：周期研究改变了什么</h3>
+<p>周期研究最大的产出，不是预测，是<strong>免疫力</strong>。</p>
+<p>第一层免疫在<strong>制度</strong>：存款保险、央行最后贷款人、逆周期资本缓冲——每一件都是「知道危机有节奏」之后装上的减震器。第二层免疫在<strong>账本</strong>：企业和家庭学会了在繁荣期留余粮——「逆周期囤现金」从怪癖变成了教科书建议。第三层免疫在<strong>词汇</strong>：「过热」「出清」「软着陆」，让公共讨论有了共同的刻度。</p>
+<p>周期没有消失——它可能永远不会消失。但每一次都比上一次少死一些人、少塌一些楼：<strong>这就是「知道有脉搏」的全部意义。</strong></p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「周期可以精准预测。」</strong> 诚实的周期研究者只说「风险累积」「概率抬升」，从不说日期。凡是给出精确时间表的预测，先查它的独立样本数——多半是本章那道题的重演。</p>
+<p><strong>「周期是金融病，与实体经济无关。」</strong> 倒了：周期的原动力是投资与产能——是工厂、货轮、工地在波动。金融是周期的放大器与传声器，不是源头。</p>
+<p><strong>「这一轮不一样。」</strong> 周期史上被引用最多、破产量最高的五个字。每一轮的<strong>内容</strong>确实不一样（蒸汽变芯片），<strong>结构</strong>却惊人相似：便宜的信用、过热的投资、最满的信心。看周期，看结构不看内容。</p>
+<aside class="aside one"><h4>一句话</h4><p>波动有节奏，节奏有层次，层次里没有精确的时间表——周期研究的本事是带伞，不是求雨。</p></aside>
+<p>下一章是本册最扎心的一章：既然价格里嵌着预期、跟着周期走——价格到底能不能预测？</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="克莱芒·朱格拉 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#413a30"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">克莱芒·朱格拉</div><div class="en">CLEMENT JUGLAR</div><div class="yr">1819 — 1905</div><div class="q">「危机不是意外事故，是经济社会自己的脉搏。」<small>1862 法国商业危机</small></div><div class="kw"><span>朱格拉周期</span><span>中周期</span><span>危机常态</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="尼古拉·康德拉季耶夫 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4238"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">尼古拉·康德拉季耶夫</div><div class="en">NIKOLAI KONDRATIEV</div><div class="yr">1892 — 1938</div><div class="q">「十年一波之外，还有五十年一波的大浪——它由一代人的技术换血驱动。」<small>1925 长波理论</small></div><div class="kw"><span>长波</span><span>技术革命</span><span>大周期</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="扬·丁伯根 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3f4438"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">扬·丁伯根</div><div class="en">JAN TINBERGEN</div><div class="yr">1903 — 1994</div><div class="q">「几个目标，就得配几个工具——少一个工具，就有一个目标落空。」<small>1939 经济周期理论</small></div><div class="kw"><span>丁伯根法则</span><span>政策工具</span><span>计量先驱</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="克莱夫·格兰杰 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">克莱夫·格兰杰</div><div class="en">CLIVE GRANGER</div><div class="yr">1934 — 2009</div><div class="q">「A 总在 B 之前动，只是线索——把它当定罪，你就冤枉了时间。」<small>1969 因果与预测</small></div><div class="kw"><span>格兰杰因果</span><span>协整</span><span>诺奖</span></div></div></div></div></section>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">七</div><h2>价格能预测吗</h2><p class="q">有效市场的直觉与它的漏洞</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">1900 年，巴黎。一个叫巴歇利耶的年轻人在博士论文里写下了一句超前时代七十年的话：</p>
+<p>投机资产的价格，像醉汉走路——每一步的方向，与上一步无关。</p>
+<p>巴歇利耶的遭遇还有一层教训：他这篇论文里有随机游走、有布朗运动、有期权的定价思想——三条线索分别被物理学和金融学各自「重新发明」了一遍。学界后来承认：<strong>一条正确的思路如果早出生七十年，它承受的常常不是掌声，是沉默。</strong> 读史的人可以从这里学到一件事：新想法的敌人，多半不是反对，而是没人觉得它重要。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf2227-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2227-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2227-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2227-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2227-h{font-weight:600;fill:#201c18}.gf2227-m{fill:#8b8272}.gf2227-f{fill:#8b8272}.gf2227-r{fill:#8a3a24}.gf2227-t{fill:#2c4f5a}.gf2227-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2227-h gf2227-serif">随机游走：醉汉的脚印</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">每一步的方向和上一步无关——猜下一步，胜率一半。</text>
+<polyline points="80,150 100,159 120,150 140,166 160,150 180,134 200,118 220,127 240,111 260,102 280,86 300,70 320,86 340,102 360,86 380,77 400,61 420,77 440,61 460,60 480,60 500,60 520,76 540,60 560,60 580,60 600,60 620,69" fill="none" stroke="#8a3a24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="236" font-size="11.5" text-anchor="start" fill="#4a443c">这不是随机画的段子——它是用固定规则模拟出的「无消息市场」。</text>
+<text x="80" y="256" font-size="11.5" text-anchor="start" fill="#8b8272">巴歇利耶 1900 年先想到它；人们花了七十年才承认它当真。</text>
+</svg><figcaption>随机游走：醉汉的脚印——每一步独立，猜方向没用。</figcaption></figure>
+<h3 id="一-随机游走与它的副产品">一 随机游走与它的副产品</h3>
+<p>巴歇利耶的「醉汉走路」后来有了个更正式的名字：随机游走。它有一个容易被忽略的推论——<strong>价格路径看似有「趋势」「形态」「支撑位」，其实多数是眼睛的幻觉</strong>：同一片随机点里，人眼能看出一切形状。</p>
+<p>马尔基尔在《漫步华尔街》里把这个推论讲成了段子：把图表给蒙眼掷飞镖的人选股，成绩未必比专家差。这话有数据撑腰，也有一半的玩笑——它的严肃版本是法玛的「有效市场」。</p>
+<h3 id="二-法玛的三档尺子">二 法玛的三档尺子</h3>
+<p>1970 年，法玛把「价格消化了多少信息」分成三档：</p>
+<ul><li><strong>弱式</strong>：历史价格已被消化——研究过去的走势图赢不了；</li><li><strong>半强式</strong>：一切公开消息已被消化——看到新闻再动手，晚了；</li><li><strong>强式</strong>：连内幕都已消化——理论上连「偷看」都没余地。</li></ul>
+<p>三档是一把尺子，不是判决书。真实市场在档与档之间游走：散户众多的市场偏弱式，机构主导的市场偏半强式。<strong>尺子的用途是量「靠信息赢的余地有多大」</strong>——余地小的市场里，勤劳的盯盘大概率是在给别人贡献手续费。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 288" role="img">
+<defs><marker id="gf2228-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2228-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2228-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="288" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2228-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2228-h{font-weight:600;fill:#201c18}.gf2228-m{fill:#8b8272}.gf2228-f{fill:#8b8272}.gf2228-r{fill:#8a3a24}.gf2228-t{fill:#2c4f5a}.gf2228-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2228-h gf2228-serif">有效市场的三档</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">信息被消化得越干净，靠信息赢的余地越小。</text>
+<rect x="90" y="96" width="500" height="42" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="110" y="122" font-size="12.5" text-anchor="start" fill="#2c4f5a" class="gf2228-h">弱式</text>
+<text x="230" y="122" font-size="10.5" text-anchor="start" fill="#4a443c">历史价格已被消化——看图表赢不了</text>
+<rect x="110" y="150" width="500" height="42" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="130" y="176" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2228-h">半强式</text>
+<text x="250" y="176" font-size="10.5" text-anchor="start" fill="#4a443c">公开消息也已被消化——看新闻赢不了</text>
+<rect x="130" y="204" width="500" height="42" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.4"/>
+<text x="150" y="230" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2228-h">强式</text>
+<text x="270" y="230" font-size="10.5" text-anchor="start" fill="#4a443c">连内幕都已消化——几乎没余地</text>
+<text x="90" y="268" font-size="11.5" text-anchor="start" fill="#8a3a24" class="gf2228-h">法玛的三档是一把尺子，不是判决书——市场在几档之间来回，正是本章的看点。</text>
+</svg><figcaption>有效市场的三档：信息被消化得越干净，靠信息赢的余地越小。</figcaption></figure>
+<h3 id="三-打脸与修补">三 打脸与修补</h3>
+<p>有效市场假说挨过几次大巴掌。1987 年 10 月 19 日，美股一天跌逾两成——没有任何与之匹配的坏消息。随机游走会走出这种脚印吗？概率小到近乎不可能。希勒的叙事解释、行为金融学的偏误清单，都是在巴掌之后长出来的修补。</p>
+<p>修补后的共识大致是：<strong>市场在多数时间、多数消息上接近有效；在少数时间（狂热与恐慌）、少数信息（难量化的叙事）上明显失灵。</strong> 这个共识对普通人的含义出人意料地实用——见本章末的表。</p>
+<h3 id="四-那些打败市场的人">四 那些打败市场的人</h3>
+<p>法玛的尺子遇到巴菲特们怎么办？巴菲特 1984 年在哥伦比亚大学那篇著名演讲给出了回答：如果市场完全有效，就不会有格雷厄姆一门的超级投资者群——他们的长期战绩超过运气能解释的范围（参考上一张幸存者图：要同时满足「样本够大、方法一致、持续几十年」，运气解释起来很吃力）。</p>
+<p>法玛一方的回应同样有力：幸存者偏差、事后挑样本的风险。两边的拉锯没有终审判决，但留下了一条双方都认的中间结论：<strong>打败市场极难，且事后无法可靠区分「本事」与「运气」——所以对多数人，拿到市场平均已是优秀成绩。</strong></p>
+<p>验证「本事还是运气」，需要一个朴素的工具：把样本做大，把时间拉长，把「幸存者」和「出发者」放回同一张表。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2230-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2230-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2230-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2230-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2230-h{font-weight:600;fill:#201c18}.gf2230-m{fill:#8b8272}.gf2230-f{fill:#8b8272}.gf2230-r{fill:#8a3a24}.gf2230-t{fill:#2c4f5a}.gf2230-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2230-h gf2230-serif">连续猜对的人：运气还是本事</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">一千人抛硬币，七轮之后总会剩几个「全对」的。</text>
+<text x="134" y="84.0" font-size="10" text-anchor="middle" fill="#8b8272">100</text>
+<text x="248" y="134.0" font-size="10" text-anchor="middle" fill="#8b8272">50</text>
+<text x="362" y="159.0" font-size="10" text-anchor="middle" fill="#8b8272">25</text>
+<text x="476" y="171.0" font-size="10" text-anchor="middle" fill="#8b8272">13</text>
+<text x="590" y="178.0" font-size="10" text-anchor="middle" fill="#8b8272">6</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#4a443c">剩下的几位不是神仙——样本够大，必然有人一路对到底。看「幸存者」之前，先看分母。</text>
+</svg><figcaption>连续猜对的人：一千人抛硬币，七轮之后总会剩几个「全对」的。</figcaption></figure>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2229-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2229-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2229-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2229-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2229-h{font-weight:600;fill:#201c18}.gf2229-m{fill:#8b8272}.gf2229-f{fill:#8b8272}.gf2229-r{fill:#8a3a24}.gf2229-t{fill:#2c4f5a}.gf2229-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2229-h gf2229-serif">投票机与称重机</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">短期价格跟着情绪跑，长期价格贴着价值走。</text>
+<polyline points="95,150 245,142 395,132 545,122 610,116" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<polyline points="95,150 170,100 245,160 320,90 395,155 470,110 545,130 610,122" fill="none" stroke="#8a3a24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="136" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="gf2229-h">价值（虚线）</text>
+<text x="120" y="96" font-size="10.5" text-anchor="start" fill="#8a3a24" class="gf2229-h">价格（实线）：绕来绕去</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#4a443c">巴菲特引格雷厄姆：短期是投票机，长期是称重机——两台机器是同一台。</text>
+</svg><figcaption>投票机与称重机：短期价格绕着价值跑，长期贴着价值走。</figcaption></figure>
+<aside class="aside do"><h4>一次不自欺的复盘</h4><p>查一查你自己（或家里长辈）任何一年的「买卖成绩」：赚了还是赔了？再诚实回答两问：赚的话，是本事还是那一年所有人都赚？赔的话，是判断错还是运气坏？多数人分不清这两问——分不清的根源，本章都讲了。</p></aside>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：甲订阅了三个「内幕指标」服务，年费不菲，据说胜率七成；乙什么都不看，把钱放进跟踪全市场的指数，十年不动。谁的十年成绩更可能更好？</p>
+<p><strong>第一反应</strong>：七成胜率还用问？乙就是躺平认输。</p>
+<p><strong>提示</strong>：先查那个「七成」的出处：谁统计的？样本几段？费用算了吗？</p>
+<p><strong>答案</strong>：按本章的工具逐条过：一，胜率七成若有据可查，服务方为什么不自己加杠杆闷声发财而要卖几千块年费？（行为比声明诚实）；二，指标信号多半是格兰杰式的「公鸡」——先于不等于导致；三，就算信号真有价值，费用与换手会常年侵蚀——对照上一章那张费用图。乙的「躺平」拿到的是市场平均，而市场平均已经跑赢了大多数勤快的择时者（这是有效市场研究里最扎实的实证结论之一）。<strong>结论不是「乙必然赢」，而是「甲要赢，需要跨越三重证据不足」</strong>——普通人的理性选择反而容易。</p>
+<p><strong>为什么值得做</strong>：这道题把全章工具串成一次实战检验。它训练的不是投资技巧，是「对『高胜率』叙事的默认怀疑」——这个习惯在任何领域都保值。</p>
+<p><strong>亲手验一次</strong>：把身边任何「稳赢方法」的故事，用法玛尺子＋格兰杰之问＋费用账过一遍。你会发现绝大多数故事活不过第二问。</p>
+<h3 id="六-第二层-一张-该信多少-速查表">六 第二层：一张「该信多少」速查表</h3>
+<table><thead><tr><th>说法</th><th>按本章该信几分</th></tr></thead><tbody><tr><td>「历史走势显示即将大涨」</td><td>弱式档下≈不信：图形信息早被消化</td></tr><tr><td>「重大利好公布，马上买」</td><td>半强式档下≈晚了一步</td></tr><tr><td>「这公司财报我读得很透，长期持有」</td><td>有余地：深研是少数合法的「信息差」，但要求真的读透</td></tr><tr><td>「跟着大师买，稳赚」</td><td>查幸存者分母，别数冠军</td></tr><tr><td>「这次不一样」</td><td>周期章已经领教过</td></tr></tbody></table>
+<p>这张表的用法不是替你做决定，是给每个说法标上「证据等级」——<strong>金融里最贵的一课，是把「听起来有道理」和「有证据」分开。</strong></p>
+<h3 id="影响链-有效市场改变了什么">影响链：有效市场改变了什么</h3>
+<p>「价格已消化信息」这个命题，看起来泼冷水，实际重塑了整个行业。</p>
+<p>第一是<strong>成本革命</strong>：既然多数研究跑不赢费用，低费用指数产品在四十年里从笑柄长成了主流——全世界的普通人第一次能用一杯咖啡的价格买下整个市场。第二是<strong>监管的尺子</strong>：内幕交易的定罪逻辑、信息披露的要求，都建立在「信息应当被公平地喂给价格」之上。第三是<strong>个人的清醒</strong>：多数人不再相信「有个秘方」，转而接受「纪律高于预测」——这是有效市场给普通人最实惠的礼物。</p>
+<p>一条线收束：有效市场学说最大的胜利，不是证明预测不可能，而是把「凭消息发财」的故事从主流舞台赶了下去。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「有效市场=价格永远正确。」</strong> 有效说的只是「价格反映了当前可得信息」，不是「反映了未来的真相」。信息会被集体误读——价格可以错很多年，只是你很难预先知道它错在哪边。</p>
+<p><strong>「随机游走=价格没有规律。」</strong> 有规律，只是规律不在「下一步涨跌」里：波动有聚集、估值有均值回归、极端日有肥尾。随机游走否定的是「猜方向」，不否定「算分布」——期权定价那章算的就是分布。</p>
+<p><strong>「打败市场的人不存在。」</strong> 存在，只是你无法事前辨认谁。事前看，每个声称者都像巴菲特；事后看，巴菲特们藏在几千个同样自信的墓碑里。这个「不可辨认性」才是对普通人最有用的结论——它不否认天才，它否认「你能在赛前认出天才」。</p>
+<aside class="aside one"><h4>一句话</h4><p>市场在多数时间把便宜信息吃得很干净——预测价格的捷径大多通向手续费；长端的确定性不在预测里，在纪律里。</p></aside>
+<p>下一章看看「市场」这个东西到底由哪些活人组成——以及他们各自拿走哪一小笔。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="尤金·法玛 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">尤金·法玛</div><div class="en">EUGENE FAMA</div><div class="yr">1939 —</div><div class="q">「价格已经把公开的信息吃干净了——想靠看报纸赢市场，难。」<small>1970 有效市场</small></div><div class="kw"><span>有效市场假说</span><span>三档市场</span><span>诺奖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="路易·巴歇利耶 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3548"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">路易·巴歇利耶</div><div class="en">LOUIS BACHELIER</div><div class="yr">1870 — 1946</div><div class="q">「价格像醉汉走路：每一步独立，猜方向没用。」<small>1900 投机理论</small></div><div class="kw"><span>随机游走</span><span>布朗运动先驱</span><span>投机数学</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="伯顿·马尔基尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">伯顿·马尔基尔</div><div class="en">BURTON MALKIEL</div><div class="yr">1932 —</div><div class="q">「往图表上扔飞镖选股，成绩未必更差——这话有数据撑着。」<small>1973 漫步华尔街</small></div><div class="kw"><span>漫步华尔街</span><span>随机游走</span><span>指数化</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="沃伦·巴菲特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">沃伦·巴菲特</div><div class="en">WARREN BUFFETT</div><div class="yr">1930 —</div><div class="q">「价格是你付的，价值是你得的；短期它是投票机，长期它是称重机。」<small>1984 超级投资者</small></div><div class="kw"><span>价值投资</span><span>投票机与称重机</span><span>长期主义</span></div></div></div></div></section>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">八</div><h2>谁在市场里干活</h2><p class="q">经纪、做市、指数：分工与费用</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">你按下「买入」的那一刻，感觉自己在跟「市场」打交道。其实那一刻，至少有四拨人在为你干活：</p>
+<p>一家公司替你把单子递进去；一群做市商随时准备接你的单、再转手；一家清算所站出来担保这笔买卖不会有一方赖账；还有一群人维护着那只「标尺」，让你知道今天全体表现如何。</p>
+<p>有个数字可以感受这套分工的规模：全球最大的几家交易所，一天的成交额以十万亿计——它们全部由这套流水线处理，全年无一天休息（除节假日）。<strong>「市场」这个词背后，是每天上班的一整个产业</strong>——认识他们，比背多少术语都更能让你明白自己的钱去了哪。</p>
+<p>这一章的主题：认识费用，才认识市场。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img">
+<defs><marker id="gf2231-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2231-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2231-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="264" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2231-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2231-h{font-weight:600;fill:#201c18}.gf2231-m{fill:#8b8272}.gf2231-f{fill:#8b8272}.gf2231-r{fill:#8a3a24}.gf2231-t{fill:#2c4f5a}.gf2231-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2231-h gf2231-serif">市场的分工图</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">你以为在跟「市场」交易，其实是在跟一串人打交道。</text>
+<rect x="250" y="88" width="180" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="340" y="116" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="gf2231-h">你（投资者）</text>
+<rect x="70" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="135" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2231-h">经纪：代下单</text>
+<rect x="215" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="280" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2231-h">做市：报买卖价</text>
+<rect x="360" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="425" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="gf2231-h">清算：担保成交</text>
+<rect x="505" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="570" y="198" font-size="11" text-anchor="middle" fill="#a67f28" class="gf2231-h">指数：编标尺</text>
+<path d="M300,136 L135,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M340,136 L280,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M380,136 L425,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M410,136 L570,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<text x="70" y="244" font-size="12" text-anchor="start" fill="#4a443c">每一环都收一小笔费用——费用不大，复利惊人（下一张图）。</text>
+</svg><figcaption>市场的分工图：经纪、做市、清算、指数——你以为在跟市场交易，其实在跟一串人打交道。</figcaption></figure>
+<h3 id="一-一张成交背后的流水线">一 一张成交背后的流水线</h3>
+<p>把上一章的交易拆开看流水线：</p>
+<ul><li><strong>经纪</strong>：你的下单入口。它的工作是把你的单子快速、准确地送进市场——收佣金或价差；</li><li><strong>做市商</strong>：随时摆出「我买价/我卖价」的摊位，保证你想卖时有人接、想买时有人卖——赚买卖两价之间那一小格（价差）。市场越冷清，价差越宽——<strong>流动性是有价的</strong>；</li><li><strong>清算与托管</strong>：成交后担保交割、保管证券，收一点担保与保管费；</li><li><strong>指数编制</strong>：维护「整个市场」的标尺——指数基金照着它复制。</li></ul>
+<p>这套分工是人类折腾几百年的成果：它让「跟陌生人做一笔大买卖」变成几秒钟的日常。<strong>但每一环都从你那里拿走一小片</strong>——这就是本章的主题：认识费用，才认识市场。</p>
+<h3 id="二-指数基金-分工的意外产物">二 指数基金：分工的意外产物</h3>
+<p>1976 年，博格尔把指数编制「反向操作」：既然标尺已经有了，何必费劲挑股——<strong>照着标尺全部买一点</strong>，就是指数基金。它不做研究、不频繁换手、几乎没有「观点」，只承诺一件事：拿到市场平均，并把费用压到地板。</p>
+<p>当时同行讥讽这是「平庸的检查站」：帮客人拿到平均成绩有什么好骄傲的？几十年过去，数据给出了答案：<strong>长期跑赢指数的主动基金是少数</strong>——不是因为主动管理蠢，是因为主动管理本身要花研究费、换手费，这些费用在扣之前，就得先跑赢一个「零费用」的对手。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="gf2232-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2232-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2232-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2232-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2232-h{font-weight:600;fill:#201c18}.gf2232-m{fill:#8b8272}.gf2232-f{fill:#8b8272}.gf2232-r{fill:#8a3a24}.gf2232-t{fill:#2c4f5a}.gf2232-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2232-h gf2232-serif">指数基金：买下整个市场</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">不挑股票，只按标尺全部拿一点——挑错的风险就没了。</text>
+<rect x="56" y="96" width="530" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2232-h"></text>
+<text x="271.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2232-h">主动挑选</text>
+<text x="481.0" y="116" font-size="11.5" text-anchor="middle" fill="#2c4f5a" class="gf2232-h">指数持有</text>
+<rect x="56" y="126" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">动作</text>
+<text x="271.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">研究、选股、换仓</text>
+<text x="481.0" y="149.0" font-size="11.5" text-anchor="middle" fill="#4a443c">照标尺全买</text>
+<rect x="56" y="162" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">费用</text>
+<text x="271.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">研究费+换手费</text>
+<text x="481.0" y="185.0" font-size="11.5" text-anchor="middle" fill="#4a443c">几乎只有管理费</text>
+<rect x="56" y="198" width="530" height="36" rx="2" fill="none" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="111.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">输赢</text>
+<text x="271.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">可能赢市场也可能输</text>
+<text x="481.0" y="221.0" font-size="11.5" text-anchor="middle" fill="#4a443c">拿到市场平均</text>
+<text x="56" y="248" font-size="11.5" text-anchor="start" fill="#2c4f5a" class="gf2232-h">「平均」听起来平淡，长期看它跑赢大多数会挑的人——原因在下一条。</text>
+</svg><figcaption>指数基金：不挑股票，只按标尺全部拿一点。</figcaption></figure>
+<p>这里有一道精致的算术：全体投资者的平均成绩就是市场本身（扣费用前）。于是<strong>全体主动基金的平均成绩，必然等于指数减去他们的费用</strong>——这就是博格尔抓住的减法：你不需要知道谁聪明，只需要知道算术。</p>
+<h3 id="三-费用-复利账上的剪刀">三 费用：复利账上的剪刀</h3>
+<p>1% 的年费听起来是小事。放到四十年里看：同样的收益假设，两条曲线（扣与不扣）差出一大截——<strong>差掉的那截不是 1%，是那 1% 每年复利的全部后代</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img">
+<defs><marker id="gf2233-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2233-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2233-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="260" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2233-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2233-h{font-weight:600;fill:#201c18}.gf2233-m{fill:#8b8272}.gf2233-f{fill:#8b8272}.gf2233-r{fill:#8a3a24}.gf2233-t{fill:#2c4f5a}.gf2233-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2233-h gf2233-serif">1% 的年费，30 年吃掉多少</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">费用不大，但它每年都从复利的本钱上切一刀。</text>
+<polyline points="95,170 245,148 395,122 545,92 610,78" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="95,170 245,156 395,140 545,122 610,110" fill="none" stroke="#8a3a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<text x="120" y="158" font-size="10.5" text-anchor="start" fill="#2c4f5a" class="gf2233-h">无费用（示意）</text>
+<text x="240" y="172" font-size="10.5" text-anchor="start" fill="#8a3a24" class="gf2233-h">年费 1%（示意）</text>
+<text x="80" y="240" font-size="11" text-anchor="start" fill="#4a443c">同样的收益假设，四十年后两条线差出一大截——差的正是被切走的那一截。</text>
+</svg><figcaption>1% 的年费，30 年吃掉多少——剪刀每年都从复利的本钱上切一刀。</figcaption></figure>
+<p>费用的种类要认全：显性的（管理费、佣金）和隐性的（价差、换手、冲击成本）。主动换手越勤，隐性费用越高——它们不出现在账单上，只出现在成绩里。博格尔把它算成一条铁律：<strong>收益减去费用，才是你真正拿到的那部分</strong>；宣传材料只报前者，账本只认后者——他的第一只指数基金当年被讥为「平庸」，几十年后被评为「上世纪最伟大的金融发明之一」，评委的理由正是这把剪刀。</p>
+<h3 id="四-干活的人也在进化">四 干活的人也在进化</h3>
+<p>市场分工的另一端也在被技术改写。米尔格罗姆们的拍卖设计从学术走向了现实：无线电频谱、电力市场、广告位——<strong>看不见的资源找到了「吵出真话」的会场</strong>。索普式的量化则把凯利公式与统计搬进交易室：算牌的数学家发现，赌场与市场共享同一套数学。</p>
+<p>但进化有一个恒定的代价规律：<strong>一种优势被发现，就会吸引模仿者，直到利润被费用吃平。</strong> 量化、因子、另类数据，每一代「新大陆」都在几年内变成「拥挤的赛道」。市场里唯一长期稳定的盈利模式，本章已经说过了——是那一小格一小格的服务费。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 266" role="img">
+<defs><marker id="gf2234-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2234-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2234-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="266" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2234-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2234-h{font-weight:600;fill:#201c18}.gf2234-m{fill:#8b8272}.gf2234-f{fill:#8b8272}.gf2234-r{fill:#8a3a24}.gf2234-t{fill:#2c4f5a}.gf2234-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2234-h gf2234-serif">把拍卖设计用到真金白银上</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">频谱拍卖：规则改一版，同样的资源卖得更多。</text>
+<text x="230" y="86" font-size="10.5" text-anchor="middle" fill="#8b8272">示意：机制升级后收入与匹配质量双双上升</text>
+<text x="80" y="246" font-size="11.5" text-anchor="start" fill="#4a443c">米尔格罗姆们的活儿：给看不见的无线电频谱找一个「吵出真话」的会场。</text>
+</svg><figcaption>把拍卖设计用到真金白银上：规则改一版，同样的资源卖得更多。</figcaption></figure>
+<aside class="aside do"><h4>画一张你家的「流水线」</h4><p>挑家里任何一笔投资（存款、基金、保险），画出它的流水线：钱经过谁的手？每一环收多少？把显性费用和能查到的隐性费用列全。<strong>很多「看起来免费」的渠道，费用藏在价差和收益率里</strong>——找出来的过程，就是本章的实习。</p></aside>
+<details class="deep"><summary>做市商最怕什么</summary><div class="in"><p>做市商赚的是「价差」——前提是买卖两边的人彼此不认识。一旦某种消息让所有人只想往同一个方向交易（都想卖、没人想买），价差会瞬间拉宽，做市商的风险敞口暴增——极端时他们干脆收摊，市场瞬间失去流动性。1987、2020 都出现过这样的几分钟。<strong>流动性是市场最贵也最脆的商品：平时免费，危机时千金难买。</strong></p></div></details>
+<h3 id="五-一道想不通的题">五 一道想不通的题</h3>
+<p><strong>题</strong>：某平台宣传「零佣金炒股，免费用行情」。它免费给全世界用，图什么？</p>
+<p><strong>第一反应</strong>：互联网服务嘛，靠规模赚钱，正常。</p>
+<p><strong>提示</strong>：你的单子递进去之后，平台把它转给了谁？那一格买卖价差里有没有平台的份？</p>
+<p><strong>答案</strong>：「零佣金」多半意味着收入换了地方：平台把订单流卖给做市商（做市商用你的单子赚价差），或靠余额利息、行情付费增值、融资融券利息赚钱。你的费用没有消失，只是<strong>从账单搬进了价差</strong>。判断的方法本章都给了：把同一笔买卖在两个渠道的实际成交价对一对，价差就是你付的隐形佣金。</p>
+<p><strong>为什么值得做</strong>：这道题是全章的缩影——市场里的每一环都要吃饭，看懂「谁在给你干活、谁在从你身上吃饭」，才算真正进了市场。</p>
+<p><strong>亲手验一次</strong>：找同一天同一只基金在两个销售渠道的「买入确认价」或费率页对比——把差异抄下来，标一句话：这就是本章。</p>
+<h3 id="六-第二层-一张-分工与费用-总表">六 第二层：一张「分工与费用」总表</h3>
+<table><thead><tr><th>环节</th><th>干什么</th><th>收费方式</th><th>什么情况下费用变大</th></tr></thead><tbody><tr><td>经纪</td><td>递单</td><td>佣金/价差</td><td>换手越勤付越多</td></tr><tr><td>做市</td><td>摆摊保流动性</td><td>买卖价差</td><td>行情越冷清价差越宽</td></tr><tr><td>清算托管</td><td>担保与保管</td><td>托管费</td><td>资产越特殊越贵</td></tr><tr><td>指数</td><td>编标尺</td><td>授权费</td><td>定制指数比标准指数贵</td></tr><tr><td>主动管理</td><td>挑选与研究</td><td>管理费+业绩提成</td><td>永远在场，藏在成绩里</td></tr><tr><td>平台</td><td>渠道与App</td><td>订单流/利息/增值</td><td>宣传「免费」时特别要查</td></tr></tbody></table>
+<p>这张表值得存下来——以后遇到任何「新产品」，先在表里找到它的位置，费用结构就清楚了大半。</p>
+<aside class="aside shadow"><h4>替「主动管理无用论」说句话</h4><p>顺着博格尔的逻辑推到底，会得出「全市场都该买指数」的结论——但这个结论有个自我拆台的死角：如果人人都只买指数、没人做研究，价格就不再消化信息，指数的「平均」就失去了含义。市场需要一部分人持续把信息喂进去，主动管理是这套机制的「燃料费」。所以更准确的图景是：<strong>指数投资者搭了主动投资者的便车</strong>——多数人搭车，少数人开车，车才有方向。你的选择其实是在选「坐车还是开车」，前提是先掂量自己的驾驶技术。</p></aside>
+<h3 id="影响链-分工与费用改变了什么">影响链：分工与费用改变了什么</h3>
+<p>市场分工的每一步，都在重写「参与」的门槛。</p>
+<p>第一道门槛是<strong>入场费</strong>：从必须认识交易所会员，到手机开户五分钟——经纪、做市、清算的标准化，把参与门槛从「人脉」降到了「身份证」。第二道门槛是<strong>费用</strong>：佣金从千分之几降到万分之几再到零，指数费率从百分之一降到千分之几——<strong>博格尔那把剪刀，四十年剪掉了普通人参与成本的一大半</strong>。第三道门槛是<strong>知识</strong>：费用表、规则页、风险提示成了标配——本章你自己刚画过一张。</p>
+<p>一条线收束：门槛降低不保证人人赚钱，但它保证了一个更公平的起点——剩下的差距，回到第一章：规则、预期与纪律。</p>
+<h3 id="七-三个常见误解">七 三个常见误解</h3>
+<p><strong>「市场是抽象的、不和人打交道。」</strong> 市场是一群具体的人按具体规则排出来的流水线。规则（第一章）与分工（本章）才是「市场」的本体——理解市场，就是理解这张人员表和费用表。</p>
+<p><strong>「费用是小事，选对标的才重要。」</strong> 方向对了一半：标的确实重要。但费用是<strong>确定的</strong>年年都收，选对标的却是<strong>不确定的</strong>事——把确定的损失当小事、把不确定的收益当大事，是普通人账本上最常见的错位。博格尔的整套哲学就立在这句反话上。</p>
+<p><strong>「技术进步会让一切免费。」</strong> 某些环节确实趋零（佣金、行情），但另一些环节同步变贵（数据、算力、流动性供给）——费用不会消失，只会搬家。上一章「随机游走」加本章「费用剪刀」合起来，就是那句老话的金融版：<strong>天下没有免费的午餐，只有没找到账单的午餐。</strong></p>
+<aside class="aside one"><h4>一句话</h4><p>市场是一条流水线：每一环都在替你干活，每一环都收一小笔钱——看懂分工与费用的人，才算从「跟风进场」走到了「知道自己站在哪」。</p></aside>
+<p>下一章是尾声：把这一册合上，看看定价这门学问能给你什么、不能给你什么。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="约翰·博格尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">约翰·博格尔</div><div class="en">JOHN BOGLE</div><div class="yr">1929 — 2019</div><div class="q">「拿下整个市场，把费用压到地板——长期看，剩下的都是你的。」<small>1976 第一只指数基金</small></div><div class="kw"><span>指数基金</span><span>低费用</span><span>长期主义</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="爱德华·索普 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3548"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">爱德华·索普</div><div class="en">EDWARD THORP</div><div class="yr">1932 —</div><div class="q">「二十一点能算，市场也能算——但先得算清自己会输多少。」<small>1962 击败庄家</small></div><div class="kw"><span>量化投资</span><span>凯利实践</span><span>算牌</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="保罗·米尔格罗姆 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">保罗·米尔格罗姆</div><div class="en">PAUL MILGROM</div><div class="yr">1948 —</div><div class="q">「规则设计得好，价格自己会说话——拍卖是让真话浮上来的机器。」<small>2020 拍卖理论</small></div><div class="kw"><span>拍卖理论</span><span>机制设计</span><span>频谱拍卖</span></div></div></div></div></section>
+<section class="chap" id="ch9"><div class="chap-head"><div class="chap-no">尾</div><h2>金融中不给确定性，给概率</h2><p class="q">它能回答什么，不能回答什么？</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">这一册讲了八种「价」：拍卖的价、订单簿的价、期权的价、组合的价、汇率的价、预期的价、周期的价、流水的价。</p>
+<p>把它们翻过来，其实只有一句话：<strong>每一个价，都是一群人带着各自的预期、风险与费用，在同一套规则下碰出来的。</strong></p>
+<p>读完之后，如果你再看到「这个价格要涨到多少」的断言时，会先问一句「规则是什么、谁在出价、费用在哪」，这一册就成功了。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 294" role="img">
+<defs><marker id="gf2235-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2235-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2235-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="294" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2235-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2235-h{font-weight:600;fill:#201c18}.gf2235-m{fill:#8b8272}.gf2235-f{fill:#8b8272}.gf2235-r{fill:#8a3a24}.gf2235-t{fill:#2c4f5a}.gf2235-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="gf2235-h gf2235-serif">金融中能给你的，和你别向它要的</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">它给概率和结构，不给确定性和预告。</text>
+<rect x="60" y="100" width="270" height="150" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="195" y="128" font-size="14" text-anchor="middle" fill="#2c4f5a" class="gf2235-h">它能给</text>
+<text x="80" y="158" font-size="11" text-anchor="start" fill="#4a443c">· 一套拆风险的手艺</text>
+<text x="80" y="182" font-size="11" text-anchor="start" fill="#4a443c">· 看懂报价的几层透镜</text>
+<text x="80" y="206" font-size="11" text-anchor="start" fill="#4a443c">· 分散与费用的账本</text>
+<text x="80" y="230" font-size="11" text-anchor="start" fill="#4a443c">· 判断「谁在说话」的尺子</text>
+<rect x="350" y="100" width="270" height="150" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="485" y="128" font-size="14" text-anchor="middle" fill="#8a3a24" class="gf2235-h">它不能给</text>
+<text x="370" y="158" font-size="11" text-anchor="start" fill="#4a443c">· 明天的确切价格</text>
+<text x="370" y="182" font-size="11" text-anchor="start" fill="#4a443c">· 稳赚的组合</text>
+<text x="370" y="206" font-size="11" text-anchor="start" fill="#4a443c">· 永远有效的规律</text>
+<text x="370" y="230" font-size="11" text-anchor="start" fill="#4a443c">· 替你扛住的亏损</text>
+<text x="60" y="274" font-size="11.5" text-anchor="start" fill="#8a3a24" class="gf2235-h">本册不给投资建议；所有算例均为虚构示意，不构成对任何当下市场的判断。</text>
+</svg><figcaption>金融中能给你的，和你别向它要的。</figcaption></figure>
+<h3 id="一-三样可以带走的东西">一 三样可以带走的东西</h3>
+<p><strong>第一，一张「规则的清单」。</strong></p>
+<p>拍卖、订单簿、保险、期权、汇率、指数——每一种价背后都有规则。规则决定谁肯说真话、风险怎么切、预期怎么传。<strong>看懂规则，你就从「价格的关注者」变成了「机制的理解者」</strong>——这两个身份看同一份新闻，看到的是两个世界。</p>
+<p><strong>第二，一副「拆解的眼镜」。</strong></p>
+<p>任何一种价都能拆成三份：预期（他们在赌未来怎样）、风险（谁扛着波动）、费用（谁在收服务费）。第八章那张分工表加第五章的预期环，就是拆解的工具。价格大幅波动时，先拆一拆——多数时候你会发现，变的只是预期那一层。</p>
+<p><strong>第三，一条「概率的心法」。</strong></p>
+<p>市场里没有确定的事，只有概率的分布。有效市场告诉你便宜信息已被吃掉，周期章告诉你节奏存在但时点难测，费用章告诉你确定的成本长什么样——合起来是一句话：<strong>别把「可能」当「一定」，别把「平均」当「必然」，别把「历史」当「未来」。</strong></p>
+<aside class="status"><b>说清楚这条边界</b><p>本册不给投资建议、不预测价格、不出现任何在售产品；所有数字与算例均为虚构示意或已发生的历史数据。这不是免责套话——是方法本身：<strong>看懂概率的人，恰恰最清楚「预测明天」这件事的概率有多低。</strong></p></aside>
+<h3 id="二-带走五个数">二 带走五个数</h3>
+<ul><li><strong>第二价</strong>：次价密封拍卖里，照实报价不吃亏——规则设计一次，诚实多一分。</li><li><strong>2 与 1</strong>：三样里最多拿两样——不可能三角没有例外，只有不同的取舍。</li><li><strong>1%</strong>：年费看起来小，四十年后两条曲线差出一大截——剪刀天天在剪。</li><li><strong>七轮</strong>：一千人抛硬币，七轮后必然剩几个「全对」——看幸存者先看分母。</li><li><strong>2/3</strong>：有效市场研究里最扎实的结论之一——多数主动操作在扣费后跑不赢指数。（此为历史统计的大致量级，不是承诺。）</li></ul>
+<h3 id="三-这本书也有立场">三 这本书也有立场</h3>
+<p>读到这里你大概发现了：本册反复在讲「规则先于价格」「预期会自我实现」「费用在复利里放大」。</p>
+<p>这本身就是一种立场——<strong>它对一切「确定发财」的叙事保持怀疑。</strong> 拍卖让真话浮上来，坏规则让假话镀金；预期可以自我实现，也可以自我毁灭；费用小，复利大。金融的世界里，确定性的价格最贵——<strong>谁向你兜售确定性，你就用这一册的三问去盘他。</strong></p>
+<aside class="aside one"><h4>一句话</h4><p>定价这门学问给你的不是水晶球，是一台显微镜：看清规则、拆开预期、算清费用——然后，带着概率的心法走进不确定。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="尤金·法玛 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3a3f44"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">尤金·法玛</div><div class="en">EUGENE FAMA</div><div class="yr">1939 —</div><div class="q">「价格已经把公开的信息吃干净了——想靠看报纸赢市场，难。」<small>1970 有效市场</small></div><div class="kw"><span>有效市场假说</span><span>三档市场</span><span>诺奖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="沃伦·巴菲特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#424038"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">沃伦·巴菲特</div><div class="en">WARREN BUFFETT</div><div class="yr">1930 —</div><div class="q">「价格是你付的，价值是你得的；短期它是投票机，长期它是称重机。」<small>1984 超级投资者</small></div><div class="kw"><span>价值投资</span><span>投票机与称重机</span><span>长期主义</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="哈里·马科维茨 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#42424a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">哈里·马科维茨</div><div class="en">HARRY MARKOWITZ</div><div class="yr">1927 —</div><div class="q">「分散的关键不是数量，是搭配：一起跌的十个，不如一涨一跌的两个。」<small>1952 组合选择</small></div><div class="kw"><span>组合选择</span><span>均值方差</span><span>相关性</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="罗伯托·特里芬 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d423a"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M57,68 q-1,-23 21,-30 q-14,15 -15,33 z" fill="#d8bf99"/>
+<path d="M143,68 q1,-23 -21,-30 q14,15 15,33 z" fill="#d8bf99"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">罗伯托·特里芬</div><div class="en">ROBERT TRIFFIN</div><div class="yr">1911 — 1993</div><div class="q">「世界要用你的钱，你就得不停往外送——送到最后，承诺会压垮你。」<small>1960 黄金与美元危机</small></div><div class="kw"><span>特里芬难题</span><span>储备货币</span><span>布雷顿森林</span></div></div></div></div>
+<p>下一节是附录：年表、术语、索引与算例。</p></section>
+<section class="chap" id="ch10"><div class="chap-head"><div class="chap-no">附</div><h2>附录：年表、术语、索引与算例</h2><p class="q">想把这本书当成工具，从这里查</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p>本附录五节：<strong>一 方法年表</strong>、<strong>二 二十五问索引</strong>、<strong>三 二十五术语</strong>、<strong>四 组合算例与汇率机制对照</strong>、<strong>五 想继续读的清单</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 218" role="img">
+<defs><marker id="gf2236-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2236-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2236-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="218" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2236-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2236-h{font-weight:600;fill:#201c18}.gf2236-m{fill:#8b8272}.gf2236-f{fill:#8b8272}.gf2236-r{fill:#8a3a24}.gf2236-t{fill:#2c4f5a}.gf2236-g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="18" text-anchor="start" fill="#201c18" class="gf2236-h gf2236-serif">三百年，三十个坐标</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">只标与「定价」有关的节点。</text>
+<circle cx="95" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="95" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2236-h">丹尼尔·伯努利</text>
+<circle cx="210" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="210" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2236-h">巴歇利耶</text>
+<circle cx="330" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="330" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2236-h">马科维茨</text>
+<circle cx="450" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="450" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2236-h">期权定价</text>
+<circle cx="540" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="540" y="112" font-size="9.5" text-anchor="middle" fill="#8a3a24" class="gf2236-h">第一只指数基金</text>
+<circle cx="615" cy="130" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.6"/>
+<text x="615" y="154" font-size="9.5" text-anchor="middle" fill="#2c4f5a" class="gf2236-h">拍卖诺奖</text>
+<text x="80" y="196" font-size="11" text-anchor="start" fill="#4a443c">轴上的间隔不等比：离今天越近，工具越多，争论也越细。</text>
+</svg><figcaption>三百年压成一条轴：只标与「定价」有关的节点。</figcaption></figure>
+<h3 id="一-方法年表-定价的三百年">一 方法年表：定价的三百年</h3>
+<table><thead><tr><th>年代</th><th>事件</th><th>与本书哪章有关</th></tr></thead><tbody><tr><td>1738</td><td>丹尼尔·伯努利论圣彼得堡悖论：风险的期望要用效用修</td><td>二</td></tr><tr><td>1803</td><td>萨伊《政治经济学概论》</td><td>一</td></tr><tr><td>1862</td><td>朱格拉：危机是常态</td><td>六</td></tr><tr><td>1871</td><td>杰文斯《政治经济学理论》，边际革命</td><td>一</td></tr><tr><td>1900</td><td>巴歇利耶《投机理论》：随机游走</td><td>七</td></tr><tr><td>1925</td><td>康德拉季耶夫长波</td><td>六</td></tr><tr><td>1939</td><td>丁伯根：目标与工具</td><td>六</td></tr><tr><td>1952</td><td>马科维茨《组合选择》</td><td>三</td></tr><tr><td>1954</td><td>莫迪利安尼生命周期假说</td><td>五</td></tr><tr><td>1958</td><td>莫迪利安尼—米勒定理</td><td>五</td></tr><tr><td>1959</td><td>德布鲁《价值理论》</td><td>一</td></tr><tr><td>1960</td><td>特里芬难题成文</td><td>四</td></tr><tr><td>1961</td><td>蒙代尔最优货币区</td><td>四</td></tr><tr><td>1964</td><td>夏普 CAPM</td><td>三</td></tr><tr><td>1969</td><td>格兰杰因果</td><td>六</td></tr><tr><td>1970</td><td>法玛有效市场三档</td><td>七</td></tr><tr><td>1971</td><td>布雷顿森林脱钩</td><td>四</td></tr><tr><td>1973</td><td>布莱克—斯科尔斯—默顿期权定价</td><td>二</td></tr><tr><td>1976</td><td>博格尔创立第一只指数基金</td><td>八</td></tr><tr><td>1984</td><td>巴菲特「超级投资者」演讲</td><td>七</td></tr><tr><td>1987</td><td>全球股灾：波动超出现有模型</td><td>七</td></tr><tr><td>1994</td><td>同步多价拍卖用于频谱</td><td>八</td></tr><tr><td>2000—2001</td><td>长期资本与互联网泡沫（金融下册详述）</td><td>五</td></tr><tr><td>2013</td><td>希勒与法玛同届诺奖：两种视角并列授勋</td><td>五、七</td></tr><tr><td>2020</td><td>米尔格罗姆—威尔逊拍卖理论诺奖</td><td>一、八</td></tr></tbody></table>
+<h3 id="二-二十五问索引">二 二十五问索引</h3>
+<table><thead><tr><th>问</th><th>章</th></tr></thead><tbody><tr><td>价格是查出来的还是碰出来的？</td><td>序</td></tr><tr><td>四种拍卖各在什么场合用？</td><td>一</td></tr><tr><td>订单簿里成交价落在哪一档？</td><td>一</td></tr><tr><td>边际定价说的是什么？</td><td>一</td></tr><tr><td>一般均衡「存在」意味着什么？</td><td>一</td></tr><tr><td>风险切薄的底气是什么？</td><td>二</td></tr><tr><td>期权卖的到底是什么？</td><td>二</td></tr><tr><td>无套利为什么是定价地基？</td><td>二</td></tr><tr><td>相关性怎么决定分散成色？</td><td>三</td></tr><tr><td>市场为哪种风险付钱？</td><td>三</td></tr><tr><td>凯利公式管的是什么？</td><td>三</td></tr><tr><td>汇率由什么决定？</td><td>四</td></tr><tr><td>布雷顿森林的塔是怎么搭的？</td><td>四</td></tr><tr><td>特里芬难题卡在哪？</td><td>四</td></tr><tr><td>不可能三角是哪三角？</td><td>四</td></tr><tr><td>预期怎么自我实现？</td><td>五</td></tr><tr><td>市场先生是谁的比喻？</td><td>五</td></tr><tr><td>MM 定理为什么是尺子？</td><td>五</td></tr><tr><td>朱格拉周期的节拍是什么？</td><td>六</td></tr><tr><td>政策为什么总治过头？</td><td>六</td></tr><tr><td>格兰杰因果说了什么？</td><td>六</td></tr><tr><td>有效市场三档怎么用？</td><td>七</td></tr><tr><td>幸存者偏差怎么防？</td><td>七</td></tr><tr><td>指数基金赢在哪？</td><td>八</td></tr><tr><td>「零佣金」的钱从哪来？</td><td>八</td></tr></tbody></table>
+<h3 id="三-二十五术语">三 二十五术语</h3>
+<table><thead><tr><th>术语</th><th>一句话解释</th><th>章</th></tr></thead><tbody><tr><td>价格发现</td><td>让出价过程替你搜集信息</td><td>一</td></tr><tr><td>英式拍卖</td><td>公开加价，价高者得</td><td>一</td></tr><tr><td>次价密封</td><td>付第二高价，照实写不吃亏</td><td>一</td></tr><tr><td>订单簿</td><td>买卖挂单相撞的交易所内页</td><td>一</td></tr><tr><td>边际定价</td><td>最后一单位定全价</td><td>一</td></tr><tr><td>一般均衡</td><td>所有市场同时出清的状态</td><td>一</td></tr><tr><td>大数定律</td><td>人多出准：个体随机，总量可算</td><td>二</td></tr><tr><td>期权</td><td>权利与义务分离的合约</td><td>二</td></tr><tr><td>权利金</td><td>买权利付出的、封顶的损失</td><td>二</td></tr><tr><td>无套利</td><td>同样的东西不能有两个价</td><td>二</td></tr><tr><td>相关性</td><td>两个篮子同涨同跌的程度</td><td>三</td></tr><tr><td>风险溢价</td><td>市场为承担波动付的补偿</td><td>三</td></tr><tr><td>凯利公式</td><td>押注比例与长期增长的峰</td><td>三</td></tr><tr><td>汇率</td><td>两种货币互相报价的价</td><td>四</td></tr><tr><td>布雷顿森林</td><td>美元钉金、各国钉美元的塔</td><td>四</td></tr><tr><td>特里芬难题</td><td>储备货币国自身的死结</td><td>四</td></tr><tr><td>不可能三角</td><td>汇率、资本、货币三选二</td><td>四</td></tr><tr><td>自我实现</td><td>预期引发行动、行动成真预言</td><td>五</td></tr><tr><td>市场先生</td><td>情绪化报价者的比喻</td><td>五</td></tr><tr><td>生命周期假说</td><td>拿一生收入安排今天消费</td><td>五</td></tr><tr><td>朱格拉周期</td><td>十年一波的投资脉搏</td><td>六</td></tr><tr><td>长波</td><td>五十年一波的技术换血</td><td>六</td></tr><tr><td>随机游走</td><td>每一步独立，猜方向没用</td><td>七</td></tr><tr><td>有效市场</td><td>价格已消化可得信息</td><td>七</td></tr><tr><td>指数基金</td><td>照标尺全买、费用压到地板</td><td>八</td></tr></tbody></table>
+<h3 id="四-组合算例与汇率机制对照">四 组合算例与汇率机制对照</h3>
+<p><strong>组合算例（虚构示意）</strong>：一万元本金，两种放法，五年假设——</p>
+<table><thead><tr><th>放法</th><th>第 1 年</th><th>第 2 年</th><th>第 3 年</th><th>第 4 年</th><th>第 5 年</th><th>五年累计</th></tr></thead><tbody><tr><td>单押（好年景）</td><td>10000</td><td>12000</td><td>14400</td><td>17280</td><td>20736</td><td>约 +107%</td></tr><tr><td>分散（平稳）</td><td>10000</td><td>10800</td><td>11664</td><td>12597</td><td>13605</td><td>约 +36%</td></tr><tr><td>单押（坏年景插一场 50% 回撤）</td><td>10000</td><td>12000</td><td>6000</td><td>6600</td><td>7260</td><td>−27%</td></tr></tbody></table>
+<p>单押的五年方差大得多：好剧本翻倍，坏剧本腰斩。分散的五年平淡，但<strong>任何一年都不出局</strong>——这是马科维茨、凯利、博格尔三条线共同的落点。</p>
+<p><strong>汇率机制对照</strong>：</p>
+<table><thead><tr><th>机制</th><th>例子类型</th><th>汇率形状</th><th>主要代价</th></tr></thead><tbody><tr><td>金本位</td><td>历史方案</td><td>长期钉死</td><td>危机时被锚勒住</td></tr><tr><td>固定钉住</td><td>钉某大国</td><td>平时直线</td><td>储备耗尽时跳变</td></tr><tr><td>管理浮动</td><td>多数大国</td><td>区间内波动</td><td>干预成本与预期差</td></tr><tr><td>自由浮动</td><td>少数发达体</td><td>天天动</td><td>企业要会套保</td></tr><tr><td>使用外币</td><td>极端失稳国家</td><td>无本币</td><td>交出货币主权</td></tr></tbody></table>
+<h3 id="五-想继续读的清单">五 想继续读的清单</h3>
+<ul><li><strong>《漫步华尔街》</strong>，伯顿·马尔基尔——本册第七章的展开版。</li><li><strong>《与天为敌》</strong>，彼得·伯恩斯坦——风险如何被驯服的五百年史。</li><li><strong>《聪明的投资者》</strong>，本杰明·格雷厄姆——「市场先生」的出处。</li><li><strong>《非理性繁荣》</strong>，罗伯特·希勒——叙事与价格的第一手数据。</li><li><strong>《赢得输家的游戏》</strong>，查尔斯·埃利斯——费用与指数化的算术。</li><li><strong>《当代金融危机》相关章节，或《这次不一样》</strong>，莱因哈特与罗格夫——为金融下册预习。</li><li><strong>《拍卖理论与机制设计》入门文献</strong>——米尔格罗姆诺奖演讲的科普转述版。</li><li><strong>《金融的解释》</strong>，王巍/或任一本严肃的金融史通识——中文语境的补充视角。</li></ul>
+<p>读完想接着看的：<strong>《泡沫为什么总会破？》</strong>——本册的预期环、周期律、费用账，在那一场场崩盘里全部登场。</p></section>
+<div class="footer">
+  <p><b>《明天的价格今天怎么定？》</b>· 第二十三册 金融中卷 · 全本 · 序章至附录</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>tools/bookkit.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

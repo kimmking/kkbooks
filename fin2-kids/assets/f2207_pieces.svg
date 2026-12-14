@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="252" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">风险切薄了才敢接</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">一人扛一艘船的风险扛不动；一百人各扛一板，就扛得动。</text>
+<rect x="70" y="96" width="200" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="170" y="126" font-size="13.5" text-anchor="middle" fill="#8a3a24" class="h">不切</text>
+<text x="90" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">船主一人扛：一条船沉了，全</text>
+<text x="90" y="169" font-size="10.5" text-anchor="start" fill="#4a443c">家破产。没人敢接。</text>
+<rect x="410" y="96" width="200" height="110" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.6"/>
+<text x="510" y="126" font-size="13.5" text-anchor="middle" fill="#2c4f5a" class="h">切成一百份</text>
+<text x="430" y="152" font-size="10.5" text-anchor="start" fill="#4a443c">一百个货主各担一份：谁家都</text>
+<text x="430" y="169" font-size="10.5" text-anchor="start" fill="#4a443c">伤不到筋骨，有人愿意接。</text>
+<path d="M272,151 L408,151" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="70" y="232" font-size="12" text-anchor="start" fill="#8a3a24" class="h">保险、期货、期权，全是「切」的手艺——切的对象各不相同。</text>
+</svg>

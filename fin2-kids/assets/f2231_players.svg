@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="264" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="48" font-size="19" text-anchor="start" fill="#201c18" class="h serif">市场的分工图</text>
+<text x="56" y="68" font-size="12" text-anchor="start" fill="#8b8272">你以为在跟「市场」交易，其实是在跟一串人打交道。</text>
+<rect x="250" y="88" width="180" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="340" y="116" font-size="12.5" text-anchor="middle" fill="#8a3a24" class="h">你（投资者）</text>
+<rect x="70" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="135" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">经纪：代下单</text>
+<rect x="215" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="280" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">做市：报买卖价</text>
+<rect x="360" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.4"/>
+<text x="425" y="198" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">清算：担保成交</text>
+<rect x="505" y="170" width="130" height="48" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.4"/>
+<text x="570" y="198" font-size="11" text-anchor="middle" fill="#a67f28" class="h">指数：编标尺</text>
+<path d="M300,136 L135,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M340,136 L280,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M380,136 L425,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M410,136 L570,170" fill="none" stroke="#d9d0bd" stroke-width="1.3" stroke-linecap="round"/>
+<text x="70" y="244" font-size="12" text-anchor="start" fill="#4a443c">每一环都收一小笔费用——费用不大，复利惊人（下一张图）。</text>
+</svg>
