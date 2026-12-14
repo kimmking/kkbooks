@@ -50,6 +50,9 @@ EXTRA = [
     ("book-posters.html",       "book-posters.html",       "十六册逐册海报"),
     ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "十六册主题与收束金句速查表"),
     ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 三页，带书签）"),
+    ("poster-batch3.html",      "poster-batch3.html",      "第三批竖版海报（历史/政治/法律）"),
+    ("poster-batch3.png",       "poster-batch3.png",       ""),
+    ("poster-batch3.pdf",       "poster-batch3.pdf",       ""),
 ]
 EXTRA += [(f"poster-{k}.html", f"poster-{k}.html", "") for k in ("first", "second", "third", "all")]
 EXTRA += [(f"poster-{k}.png", f"poster-{k}.png", "") for k in ("first", "second", "third", "all")]
@@ -72,7 +75,7 @@ def extra_card(href: str, kicker: str, title: str, desc: str, cta: str) -> str:
 
 EXTRAS_SECTION = """
   <section id="extras">
-    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报二十张 · A4 速查表三页</p></div>
+    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报二十张 · 第三批竖版主视觉 · A4 速查表三页</p></div>
     <div class="grid">
 @@XCARDS@@
     </div>
@@ -139,6 +142,9 @@ def build() -> None:
         extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 三页）",
                    "带书签目录，直接打印或归档；作者 kimmking。",
                    "下载 PDF"),
+        extra_card("poster-batch3.html", "海报 · 第三批", "人怎么一起活 · 竖版主视觉",
+                   "历史 / 政治 / 法律：同一个问法的三次追问。A4 竖版，可打印。",
+                   "看海报"),
     ]
 
     page = (PAGE_TEMPLATE
