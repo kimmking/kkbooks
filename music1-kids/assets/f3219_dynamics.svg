@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="336" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">同一旋律的三种说法</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">独奏细语、室内乐交谈、全乐队宣言。</text>
+<rect x="80" y="105" width="43.0" height="26" rx="13.0" fill="none" stroke="#d9d0bd" stroke-width="1"/><text x="101.5" y="122.14" font-size="11.5" text-anchor="middle" fill="#2c4f5a">独奏</text>
+<rect x="180" y="100" width="420" height="40" rx="3" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.2"/>
+<path d="M181.6,108 v24" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="390.0" y="122.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">p 像贴着耳朵说话</text>
+<rect x="80" y="161" width="54.5" height="26" rx="13.0" fill="none" stroke="#d9d0bd" stroke-width="1"/><text x="107.25" y="178.14" font-size="11.5" text-anchor="middle" fill="#a67f28">室内乐</text>
+<rect x="180" y="156" width="420" height="40" rx="3" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.2"/>
+<path d="M181.6,164 v24" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="390.0" y="178.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">mp 像围炉交谈</text>
+<rect x="80" y="217" width="54.5" height="26" rx="13.0" fill="none" stroke="#d9d0bd" stroke-width="1"/><text x="107.25" y="234.14" font-size="11.5" text-anchor="middle" fill="#8a3a24">全乐队</text>
+<rect x="180" y="212" width="420" height="40" rx="3" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.2"/>
+<path d="M181.6,220 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="390.0" y="234.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">f 像从山顶喊出去</text>
+<text x="56" y="286" font-size="10" text-anchor="start" fill="#4a443c">力度记号不是「音量旋钮」，是「语气词」——每种强法的感觉都不同。</text>
+<text x="56" y="312" font-size="10" text-anchor="start" fill="#8b8272">物理的一层：越用力泛音越强——声音不但变大，还变亮。</text>
+</svg>

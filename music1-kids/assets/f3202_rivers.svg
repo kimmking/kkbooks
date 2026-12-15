@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="392" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">音乐的两条大河</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一条把音高做成学问，一条把节奏传在身体里。</text>
+<path d="M80,320 Q220,220 360,150" fill="none" stroke="#8a3a24" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M80,340 Q260,300 440,170" fill="none" stroke="#2c4f5a" stroke-width="3" marker-end="url(#ar)"/>
+<text x="370" y="142" font-size="10.5" text-anchor="start" fill="#8a3a24">音高之河：音阶·和声·乐谱</text>
+<text x="450" y="162" font-size="10.5" text-anchor="start" fill="#2c4f5a">节奏之河：鼓语·口传·即兴</text>
+<text x="90" y="338" font-size="10" text-anchor="start" fill="#4a443c">源头：身体与声音</text>
+<text x="56" y="370" font-size="10" text-anchor="start" fill="#4a443c">两条河不分高低——只是把聪明用在了不同的地方。</text>
+</svg>

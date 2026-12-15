@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="250" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">共鸣的接力</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">四站接力，声音才走到你的耳朵。</text>
+<rect x="60.0" y="110" width="91.2" height="46" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M61.6,118 v30" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="105.6" y="135.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">弦的微振</text>
+<path d="M154.2,133.0 L174.2,133.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="177.2" y="110" width="91.2" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M178.79999999999998,118 v30" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="222.79999999999998" y="135.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">面板接收</text>
+<path d="M271.4,133.0 L291.4,133.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="294.4" y="110" width="91.2" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M296.0,118 v30" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="135.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">箱体放大</text>
+<path d="M388.59999999999997,133.0 L408.59999999999997,133.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="411.6" y="110" width="91.2" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M413.20000000000005,118 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="457.20000000000005" y="135.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">空气传播</text>
+<path d="M505.8,133.0 L525.8,133.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="528.8" y="110" width="91.2" height="46" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M530.4,118 v30" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="574.4" y="135.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">你的耳朵</text>
+<text x="56" y="200" font-size="10" text-anchor="start" fill="#4a443c">振动体本身的声音很小——共鸣箱是乐器的「第二副声带」。</text>
+<text x="56" y="226" font-size="10" text-anchor="start" fill="#8b8272">最后一棒常被忽略：房间也是共鸣体——同一把琴在不同空间「声音不一样」。</text>
+</svg>

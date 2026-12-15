@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">曲式与期待</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">素材出现 → 重复巩固 → 变化惊喜——三条基本手法。</text>
+<rect x="90.0" y="116" width="105.5" height="46" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M91.6,124 v30" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="142.75" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">出现</text>
+<path d="M198.5,139.0 L218.5,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="221.5" y="116" width="105.5" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M223.1,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="274.25" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">重复</text>
+<path d="M330.0,139.0 L350.0,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="353.0" y="116" width="105.5" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M354.6,124 v30" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="405.75" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">变化</text>
+<path d="M461.5,139.0 L481.5,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="484.5" y="116" width="105.5" height="46" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M486.1,124 v30" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="537.25" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">再现/回收</text>
+<text x="56" y="206" font-size="10" text-anchor="start" fill="#4a443c">重复是记忆的锚：越规律越安心，太久就盼变化——火候就是曲式。</text>
+<text x="56" y="232" font-size="10" text-anchor="start" fill="#8b8272">第四种处理：不回应——期待被吊着，永远不给（悬疑配乐的核心手法）。</text>
+</svg>

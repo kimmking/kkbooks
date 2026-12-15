@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="270" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">奏鸣曲式三步走</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">呈示（亮牌）→ 展开（拆牌重组）→ 再现（言和回家）。</text>
+<rect x="120.0" y="110" width="129.33333333333334" height="52" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M121.6,118 v36" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="184.66666666666669" y="138.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">呈示部</text>
+<path d="M252.33333333333334,136.0 L272.33333333333337,136.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="275.33333333333337" y="110" width="129.33333333333334" height="52" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M276.9333333333334,118 v36" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.00000000000006" y="138.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">展开部</text>
+<path d="M407.66666666666674,136.0 L427.66666666666674,136.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="430.6666666666667" y="110" width="129.33333333333334" height="52" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M432.2666666666667,118 v36" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="495.33333333333337" y="138.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">再现部</text>
+<text x="184.66666666666669" y="190" font-size="9.5" text-anchor="middle" fill="#4a443c">第一主题立门面</text>
+<text x="184.66666666666669" y="206" font-size="9.5" text-anchor="middle" fill="#4a443c">第二主题唱反调</text>
+<text x="340.00000000000006" y="190" font-size="9.5" text-anchor="middle" fill="#4a443c">主题拆开、重组、</text>
+<text x="340.00000000000006" y="206" font-size="9.5" text-anchor="middle" fill="#4a443c">推到陌生的调里吵架</text>
+<text x="495.33333333333337" y="190" font-size="9.5" text-anchor="middle" fill="#4a443c">两个主题回到</text>
+<text x="495.33333333333337" y="206" font-size="9.5" text-anchor="middle" fill="#4a443c">统一的调里言和</text>
+<text x="56" y="246" font-size="10" text-anchor="start" fill="#4a443c">期待被准时喂养：贝多芬把展开部越写越长——「存款」越多，「利息」越足。</text>
+</svg>

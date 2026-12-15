@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">乐器四大家族</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">同一张乐谱，四种长相——振动体决定音色。</text>
+<rect x="66" y="100" width="128" height="120" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M67.6,108 v104" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="130.0" y="142.83" font-size="14" text-anchor="middle" fill="#201c18" class="h">弦</text>
+<text x="130.0" y="163.08" font-size="12.5" text-anchor="middle" fill="#4a443c">小提琴</text>
+<text x="130.0" y="183.33" font-size="12.5" text-anchor="middle" fill="#4a443c">…</text>
+<rect x="208" y="100" width="128" height="120" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M209.6,108 v104" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="272.0" y="142.83" font-size="14" text-anchor="middle" fill="#201c18" class="h">管</text>
+<text x="272.0" y="163.08" font-size="12.5" text-anchor="middle" fill="#4a443c">笛</text>
+<text x="272.0" y="183.33" font-size="12.5" text-anchor="middle" fill="#4a443c">…</text>
+<rect x="350" y="100" width="128" height="120" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M351.6,108 v104" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="414.0" y="142.83" font-size="14" text-anchor="middle" fill="#201c18" class="h">膜</text>
+<text x="414.0" y="163.08" font-size="12.5" text-anchor="middle" fill="#4a443c">鼓族</text>
+<text x="414.0" y="183.33" font-size="12.5" text-anchor="middle" fill="#4a443c">…</text>
+<rect x="492" y="100" width="128" height="120" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M493.6,108 v104" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="556.0" y="142.83" font-size="14" text-anchor="middle" fill="#201c18" class="h">簧</text>
+<text x="556.0" y="163.08" font-size="12.5" text-anchor="middle" fill="#4a443c">口琴</text>
+<text x="556.0" y="183.33" font-size="12.5" text-anchor="middle" fill="#4a443c">…</text>
+<text x="56" y="250" font-size="10" text-anchor="start" fill="#4a443c">弦的歌唱、管的呼吸、膜的打击、簧的说白——振动方式不同，长相就不同。</text>
+<text x="56" y="276" font-size="10" text-anchor="start" fill="#8b8272">键盘不是第五族：它是「演奏系统」，接到哪族就是哪族。</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="250" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">带回家的组织地图</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">挑音 → 叠音 → 排时间 → 调说法 → 换账本。</text>
+<rect x="70.0" y="116" width="87.2" height="46" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,124 v30" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="113.6" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">挑音</text>
+<path d="M160.2,139.0 L180.2,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="183.2" y="116" width="87.2" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M184.79999999999998,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="226.79999999999998" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">叠音</text>
+<path d="M273.4,139.0 L293.4,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="296.4" y="116" width="87.2" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M298.0,124 v30" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">排时间</text>
+<path d="M386.59999999999997,139.0 L406.59999999999997,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="409.6" y="116" width="87.2" height="46" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M411.20000000000005,124 v30" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="453.20000000000005" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">调说法</text>
+<path d="M499.8,139.0 L519.8,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="522.8" y="116" width="87.2" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M524.4,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="566.4" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">换账本</text>
+<text x="113.6" y="186" font-size="9.5" text-anchor="middle" fill="#8b8272">音阶与律制</text>
+<text x="226.79999999999998" y="186" font-size="9.5" text-anchor="middle" fill="#8b8272">和声与对位</text>
+<text x="340.0" y="186" font-size="9.5" text-anchor="middle" fill="#8b8272">曲式与节奏</text>
+<text x="453.20000000000005" y="186" font-size="9.5" text-anchor="middle" fill="#8b8272">力度与配器</text>
+<text x="566.4" y="186" font-size="9.5" text-anchor="middle" fill="#8b8272">二十世纪</text>
+<text x="56" y="226" font-size="10" text-anchor="start" fill="#4a443c">五种组织层层递进——看见「安排」，感受还是你的，判断也是你的。</text>
+</svg>

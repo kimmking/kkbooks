@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="290" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">变奏的四张牌</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">骨架不动，衣裳常新——认得出才算变奏。</text>
+<rect x="70" y="104" width="124" height="96" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,112 v80" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="132.0" y="144.515" font-size="12" text-anchor="middle" fill="#201c18" class="h">换和声</text>
+<text x="132.0" y="164.765" font-size="12.5" text-anchor="middle" fill="#4a443c">颜色变了</text>
+<rect x="210" y="104" width="124" height="96" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M211.6,112 v80" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="272.0" y="144.515" font-size="12" text-anchor="middle" fill="#201c18" class="h">换节奏</text>
+<text x="272.0" y="164.765" font-size="12.5" text-anchor="middle" fill="#4a443c">步态变了</text>
+<rect x="350" y="104" width="124" height="96" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M351.6,112 v80" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="412.0" y="144.515" font-size="12" text-anchor="middle" fill="#201c18" class="h">换音区</text>
+<text x="412.0" y="164.765" font-size="12.5" text-anchor="middle" fill="#4a443c">高度变了</text>
+<rect x="490" y="104" width="124" height="96" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M491.6,112 v80" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="552.0" y="144.515" font-size="12" text-anchor="middle" fill="#201c18" class="h">换音色</text>
+<text x="552.0" y="164.765" font-size="12.5" text-anchor="middle" fill="#4a443c">说话人换了</text>
+<text x="56" y="240" font-size="10" text-anchor="start" fill="#4a443c">规则：四张牌可以同时出，但必须留一张不动——「全部都变」等于「全都没变过」。</text>
+<text x="56" y="266" font-size="10" text-anchor="start" fill="#8b8272">中国的加花变奏：线条不变，装饰越加越密——动的是枝叶，不动的是树干。</text>
+</svg>

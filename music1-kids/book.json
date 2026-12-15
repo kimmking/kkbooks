@@ -1,0 +1,576 @@
+{
+ "title": "为什么这几个音一起响就好听？",
+ "sub": "从一根弦到十二平均律 · 25 个关于「声音组织」的问题",
+ "vol": "第三十三册 · 音乐上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "这几个音",
+ "coverB": "一起响，为什么好听？",
+ "meta": "第三十三册 · 音乐上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条组织线",
+ "out": "music1",
+ "footer": "<b>《为什么这几个音一起响就好听？》</b>· 第三十三册 音乐上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "aristoxenus": {
+   "nm": "阿里斯多克塞诺斯",
+   "en": "ARISTOXENUS",
+   "yr": "约前 4 世纪",
+   "robe": "#8a3a24",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "旋律的裁判是耳朵，不是尺子。",
+   "qs": "古希腊 《和声论》",
+   "kw": [
+    "和声学",
+    "听觉",
+    "古希腊"
+   ]
+  },
+  "boethius": {
+   "nm": "波爱修斯",
+   "en": "BOETHIUS",
+   "yr": "约 480 — 524",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把希腊的音乐数学，原封搬进中世纪的书房。",
+   "qs": "约 500 《音乐原理》",
+   "kw": [
+    "音乐数学",
+    "中世纪",
+    "传承"
+   ]
+  },
+  "guidoda": {
+   "nm": "圭多·达雷佐",
+   "en": "GUIDO OF AREZZO",
+   "yr": "约 991 — 约 1033",
+   "robe": "#7a5f20",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "画上一条线，音高就有了住址。",
+   "qs": "约 1025 《微谈》",
+   "kw": [
+    "记谱",
+    "线谱",
+    "唱名"
+   ]
+  },
+  "jikang": {
+   "nm": "嵇康",
+   "en": "JI KANG",
+   "yr": "约 223 — 262",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "声无哀乐——声音本身，不携带喜怒。",
+   "qs": "魏 《声无哀乐论》",
+   "kw": [
+    "声无哀乐",
+    "古琴",
+    "美学"
+   ]
+  },
+  "zhuzaizai": {
+   "nm": "朱载堉",
+   "en": "ZHU ZAIYU",
+   "yr": "1536 — 1611",
+   "robe": "#24444e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "把八十三位算到底，十二个半音就平均了。",
+   "qs": "1584 《律学新说》",
+   "kw": [
+    "十二平均律",
+    "数学",
+    "律学"
+   ]
+  },
+  "palestrina": {
+   "nm": "帕莱斯特里那",
+   "en": "PALESTRINA",
+   "yr": "约 1525 — 1594",
+   "robe": "#a67f28",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "复调织得又密又清，词还能一个字一个字听清。",
+   "qs": "文艺复兴 复调",
+   "kw": [
+    "复调",
+    "教会",
+    "对位"
+   ]
+  },
+  "josquin": {
+   "nm": "若斯坎",
+   "en": "JOSQUIN DES PREZ",
+   "yr": "约 1450 — 1521",
+   "robe": "#8a3a24",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "把旋律交给每一只声部轮流唱。",
+   "qs": "文艺复兴 模仿对位",
+   "kw": [
+    "模仿",
+    "复调",
+    "主题"
+   ]
+  },
+  "zalino": {
+   "nm": "焦塞弗·扎利诺",
+   "en": "GIOSEFFO ZARLINO",
+   "yr": "1517 — 1590",
+   "robe": "#1f3b44",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "和声的理论，第一次有了自己的书。",
+   "qs": "1558 《和声规范》",
+   "kw": [
+    "和声理论",
+    "纯律",
+    "威尼斯"
+   ]
+  },
+  "vivaldi": {
+   "nm": "维瓦尔第",
+   "en": "ANTONIO VIVALDI",
+   "yr": "1678 — 1741",
+   "robe": "#a67f28",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "快—慢—快，协奏曲的骨架，三步就站住了。",
+   "qs": "巴洛克 协奏曲",
+   "kw": [
+    "协奏曲",
+    "三乐章",
+    "巴洛克"
+   ]
+  },
+  "bach": {
+   "nm": "巴赫",
+   "en": "J. S. BACH",
+   "yr": "1685 — 1750",
+   "robe": "#6e2f1e",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "十二个调都走一遍，每个调都住着规矩。",
+   "qs": "1722 《平均律键盘曲集》",
+   "kw": [
+    "平均律",
+    "赋格",
+    "对位"
+   ]
+  },
+  "rameau": {
+   "nm": "让-菲利普·拉莫",
+   "en": "JEAN-PHILIPPE RAMEAU",
+   "yr": "1683 — 1764",
+   "robe": "#2c4f5a",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "和弦住在泛音列里——和声有物理的根。",
+   "qs": "1722 《和声论》",
+   "kw": [
+    "和声论",
+    "泛音",
+    "主功能"
+   ]
+  },
+  "fux": {
+   "nm": "约翰·约瑟夫·福克斯",
+   "en": "J. J. FUX",
+   "yr": "1660 — 1741",
+   "robe": "#7a5f20",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "一对一、二对一——对位法，从最简单的步子学起。",
+   "qs": "1725 《艺术津梁》",
+   "kw": [
+    "对位法",
+    "固定旋律",
+    "教学"
+   ]
+  },
+  "haydn": {
+   "nm": "海顿",
+   "en": "J. HAYDN",
+   "yr": "1732 — 1809",
+   "robe": "#7c3220",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "奏鸣曲式：出发、离题、回家——一听就懂的旅程。",
+   "qs": "古典主义 奏鸣曲式",
+   "kw": [
+    "奏鸣曲式",
+    "交响曲",
+    "弦乐四重奏"
+   ]
+  },
+  "mozart": {
+   "nm": "莫扎特",
+   "en": "W. A. MOZART",
+   "yr": "1756 — 1791",
+   "robe": "#24444e",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "意料之外，情理之中——期待被宠得刚刚好。",
+   "qs": "古典主义 旋律",
+   "kw": [
+    "旋律",
+    "歌剧",
+    "古典"
+   ]
+  },
+  "beethoven": {
+   "nm": "贝多芬",
+   "en": "L. v. BEETHOVEN",
+   "yr": "1770 — 1827",
+   "robe": "#a67f28",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "三个音符撞开门——动机再小，也能扛起一整部交响曲。",
+   "qs": "1808 第五交响曲",
+   "kw": [
+    "动机发展",
+    "交响曲",
+    "曲式扩张"
+   ]
+  },
+  "schubert": {
+   "nm": "舒伯特",
+   "en": "F. SCHUBERT",
+   "yr": "1797 — 1828",
+   "robe": "#8a3a24",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "调性一转，房间换了颜色——旋律还要接着唱。",
+   "qs": "浪漫主义 艺术歌曲",
+   "kw": [
+    "艺术歌曲",
+    "转调",
+    "旋律"
+   ]
+  },
+  "chopin": {
+   "nm": "肖邦",
+   "en": "F. CHOPIN",
+   "yr": "1810 — 1849",
+   "robe": "#2c4f5a",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "左手守着节拍，右手自由呼吸——弹性速度的课堂。",
+   "qs": "浪漫主义 钢琴",
+   "kw": [
+    "弹性速度",
+    "钢琴",
+    "夜曲"
+   ]
+  },
+  "brahms": {
+   "nm": "勃拉姆斯",
+   "en": "J. BRAHMS",
+   "yr": "1833 — 1897",
+   "robe": "#7a5f20",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "一个小动机，长成一个大房间——发展是骨架。",
+   "qs": "浪漫主义 发展",
+   "kw": [
+    "动机发展",
+    "变奏",
+    "结构"
+   ]
+  },
+  "wagner": {
+   "nm": "瓦格纳",
+   "en": "R. WAGNER",
+   "yr": "1813 — 1883",
+   "robe": "#6e2f1e",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "主旋律跟着角色走——谁一出场，乐队先喊出名字。",
+   "qs": "浪漫主义 主导动机",
+   "kw": [
+    "主导动机",
+    "歌剧",
+    "半音和声"
+   ]
+  },
+  "berlioz": {
+   "nm": "柏辽兹",
+   "en": "H. BERLIOZ",
+   "yr": "1803 — 1869",
+   "robe": "#2c4f5a",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "乐队是一块调色板——每种乐器一个想法。",
+   "qs": "1844 配器法",
+   "kw": [
+    "配器",
+    "管弦乐队",
+    "音色"
+   ]
+  },
+  "debussy": {
+   "nm": "德彪西",
+   "en": "C. DEBUSSY",
+   "yr": "1862 — 1918",
+   "robe": "#8a6a22",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "和弦不排队，先听颜色再说别的。",
+   "qs": "印象主义 和声色彩",
+   "kw": [
+    "色彩和声",
+    "全音阶",
+    "印象"
+   ]
+  },
+  "ravel": {
+   "nm": "拉威尔",
+   "en": "M. RAVEL",
+   "yr": "1875 — 1937",
+   "robe": "#8a3a24",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一条旋律，十五分钟，只做一件事：越奏越响。",
+   "qs": "1928 波莱罗",
+   "kw": [
+    "配器",
+    "渐强",
+    "重复"
+   ]
+  },
+  "schoenberg": {
+   "nm": "勋伯格",
+   "en": "A. SCHOENBERG",
+   "yr": "1874 — 1951",
+   "robe": "#2c4f5a",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "十二个音一律平等——谁也不许当家。",
+   "qs": "1923 十二音技法",
+   "kw": [
+    "十二音",
+    "无调性",
+    "序列"
+   ]
+  },
+  "stravinsky": {
+   "nm": "斯特拉文斯基",
+   "en": "I. STRAVINSKY",
+   "yr": "1882 — 1971",
+   "robe": "#7a5f20",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "节奏不当伴奏了，自己站出来当主角。",
+   "qs": "1913 春之祭",
+   "kw": [
+    "节奏",
+    "原始主义",
+    "重音"
+   ]
+  },
+  "messiaen": {
+   "nm": "奥利维埃·梅西安",
+   "en": "O. MESSIAEN",
+   "yr": "1908 — 1992",
+   "robe": "#8a3a24",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "有限的调式，无限的方式——限制是自由的朋友。",
+   "qs": "20世纪 调式",
+   "kw": [
+    "有限移位调式",
+    "节奏值",
+    "鸟鸣"
+   ]
+  },
+  "boulez": {
+   "nm": "皮埃尔·布列兹",
+   "en": "P. BOULEZ",
+   "yr": "1925 — 2016",
+   "robe": "#1f3b44",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "序列不只管音高，音色、力度、时值都进账本。",
+   "qs": "20世纪 总体序列",
+   "kw": [
+    "总体序列",
+    "先锋",
+    "结构"
+   ]
+  },
+  "schenker": {
+   "nm": "海因里希·申克",
+   "en": "H. SCHENKER",
+   "yr": "1868 — 1935",
+   "robe": "#a67f28",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "剥开装饰，乐曲底下是一条简单的线。",
+   "qs": "20世纪 分析",
+   "kw": [
+    "分析",
+    "背景层次",
+    "结构"
+   ]
+  },
+  "liutianhua": {
+   "nm": "刘天华",
+   "en": "LIU TIANHUA",
+   "yr": "1895 — 1932",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "二胡进了课堂，音阶和练习曲搭好梯子。",
+   "qs": "民国 国乐改进",
+   "kw": [
+    "二胡",
+    "国乐",
+    "教学"
+   ]
+  },
+  "shankar": {
+   "nm": "拉维·香卡尔",
+   "en": "RAVI SHANKAR",
+   "yr": "1920 — 2012",
+   "robe": "#1f3b44",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "拉格有它的时辰——音阶是带着时间出场的。",
+   "qs": "印度琴 弹布拉",
+   "kw": [
+    "拉格",
+    "印度音阶",
+    "弹布拉"
+   ]
+  },
+  "zeami": {
+   "nm": "世阿弥",
+   "en": "ZEAMI",
+   "yr": "约 1363 — 约 1443",
+   "robe": "#a67f28",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "「花」不在奇，在常演常新。",
+   "qs": "能剧 《风姿花传》",
+   "kw": [
+    "能剧",
+    "花",
+    "演剧论"
+   ]
+  }
+ }
+}

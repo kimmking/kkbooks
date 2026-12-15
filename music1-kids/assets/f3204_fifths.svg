@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="344" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">五度生律</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">从一个音出发连跳十二次纯五度——绕一圈回来，差了一点点。</text>
+<circle cx="340.0" cy="85.0" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M346.74490729792035,83.12750819962788 L397.405015165984,104.06141171909442" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="392.5" cy="99.06733260263394" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M399.27750696635616,100.8181607840938 L432.68349557882595,144.27750696635613" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="430.93266739736606" cy="137.5" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M435.9267465138266,142.40501516598403 L443.12750819962787,196.74490729792035" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="445.0" cy="190.0" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M446.87249180037213,196.74490729792035 L425.9385882809056,247.40501516598403" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="430.93266739736606" cy="242.5" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M429.18183921590617,249.27750696635613 L385.7224930336439,282.68349557882595" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="392.5" cy="280.93266739736606" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M387.594984834016,285.9267465138265 L333.25509270207965,293.12750819962787" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="340.0" cy="295.0" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M333.25509270207965,296.87249180037213 L282.594984834016,275.9385882809056" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="287.5" cy="280.93266739736606" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M280.72249303364384,279.18183921590617 L247.31650442117407,235.7224930336439" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="249.06733260263394" cy="242.50000000000003" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M244.07325348617346,237.594984834016 L236.8724918003721,183.2550927020797" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="235.0" cy="190.0" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M233.1275081996279,183.25509270207965 L254.06141171909442,132.594984834016" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="249.06733260263394" cy="137.5" r="5" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M250.8181607840938,130.72249303364387 L294.2775069663562,97.31650442117406" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="287.49999999999994" cy="99.06733260263397" r="5" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.3"/>
+<path d="M292.40501516598397,94.07325348617348 L346.74490729792035,86.87249180037212" fill="none" stroke="#8b8272" stroke-width="1.1" marker-end="url(#ar)" stroke-linecap="round"/>
+<circle cx="340" cy="190" r="30" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.4"/>
+<text x="340" y="194" font-size="9" text-anchor="middle" fill="#2c4f5a" class="h">起点 =
+终点 +
+一点点</text>
+<text x="56" y="320" font-size="10" text-anchor="start" fill="#4a443c">连跳纯五度把音找齐——但绕回来时高约四分之一半音（毕达哥拉斯差）。</text>
+</svg>

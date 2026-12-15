@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="324" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">乐器家族树</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">四种振动体 × 共鸣箱 = 全部乐器；键盘是「一人管一族」的放大器。</text>
+<path d="M340,140 L160,220" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="100" y="220" width="130" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M101.6,228 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="165.0" y="244.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">弦族 → 钢琴</text>
+<path d="M340,140 L300,220" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="240" y="220" width="130" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M241.6,228 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="305.0" y="244.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">管族 → 管风琴</text>
+<path d="M340,140 L440,220" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="380" y="220" width="130" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M381.6,228 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="445.0" y="244.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">膜族 → 定音鼓</text>
+<path d="M340,140 L550,220" fill="none" stroke="#8b8272" stroke-width="1.2" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="490" y="220" width="130" height="44" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M491.6,228 v28" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="555.0" y="244.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">簧族 → 手风琴</text>
+<rect x="270" y="90" width="140" height="44" rx="3" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M271.6,98 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="114.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">振动体 + 共鸣箱</text>
+<text x="56" y="300" font-size="10" text-anchor="start" fill="#4a443c">从一架钢琴回溯，能看见整条技术链——乐器史没有革命，只有增补。</text>
+</svg>
