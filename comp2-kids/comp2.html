@@ -594,7 +594,18 @@
 <path d="M78,106 q3,26 22,31 q19,-5 22,-31 q-11,9 -22,9 q-11,0 -22,-9 z" fill="#b5a381"/>
 <path d="M90,112 q10,7 20,0 q-4,8 -10,8 q-6,0 -10,-8 z" fill="#c9a877"/>
 </svg></div><div class="b"><div class="nm">唐纳德·戴维斯</div><div class="en">DONALD DAVIES</div><div class="yr">1924 — 2000</div><div class="q">「把消息切成小包，每个包自己找路——起名分组的人。」<small>1965 分组交换命名</small></div><div class="kw"><span>分组交换</span><span>英国国家物理实验室</span><span>包</span></div></div></div></div></section>
-<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>不认识路怎么办</h2><p class="q">路由：一跳一跳地问过去</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九六九年秋，洛杉矶的机房里，人们给一台新机器接上网线。这台机器会做的事很朴素：收下每个包，查一张表，决定往哪送。{{FIG:f2513_queue|排队论：包在路口等灯，等待随流量暴涨。}}</p>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>不认识路怎么办</h2><p class="q">路由：一跳一跳地问过去</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">一九六九年秋，洛杉矶的机房里，人们给一台新机器接上网线。这台机器会做的事很朴素：收下每个包，查一张表，决定往哪送。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img">
+<defs><marker id="gf2513-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2513-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2513-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="350" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2513-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2513-h{font-weight:600;fill:#201c18}.gf2513-m{fill:#8b8272}.gf2513-f{fill:#8b8272}.gf2513-r{fill:#8a3a24}.gf2513-t{fill:#2c4f5a}.gf2513-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2513-h gf2513-serif">排队论：包在路口等灯</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">克莱因罗克把「等待」变成公式——堵车可以预判。</text>
+<text x="340" y="110" font-size="12.5" text-anchor="middle" fill="#8a3a24">包到达率 ↑ → 队列长度暴涨</text>
+<polyline points="90,230 170,232 250,226 330,214 400,186 450,140 480,96" fill="none" stroke="#8a3a24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="272" font-size="10.5" text-anchor="start" fill="#2c4f5a">流量低：排队可控</text>
+<text x="430" y="272" font-size="10.5" text-anchor="start" fill="#8a3a24">逼近容量：等待指数上升</text>
+<text x="60" y="300" font-size="12" text-anchor="start" fill="#4a443c">理论早已备好（电话网的排队论），等分组网来认领——</text>
+<text x="60" y="326" font-size="12.5" text-anchor="start" fill="#a67f28" class="gf2513-h">理论等工程，工程等规模：第八章的拥塞控制由此出发。</text>
+</svg><figcaption>排队论：包在路口等灯，等待随流量暴涨。</figcaption></figure>
 <p>第一位理论家克莱因罗克把「排队」的公式带了来，第一位工程负责人罗伯茨把「四台机器连起来」的想法落了地。</p>
 <p>那张表——<strong>路由表</strong>——是本章的主角：互联网的路，从来不是修好的，是问出来的。</p>
 <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" role="img">
@@ -1036,7 +1047,21 @@
 <h3 id="一-两把钥匙的分工">一 两把钥匙的分工</h3>
 <p>非对称加密的日常用法只有两句：<strong>别人用你的公钥上锁，只有你的私钥能开</strong>。</p>
 <p>于是网络对话的流程成型：<strong>亮证件</strong>（出示证书证明身份）→ <strong>当众协商</strong>（用数学出临时共同钥匙）→ <strong>改用对称</strong>（钥匙在手，换快车道加密传输）→ <strong>指纹随行</strong>（每段数据带哈希，防改）。</p>
-<p>第四步的哈希（指纹）：任意长度的输入压成固定长度的数——同文同纹、差一字全变、从纹反推原文做不到。{{FIG:f2525_hash|哈希指纹：同文同纹，差一字全变，不可反推。}}</p>
+<p>第四步的哈希（指纹）：任意长度的输入压成固定长度的数——同文同纹、差一字全变、从纹反推原文做不到。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 362" role="img">
+<defs><marker id="gf2525-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2525-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2525-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="362" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2525-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2525-h{font-weight:600;fill:#201c18}.gf2525-m{fill:#8b8272}.gf2525-f{fill:#8b8272}.gf2525-r{fill:#8a3a24}.gf2525-t{fill:#2c4f5a}.gf2525-g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="18" text-anchor="start" fill="#201c18" class="gf2525-h gf2525-serif">哈希：给数据按指纹</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">任意长度的输入，压成固定长度的指纹——改一个字，指纹全变。</text>
+<rect x="80" y="96" width="500" height="46" rx="3" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="330" y="124" font-size="12.5" text-anchor="middle" fill="#2c4f5a" class="gf2525-h">一段文字 →（指纹函数）→ 一串固定长度的数</text>
+<text x="60" y="172" font-size="12" text-anchor="start" fill="#201c18">指纹的三个性质：</text>
+<text x="76" y="196" font-size="11.5" text-anchor="start" fill="#4a443c">· 同一段文字，指纹永远相同</text>
+<text x="76" y="222" font-size="11.5" text-anchor="start" fill="#4a443c">· 差一个标点，指纹面目全非</text>
+<text x="76" y="248" font-size="11.5" text-anchor="start" fill="#4a443c">· 从指纹反推原文，做不到</text>
+<text x="60" y="284" font-size="12" text-anchor="start" fill="#4a443c">用法：先发指纹，再发正文——收方算一遍对得上，就知道没被改动。</text>
+<text x="60" y="310" font-size="12" text-anchor="start" fill="#2c4f5a">第八章的「账本指纹」（把哈希叠成树）从这里出发。</text>
+<text x="60" y="338" font-size="12.5" text-anchor="start" fill="#8a3a24" class="gf2525-h">指纹不是加密（不可逆），是完整性的工具。</text>
+</svg><figcaption>哈希指纹：同文同纹，差一字全变，不可反推。</figcaption></figure>
 <p><strong>先发指纹再发正文，收方算一遍对得上，就知道没被改动。</strong></p>
 <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
 <defs><marker id="gf2526-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf2526-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf2526-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.gf2526-serif{font-family:"Songti SC","Noto Serif SC",serif}.gf2526-h{font-weight:600;fill:#201c18}.gf2526-m{fill:#8b8272}.gf2526-f{fill:#8b8272}.gf2526-r{fill:#8a3a24}.gf2526-t{fill:#2c4f5a}.gf2526-g{fill:#a67f28}</style>

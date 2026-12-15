@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-build_posters.py — kkbooks 十六比九系列海报（四张）
+build_posters.py — kkbooks 十六比九系列海报（五张）
 
   1) 第一辑 · 五卷「从人走向世界」
   2) 第二辑 · 八册「三块基石」
   3) 第三辑 · 三册「人怎么一起活」
-  4) 全书 · 十六册「给 12—15 岁的好奇心」
+  4) 第四辑 · 六册「机制怎么造出来」
+  5) 全书 · 二十二册「给 12—15 岁的好奇心」
 
 固定 1600×900 画布，单文件 HTML（内联 CSS / 内联 SVG / 零外链 / 零 JS）。
 用本机 Chrome 出 2× 位图（3200×1800，适合投影与打印）。
@@ -78,7 +79,29 @@ THIRD = [
          w="32,999", fig="36", card="30", page="134"),
 ]
 
-TOTAL = [("492,260", "正文字数"), ("583", "手写 SVG"), ("529", "人物卡"), ("2,265", "PDF 页"), ("176", "章")]
+# ── 第四辑：六册（机制怎么造出来）────────────────────────────
+FOURTH = [
+    dict(no="二十二", name="金融上", book="钱为什么不能多印一点？", q="这张纸凭什么能换一碗面？",
+         lines=[("信用", "red"), ("时间", "teal"), ("风险", "gold")],
+         w="27,534", fig="36", card="30", page="120"),
+    dict(no="二十三", name="金融中", book="明天的价格今天怎么定？", q="一个还没发生的东西，怎么今天就有一个价？",
+         lines=[("定价", "red"), ("时间", "teal"), ("分散", "gold")],
+         w="27,425", fig="36", card="30", page="120"),
+    dict(no="二十四", name="金融下", book="泡沫为什么总会破？", q="为什么每次崩盘之前，闻起来都像好日子？",
+         lines=[("狂热", "red"), ("传染", "teal"), ("修补", "gold")],
+         w="26,733", fig="36", card="30", page="129"),
+    dict(no="二十五", name="计算机上", book="一台机器怎么什么都能算？", q="算盘和笔记本，凭什么算同类？",
+         lines=[("表示", "red"), ("步骤", "teal"), ("边界", "gold")],
+         w="24,410", fig="36", card="30", page="131"),
+    dict(no="二十六", name="计算机下", book="一条消息是怎么送到的？", q="按下发送之后，这一秒里发生了什么？",
+         lines=[("结构", "red"), ("秩序", "teal"), ("信任", "gold")],
+         w="20,428", fig="36", card="30", page="114"),
+    dict(no="二十七", name="人工智能上", book="它是在学，还是在背？", q="它凭什么在这次做对了？",
+         lines=[("规则", "red"), ("规律", "teal"), ("概率", "gold")],
+         w="19,844", fig="36", card="30", page="117"),
+]
+
+TOTAL = [("638,634", "正文字数"), ("799", "手写 SVG"), ("709", "人物卡"), ("2,996", "PDF 页"), ("242", "章")]
 
 CSS = r"""
 :root{
@@ -365,12 +388,88 @@ def poster_third():
     return shell("kkbooks · 第三辑 三册 · 海报", css, body)
 
 
+# ─────────────────────────── 海报 5：第四辑 ───────────────────────────
+def poster_fourth():
+    rows = []
+    for v in FOURTH:
+        dots = "".join(
+            f'<span class="chip"><i class="dot c-{c}"></i>{lbl}</span>' for lbl, c in v["lines"])
+        rows.append(f"""
+        <div class="trow">
+          <div class="tno ghost">{v['no']}</div>
+          <div class="tbar c-{v['lines'][0][1]}"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">{v['name']}</span>
+              <span class="tbook serif">《{v['book']}》</span></div>
+            <div class="tq">{v['q']}</div>
+            <div class="tthreads">{dots}</div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">{v['w']}<em>字</em></div>
+            <div class="wsub">{v['fig']} 图 · {v['card']} 卡 · {v['page']} 页</div>
+          </div>
+        </div>""")
+    body = f"""
+    <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
+    <div class="canvas p4 p5">
+      <div class="left">
+        <div class="eyebrow">KKBOOKS　·　第四辑 · 六册</div>
+        <h1 class="big">机制怎么<br>造出来</h1>
+        <div class="sub">金融　·　计算机　·　人工智能</div>
+        <div class="rule" style="margin:20px 0 0"></div>
+        <div class="intro">
+          <div class="ilabel">这 一 辑 的 思 路</div>
+          <p>六册都在拆人造的机器：金融把<b>「钱」</b>变成一套账，计算机把<b>「算」</b>变成确定的步骤，
+          人工智能把<b>「学」</b>变成从例子里估出的规律。共同的方法只有一条——<b>先把机制看清，再决定信多少</b>：
+          钱要看谁认账，机器要看它按什么步骤走，模型要看它凭什么做对了。</p>
+        </div>
+        <div class="p4pull">机器不神奇，它是<em>被造出来的</em>。</div>
+        <div class="stats" style="margin-top:auto">
+          <div class="stat"><b>146,374</b><span>字数</span></div>
+          <div class="stat"><b>216</b><span>图版</span></div>
+          <div class="stat"><b>180</b><span>人物卡</span></div>
+          <div class="stat"><b>731</b><span>页</span></div>
+        </div>
+      </div>
+      <div class="right">{''.join(rows)}</div>
+    </div>
+    <div class="foot"><span><b>kkbooks</b>　第四辑 · 六册交付（AI 下册设计中）</span>
+      <span>金融 · 计算机 · 人工智能　机制怎么造出来</span></div>
+    """
+    css = """
+    .p4{display:grid;grid-template-columns:560px 1fr;gap:48px}
+    .p4 .left{display:flex;flex-direction:column}
+    .p4 .big{font-size:86px;margin-top:18px}
+    .p4 .sub{font-size:18px;color:var(--ink2);margin-top:20px;letter-spacing:.1em}
+    .p4 .intro{margin-top:22px}
+    .p4pull{font-size:22px;font-weight:600;margin-top:22px;font-family:var(--serif)}
+    .p4pull em{font-style:normal;color:var(--red)}
+    .p4 .right{display:flex;flex-direction:column}
+    .trow{flex:1;display:grid;grid-template-columns:110px 6px 1fr auto;gap:16px;
+          align-items:center;border-top:1px solid var(--line)}
+    .trow:last-child{border-bottom:1px solid var(--line)}
+    .tno{font-size:34px;width:110px;text-align:center;line-height:1}
+    .tbar{width:6px;align-self:stretch;margin:18px 0}
+    .tname{font-size:25px;font-weight:600}
+    .tbook{font-size:15.5px;color:var(--ink2);margin-left:10px}
+    .tq{font-size:13.5px;color:var(--ink3);margin:8px 0 8px}
+    .tthreads{display:flex;gap:20px}
+    .tdata{text-align:right;padding-left:12px}
+    .tdata .w{font-size:23px;font-weight:600}
+    .tdata .w em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:3px}
+    .tdata .wsub{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:.02em}
+    """
+    return shell("kkbooks · 第四辑 六册 · 海报", css, body)
+
+
 # ─────────────────────────── 海报 4：全书 ───────────────────────────
 def poster_all():
     g1 = [("一", "哲学"), ("二", "心理学"), ("三", "经济学"), ("四", "生物学"), ("五", "天文学")]
     g2 = [("六", "数学上"), ("七", "数学中"), ("八", "数学下"), ("九", "物理上"),
           ("十", "物理中"), ("十一", "物理下"), ("十二", "化学上"), ("十三", "化学下")]
     g3 = [("十四", "历史"), ("十五", "政治"), ("十六", "法律")]
+    g4 = [("二十二", "金融上"), ("二十三", "金融中"), ("二十四", "金融下"),
+          ("二十五", "计算机上"), ("二十六", "计算机下"), ("二十七", "人工智能上")]
 
     def row(label, items, color):
         t = "".join(f'<span class="ti"><b>{n}</b>{s}</span>' for n, s in items)
@@ -383,10 +482,10 @@ def poster_all():
         <div class="tleft">
           <div class="eyebrow">KKBOOKS　·　通识书稿</div>
           <h1 class="big">给 12—15 岁的<br>好奇心</h1>
-          <div class="sub">十六册 · 分三辑 · 每一册都能单独打开阅读</div>
+          <div class="sub">二十二册 · 分四辑 · 每一册都能单独打开阅读</div>
         </div>
         <div class="tright">
-          <div class="gnum ghost">16</div>
+          <div class="gnum ghost">22</div>
           <div class="gcap">册</div>
         </div>
       </div>
@@ -416,17 +515,25 @@ def poster_all():
           三册只做一件事——把结论拆成理由，再把理由摊开给人看。</p>
           <div class="ednums"><b>89,806</b> 字　/　108 图　/　90 卡　/　400 页</div>
         </div>
+        <div class="ed">
+          <div class="edbar c-red"></div>
+          <div class="edhead"><span class="edname serif">第四辑 · 六册</span>
+            <span class="edtheme">机制怎么造出来</span></div>
+          <p class="eddesc">金融拆钱的制度，计算机拆机器的步骤，人工智能拆学习的过程。
+          六册只做一件事——先看清机制，再决定信它多少。</p>
+          <div class="ednums"><b>146,374</b> 字　/　216 图　/　180 卡　/　731 页</div>
+        </div>
       </div>
 
-      <div class="creed serif">十六册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
+      <div class="creed serif">二十二册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
 
       <div class="totalbar">
         {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' + ('<div class="sq-sep"></div>' if i < len(TOTAL)-1 else '') for i, (v, l) in enumerate(TOTAL))}
       </div>
 
-      <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}</div>
+      <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}{row("第四辑", g4, "red")}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　十六册全本完成　·　单文件 HTML · 内联 SVG · 零外链</span>
+    <div class="foot"><span><b>kkbooks</b>　二十二册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
       <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
@@ -437,14 +544,14 @@ def poster_all():
     .tright{text-align:right;display:flex;align-items:flex-start;gap:10px;padding-top:30px}
     .gnum{font-size:236px;line-height:.8;letter-spacing:-.02em}
     .gcap{font-size:26px;color:var(--ink3);margin-top:26px;font-family:var(--serif)}
-    .editions{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .editions{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
     .ed{border-top:1px solid var(--line);padding-top:14px}
     .edbar{height:6px;width:52px;margin-bottom:14px}
     .edhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
     .edname{font-size:22px;font-weight:600}
     .edtheme{font-size:12.5px;color:var(--ink3);letter-spacing:.05em}
-    .eddesc{font-size:12.5px;color:var(--ink2);line-height:1.8;margin:10px 0 12px}
-    .ednums{font-size:11.5px;color:var(--ink2)}
+    .eddesc{font-size:11.5px;color:var(--ink2);line-height:1.7;margin:8px 0 10px}
+    .ednums{font-size:10.5px;color:var(--ink2)}
     .ednums b{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600}
     .creed{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
     .creed em{font-style:normal;color:var(--red)}
@@ -460,7 +567,7 @@ def poster_all():
     .ti{font-size:14px;color:var(--ink2);white-space:nowrap}
     .ti b{font-family:var(--serif);color:var(--ink);font-weight:600;margin-right:3px}
     """
-    return shell("kkbooks · 十六册 · 海报", css, body)
+    return shell("kkbooks · 二十二册 · 海报", css, body)
 
 
 def shell(title, extra_css, body):
@@ -707,6 +814,90 @@ BOOKS = [
                    ("罚多少才算公平", "没写就不能罚，罚了还要相称。"),
                    ("两个人吵架，用谁的法", "跨境合同为什么约定新加坡仲裁？"),
                    ("法律会不会判错", "错了能改吗？恶法算不算法？")]),
+    dict(slug="fin1", vol="二十二", subject="金融 · 上", title="钱为什么不能多印一点？",
+         hook="钱不是印出来的，是认出来的", line="信用 · 时间 · 风险",
+         intro="一张纸凭什么能换一碗面？这一册从贝壳、交子讲到银行、利率与恶性通胀，"
+               "把钱的制度拆成三个问题：谁认账、垫什么、失效了谁倒霉。它不教你理财，"
+               "只让你看懂每一笔钱背后那张看不见的欠条。",
+         quote="金融给不了暴富，它给的是一本账", w="27,534", fig="36", card="30", page="120",
+         chapters=[("从贝壳到一张纸", "货币形态为什么一直在换？"),
+                   ("凭什么信一张纸", "谁在背后认这个账？"),
+                   ("借今天的钱，还明天的", "利息为什么存在？"),
+                   ("银行凭什么敢放贷", "存款、贷款、准备金：钱是怎么被造出来的？"),
+                   ("硬币缺角，纸币变毛", "钱怎么坏掉？"),
+                   ("印钞机能解决什么", "通胀、通缩：央行面对的两难"),
+                   ("钱的价钱", "利率怎么定、怎么传？"),
+                   ("恶性通胀时，人们怎么办", "钱彻底失灵的三个历史现场")]),
+    dict(slug="fin2", vol="二十三", subject="金融 · 中", title="明天的价格今天怎么定？",
+         hook="同一个东西，三个价", line="定价 · 时间 · 分散",
+         intro="一个还没发生的东西，怎么今天就有一个价？从拍卖、风险切分、分散投资，到汇率、预期、"
+               "周期与有效市场，这一册把「定价」拆成一连串规则与算账：谁在出价、费用在哪里、"
+               "哪些只是概率。它不预测明天，只给一台看清价格的显微镜。",
+         quote="定价给的不是水晶球，是一台显微镜", w="27,425", fig="36", card="30", page="120",
+         chapters=[("价格是怎么被发现的", "买卖双方怎么走到同一个数？"),
+                   ("风险能不能拆开卖", "把不确定性切开，会发生什么？"),
+                   ("分散是不是免费的午餐", "不把鸡蛋放一个篮子，篮子怎么挑？"),
+                   ("钱怎么越过国境", "一个没有世界央行的体系怎么运转？"),
+                   ("预期怎么自己实现", "涨价预期怎么变成真涨价？"),
+                   ("周期是怎么回事", "波动为什么有节奏，谁在数拍子？"),
+                   ("价格能预测吗", "有效市场的直觉与它的漏洞"),
+                   ("谁在市场里干活", "经纪、做市、指数：分工与费用")]),
+    dict(slug="fin3", vol="二十四", subject="金融 · 下", title="泡沫为什么总会破？",
+         hook="泡沫的气味", line="狂热 · 传染 · 修补",
+         intro="郁金香、南海、1929、2008——四个现场，一套骨架。这一册不止讲「又崩了一次」，"
+               "而是数清泡沫的器官：狂热怎么烧起来、恐慌怎么传得比人快、每一次危机留下什么规矩，"
+               "以及为什么「事后都看得清，事前看不见」。",
+         quote="泡沫是结构的产物：数器官，不猜日子", w="26,733", fig="36", card="30", page="129",
+         chapters=[("郁金香", "一朵花怎么变成一场风潮？"),
+                   ("南海与密西西比", "纸币试验与两家泡沫公司"),
+                   ("1929", "大崩盘与金本位的绞索"),
+                   ("2008", "一条房贷怎么变成一场全球危机？"),
+                   ("泡沫的共同机制", "稳定为什么孕育不稳定？"),
+                   ("传染与挤兑", "恐慌怎么跑得比人快？"),
+                   ("监管是怎么长出来的", "每次危机留下什么规矩？"),
+                   ("泡沫能提前看见吗", "事后都看得清，事前呢？")]),
+    dict(slug="comp1", vol="二十五", subject="计算机 · 上", title="一台机器怎么什么都能算？",
+         hook="算盘也是一种计算机", line="表示 · 步骤 · 边界",
+         intro="算盘和笔记本，凭什么算同类？这一册从「把东西写成数」讲起，拆开通用机器、算法、"
+               "停机问题、芯片、内存、软件与可靠性。它教你看清一台机器所有的能力来自确定的步骤，"
+               "所有的边界也来自它——逻辑的墙翻不过去，物理的墙可以绕。",
+         quote="机器的全部能力来自确定的步骤", w="24,410", fig="36", card="30", page="131",
+         chapters=[("先把东西写成数", "计数、进位、零、二进制：表示为什么是第一步？"),
+                   ("让机器自己算", "帕斯卡、莱布尼茨、巴贝奇：从齿轮到程序"),
+                   ("一个步骤列表能做什么", "算法、流程图、指令集：把「怎么做」写出来"),
+                   ("什么算不出来", "停机问题、可计算性：机器的第一条边界"),
+                   ("从继电器到芯片", "开关、布尔电路、集成电路：小怎么变成快"),
+                   ("机器怎么记住东西", "内存、编码、纠错：记忆是有代价的"),
+                   ("软件是怎么长大的", "操作系统、分层、复用：谁在替你管硬件"),
+                   ("算得快，就一定对吗", "错误、冗余、验证：可靠性的代价")]),
+    dict(slug="comp2", vol="二十六", subject="计算机 · 下", title="一条消息是怎么送到的？",
+         hook="一条消息的旅行", line="结构 · 秩序 · 信任",
+         intro="你按下发送不到一秒，这句话就被切成包、穿过十几台机器、可能绕了远路，最后完好无损地抵达。"
+               "从地址、拆包、路由、协议，到冗余、加密、互联与拥塞，这一册拆开互联网的八件日常设施——"
+               "它们运转得太好，以至于你从未注意。",
+         quote="网上发出去的东西，收不回来", w="20,428", fig="36", card="30", page="114",
+         chapters=[("机器怎么找到机器", "地址与名字：先定位，再说话"),
+                   ("把消息拆开打包", "分组交换：为什么拆开反而更快"),
+                   ("不认识路怎么办", "路由：一跳一跳地问过去"),
+                   ("先说什么，后说什么", "协议：规矩本身就是发明"),
+                   ("一条链路断了会怎样", "冗余与重试：网为什么坏不掉"),
+                   ("谁能看懂这条消息", "加密与密钥：公开的锁怎么只有一把钥匙"),
+                   ("互联网不是一张网", "分层、自治、互通：谁都在管谁都不管"),
+                   ("十亿人同时在线会怎样", "拥塞、缓存、分布：规模的代价")]),
+    dict(slug="ai1", vol="二十七", subject="人工智能 · 上", title="它是在学，还是在背？",
+         hook="一条规则，还是一堆例子", line="规则 · 规律 · 概率",
+         intro="教机器做一件事，只有两条路：把规则写清楚，或者给它一堆例子让它自己找规律。"
+               "七十年里两条路此消彼长，最后走到同一张桌子上。这一册只问一个问题——它凭什么在这次做对了？"
+               "答案三选一：规则、规律、概率。",
+         quote="它凭什么做对了？规则、规律、概率", w="19,844", fig="36", card="30", page="117",
+         chapters=[("把聪明写成规则", "符号主义、专家系统：这条路为什么走到头"),
+                   ("从例子里找规律", "感知机、反向传播：数值怎么「学会」分类"),
+                   ("两层、三层、很多层", "神经网络与深度学习：层数多了发生了什么"),
+                   ("它在看什么", "图像、语音、文字：表示决定了它能学什么"),
+                   ("生成一段话", "语言模型、概率与上下文：为什么它说得像人"),
+                   ("学，还是背", "泛化、过拟合、测试集：怎么判断它真会"),
+                   ("它会错在哪里", "错得也有规律：幻觉与偏见从哪来"),
+                   ("能力边界清单", "能做、不能做、看起来能做")]),
 ]
 
 
@@ -780,8 +971,9 @@ def poster_book(b):
 
 
 def build_book_gallery():
-    """生成 design/book-posters.html：十六册缩略图画廊。"""
-    groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13), ("第三辑 · 三册", 13, 16)]
+    """生成 design/book-posters.html：二十二册缩略图画廊。"""
+    groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13),
+              ("第三辑 · 三册", 13, 16), ("第四辑 · 六册", 16, 22)]
     secs = []
     for label, a, z in groups:
         figs = []
@@ -794,7 +986,7 @@ def build_book_gallery():
       </figure>""")
         secs.append(f'<h2>{label}</h2>\n    <div class="grid">{"".join(figs)}</div>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 十六册海报</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 二十二册海报</title>
 <style>
   :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a463f;--ink3:#8a8478;--line:#d8d0bd;--teal:#1f4b57;
         --red:#a84b2f;--serif:"Songti SC","Noto Serif SC",Georgia,serif;
@@ -820,7 +1012,7 @@ def build_book_gallery():
   .home:hover{border-color:var(--teal)}
 </style></head><body><div class="wrap">
   <a class="home" href="index.html">← 返回书架</a>
-  <h1>kkbooks · 十六册单册海报</h1>
+  <h1>kkbooks · 二十二册单册海报</h1>
   <div class="sub">每册一张 16:9　·　3200×1800　·　左栏讲这一册的思想脉络与金句，右栏八章一路</div>
   @@SECS@@
 </div></body></html>"""
@@ -920,23 +1112,24 @@ def build_cheatsheet(export_pdf=False):
 
     r1 = "".join(row(b) for b in BOOKS[:5])
     r2 = "".join(row(b) for b in BOOKS[5:13])
-    r3 = "".join(row(b) for b in BOOKS[13:])
+    r3 = "".join(row(b) for b in BOOKS[13:16])
+    r4 = "".join(row(b) for b in BOOKS[16:22])
     th = ('<table><colgroup><col style="width:33%"><col style="width:47%"><col style="width:20%"></colgroup>'
           '<thead><tr><th>册 · 书名</th><th>这一册讲什么</th><th>收束金句</th></tr></thead>'
           '<tbody>@@BODY@@</tbody></table>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="kimmking">
-<title>kkbooks · 十六册 主题与收束金句 速查表</title>
+<title>kkbooks · 二十二册 主题与收束金句 速查表</title>
 <style>@@CSS@@</style></head><body>
 <a class="home-btn" href="index.html">← 书架</a>
 <button id="themeBtn" class="theme-btn" type="button" aria-label="切换明暗模式">☾ 深色</button>
 <div class="sheet">
   <div class="hd">
-    <div class="ttl"><h1>kkbooks　十六册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
-    <div class="meta">主题与收束金句 · 三辑 16 册<br>492,260 字 / 583 图 / 529 卡</div>
+    <div class="ttl"><h1>kkbooks　二十二册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
+    <div class="meta">主题与收束金句 · 四辑 22 册<br>638,634 字 / 799 图 / 709 卡</div>
   </div>
-  <p class="lede">一句话读懂这套书的态度：16 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
+  <p class="lede">一句话读懂这套书的态度：22 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
   每册先替这门学科划一条边界，讲清它不能给你什么，再谈它能给你什么。</p>
 
   <div class="sec s1">
@@ -953,6 +1146,11 @@ def build_cheatsheet(export_pdf=False):
   <div class="sec brk">
     <h2>第三辑 · 三册 <span>人怎么一起活 — 历史 / 政治 / 法律</span></h2>
     @@T3@@
+  </div>
+
+  <div class="sec brk">
+    <h2>第四辑 · 六册 <span>机制怎么造出来 — 金融 / 计算机 / 人工智能</span></h2>
+    @@T4@@
   </div>
 
   <div class="ft"><span>作者 kimmking　·　kkbooks　·　全部图版手写内联 SVG · 零外链</span>
@@ -987,7 +1185,8 @@ def build_cheatsheet(export_pdf=False):
                 .replace("@@T1@@", th.replace("@@BODY@@", r1))
                 .replace("@@NOTE1@@", note1)
                 .replace("@@T2@@", th.replace("@@BODY@@", r2))
-                .replace("@@T3@@", th.replace("@@BODY@@", r3)))
+                .replace("@@T3@@", th.replace("@@BODY@@", r3))
+                .replace("@@T4@@", th.replace("@@BODY@@", r4)))
     path = os.path.join(ROOT, "kkbooks-cheatsheet.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(html_doc)
@@ -1012,15 +1211,16 @@ def build_cheatsheet(export_pdf=False):
             w = PdfWriter(clone_from=pdf)
             w.add_metadata({
                 "/Author": "kimmking",
-                "/Title": "kkbooks 十六册 · 主题与收束金句 速查表",
-                "/Subject": "kkbooks 十六册速查表",
+                "/Title": "kkbooks 二十二册 · 主题与收束金句 速查表",
+                "/Subject": "kkbooks 二十二册速查表",
                 "/Creator": "kkbooks · build_posters.py",
                 "/Keywords": "kkbooks, 通识书稿, 速查表, kimmking",
             })
             p2 = 1 if n > 1 else 0
             p3 = 2 if n > 2 else p2
+            p4 = 3 if n > 3 else p3
             cnt = 0
-            top = w.add_outline_item(title="kkbooks · 十六册 速查表", page_number=0)
+            top = w.add_outline_item(title="kkbooks · 二十二册 速查表", page_number=0)
             cnt += 1
             s1 = w.add_outline_item(title="第一辑 · 五卷 — 从人走向世界",
                                     page_number=0, parent=top)
@@ -1039,9 +1239,16 @@ def build_cheatsheet(export_pdf=False):
             s3 = w.add_outline_item(title="第三辑 · 三册 — 人怎么一起活",
                                     page_number=p3, parent=top)
             cnt += 1
-            for b in BOOKS[13:]:
+            for b in BOOKS[13:16]:
                 w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
                                    page_number=p3, parent=s3)
+                cnt += 1
+            s4 = w.add_outline_item(title="第四辑 · 六册 — 机制怎么造出来",
+                                    page_number=p4, parent=top)
+            cnt += 1
+            for b in BOOKS[16:22]:
+                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
+                                   page_number=p4, parent=s4)
                 cnt += 1
             with open(pdf, "wb") as f:
                 w.write(f)
@@ -1055,6 +1262,7 @@ FILES = [
     ("poster-first.html", poster_first),
     ("poster-second.html", poster_second),
     ("poster-third.html", poster_third),
+    ("poster-fourth.html", poster_fourth),
     ("poster-all.html", poster_all),
 ]
 FILES += [("book-%s.html" % b["slug"], (lambda b=b: poster_book(b))) for b in BOOKS]
