@@ -4,9 +4,9 @@ build_posters.py — kkbooks 十六比九系列海报（五张）
 
   1) 第一辑 · 五卷「从人走向世界」
   2) 第二辑 · 八册「三块基石」
-  3) 第三辑 · 三册「人怎么一起活」
+  3) 第三辑 · 四册「人怎么一起活」
   4) 第四辑 · 六册「机制怎么造出来」
-  5) 全书 · 二十九册「给 12—15 岁的好奇心」
+  5) 全书 · 三十册「给 12—15 岁的好奇心」
 
 固定 1600×900 画布，单文件 HTML（内联 CSS / 内联 SVG / 零外链 / 零 JS）。
 用本机 Chrome 出 2× 位图（3200×1800，适合投影与打印）。
@@ -66,7 +66,7 @@ SECOND = [
     ]),
 ]
 
-# ── 第三辑：三册（人怎么一起活）────────────────────────────────
+# ── 第三辑：四册（人怎么一起活，扩批历史中）──────────────────────
 THIRD = [
     dict(no="十四", name="历史", book="你怎么知道唐朝发生过什么？", q="书上写着，就一定发生过吗？",
          lines=[("证据", "red"), ("叙事", "teal"), ("边界", "gold")],
@@ -77,6 +77,9 @@ THIRD = [
     dict(no="十六", name="法律", book="凭什么这样判？", q="「我觉得不公平」算理由吗？",
          lines=[("规则", "red"), ("理由", "teal"), ("程序", "gold")],
          w="32,999", fig="36", card="30", page="134"),
+    dict(no="十七", name="历史中", book="历史学家怎么解释一件大事？", q="凭什么这样解释？",
+         lines=[("因果", "red"), ("叙事", "teal"), ("比较", "gold")],
+         w="19,196", fig="36", card="30", page="105"),
 ]
 
 # ── 第四辑：六册（机制怎么造出来）────────────────────────────
@@ -125,7 +128,7 @@ FIFTH = [
          w="27,101", fig="36", card="30", page="115"),
 ]
 
-TOTAL = [("838,173", "正文字数"), ("1,051", "手写 SVG"), ("919", "人物卡"), ("3,854", "PDF 页"), ("319", "章")]
+TOTAL = [("857,369", "正文字数"), ("1,087", "手写 SVG"), ("949", "人物卡"), ("3,959", "PDF 页"), ("327", "章")]
 
 CSS = r"""
 :root{
@@ -362,29 +365,29 @@ def poster_third():
     <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
     <div class="canvas p4">
       <div class="left">
-        <div class="eyebrow">KKBOOKS　·　第三辑 · 三册</div>
+        <div class="eyebrow">KKBOOKS　·　第三辑 · 四册</div>
         <h1 class="big">人怎么<br>一起活</h1>
-        <div class="sub">历史　·　政治　·　法律</div>
+        <div class="sub">历史　·　历史中　·　政治　·　法律</div>
         <div class="rule" style="margin:20px 0 0"></div>
         <div class="intro">
           <div class="ilabel">这 一 辑 的 思 路</div>
-          <p>三册是同一个问法的三次追问：历史问<b>「凭什么说你记得对」</b>，
+          <p>四册是同一个问法的四次追问：历史问<b>「凭什么说你记得对」</b>，历史中问<b>「凭什么这样解释」</b>，
           政治问<b>「凭什么你说了算」</b>，法律问<b>「凭什么这样判」</b>。
           共同的方法只有一条——<b>把结论拆成理由，把理由摊开给别人看</b>：
-          证据要标可靠度，权力要标价签，判决要能复核。</p>
+          证据要标可靠度，解释要摆竞争解释，权力要标价签，判决要能复核。</p>
         </div>
         <div class="p4pull">先说清<em>理由</em>，再谈<em>结论</em>。</div>
         <div class="stats" style="margin-top:auto">
-          <div class="stat"><b>89,806</b><span>字数</span></div>
-          <div class="stat"><b>108</b><span>图版</span></div>
-          <div class="stat"><b>90</b><span>人物卡</span></div>
-          <div class="stat"><b>400</b><span>页</span></div>
+          <div class="stat"><b>109,002</b><span>字数</span></div>
+          <div class="stat"><b>144</b><span>图版</span></div>
+          <div class="stat"><b>120</b><span>人物卡</span></div>
+          <div class="stat"><b>505</b><span>页</span></div>
         </div>
       </div>
       <div class="right">{''.join(rows)}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　第三辑 · 三册全本完成</span>
-      <span>历史 · 政治 · 法律　人怎么一起活</span></div>
+    <div class="foot"><span><b>kkbooks</b>　第三辑 · 四册全本完成</span>
+      <span>历史 · 历史中 · 政治 · 法律　人怎么一起活</span></div>
     """
     css = """
     .p4{display:grid;grid-template-columns:610px 1fr;gap:56px}
@@ -409,7 +412,7 @@ def poster_third():
     .tdata .w em{font-style:normal;font-size:13px;color:var(--ink3);margin-left:3px}
     .tdata .wsub{font-size:12px;color:var(--ink3);margin-top:6px;letter-spacing:.02em}
     """
-    return shell("kkbooks · 第三辑 三册 · 海报", css, body)
+    return shell("kkbooks · 第三辑 四册 · 海报", css, body)
 
 
 # ─────────────────────────── 海报 5：第四辑 ───────────────────────────
@@ -449,10 +452,10 @@ def poster_fourth():
         </div>
         <div class="p4pull">机器不神奇，它是<em>被造出来的</em>。</div>
         <div class="stats" style="margin-top:auto">
-          <div class="stat"><b>167,252</b><span>字数</span></div>
+          <div class="stat"><b>183,547</b><span>字数</span></div>
           <div class="stat"><b>252</b><span>图版</span></div>
           <div class="stat"><b>210</b><span>人物卡</span></div>
-          <div class="stat"><b>845</b><span>页</span></div>
+          <div class="stat"><b>878</b><span>页</span></div>
         </div>
       </div>
       <div class="right">{''.join(rows)}</div>
@@ -525,7 +528,7 @@ def poster_fifth():
         </div>
         <div class="p4pull">意义不是被给定的，它是<em>长出来的</em>。</div>
         <div class="stats" style="margin-top:auto">
-          <div class="stat"><b>163,787</b><span>字数</span></div>
+          <div class="stat"><b>162,366</b><span>字数</span></div>
           <div class="stat"><b>216</b><span>图版</span></div>
           <div class="stat"><b>180</b><span>人物卡</span></div>
           <div class="stat"><b>711</b><span>页</span></div>
@@ -567,7 +570,7 @@ def poster_all():
     g1 = [("一", "哲学"), ("二", "心理学"), ("三", "经济学"), ("四", "生物学"), ("五", "天文学")]
     g2 = [("六", "数学上"), ("七", "数学中"), ("八", "数学下"), ("九", "物理上"),
           ("十", "物理中"), ("十一", "物理下"), ("十二", "化学上"), ("十三", "化学下")]
-    g3 = [("十四", "历史"), ("十五", "政治"), ("十六", "法律")]
+    g3 = [("十四", "历史"), ("十五", "政治"), ("十六", "法律"), ("十七", "历史中")]
     g4 = [("二十二", "金融上"), ("二十三", "金融中"), ("二十四", "金融下"),
           ("二十五", "计算机上"), ("二十六", "计算机下"), ("二十七", "人工智能上"),
           ("二十八", "人工智能下")]
@@ -585,10 +588,10 @@ def poster_all():
         <div class="tleft">
           <div class="eyebrow">KKBOOKS　·　通识书稿</div>
           <h1 class="big">给 12—15 岁的<br>好奇心</h1>
-          <div class="sub">二十九册 · 分五辑 · 每一册都能单独打开阅读</div>
+          <div class="sub">三十册 · 分五辑 · 每一册都能单独打开阅读</div>
         </div>
         <div class="tright">
-          <div class="gnum ghost">29</div>
+          <div class="gnum ghost">30</div>
           <div class="gcap">册</div>
         </div>
       </div>
@@ -612,11 +615,11 @@ def poster_all():
         </div>
         <div class="ed">
           <div class="edbar c-gold"></div>
-          <div class="edhead"><span class="edname serif">第三辑 · 三册</span>
+          <div class="edhead"><span class="edname serif">第三辑 · 四册</span>
             <span class="edtheme">人怎么一起活</span></div>
           <p class="eddesc">同一句话的三次追问：记得对不对、说了算不算、判得公不公。
           三册只做一件事——把结论拆成理由，再把理由摊开给人看。</p>
-          <div class="ednums"><b>89,806</b> 字　/　108 图　/　90 卡　/　400 页</div>
+          <div class="ednums"><b>109,002</b> 字　/　144 图　/　120 卡　/　505 页</div>
         </div>
         <div class="ed">
           <div class="edbar c-red"></div>
@@ -624,7 +627,7 @@ def poster_all():
             <span class="edtheme">机制怎么造出来</span></div>
           <p class="eddesc">金融拆钱的制度，计算机拆机器的步骤，人工智能拆学习与责任。
           七册只做一件事——先看清机制，再决定信它多少。</p>
-          <div class="ednums"><b>167,252</b> 字　/　252 图　/　210 卡　/　845 页</div>
+          <div class="ednums"><b>183,547</b> 字　/　252 图　/　210 卡　/　878 页</div>
         </div>
         <div class="ed">
           <div class="edbar c-gold"></div>
@@ -632,11 +635,11 @@ def poster_all():
             <span class="edtheme">意义怎么长出来</span></div>
           <p class="eddesc">语言上下拆嘴里的与写下的，艺术上下拆怎么看与谁认定，
           音乐上下拆怎么组织与怎么流传。六册只做一件事——按沿革讲，不排名。</p>
-          <div class="ednums"><b>163,787</b> 字　/　216 图　/　180 卡　/　711 页</div>
+          <div class="ednums"><b>162,366</b> 字　/　216 图　/　180 卡　/　711 页</div>
         </div>
       </div>
 
-      <div class="creed serif">二十九册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
+      <div class="creed serif">三十册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
 
       <div class="totalbar">
         {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' + ('<div class="sq-sep"></div>' if i < len(TOTAL)-1 else '') for i, (v, l) in enumerate(TOTAL))}
@@ -644,7 +647,7 @@ def poster_all():
 
       <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}{row("第四辑", g4, "red")}{row("第五辑", g5, "teal")}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　二十九册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
+    <div class="foot"><span><b>kkbooks</b>　三十册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
       <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
@@ -678,7 +681,7 @@ def poster_all():
     .ti{font-size:14px;color:var(--ink2);white-space:nowrap}
     .ti b{font-family:var(--serif);color:var(--ink);font-weight:600;margin-right:3px}
     """
-    return shell("kkbooks · 二十九册 · 海报", css, body)
+    return shell("kkbooks · 三十册 · 海报", css, body)
 
 
 def shell(title, extra_css, body):
@@ -925,6 +928,20 @@ BOOKS = [
                    ("罚多少才算公平", "没写就不能罚，罚了还要相称。"),
                    ("两个人吵架，用谁的法", "跨境合同为什么约定新加坡仲裁？"),
                    ("法律会不会判错", "错了能改吗？恶法算不算法？")]),
+    dict(slug="hist2", vol="十七", subject="历史 · 中", title="历史学家怎么解释一件大事？",
+         hook="凭什么这样解释", line="因果 · 叙事 · 比较",
+         intro="一件大事过去了，为什么会有好几种讲法？这一册不追问「到底怎么回事」，"
+               "只问「一个解释凭什么站得住」：把原因分层、用反事实测关键项、给分期找标准、"
+               "在每个解释旁边摆上竞争解释。它和上册划得很清——上册问材料可不可信，中册只问怎么解释。",
+         quote="把「因为」摆成可比较的解释", w="19,196", fig="36", card="30", page="105",
+         chapters=[("一个原因，还是一堆原因", "直接原因、条件、结构、观念：四层摆开。"),
+                   ("导火索与干柴", "为什么人们总偏爱那个点火的人？"),
+                   ("如果拿破仑赢了", "反事实怎么测出哪一项是关键。"),
+                   ("分期是谁切出来的", "古代、近代、现代：分界线是发现还是决定？"),
+                   ("个人还是结构", "英雄造时势，还是时势造英雄？"),
+                   ("数字进历史", "量化能回答什么、回答不了什么？"),
+                   ("比较为什么危险", "「为什么这里没有……」这类问题怎么问才不坑？"),
+                   ("两种解释打擂台", "竞争解释并存时，怎么选、怎么留？")]),
     dict(slug="fin1", vol="二十二", subject="金融 · 上", title="钱为什么不能多印一点？",
          hook="钱不是印出来的，是认出来的", line="信用 · 时间 · 风险",
          intro="一张纸凭什么能换一碗面？这一册从贝壳、交子讲到银行、利率与恶性通胀，"
@@ -1180,10 +1197,10 @@ def poster_book(b):
 
 
 def build_book_gallery():
-    """生成 design/book-posters.html：二十九册缩略图画廊。"""
+    """生成 design/book-posters.html：三十册缩略图画廊。"""
     groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13),
-              ("第三辑 · 三册", 13, 16), ("第四辑 · 七册", 16, 23),
-              ("第五辑 · 六册", 23, 29)]
+              ("第三辑 · 四册", 13, 17), ("第四辑 · 七册", 17, 24),
+              ("第五辑 · 六册", 24, 30)]
     secs = []
     for label, a, z in groups:
         figs = []
@@ -1196,7 +1213,7 @@ def build_book_gallery():
       </figure>""")
         secs.append(f'<h2>{label}</h2>\n    <div class="grid">{"".join(figs)}</div>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 二十九册海报</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 三十册海报</title>
 <style>
   :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a463f;--ink3:#8a8478;--line:#d8d0bd;--teal:#1f4b57;
         --red:#a84b2f;--serif:"Songti SC","Noto Serif SC",Georgia,serif;
@@ -1222,7 +1239,7 @@ def build_book_gallery():
   .home:hover{border-color:var(--teal)}
 </style></head><body><div class="wrap">
   <a class="home" href="index.html">← 返回书架</a>
-  <h1>kkbooks · 二十九册单册海报</h1>
+  <h1>kkbooks · 三十册单册海报</h1>
   <div class="sub">每册一张 16:9　·　3200×1800　·　左栏讲这一册的思想脉络与金句，右栏八章一路</div>
   @@SECS@@
 </div></body></html>"""
@@ -1322,25 +1339,25 @@ def build_cheatsheet(export_pdf=False):
 
     r1 = "".join(row(b) for b in BOOKS[:5])
     r2 = "".join(row(b) for b in BOOKS[5:13])
-    r3 = "".join(row(b) for b in BOOKS[13:16])
-    r4 = "".join(row(b) for b in BOOKS[16:23])
-    r5 = "".join(row(b) for b in BOOKS[23:29])
+    r3 = "".join(row(b) for b in BOOKS[13:17])
+    r4 = "".join(row(b) for b in BOOKS[17:24])
+    r5 = "".join(row(b) for b in BOOKS[24:30])
     th = ('<table><colgroup><col style="width:33%"><col style="width:47%"><col style="width:20%"></colgroup>'
           '<thead><tr><th>册 · 书名</th><th>这一册讲什么</th><th>收束金句</th></tr></thead>'
           '<tbody>@@BODY@@</tbody></table>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="kimmking">
-<title>kkbooks · 二十九册 主题与收束金句 速查表</title>
+<title>kkbooks · 三十册 主题与收束金句 速查表</title>
 <style>@@CSS@@</style></head><body>
 <a class="home-btn" href="index.html">← 书架</a>
 <button id="themeBtn" class="theme-btn" type="button" aria-label="切换明暗模式">☾ 深色</button>
 <div class="sheet">
   <div class="hd">
-    <div class="ttl"><h1>kkbooks　二十九册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
-    <div class="meta">主题与收束金句 · 五辑 29 册<br>838,173 字 / 1,051 图 / 919 卡</div>
+    <div class="ttl"><h1>kkbooks　三十册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
+    <div class="meta">主题与收束金句 · 五辑 30 册<br>857,369 字 / 1,087 图 / 949 卡</div>
   </div>
-  <p class="lede">一句话读懂这套书的态度：29 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
+  <p class="lede">一句话读懂这套书的态度：30 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
   每册先替这门学科划一条边界，讲清它不能给你什么，再谈它能给你什么。</p>
 
   <div class="sec s1">
@@ -1355,7 +1372,7 @@ def build_cheatsheet(export_pdf=False):
   </div>
 
   <div class="sec brk">
-    <h2>第三辑 · 三册 <span>人怎么一起活 — 历史 / 政治 / 法律</span></h2>
+    <h2>第三辑 · 四册 <span>人怎么一起活 — 历史 / 历史中 / 政治 / 法律</span></h2>
     @@T3@@
   </div>
 
@@ -1428,8 +1445,8 @@ def build_cheatsheet(export_pdf=False):
             w = PdfWriter(clone_from=pdf)
             w.add_metadata({
                 "/Author": "kimmking",
-                "/Title": "kkbooks 二十九册 · 主题与收束金句 速查表",
-                "/Subject": "kkbooks 二十九册速查表",
+                "/Title": "kkbooks 三十册 · 主题与收束金句 速查表",
+                "/Subject": "kkbooks 三十册速查表",
                 "/Creator": "kkbooks · build_posters.py",
                 "/Keywords": "kkbooks, 通识书稿, 速查表, kimmking",
             })
@@ -1437,7 +1454,7 @@ def build_cheatsheet(export_pdf=False):
             p3 = 2 if n > 2 else p2
             p4 = 3 if n > 3 else p3
             cnt = 0
-            top = w.add_outline_item(title="kkbooks · 二十九册 速查表", page_number=0)
+            top = w.add_outline_item(title="kkbooks · 三十册 速查表", page_number=0)
             cnt += 1
             s1 = w.add_outline_item(title="第一辑 · 五卷 — 从人走向世界",
                                     page_number=0, parent=top)
@@ -1453,24 +1470,24 @@ def build_cheatsheet(export_pdf=False):
                 w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
                                    page_number=p2, parent=s2)
                 cnt += 1
-            s3 = w.add_outline_item(title="第三辑 · 三册 — 人怎么一起活",
+            s3 = w.add_outline_item(title="第三辑 · 四册 — 人怎么一起活",
                                     page_number=p3, parent=top)
             cnt += 1
-            for b in BOOKS[13:16]:
+            for b in BOOKS[13:17]:
                 w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
                                    page_number=p3, parent=s3)
                 cnt += 1
             s4 = w.add_outline_item(title="第四辑 · 七册 — 机制怎么造出来",
                                     page_number=p4, parent=top)
             cnt += 1
-            for b in BOOKS[16:23]:
+            for b in BOOKS[17:24]:
                 w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
                                    page_number=p4, parent=s4)
                 cnt += 1
             s5 = w.add_outline_item(title="第五辑 · 六册 — 意义怎么长出来",
                                     page_number=p4, parent=top)
             cnt += 1
-            for b in BOOKS[23:29]:
+            for b in BOOKS[24:30]:
                 w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
                                    page_number=p4, parent=s5)
                 cnt += 1

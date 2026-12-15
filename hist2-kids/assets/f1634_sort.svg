@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="272" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">原因排序的三种结果</text>
+<rect x="60" y="84" width="500" height="30" rx="2" fill="#eee7d6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="104" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">标准</text>
+<text x="280.0" y="104" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">选出的主因</text>
+<text x="460.0" y="104" font-size="11" text-anchor="middle" fill="#2c4f5a" class="h">代价</text>
+<rect x="60" y="114" width="500" height="32" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="135.0" font-size="10.5" text-anchor="middle" fill="#4a443c">时间最近</text>
+<text x="280.0" y="135.0" font-size="10.5" text-anchor="middle" fill="#4a443c">导火索</text>
+<text x="460.0" y="135.0" font-size="10.5" text-anchor="middle" fill="#4a443c">解释不了规模</text>
+<rect x="60" y="146" width="500" height="32" rx="2" fill="#f5f1e6" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="167.0" font-size="10.5" text-anchor="middle" fill="#4a443c">影响最大</text>
+<text x="280.0" y="167.0" font-size="10.5" text-anchor="middle" fill="#4a443c">结构因素</text>
+<text x="460.0" y="167.0" font-size="10.5" text-anchor="middle" fill="#4a443c">解释不了时点</text>
+<rect x="60" y="178" width="500" height="32" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="130.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#4a443c">最能指导</text>
+<text x="280.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#4a443c">决策选择</text>
+<text x="460.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#4a443c">容易变替罪羊</text>
+<text x="60" y="250" font-size="10.5" text-anchor="start" fill="#4a443c">三条标准都是正当的，代价不同。</text>
+</svg>

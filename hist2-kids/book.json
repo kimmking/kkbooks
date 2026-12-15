@@ -1,0 +1,576 @@
+{
+ "title": "历史学家怎么解释一件大事？",
+ "sub": "从「发生了什么」到「为什么会发生」 · 25 个关于「解释」的问题",
+ "vol": "第十七册 · 历史中卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "历史学家怎么",
+ "coverB": "解释一件大事？",
+ "meta": "第十七册 · 历史中卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图",
+ "out": "hist2",
+ "footer": "<b>《历史学家怎么解释一件大事？》</b>· 第十七册 历史中卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "polybius": {
+   "nm": "波利比乌斯",
+   "en": "POLYBIUS",
+   "yr": "约前200 — 约前118",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "罗马凭什么赢？不是因为一个英雄，是因为一套混合的政体。",
+   "qs": "约前150 通史",
+   "kw": [
+    "混合政体",
+    "循环论",
+    "罗马"
+   ]
+  },
+  "burckhardt": {
+   "nm": "布克哈特",
+   "en": "JACOB BURCKHARDT",
+   "yr": "1818 — 1897",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文艺复兴不是一次「复兴」，是人的被发现。",
+   "qs": "1860 意大利文艺复兴时期的文化",
+   "kw": [
+    "文艺复兴",
+    "文化史",
+    "个人"
+   ]
+  },
+  "croce": {
+   "nm": "克罗齐",
+   "en": "BENEDETTO CROCE",
+   "yr": "1866 — 1952",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "一切历史都是当代史——解释永远从此刻出发。",
+   "qs": "1917 历史学的理论与实际",
+   "kw": [
+    "当代史",
+    "精神",
+    "解释"
+   ]
+  },
+  "toynbee": {
+   "nm": "汤因比",
+   "en": "ARNOLD TOYNBEE",
+   "yr": "1889 — 1975",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文明的兴衰，是对「挑战」的回应。",
+   "qs": "1934—1961 历史研究",
+   "kw": [
+    "文明",
+    "挑战与应战",
+    "比较"
+   ]
+  },
+  "spengler": {
+   "nm": "斯宾格勒",
+   "en": "OSWALD SPENGLER",
+   "yr": "1880 — 1936",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "文化像生物，有生老病死，不能横向移植。",
+   "qs": "1918 西方的没落",
+   "kw": [
+    "文化形态",
+    "周期",
+    "宿命"
+   ]
+  },
+  "gooch": {
+   "nm": "古奇",
+   "en": "G. P. GOOCH",
+   "yr": "1873 — 1968",
+   "robe": "#3f3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "先看清别人怎么写历史，再动手写自己的。",
+   "qs": "1913 十九世纪的历史与史家",
+   "kw": [
+    "史学史",
+    "德国",
+    "方法"
+   ]
+  },
+  "iggers": {
+   "nm": "伊格尔斯",
+   "en": "GEORG IGGERS",
+   "yr": "1926 — 2017",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "二十世纪史学，在科学与社会之间来回摆。",
+   "qs": "1997 二十世纪的历史学",
+   "kw": [
+    "史学史",
+    "科学化",
+    "转向"
+   ]
+  },
+  "aries": {
+   "nm": "阿里埃斯",
+   "en": "PHILIPPE ARIÈS",
+   "yr": "1914 — 1984",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "童年不是自然概念，是慢慢被发现的。",
+   "qs": "1960 儿童的世纪",
+   "kw": [
+    "心态史",
+    "童年",
+    "家庭"
+   ]
+  },
+  "legoff": {
+   "nm": "勒高夫",
+   "en": "JACQUES LE GOFF",
+   "yr": "1924 — 2014",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "中世纪的「长期」，要用长时段来看。",
+   "qs": "1980s 年鉴学派",
+   "kw": [
+    "年鉴",
+    "长时段",
+    "中世纪"
+   ]
+  },
+  "ginzburg": {
+   "nm": "金兹堡",
+   "en": "CARLO GINZBURG",
+   "yr": "1939 — ",
+   "robe": "#3d3a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "一个磨坊主的宇宙观，能照出一个时代。",
+   "qs": "1976 奶酪与蛆虫",
+   "kw": [
+    "微观史",
+    "基层",
+    "解释"
+   ]
+  },
+  "stone": {
+   "nm": "劳伦斯·斯通",
+   "en": "LAWRENCE STONE",
+   "yr": "1919 — 1999",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "叙事史回来了——但带着问题回来。",
+   "qs": "1979 叙事史的复兴",
+   "kw": [
+    "叙事",
+    "家庭史",
+    "转向"
+   ]
+  },
+  "fogel": {
+   "nm": "福格尔",
+   "en": "ROBERT FOGEL",
+   "yr": "1926 — 2013",
+   "robe": "#3d3a40",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "用数字重写历史，先得承认数字也会撒谎。",
+   "qs": "1964 铁路与美国经济增长",
+   "kw": [
+    "计量史学",
+    "反事实",
+    "铁路"
+   ]
+  },
+  "mcneill": {
+   "nm": "威廉·麦克尼尔",
+   "en": "WILLIAM H. MCNEILL",
+   "yr": "1917 — 2016",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "疾病、贸易、技术，比国王更能改写世界。",
+   "qs": "1976 瘟疫与人",
+   "kw": [
+    "全球史",
+    "疾病",
+    "网络"
+   ]
+  },
+  "naito": {
+   "nm": "内藤湖南",
+   "en": "NAITO KONAN",
+   "yr": "1866 — 1934",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "唐宋之间，是中国近世的开端。",
+   "qs": "1920s 唐宋变革论",
+   "kw": [
+    "唐宋变革",
+    "分期",
+    "东洋史"
+   ]
+  },
+  "lvsimian": {
+   "nm": "吕思勉",
+   "en": "LÜ SIMIAN",
+   "yr": "1884 — 1957",
+   "robe": "#3a3d3a",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "读史要从制度读起，别只看人事。",
+   "qs": "1940s 中国通史",
+   "kw": [
+    "通史",
+    "制度",
+    "考据"
+   ]
+  },
+  "chenyuan": {
+   "nm": "陈垣",
+   "en": "CHEN YUAN",
+   "yr": "1880 — 1971",
+   "robe": "#3f3a35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "考证要一板一眼：年代、地名、人物，逐个钉死。",
+   "qs": "校勘学释例",
+   "kw": [
+    "考据",
+    "校勘",
+    "年代"
+   ]
+  },
+  "yangangwang": {
+   "nm": "严耕望",
+   "en": "YAN GENGWANG",
+   "yr": "1916 — 1996",
+   "robe": "#3a3d40",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "制度不是条文，是「在哪里办公、谁向谁汇报」。",
+   "qs": "中国地方行政制度史",
+   "kw": [
+    "制度史",
+    "地理",
+    "行政"
+   ]
+  },
+  "huanrenyu": {
+   "nm": "黄仁宇",
+   "en": "RAY HUANG",
+   "yr": "1918 — 2000",
+   "robe": "#3a3d33",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "大历史：把几百年当成一个数字问题来看。",
+   "qs": "万历十五年",
+   "kw": [
+    "大历史",
+    "财政",
+    "结构"
+   ]
+  },
+  "hobingdi": {
+   "nm": "何炳棣",
+   "en": "HO PING-TI",
+   "yr": "1917 — 2012",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "人口数字得先问：它是怎么算出来的。",
+   "qs": "1959 明初以降人口及其相关问题",
+   "kw": [
+    "人口",
+    "数字",
+    "社会"
+   ]
+  },
+  "yuyingshi": {
+   "nm": "余英时",
+   "en": "YU YING-SHIH",
+   "yr": "1930 — 2021",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "思想史要看「内在理路」，也看外在环境。",
+   "qs": "论戴震与章学诚",
+   "kw": [
+    "思想史",
+    "内在理路",
+    "士"
+   ]
+  },
+  "xuzhuoyun": {
+   "nm": "许倬云",
+   "en": "HSU CHO-YUN",
+   "yr": "1930 — ",
+   "robe": "#3d3a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "中国古代的变化，要从社会结构的底部看。",
+   "qs": "汉代农业",
+   "kw": [
+    "社会史",
+    "结构",
+    "宏观"
+   ]
+  },
+  "tianyuqing": {
+   "nm": "田余庆",
+   "en": "TIAN YUQING",
+   "yr": "1924 — 2014",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "政治史的转折，往往藏在几股势力的消长里。",
+   "qs": "东晋门阀政治",
+   "kw": [
+    "政治史",
+    "门阀",
+    "转折"
+   ]
+  },
+  "yanbuke": {
+   "nm": "阎步克",
+   "en": "YAN BUKE",
+   "yr": "1954 — ",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "官阶的等级，是制度与观念的交汇点。",
+   "qs": "品位与职位",
+   "kw": [
+    "官阶",
+    "制度",
+    "等级"
+   ]
+  },
+  "dengxiaonan": {
+   "nm": "邓小南",
+   "en": "DENG XIAONAN",
+   "yr": "1950 — ",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "制度不是静态文本，是「活的流程」。",
+   "qs": "祖宗之法",
+   "kw": [
+    "宋代",
+    "制度",
+    "流程"
+   ]
+  },
+  "duweiyun": {
+   "nm": "杜维运",
+   "en": "TU WEI-YUN",
+   "yr": "1928 — 2012",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "中西史学比较，先比「怎么写」，再比「写了什么」。",
+   "qs": "史学方法论",
+   "kw": [
+    "史学史",
+    "比较",
+    "方法"
+   ]
+  },
+  "spence": {
+   "nm": "史景迁",
+   "en": "JONATHAN SPENCE",
+   "yr": "1936 — 2021",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "一个普通人的一生，可以讲出一整个时代。",
+   "qs": "王氏之死",
+   "kw": [
+    "叙事",
+    "微观",
+    "中国史"
+   ]
+  },
+  "duara": {
+   "nm": "杜赞奇",
+   "en": "PRASENJIT DUARA",
+   "yr": "1950 — ",
+   "robe": "#3d3a40",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "民族是「被讲述」出来的，讲述本身有历史。",
+   "qs": "从民族国家拯救历史",
+   "kw": [
+    "民族",
+    "叙事",
+    "后殖民"
+   ]
+  },
+  "elman": {
+   "nm": "艾尔曼",
+   "en": "BENJAMIN ELMAN",
+   "yr": "1946 — ",
+   "robe": "#3a3d33",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "科举不是「八股」一个词能盖住的，它有制度史。",
+   "qs": "中华帝国晚期的科举制度",
+   "kw": [
+    "科举",
+    "思想史",
+    "制度"
+   ]
+  },
+  "pomeranz": {
+   "nm": "彭慕兰",
+   "en": "KENNETH POMERANZ",
+   "yr": "1958 — ",
+   "robe": "#3d3a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "18 世纪的中国与欧洲，未必一高一低。",
+   "qs": "2000 大分流",
+   "kw": [
+    "大分流",
+    "比较",
+    "全球史"
+   ]
+  },
+  "huangzongzhi": {
+   "nm": "黄宗智",
+   "en": "PHILIP HUANG",
+   "yr": "1940 — ",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "「内卷」：更多的劳动，换更少的边际产出。",
+   "qs": "华北的小农经济与社会变迁",
+   "kw": [
+    "小农",
+    "内卷",
+    "经济史"
+   ]
+  }
+ }
+}

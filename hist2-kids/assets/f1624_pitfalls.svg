@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 254" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="254" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">缺席问题的三个坑</text>
+<rect x="60" y="92" width="180" height="100" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M61.6,100 v84" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="150.0" y="134.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">默认基准</text>
+<text x="150.0" y="155.205" font-size="12.5" text-anchor="middle" fill="#4a443c">「本该有」是谁定的</text>
+<rect x="250" y="92" width="180" height="100" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M251.6,100 v84" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="134.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">结果导向</text>
+<text x="340.0" y="155.205" font-size="12.5" text-anchor="middle" fill="#4a443c">先知结果再找缺</text>
+<rect x="440" y="92" width="180" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M441.6,100 v84" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="530.0" y="134.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">不同当落后</text>
+<text x="530.0" y="155.205" font-size="12.5" text-anchor="middle" fill="#4a443c">两条路≠一个赛跑</text>
+<text x="56" y="232" font-size="10.5" text-anchor="start" fill="#4a443c">先问「为什么那里有」，再问「为什么这里没有」。</text>
+</svg>

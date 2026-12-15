@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="262" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">反事实的两种坏用法</text>
+<rect x="70" y="100" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,108 v94" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="195.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">后见之明</text>
+<text x="195.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">用已知结果评判当时</text>
+<rect x="360" y="100" width="250" height="110" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M361.6,108 v94" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="485.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">把假设当结论</text>
+<text x="485.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">推理冒充证据</text>
+<text x="56" y="240" font-size="10.5" text-anchor="start" fill="#4a443c">两种坏用法的共同点：把「推演」当成「证明」。</text>
+</svg>
