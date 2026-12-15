@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="322" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">标准的三个支点</text>
+<circle cx="340" cy="150" r="70" fill="none" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.8"/>
+<text x="340" y="156" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">标准</text>
+<rect x="160" y="68" width="140" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M161.6,76 v32" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="230.0" y="95.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">官方强制</text>
+<path d="M230,92 L340,150" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="380" y="68" width="140" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M381.6,76 v32" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="450.0" y="95.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">专家论证</text>
+<path d="M450,92 L340,150" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="270" y="220" width="140" height="48" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M271.6,228 v32" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="247.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">出版教育</text>
+<path d="M340,244 L340,150" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="56" y="300" font-size="11" text-anchor="start" fill="#4a443c">缺一个支点，标准就悬空。</text>
+</svg>

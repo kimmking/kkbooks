@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="322" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">简化：笔画少了，门槛低了</text>
+<text x="120" y="132" font-size="30" text-anchor="middle" fill="#8b8272" class="serif">體</text>
+<path d="M180,122 L260,122" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="320" y="132" font-size="30" text-anchor="middle" fill="#8a3a24" class="serif">体</text>
+<text x="420" y="128" font-size="10" text-anchor="start" fill="#8b8272">笔画减少</text>
+<text x="120" y="194" font-size="30" text-anchor="middle" fill="#8b8272" class="serif">為</text>
+<path d="M180,184 L260,184" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="320" y="194" font-size="30" text-anchor="middle" fill="#8a3a24" class="serif">为</text>
+<text x="420" y="190" font-size="10" text-anchor="start" fill="#8b8272">笔画减少</text>
+<text x="120" y="256" font-size="30" text-anchor="middle" fill="#8b8272" class="serif">鬱</text>
+<path d="M180,246 L260,246" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="320" y="256" font-size="30" text-anchor="middle" fill="#8a3a24" class="serif">郁</text>
+<text x="420" y="252" font-size="10" text-anchor="start" fill="#8b8272">笔画减少</text>
+<text x="56" y="300" font-size="11" text-anchor="start" fill="#4a443c">学起来快；可字里的「历史」，也少了一截。</text>
+</svg>

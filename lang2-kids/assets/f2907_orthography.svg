@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 362" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="362" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">正字法：几个写法 → 选一个</text>
+<rect x="60" y="92" width="150" height="60" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M61.6,100 v44" stroke="#8b8272" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="125.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">回</text>
+<rect x="60" y="166" width="150" height="60" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M61.6,174 v44" stroke="#8b8272" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="199.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">囘</text>
+<rect x="60" y="240" width="150" height="60" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M61.6,248 v44" stroke="#8b8272" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="273.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">囬</text>
+<path d="M210,196 L320,196" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="320" y="166" width="160" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M321.6,174 v44" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="400.0" y="188.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">选一个</text>
+<text x="400.0" y="209.205" font-size="12.5" text-anchor="middle" fill="#4a443c">定成标准</text>
+<path d="M480,196 L540,196" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="540" y="166" width="100" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M541.6,174 v44" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="590.0" y="199.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">正字</text>
+<text x="60" y="340" font-size="11" text-anchor="start" fill="#4a443c">其余不是「错了」，是「不用了」。</text>
+</svg>

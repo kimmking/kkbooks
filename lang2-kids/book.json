@@ -1,0 +1,576 @@
+{
+ "title": "一个字是怎么定下来的？",
+ "sub": "从甲骨到屏幕 · 25 个关于「文字标准」的问题",
+ "vol": "第三十册 · 语言下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一个字",
+ "coverB": "是怎么定下来的？",
+ "meta": "第三十册 · 语言下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条标准线",
+ "out": "lang2",
+ "footer": "<b>《一个字是怎么定下来的？》</b>· 第三十册 语言下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "xushen": {
+   "nm": "许慎",
+   "en": "XU SHEN",
+   "yr": "约 58 — 约 147",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "依形立部，五百四十部，字才有了户口。",
+   "qs": "100 说文解字",
+   "kw": [
+    "说文",
+    "部首",
+    "小学"
+   ]
+  },
+  "duanyucai": {
+   "nm": "段玉裁",
+   "en": "DUAN YUCAI",
+   "yr": "1735 — 1815",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "注《说文》，一个字一个字地较真。",
+   "qs": "1815 说文解字注",
+   "kw": [
+    "说文注",
+    "音韵",
+    "考据"
+   ]
+  },
+  "wangniansun": {
+   "nm": "王念孙",
+   "en": "WANG NIANGSUN",
+   "yr": "1744 — 1832",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "因声求义：声音对了，字义才通。",
+   "qs": "广雅疏证",
+   "kw": [
+    "训诂",
+    "因声求义",
+    "考据"
+   ]
+  },
+  "zhangtaiyan": {
+   "nm": "章太炎",
+   "en": "ZHANG TAIYAN",
+   "yr": "1869 — 1936",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "小学不修，则经史无根。",
+   "qs": "国故论衡",
+   "kw": [
+    "小学",
+    "国故",
+    "革命"
+   ]
+  },
+  "qianxuantong": {
+   "nm": "钱玄同",
+   "en": "QIAN XUANTONG",
+   "yr": "1887 — 1939",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "汉字简化、拼音化，都是「让多数人先能读」。",
+   "qs": "新文化运动",
+   "kw": [
+    "简化字",
+    "拼音",
+    "白话"
+   ]
+  },
+  "zhouyouguang": {
+   "nm": "周有光",
+   "en": "ZHOU YOUGUANG",
+   "yr": "1906 — 2017",
+   "robe": "#3a3f45",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "拼音不是文字，是给汉字配的「音标」。",
+   "qs": "1958 汉语拼音方案",
+   "kw": [
+    "拼音",
+    "文字改革",
+    "语文"
+   ]
+  },
+  "ricci": {
+   "nm": "利玛窦",
+   "en": "MATTEO RICCI",
+   "yr": "1552 — 1610",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "用拉丁字母给汉字注音，西方第一次「听见」中文。",
+   "qs": "1605 西字奇迹",
+   "kw": [
+    "注音",
+    "传教",
+    "地图"
+   ]
+  },
+  "morrison": {
+   "nm": "马礼逊",
+   "en": "ROBERT MORRISON",
+   "yr": "1782 — 1834",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "第一部英汉词典，是给传教士用的工具。",
+   "qs": "1815 华英字典",
+   "kw": [
+    "词典",
+    "传教",
+    "翻译"
+   ]
+  },
+  "luzhuangzhang": {
+   "nm": "卢戆章",
+   "en": "LU ZHUANGZHANG",
+   "yr": "1854 — 1928",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "切音字：让「不识字的人」也能拼出自己的话。",
+   "qs": "1892 一目了然初阶",
+   "kw": [
+    "切音字",
+    "拼音",
+    "普及"
+   ]
+  },
+  "wuyuzhang": {
+   "nm": "吴玉章",
+   "en": "WU YUZHANG",
+   "yr": "1878 — 1966",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文字改革要「稳步前进」，不能一刀切。",
+   "qs": "汉字简化",
+   "kw": [
+    "文字改革",
+    "简化",
+    "教育"
+   ]
+  },
+  "lufayan": {
+   "nm": "陆法言",
+   "en": "LU FAYAN",
+   "yr": "562 — ?",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "《切韵》一张表，把南北读书音折中成一套。",
+   "qs": "601 切韵",
+   "kw": [
+    "切韵",
+    "音韵",
+    "韵书"
+   ]
+  },
+  "zhangyuanji": {
+   "nm": "张元济",
+   "en": "ZHANG YUANJI",
+   "yr": "1867 — 1959",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "影印古籍，让孤本变成人人可看的书。",
+   "qs": "商务印书馆",
+   "kw": [
+    "出版",
+    "古籍",
+    "影印"
+   ]
+  },
+  "johnson": {
+   "nm": "塞缪尔·约翰逊",
+   "en": "SAMUEL JOHNSON",
+   "yr": "1709 — 1784",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "词典是「给词立传」，不是「给词判刑」。",
+   "qs": "1755 英语词典",
+   "kw": [
+    "词典",
+    "英语",
+    "文学"
+   ]
+  },
+  "webster": {
+   "nm": "诺亚·韦伯斯特",
+   "en": "NOAH WEBSTER",
+   "yr": "1758 — 1843",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "拼写要按美国人的读法来——词典也是建国。",
+   "qs": "1828 美国英语词典",
+   "kw": [
+    "拼写",
+    "美国英语",
+    "标准"
+   ]
+  },
+  "murray": {
+   "nm": "詹姆斯·默里",
+   "en": "JAMES MURRAY",
+   "yr": "1837 — 1915",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "每个词都配一句「活着的例句」，词典才有体温。",
+   "qs": "牛津英语词典",
+   "kw": [
+    "OED",
+    "历史词典",
+    "引文"
+   ]
+  },
+  "champollion": {
+   "nm": "商博良",
+   "en": "JEAN-FRANÇOIS CHAMPOLLION",
+   "yr": "1790 — 1832",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "罗塞塔石碑不是「翻译」，是「破译」——先认出名字。",
+   "qs": "1822 埃及文字解读",
+   "kw": [
+    "罗塞塔",
+    "圣书体",
+    "破译"
+   ]
+  },
+  "rawinson": {
+   "nm": "亨利·罗林森",
+   "en": "HENRY RAWLINSON",
+   "yr": "1810 — 1895",
+   "robe": "#3f3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "在悬崖上抄楔形文字，一抄就是几年。",
+   "qs": "贝希斯敦铭文",
+   "kw": [
+    "楔形文字",
+    "波斯",
+    "破译"
+   ]
+  },
+  "gerbo": {
+   "nm": "伊格纳齐·格尔博",
+   "en": "IGNACE GELB",
+   "yr": "1907 — 1985",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文字研究要分清「写什么」和「怎么写」。",
+   "qs": "文字学",
+   "kw": [
+    "文字学",
+    "书写系统",
+    "分类"
+   ]
+  },
+  "defrancis": {
+   "nm": "约翰·德范克",
+   "en": "JOHN DEFRANCIS",
+   "yr": "1911 — 2009",
+   "robe": "#3a3d3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "汉字的「难」，一半在字数，一半在正字法。",
+   "qs": "汉字研究",
+   "kw": [
+    "汉字",
+    "教学",
+    "改革"
+   ]
+  },
+  "bisheng": {
+   "nm": "毕昇",
+   "en": "BI SHENG",
+   "yr": "约 970 — 1051",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "活字：字可以拆开，重复用。",
+   "qs": "1040s 活字印刷",
+   "kw": [
+    "活字",
+    "印刷",
+    "发明"
+   ]
+  },
+  "gutenberg": {
+   "nm": "谷腾堡",
+   "en": "JOHANNES GUTENBERG",
+   "yr": "约 1400 — 1468",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "金属活字 + 油墨 + 压印，三样凑齐，印刷才成产业。",
+   "qs": "1450s 活字印刷",
+   "kw": [
+    "印刷",
+    "活字",
+    "欧洲"
+   ]
+  },
+  "sholes": {
+   "nm": "克里斯托弗·肖尔斯",
+   "en": "CHRISTOPHER SHOLES",
+   "yr": "1819 — 1890",
+   "robe": "#3a3d35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "键盘的排列，是机械限制留下的化石。",
+   "qs": "1873 打字机",
+   "kw": [
+    "打字机",
+    "键盘",
+    "QWERTY"
+   ]
+  },
+  "mcluhan": {
+   "nm": "马歇尔·麦克卢汉",
+   "en": "MARSHALL MCLUHAN",
+   "yr": "1911 — 1980",
+   "robe": "#3d3a40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "媒介即讯息：字怎么到你这儿，比字说了什么更重要。",
+   "qs": "1964 理解媒介",
+   "kw": [
+    "媒介",
+    "地球村",
+    "媒介即讯息"
+   ]
+  },
+  "peirce": {
+   "nm": "查尔斯·桑德斯·皮尔士",
+   "en": "CHARLES S. PEIRCE",
+   "yr": "1839 — 1914",
+   "robe": "#3f3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "符号分三种：像似、指示、象征。",
+   "qs": "符号学",
+   "kw": [
+    "符号",
+    "实用主义",
+    "三分"
+   ]
+  },
+  "barthes": {
+   "nm": "罗兰·巴特",
+   "en": "ROLAND BARTHES",
+   "yr": "1915 — 1980",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文字不只是传达，它也在制造「神话」。",
+   "qs": "1957 神话学",
+   "kw": [
+    "符号",
+    "神话",
+    "文本"
+   ]
+  },
+  "lotman": {
+   "nm": "尤里·洛特曼",
+   "en": "YURI LOTMAN",
+   "yr": "1922 — 1993",
+   "robe": "#3b3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文化是一个「符号系统」，文字是它的骨架。",
+   "qs": "符号圈",
+   "kw": [
+    "符号圈",
+    "文化",
+    "结构"
+   ]
+  },
+  "eco": {
+   "nm": "安伯托·艾科",
+   "en": "UMBERTO ECO",
+   "yr": "1932 — 2016",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "开放的文本：读者也在生产意义。",
+   "qs": "1962 开放的作品",
+   "kw": [
+    "符号学",
+    "小说",
+    "诠释"
+   ]
+  },
+  "levistrauss": {
+   "nm": "列维-斯特劳斯",
+   "en": "CLAUDE LÉVI-STRAUSS",
+   "yr": "1908 — 2009",
+   "robe": "#3a3d3f",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "书写不只是记忆，也是权力的工具。",
+   "qs": "1962 野性的思维",
+   "kw": [
+    "结构主义",
+    "书写",
+    "人类学"
+   ]
+  },
+  "yeshengtao": {
+   "nm": "叶圣陶",
+   "en": "YE SHENGTAO",
+   "yr": "1894 — 1988",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "语文课的第一件事，是让学生「读得懂、写得出」。",
+   "qs": "语文教育",
+   "kw": [
+    "语文",
+    "教育",
+    "编辑"
+   ]
+  },
+  "nida": {
+   "nm": "尤金·奈达",
+   "en": "EUGENE NIDA",
+   "yr": "1914 — 2011",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "翻译要「功能对等」：读者反应相近，才算译到。",
+   "qs": "1964 翻译科学探索",
+   "kw": [
+    "功能对等",
+    "翻译",
+    "圣经"
+   ]
+  }
+ }
+}
