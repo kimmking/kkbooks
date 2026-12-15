@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="240" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">三种时间尺度</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">天气以小时 · 气候以十年 · 地貌以万年</text>
+<text x="70.0" y="140" font-size="13" text-anchor="middle" fill="#8a3a24" class="h">天气</text>
+<text x="330.0" y="140" font-size="13" text-anchor="middle" fill="#2c4f5a" class="h">气候</text>
+<text x="590.0" y="140" font-size="13" text-anchor="middle" fill="#a67f28" class="h">地貌</text>
+<text x="56" y="210" font-size="11" text-anchor="start" fill="#4a443c">同一颗太阳，照出三种节奏——学科分工由此而来。</text>
+</svg>

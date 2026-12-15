@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 316" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="316" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">大气的总循环</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">赤道热空气上升 · 极地冷空气下沉 · 风补位</text>
+<text x="100" y="96" font-size="10.5" text-anchor="middle" fill="#2c4f5a">高空回流</text>
+<path d="M150,110 Q340,60 530,110" fill="none" stroke="#2c4f5a" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="100" y="250" font-size="10.5" text-anchor="middle" fill="#a67f28">地面回流</text>
+<path d="M530,230 Q340,280 150,230" fill="none" stroke="#a67f28" stroke-width="2.2" marker-end="url(#ar)"/>
+<path d="M150,120 L150,220" fill="none" stroke="#8a3a24" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M530,220 L530,120" fill="none" stroke="#8a3a24" stroke-width="2.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="150" y="240" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="h">赤道升</text>
+<text x="530" y="104" font-size="11.5" text-anchor="middle" fill="#8a3a24" class="h">极地沉</text>
+<text x="340" y="86" font-size="10.5" text-anchor="middle" fill="#2c4f5a">热往极地搬</text>
+<text x="340" y="276" font-size="10.5" text-anchor="middle" fill="#a67f28">风往赤道补</text>
+<text x="56" y="306" font-size="11" text-anchor="start" fill="#4a443c">自转让一圈碎成三圈——下一张图。</text>
+</svg>

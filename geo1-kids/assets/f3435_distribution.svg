@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="240" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">随身带的机器</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">推给任何地点 · 出来一份「分布的理由清单」</text>
+<rect x="80" y="84" width="200" height="100" rx="3" fill="#eee7d6" stroke="#4a443c" stroke-width="1.2"/>
+<text x="180.0" y="126.735" font-size="13" text-anchor="middle" fill="#201c18" class="h">输入</text>
+<text x="180.0" y="146.985" font-size="12.5" text-anchor="middle" fill="#4a443c">一个地点</text>
+<path d="M286,134 L330,134" fill="none" stroke="#a67f28" stroke-width="2.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="308" y="120" font-size="10.5" text-anchor="middle" fill="#a67f28">八部件过账</text>
+<rect x="336" y="84" width="260" height="100" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M337.6,92 v84" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="466.0" y="116.39" font-size="12" text-anchor="middle" fill="#201c18" class="h">输出</text>
+<text x="466.0" y="136.64" font-size="12.5" text-anchor="middle" fill="#4a443c">热 · 风 · 水 · 海 · 地 · 绿 · 尺</text>
+<text x="466.0" y="156.89" font-size="12.5" text-anchor="middle" fill="#4a443c">分步的理由清单</text>
+<text x="56" y="216" font-size="11" text-anchor="start" fill="#4a443c">分清主次，解释才算完成——只罗列不算。</text>
+</svg>

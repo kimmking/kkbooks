@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="250" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">换档的地图：厄尔尼诺</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">东太平洋增暖 → 雨带洗牌</text>
+<rect x="70" y="84" width="250" height="80" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,92 v64" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="195.0" y="106.39" font-size="12" text-anchor="middle" fill="#201c18" class="h">赤道东太平洋</text>
+<text x="195.0" y="126.64" font-size="12.5" text-anchor="middle" fill="#4a443c">海温异常增暖</text>
+<text x="195.0" y="146.89" font-size="12.5" text-anchor="middle" fill="#4a443c">秘鲁沿岸多雨</text>
+<rect x="360" y="84" width="250" height="80" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M361.6,92 v64" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="485.0" y="106.39" font-size="12" text-anchor="middle" fill="#201c18" class="h">西太平洋一侧</text>
+<text x="485.0" y="126.64" font-size="12.5" text-anchor="middle" fill="#4a443c">相对变冷</text>
+<text x="485.0" y="146.89" font-size="12.5" text-anchor="middle" fill="#4a443c">印尼澳洲干旱</text>
+<path d="M320,124 L360,124" fill="none" stroke="#8b8272" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="56" y="196" font-size="11" text-anchor="start" fill="#4a443c">渔民叫它「圣婴」——民间经验先于科学观测；反向位相叫拉尼娜。</text>
+<text x="56" y="218" font-size="11" text-anchor="start" fill="#2c4f5a" class="h">年际换档不是气候乱了——是机器的正常档位。</text>
+</svg>

@@ -1,0 +1,546 @@
+{
+ "title": "为什么这里下雨那里旱？",
+ "sub": "从赤道雨林到撒哈拉沙海 · 25 个关于「自然地理」的问题",
+ "vol": "第三十五册 · 地理上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "为什么这里",
+ "coverB": "下雨那里旱？",
+ "meta": "第三十五册 · 地理上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条分布线",
+ "out": "geo1",
+ "footer": "<b>《为什么这里下雨那里旱？》</b>· 第三十五册 地理上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "telapo": {
+   "nm": "斯特拉波",
+   "en": "STRABO",
+   "yr": "约前 64 — 约 24",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "十七卷《地理学》：描述一个地方，先讲它和别处的关系。",
+   "qs": "希腊-罗马 地理学",
+   "kw": [
+    "区域描述",
+    "关系"
+   ]
+  },
+  "lidao": {
+   "nm": "郦道元",
+   "en": "LI DAOYUAN",
+   "yr": "约 470 — 527",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "《水经注》写的是水，记住的是两岸的人间。",
+   "qs": "北魏 水经注",
+   "kw": [
+    "水经注",
+    "水文",
+    "注疏"
+   ]
+  },
+  "peixiu": {
+   "nm": "裴秀",
+   "en": "PEI XIU",
+   "yr": "224 — 271",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "制图六体：分率、准望、道里——地图第一次有了规矩。",
+   "qs": "西晋 制图六体",
+   "kw": [
+    "制图六体",
+    "地图"
+   ]
+  },
+  "jiadan": {
+   "nm": "贾耽",
+   "en": "JIA DAN",
+   "yr": "730 — 805",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "用一丈一格画天下：图要能对得上路上的里程。",
+   "qs": "唐 海内华夷图",
+   "kw": [
+    "地图",
+    "里程"
+   ]
+  },
+  "yixing": {
+   "nm": "一行",
+   "en": "YI XING",
+   "yr": "683 — 727",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "派人南北同时测日影，第一次实测子午线一段。",
+   "qs": "唐 子午线测量",
+   "kw": [
+    "子午线",
+    "观测"
+   ]
+  },
+  "shkuo": {
+   "nm": "沈括",
+   "en": "SHEN KUO",
+   "yr": "1031 — 1095",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "看太行山的螺壳，推论这里曾是海滨——用证据读大地。",
+   "qs": "北宋 梦溪笔谈",
+   "kw": [
+    "化石",
+    "海陆变迁"
+   ]
+  },
+  "gshoujing": {
+   "nm": "郭守敬",
+   "en": "GUO SHOUJING",
+   "yr": "1231 — 1316",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "四海测验，二十七所：历法的底气是大地的实测。",
+   "qs": "元 四海测验",
+   "kw": [
+    "测量",
+    "历法"
+   ]
+  },
+  "mokatuo": {
+   "nm": "墨卡托",
+   "en": "MERCATOR",
+   "yr": "1512 — 1594",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把圆球摊成平面：航线是直线，高纬被放大。",
+   "qs": "1569 投影",
+   "kw": [
+    "投影",
+    "航海图"
+   ]
+  },
+  "xxiake": {
+   "nm": "徐霞客",
+   "en": "XU XIAKE",
+   "yr": "1587 — 1641",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "三十年，一双脚：岩溶地貌被他一条条记下来。",
+   "qs": "明 徐霞客游记",
+   "kw": [
+    "岩溶",
+    "考察"
+   ]
+  },
+  "hongbao": {
+   "nm": "洪堡",
+   "en": "HUMBOLDT",
+   "yr": "1769 — 1859",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "植物随高度换队形——自然是一个整体，地理是它的切片。",
+   "qs": "1807 植物地理",
+   "kw": [
+    "自然整体",
+    "等温线"
+   ]
+  },
+  "liter": {
+   "nm": "李特尔",
+   "en": "RITTER",
+   "yr": "1779 — 1859",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "地影响人，人也改变地——比较地理学从这里开始。",
+   "qs": "柏林大学 首席",
+   "kw": [
+    "比较地理",
+    "人地"
+   ]
+  },
+  "keben": {
+   "nm": "柯本",
+   "en": "KOPPEN",
+   "yr": "1846 — 1940",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "用温度和降水画格子：全世界的气候装进五个字母。",
+   "qs": "气候分类",
+   "kw": [
+    "气候分类",
+    "格网"
+   ]
+  },
+  "zhangxw": {
+   "nm": "张相文",
+   "en": "ZHANG XIANGWEN",
+   "yr": "1866 — 1933",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "中国第一部地理教科书：地文学三个字，把自然捆成一体。",
+   "qs": "1901 地文学",
+   "kw": [
+    "教科书",
+    "地文"
+   ]
+  },
+  "zkezhou": {
+   "nm": "竺可桢",
+   "en": "ZHU KEZHEN",
+   "yr": "1890 — 1974",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一天一条物候记录：气候变迁藏在几亿字的日记里。",
+   "qs": "物候学",
+   "kw": [
+    "物候",
+    "气候史"
+   ]
+  },
+  "davis": {
+   "nm": "戴维斯",
+   "en": "W M DAVIS",
+   "yr": "1850 — 1934",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "地貌像人一样有幼年老年：抬升与侵蚀是一场拔河。",
+   "qs": "地貌循环",
+   "kw": [
+    "侵蚀循环",
+    "地貌"
+   ]
+  },
+  "madong": {
+   "nm": "马东",
+   "en": "E DE MARTONNE",
+   "yr": "1873 — 1955",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "把自然地理写成一本可用的书：定义要能到野外去核对。",
+   "qs": "自然地理各论",
+   "kw": [
+    "野外",
+    "定义"
+   ]
+  },
+  "blna": {
+   "nm": "白吕纳",
+   "en": "BRUNHES",
+   "yr": "1869 — 1930",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "人类地理学：看不见的事实，藏在看得见的土地上。",
+   "qs": "人文地理",
+   "kw": [
+    "人地事实"
+   ]
+  },
+  "wgna": {
+   "nm": "魏格纳",
+   "en": "WEGENER",
+   "yr": "1880 — 1930",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "两岸的化石对得上——大陆不是钉死的。",
+   "qs": "大陆漂移",
+   "kw": [
+    "漂移",
+    "证据"
+   ]
+  },
+  "lsiguang": {
+   "nm": "李四光",
+   "en": "LI SIGUANG",
+   "yr": "1889 — 1971",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "地质力学：构造的纹路里，藏着地球用力的方向。",
+   "qs": "地质力学",
+   "kw": [
+    "构造",
+    "力学"
+   ]
+  },
+  "senpr": {
+   "nm": "森普尔",
+   "en": "SEMPLE",
+   "yr": "1863 — 1932",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "环境的阀门开多大，人就走多宽——写清这条边界。",
+   "qs": "地理环境的影响",
+   "kw": [
+    "环境",
+    "边界"
+   ]
+  },
+  "hengding": {
+   "nm": "亨丁顿",
+   "en": "HUNTINGTON",
+   "yr": "1876 — 1947",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "气候与文明：大胆的假设，用中亚的沙与湖去验。",
+   "qs": "气候与文明",
+   "kw": [
+    "气候",
+    "假设"
+   ]
+  },
+  "hatxiang": {
+   "nm": "哈特向",
+   "en": "HARTSHORNE",
+   "yr": "1896 — 1992",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "地理学的性质：这门学问管什么、不管什么，要说清。",
+   "qs": "1939 性质论",
+   "kw": [
+    "学科性质",
+    "区域"
+   ]
+  },
+  "hbingwei": {
+   "nm": "黄秉维",
+   "en": "HUANG BINGWEI",
+   "yr": "1913 — 2000",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "自然区划：把中国的大地切成能讲道理的块。",
+   "qs": "综合自然区划",
+   "kw": [
+    "区划",
+    "综合"
+   ]
+  },
+  "syafeng": {
+   "nm": "施雅风",
+   "en": "SHI YAFENG",
+   "yr": "1919 — 2011",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "从一条冰川到中国冰川志：冻土与冰川也是资源。",
+   "qs": "冰川学",
+   "kw": [
+    "冰川",
+    "考察"
+   ]
+  },
+  "muoer": {
+   "nm": "缪尔",
+   "en": "JOHN MUIR",
+   "yr": "1838 — 1914",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "山是神的庙宇：为荒野立言，也是为地理立言。",
+   "qs": "自然保育",
+   "kw": [
+    "荒野",
+    "保育"
+   ]
+  },
+  "nnansen": {
+   "nm": "南森",
+   "en": "NANSEN",
+   "yr": "1861 — 1930",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把船冻进海冰里随流漂三年：洋流是测出来的。",
+   "qs": "北极漂流",
+   "kw": [
+    "洋流",
+    "探险"
+   ]
+  },
+  "amengsen": {
+   "nm": "阿蒙森",
+   "en": "AMUNDSEN",
+   "yr": "1872 — 1928",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "计划到每个细节的探险：地理发现靠准备不靠运气。",
+   "qs": "南极点",
+   "kw": [
+    "探险",
+    "计划"
+   ]
+  },
+  "linchao": {
+   "nm": "林超",
+   "en": "LIN CHAO",
+   "yr": "1909 — 1993",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "综合自然地理学：要素要拆开看，结论要合起来下。",
+   "qs": "综合自然地理",
+   "kw": [
+    "综合",
+    "要素"
+   ]
+  },
+  "powell": {
+   "nm": "鲍威尔",
+   "en": "J W POWELL",
+   "yr": "1834 — 1902",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "率队穿行大峡谷：把无人区变成有名字的地图。",
+   "qs": "1869 科罗拉多",
+   "kw": [
+    "峡谷",
+    "勘测"
+   ]
+  },
+  "grov": {
+   "nm": "格罗夫纳",
+   "en": "GROSVENOR",
+   "yr": "1855 — 1924",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "把学会的地图与影像送到千家万户：地理成为公共读物。",
+   "qs": "国家地理",
+   "kw": [
+    "公共地理",
+    "影像"
+   ]
+  }
+ }
+}
