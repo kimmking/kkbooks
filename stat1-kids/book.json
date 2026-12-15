@@ -1,0 +1,545 @@
+{
+ "title": "平均数会骗人吗？",
+ "sub": "从成绩单到民意调查 · 25 个关于「数据与描述」的问题",
+ "vol": "第三十七册 · 统计上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "平均数",
+ "coverB": "会骗人吗？",
+ "meta": "第三十七册 · 统计上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条可靠线",
+ "out": "stat1",
+ "footer": "<b>《平均数会骗人吗？》</b>· 第三十七册 统计上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "gelangte": {
+   "nm": "格朗特",
+   "en": "J GRAUNT",
+   "yr": "1620 — 1674",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "从死亡表里读出规律：统计的第一份大作业。",
+   "qs": "1662 死亡表",
+   "kw": [
+    "死亡表",
+    "生命统计"
+   ]
+  },
+  "plaifeier": {
+   "nm": "普莱费尔",
+   "en": "W PLAYFAIR",
+   "yr": "1759 — 1823",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把数字画成图：条形、饼图、折线的发明人。",
+   "qs": "统计图形",
+   "kw": [
+    "图表",
+    "可视化"
+   ]
+  },
+  "kaitele": {
+   "nm": "凯特勒",
+   "en": "A QUETELET",
+   "yr": "1796 — 1874",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "「平均人」：正态走进社会数据，统计学有了社会抱负。",
+   "qs": "平均人",
+   "kw": [
+    "平均人",
+    "社会统计"
+   ]
+  },
+  "faer": {
+   "nm": "法尔",
+   "en": "W FARR",
+   "yr": "1807 — 1883",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "生命统计的制度化：卫生决策开始有数据依据。",
+   "qs": "生命登记",
+   "kw": [
+    "生命统计",
+    "卫生"
+   ]
+  },
+  "pierxun": {
+   "nm": "卡尔·皮尔逊",
+   "en": "K PEARSON",
+   "yr": "1857 — 1936",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "相关系数与卡方：让「关系」可以被测量。",
+   "qs": "相关与卡方",
+   "kw": [
+    "相关",
+    "卡方"
+   ]
+  },
+  "gesaite": {
+   "nm": "戈塞特",
+   "en": "W GOSSET",
+   "yr": "1876 — 1937",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "化名 Student：小样本的 t 检验来自啤酒厂。",
+   "qs": "t 检验",
+   "kw": [
+    "t 检验",
+    "小样本"
+   ]
+  },
+  "feixier": {
+   "nm": "费希尔",
+   "en": "R FISHER",
+   "yr": "1890 — 1962",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "试验设计与显著性：现代统计的框架师。",
+   "qs": "试验设计",
+   "kw": [
+    "设计",
+    "显著性"
+   ]
+  },
+  "gaerdun": {
+   "nm": "高尔顿",
+   "en": "F GALTON",
+   "yr": "1822 — 1911",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "回归现象：极端值会向平均靠拢。",
+   "qs": "回归",
+   "kw": [
+    "回归",
+    "相关"
+   ]
+  },
+  "naiman": {
+   "nm": "奈曼",
+   "en": "J NEYMAN",
+   "yr": "1894 — 1981",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "置信区间与检验的决策论框架。",
+   "qs": "置信区间",
+   "kw": [
+    "区间",
+    "决策"
+   ]
+  },
+  "aipierxun": {
+   "nm": "艾贡·皮尔逊",
+   "en": "EGON PEARSON",
+   "yr": "1895 — 1980",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "与奈曼共著：假设检验的现代表述。",
+   "qs": "Neyman–Pearson",
+   "kw": [
+    "检验框架"
+   ]
+  },
+  "xinpusen": {
+   "nm": "辛普森",
+   "en": "E SIMPSON",
+   "yr": "1922 — 2019",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "辛普森悖论：分组与合并可以得出相反结论。",
+   "qs": "辛普森悖论",
+   "kw": [
+    "悖论",
+    "分组"
+   ]
+  },
+  "ansikmu": {
+   "nm": "安斯库姆",
+   "en": "F ANSCOMBE",
+   "yr": "1918 — 2001",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "四组数据同一统计量：不看图会犯大错。",
+   "qs": "安斯库姆四重奏",
+   "kw": [
+    "可视化",
+    "四重奏"
+   ]
+  },
+  "tuji": {
+   "nm": "图基",
+   "en": "J TUKEY",
+   "yr": "1915 — 2000",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "探索性数据分析：先看数据再下结论。",
+   "qs": "EDA",
+   "kw": [
+    "探索",
+    "箱线图"
+   ]
+  },
+  "mostele": {
+   "nm": "莫斯特勒",
+   "en": "F MOSTELLER",
+   "yr": "1916 — 2006",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "统计教育的大家：把概率讲成常识。",
+   "qs": "统计教育",
+   "kw": [
+    "教育",
+    "概率"
+   ]
+  },
+  "keer": {
+   "nm": "科尔莫戈罗夫",
+   "en": "KOLMOGOROV",
+   "yr": "1903 — 1987",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "概率论的公理化：随机有了数学地基。",
+   "qs": "公理化",
+   "kw": [
+    "公理",
+    "测度"
+   ]
+  },
+  "kelambo": {
+   "nm": "克拉默",
+   "en": "H CRAMER",
+   "yr": "1893 — 1985",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "《统计学数学方法》：把统计写成一门数学。",
+   "qs": "教科书",
+   "kw": [
+    "教材",
+    "方法"
+   ]
+  },
+  "mabalis": {
+   "nm": "马哈拉诺比斯",
+   "en": "P C MAHALANOBIS",
+   "yr": "1893 — 1972",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "抽样调查的国家工程：印度统计的奠基人。",
+   "qs": "抽样调查",
+   "kw": [
+    "抽样",
+    "印度"
+   ]
+  },
+  "chenshiru": {
+   "nm": "陈希孺",
+   "en": "CHEN XIRU",
+   "yr": "1934 — 2005",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "中国数理统计的引路人与写作者。",
+   "qs": "数理统计教育",
+   "kw": [
+    "教育",
+    "中国"
+   ]
+  },
+  "luoyenci": {
+   "nm": "洛伦茨",
+   "en": "M O LORENZ",
+   "yr": "1876 — 1959",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "洛伦茨曲线：不平等可以被画出来。",
+   "qs": "洛伦茨曲线",
+   "kw": [
+    "不平等",
+    "曲线"
+   ]
+  },
+  "suluoci": {
+   "nm": "斯卢茨基",
+   "en": "E SLUTSKY",
+   "yr": "1880 — 1948",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "随机性与周期的发现：随机序列可以有波。",
+   "qs": "随机过程",
+   "kw": [
+    "随机",
+    "周期"
+   ]
+  },
+  "peite": {
+   "nm": "皮特曼",
+   "en": "E PITMAN",
+   "yr": "1897 — 1993",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "非参数检验的先行者：不依赖正态假设。",
+   "qs": "非参数",
+   "kw": [
+    "非参数",
+    "置换"
+   ]
+  },
+  "huofuding": {
+   "nm": "霍丁",
+   "en": "W HODGES",
+   "yr": "1911 — 1990",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "《统计理论的基础》：把统计的根基讲清楚。",
+   "qs": "理论教材",
+   "kw": [
+    "理论",
+    "基础"
+   ]
+  },
+  "wilks": {
+   "nm": "威尔克斯",
+   "en": "S WILKS",
+   "yr": "1906 — 1964",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "多元分析与抽样理论的美洲传播者。",
+   "qs": "多元分析",
+   "kw": [
+    "多元",
+    "传播"
+   ]
+  },
+  "laote": {
+   "nm": "赖特",
+   "en": "S WRIGHT",
+   "yr": "1889 — 1988",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "路径分析：因果图思想的先声。",
+   "qs": "路径分析",
+   "kw": [
+    "因果",
+    "路径"
+   ]
+  },
+  "savage": {
+   "nm": "萨维奇",
+   "en": "L J SAVAGE",
+   "yr": "1917 — 1971",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "主观概率与贝叶斯复兴的旗手。",
+   "qs": "主观概率",
+   "kw": [
+    "贝叶斯",
+    "主观"
+   ]
+  },
+  "definetti": {
+   "nm": "德菲内蒂",
+   "en": "B DE FINETTI",
+   "yr": "1906 — 1985",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "「概率不存在，交换性存在」的惊人之语。",
+   "qs": "交换性",
+   "kw": [
+    "主观",
+    "概率"
+   ]
+  },
+  "danqi": {
+   "nm": "丹齐格",
+   "en": "G DANTZIG",
+   "yr": "1914 — 2005",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "线性规划：把约束下的最优变成算法。",
+   "qs": "线性规划",
+   "kw": [
+    "规划",
+    "最优"
+   ]
+  },
+  "hote": {
+   "nm": "霍特林",
+   "en": "H HOTELLING",
+   "yr": "1895 — 1973",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "主成分与 T²：多元统计的奠基件之一。",
+   "qs": "主成分",
+   "kw": [
+    "主成分",
+    "多元"
+   ]
+  },
+  "wode": {
+   "nm": "沃尔德",
+   "en": "A WALD",
+   "yr": "1902 — 1950",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "序贯分析与决策理论：抽样可以边看边停。",
+   "qs": "序贯分析",
+   "kw": [
+    "序贯",
+    "决策"
+   ]
+  },
+  "xiuerta": {
+   "nm": "休哈特",
+   "en": "W SHEWHART",
+   "yr": "1891 — 1967",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "控制图：质量管理的统计起点。",
+   "qs": "控制图",
+   "kw": [
+    "质量",
+    "控制"
+   ]
+  }
+ }
+}
