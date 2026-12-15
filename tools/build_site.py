@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""构建 kkbooks 静态站点：书架首页 + 二十三册单文件 HTML。
+"""构建 kkbooks 静态站点：书架首页 + 二十九册单文件 HTML。
 
 用法：python3 tools/build_site.py
 产出：dist/site/index.html + dist/site/<slug>.html
@@ -40,7 +40,7 @@ BOOKS = [
     ("hist",        "hist-kids",       "卷十四", "历史",   "证据 / 叙事 / 边界",        "给每个说法标可靠度"),
     ("polit",       "polit-kids",      "卷十五", "政治",   "权力 / 正当 / 代价",        "每个方案都有价签"),
     ("law",         "law-kids",        "卷十六", "法律",   "规则 / 理由 / 程序",        "把「我觉得」换成「因为」"),
-    # 第四辑：六册，机制怎么造出来
+    # 第四辑：七册，机制怎么造出来
     ("fin1",        "fin1-kids",       "卷二十二", "金融上", "信用 · 时间 · 风险",      "钱是认出来的，不是印出来的"),
     ("fin2",        "fin2-kids",       "卷二十三", "金融中", "定价 · 时间 · 分散",      "价格是预期的碰撞"),
     ("fin3",        "fin3-kids",       "卷二十四", "金融下", "狂热 · 传染 · 修补",      "泡沫是结构的产物"),
@@ -48,6 +48,13 @@ BOOKS = [
     ("comp2",       "comp2-kids",      "卷二十六", "计算机下", "结构 · 秩序 · 信任",    "信任分层，各有依据"),
     ("ai1",         "ai1-kids",        "卷二十七", "人工智能上", "规则 · 规律 · 概率",  "它凭什么在这次做对了？"),
     ("ai2",         "ai2-kids",        "卷二十八", "人工智能下", "责任 · 偏差 · 共识",  "它做的决定算谁的？"),
+    # 第五辑：六册，意义怎么长出来
+    ("lang1",       "lang1-kids",      "卷二十九", "语言上",   "声音 · 语法 · 变化",    "语言像树，也像网"),
+    ("lang2",       "lang2-kids",      "卷三十",   "语言下",   "形体 · 规范 · 媒介",    "谁在什么时候，把什么写成了规矩"),
+    ("art1",        "art1-kids",       "卷三十一", "艺术上",   "材料 · 技法 · 观看",    "看画四问：材料 → 技术 → 意图 → 自己"),
+    ("art2",        "art2-kids",       "卷三十二", "艺术下",   "钱 · 复制 · 认定",      "认定权一路流转"),
+    ("music1",      "music1-kids",     "卷三十三", "音乐上",   "音高 · 组织 · 张力",    "只讲组织，不教鉴赏"),
+    ("music2",      "music2-kids",     "卷三十四", "音乐下",   "记谱 · 听场 · 流传",    "流传是一场跨越世代的合唱"),
 ]
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
@@ -55,9 +62,11 @@ TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 # 站点附加件：(源文件, 目标文件名, 说明)——海报图册 / 单张海报 / 速查表
 EXTRA = [
     ("posters.html",            "posters.html",            "五张系列海报（四辑 + 总览）"),
-    ("book-posters.html",       "book-posters.html",       "二十三册逐册海报"),
-    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "二十三册主题与收束金句速查表"),
-    ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 四页，带书签）"),
+    ("book-posters.html",       "book-posters.html",       "二十九册逐册海报"),
+    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "二十九册主题与收束金句速查表"),
+    ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 五页，带书签）"),
+    ("poster-fifth.html",       "poster-fifth.html",       "第五辑竖版主视觉（语言/艺术/音乐）"),
+    ("poster-fifth.png",        "poster-fifth.png",        ""),
     ("poster-batch3.html",      "poster-batch3.html",      "第三批竖版海报（历史/政治/法律）"),
     ("poster-batch3.png",       "poster-batch3.png",       ""),
     ("poster-batch3.pdf",       "poster-batch3.pdf",       ""),
@@ -67,7 +76,8 @@ EXTRA += [(f"poster-{k}.png", f"poster-{k}.png", "") for k in ("first", "second"
 
 BOOK_SLUGS = ["philosophy", "psychology", "economics", "biology", "astronomy",
               "math1", "math2", "math3", "phys1", "phys2", "phys3", "chem1", "chem2",
-              "hist", "polit", "law", "fin1", "fin2", "fin3", "comp1", "comp2", "ai1", "ai2"]
+              "hist", "polit", "law", "fin1", "fin2", "fin3", "comp1", "comp2", "ai1", "ai2",
+              "lang1", "lang2", "art1", "art2", "music1", "music2"]
 EXTRA += [(f"book-{s}.{ext}", f"book-{s}.{ext}", "")
           for s in BOOK_SLUGS for ext in ("html", "png")]
 
@@ -83,7 +93,7 @@ def extra_card(href: str, kicker: str, title: str, desc: str, cta: str) -> str:
 
 EXTRAS_SECTION = """
   <section id="extras">
-    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报二十八张 · 第三批竖版主视觉 · A4 速查表四页</p></div>
+    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报三十四张（含第五辑）· 第三批竖版主视觉 · A4 速查表五页</p></div>
     <div class="grid">
 @@XCARDS@@
     </div>
@@ -111,14 +121,15 @@ def card(slug: str, vol: str, subject: str, title: str, theme: str, clue: str, i
 
 def build() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    cards1, cards2, cards3, cards4 = [], [], [], []
+    cards1, cards2, cards3, cards4, cards5 = [], [], [], [], []
     for i, (slug, folder, vol, subject, theme, clue) in enumerate(BOOKS, start=1):
         src = ROOT / folder / f"{slug}.html"
         if not src.is_file():
             raise FileNotFoundError(src)
         shutil.copy2(src, OUT / f"{slug}.html")
         title = book_title(src)
-        target = cards1 if i <= 5 else (cards2 if i <= 13 else (cards3 if i <= 16 else cards4))
+        target = (cards1 if i <= 5 else cards2 if i <= 13 else cards3 if i <= 16
+                  else cards4 if i <= 23 else cards5)
         target.append(card(slug, vol, subject, title, theme, clue, i))
 
     # 附加件：海报 / 速查表（源在 design/）
@@ -138,16 +149,16 @@ def build() -> None:
         print("⚠️  缺少附加件（先跑 design/build_posters.py --pdf）：" + "、".join(missing))
 
     xcards = [
-        extra_card("posters.html", "海报 · 系列", "五张系列海报",
-                   "第一辑五卷、第二辑八册、第三辑三册、第四辑七册、二十三册总览，16:9 横版。",
+        extra_card("posters.html", "海报 · 系列", "六张系列海报",
+                   "第一辑五卷、第二辑八册、第三辑三册、第四辑七册、第五辑六册、二十九册总览，16:9 横版。",
                    "看图册"),
-        extra_card("book-posters.html", "海报 · 逐册", "二十三册逐册海报",
+        extra_card("book-posters.html", "海报 · 逐册", "二十九册逐册海报",
                    "每册一张：讲什么 + 八章一路 + 这一册的收束。",
                    "看图册"),
         extra_card("kkbooks-cheatsheet.html", "速查 · 网页版", "主题与收束金句速查表",
-                   "二十三册一页看清讲什么、收在哪一句。支持明暗切换。",
+                   "二十九册一页看清讲什么、收在哪一句。支持明暗切换。",
                    "打开速查表"),
-        extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 四页）",
+        extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 五页）",
                    "带书签目录，直接打印或归档；作者 kimmking。",
                    "下载 PDF"),
         extra_card("poster-batch3.html", "海报 · 第三批", "人怎么一起活 · 竖版主视觉",
@@ -161,6 +172,7 @@ def build() -> None:
             .replace("@@CARDS2@@", "\n".join(cards2))
             .replace("@@CARDS3@@", "\n".join(cards3))
             .replace("@@CARDS4@@", "\n".join(cards4))
+            .replace("@@CARDS5@@", "\n".join(cards5))
             .replace("@@EXTRAS@@", EXTRAS_SECTION.replace("@@XCARDS@@", "\n".join(xcards))))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     n_extra = len(EXTRA) - len(missing)
@@ -172,8 +184,8 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通识书稿 · 二十三册</title>
-<meta name="description" content="给 12—15 岁读者写的通识读物，二十三册，全部图版手写内联 SVG。">
+<title>通识书稿 · 二十九册</title>
+<meta name="description" content="给 12—15 岁读者写的通识读物，二十九册，全部图版手写内联 SVG。">
 <style>
   :root{
     --paper:#f6f2e8; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
@@ -243,13 +255,13 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       </g>
     </svg>
     <div class="kicker">KKBOOKS · 通识书稿</div>
-    <h1>给好奇心的一份书单<small>二十三册通识读物 · 分四辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
+    <h1>给好奇心的一份书单<small>二十九册通识读物 · 分五辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
     <div class="stats">
-      <div class="stat"><b>23</b><span>册</span></div>
-      <div class="stat"><b>66.0 万</b><span>字</span></div>
-      <div class="stat"><b>835</b><span>张图版</span></div>
-      <div class="stat"><b>739</b><span>张人物卡</span></div>
-      <div class="stat"><b>3,110</b><span>页</span></div>
+      <div class="stat"><b>29</b><span>册</span></div>
+      <div class="stat"><b>84.4 万</b><span>字</span></div>
+      <div class="stat"><b>1,051</b><span>张图版</span></div>
+      <div class="stat"><b>919</b><span>张人物卡</span></div>
+      <div class="stat"><b>3,854</b><span>页</span></div>
     </div>
   </header>
 
@@ -280,10 +292,17 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 @@CARDS4@@
     </div>
   </section>
+
+  <section>
+    <div class="sec-head"><h2>第五辑 · 六册</h2><p>意义怎么长出来 —— 语言、艺术、音乐，按历史沿革讲，不排名</p></div>
+    <div class="grid">
+@@CARDS5@@
+    </div>
+  </section>
 @@EXTRAS@@
 
   <footer>
-    <span>二十三册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
+    <span>二十九册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
     <span>作者 kimmking · build @@BUILD_DATE@@ · <a href="https://github.com/kimmking/kkbooks">github.com/kimmking/kkbooks</a></span>
   </footer>
 </div>
