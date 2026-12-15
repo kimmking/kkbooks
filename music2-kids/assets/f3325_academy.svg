@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="250" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">学院的谱系权</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">教材排谁、课程收谁——「正典」在这里被书写与改写。</text>
+<rect x="80.0" y="116" width="110.5" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.25" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">教学大纲</text>
+<path d="M193.5,139.0 L213.5,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="216.5" y="116" width="110.5" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M218.1,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="271.75" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">研究课题</text>
+<path d="M330.0,139.0 L350.0,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="353.0" y="116" width="110.5" height="46" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M354.6,124 v30" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="408.25" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">教材名单</text>
+<path d="M466.5,139.0 L486.5,139.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="489.5" y="116" width="110.5" height="46" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M491.1,124 v30" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="544.75" y="141.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">保护名录</text>
+<text x="56" y="200" font-size="10" text-anchor="start" fill="#4a443c">「古典音乐」这个概念就是学院谱系的产物——排谁、不排谁，就是认可与遗忘。</text>
+<text x="56" y="226" font-size="10" text-anchor="start" fill="#8b8272">二十世纪起，爵士、摇滚、民族音乐进课堂——围墙被逐块拆掉。</text>
+</svg>

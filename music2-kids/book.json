@@ -1,0 +1,576 @@
+{
+ "title": "音乐是怎么走到你耳朵里的？",
+ "sub": "从一页谱到一副耳机 · 25 个关于「流传」的问题",
+ "vol": "第三十四册 · 音乐下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "怎么走到",
+ "coverB": "你的耳朵？",
+ "meta": "第三十四册 · 音乐下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条流传线",
+ "out": "music2",
+ "footer": "<b>《音乐是怎么走到你耳朵里的？》</b>· 第三十四册 音乐下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "monteverdi": {
+   "nm": "蒙特威尔第",
+   "en": "CLAUDIO MONTEVERDI",
+   "yr": "1567 — 1643",
+   "robe": "#8a3a24",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "第二实践：词为主，音乐是词的仆人。",
+   "qs": "巴洛克 歌剧",
+   "kw": [
+    "歌剧",
+    "第二实践",
+    "牧歌"
+   ]
+  },
+  "tangxianzu": {
+   "nm": "汤显祖",
+   "en": "TANG XIANZU",
+   "yr": "1550 — 1616",
+   "robe": "#24444e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "情不知所起，一往而深——曲为情设。",
+   "qs": "明 《牡丹亭》",
+   "kw": [
+    "牡丹亭",
+    "昆曲",
+    "传奇"
+   ]
+  },
+  "weiliangfu": {
+   "nm": "魏良辅",
+   "en": "WEI LIANGFU",
+   "yr": "明嘉靖年间",
+   "robe": "#a67f28",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "水磨调：把一个字唱出三层转折。",
+   "qs": "明 昆曲改良",
+   "kw": [
+    "水磨调",
+    "昆曲",
+    "唱腔"
+   ]
+  },
+  "meilanfang": {
+   "nm": "梅兰芳",
+   "en": "MEI LANFANG",
+   "yr": "1894 — 1961",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "移步不换形——改的是步子，不是身子。",
+   "qs": "京剧 表演",
+   "kw": [
+    "京剧",
+    "移步不换形",
+    "访美"
+   ]
+  },
+  "tanxinpei": {
+   "nm": "谭鑫培",
+   "en": "TAN XINPEI",
+   "yr": "1847 — 1917",
+   "robe": "#24444e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "无腔不学谭——老生一路，从我这里过。",
+   "qs": "京剧 老生",
+   "kw": [
+    "老生",
+    "唱片",
+    "谭派"
+   ]
+  },
+  "abing": {
+   "nm": "阿炳",
+   "en": "ABING",
+   "yr": "1893 — 1950",
+   "robe": "#a67f28",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "曲子先活在街头，再活在录音里。",
+   "qs": "1950 抢救录音",
+   "kw": [
+    "二泉映月",
+    "录音",
+    "民间"
+   ]
+  },
+  "lishutong": {
+   "nm": "李叔同",
+   "en": "LI SHUTONG",
+   "yr": "1880 — 1942",
+   "robe": "#8a3a24",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "送别一曲，学堂乐歌从这里出发。",
+   "qs": "民国 学堂乐歌",
+   "kw": [
+    "送别",
+    "学堂乐歌",
+    "弘一"
+   ]
+  },
+  "xiaoyoumei": {
+   "nm": "萧友梅",
+   "en": "XIAO YOUMEI",
+   "yr": "1884 — 1940",
+   "robe": "#2c4f5a",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "音乐要先有学校，再有传统。",
+   "qs": "1927 国立音专",
+   "kw": [
+    "音乐教育",
+    "国立音专",
+    "建制"
+   ]
+  },
+  "liszt": {
+   "nm": "李斯特",
+   "en": "FRANZ LISZT",
+   "yr": "1811 — 1886",
+   "robe": "#7a5f20",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一台钢琴，一座剧场——独奏会是我发明的。",
+   "qs": "浪漫主义 巡演",
+   "kw": [
+    "独奏会",
+    "巡演",
+    "炫技"
+   ]
+  },
+  "paganini": {
+   "nm": "帕格尼尼",
+   "en": "N. PAGANINI",
+   "yr": "1782 — 1840",
+   "robe": "#6e2f1e",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "他们说我把灵魂卖给了魔鬼——票卖得更好了。",
+   "qs": "浪漫主义 炫技",
+   "kw": [
+    "炫技",
+    "传奇",
+    "小提琴"
+   ]
+  },
+  "clara": {
+   "nm": "克拉拉·舒曼",
+   "en": "CLARA SCHUMANN",
+   "yr": "1819 — 1896",
+   "robe": "#24444e",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "演奏是二度创作——曲目是我选的。",
+   "qs": "浪漫主义 演奏",
+   "kw": [
+    "演奏家",
+    "曲目",
+    "钢琴"
+   ]
+  },
+  "rschumann": {
+   "nm": "罗伯特·舒曼",
+   "en": "R. SCHUMANN",
+   "yr": "1810 — 1856",
+   "robe": "#a67f28",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "大卫同盟反对市侩——批评也可以是创作。",
+   "qs": "浪漫主义 评论",
+   "kw": [
+    "新音乐杂志",
+    "批评",
+    "大卫同盟"
+   ]
+  },
+  "mendelssohn": {
+   "nm": "门德尔松",
+   "en": "F. MENDELSSOHN",
+   "yr": "1809 — 1847",
+   "robe": "#8a3a24",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把巴赫从被人遗忘的谱架上请回来。",
+   "qs": "1829 马太受难曲",
+   "kw": [
+    "复兴",
+    "指挥",
+    "巴赫"
+   ]
+  },
+  "hanslick": {
+   "nm": "爱德华·汉斯立克",
+   "en": "E. HANSLICK",
+   "yr": "1825 — 1904",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "音乐的内容就是乐音的运动形式。",
+   "qs": "1854 《论音乐的美》",
+   "kw": [
+    "自律论",
+    "批评",
+    "形式"
+   ]
+  },
+  "caruso": {
+   "nm": "恩里科·卡鲁索",
+   "en": "E. CARUSO",
+   "yr": "1873 — 1921",
+   "robe": "#a67f28",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "唱片替我跑码头——嗓子只在上海滩上开口。",
+   "qs": "1900s 唱片",
+   "kw": [
+    "唱片",
+    "男高音",
+    "百万销量"
+   ]
+  },
+  "horowitz": {
+   "nm": "弗拉基米尔·霍洛维茨",
+   "en": "V. HOROWITZ",
+   "yr": "1903 — 1989",
+   "robe": "#8a3a24",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "录音把最好的那一晚留下来——也把别的都删掉了。",
+   "qs": "20世纪 录音",
+   "kw": [
+    "录音",
+    "钢琴",
+    "剪辑"
+   ]
+  },
+  "bartok": {
+   "nm": "贝拉·巴托克",
+   "en": "B. BARTOK",
+   "yr": "1881 — 1945",
+   "robe": "#1f3b44",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "背着留声机进村庄——民歌要当场录。",
+   "qs": "20世纪 采风",
+   "kw": [
+    "采风",
+    "民歌",
+    "民族音乐学"
+   ]
+  },
+  "lomax": {
+   "nm": "艾伦·洛马克斯",
+   "en": "A. LOMAX",
+   "yr": "1915 — 2002",
+   "robe": "#a67f28",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "唱片的另一端是田野——去把没被写下的录下来。",
+   "qs": "20世纪 田野录音",
+   "kw": [
+    "田野录音",
+    "民歌地图",
+    "档案"
+   ]
+  },
+  "cage": {
+   "nm": "约翰·凯奇",
+   "en": "JOHN CAGE",
+   "yr": "1912 — 1992",
+   "robe": "#8a3a24",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "四分三十三秒——没有声音的地方也有音乐。",
+   "qs": "1952 4'33\"",
+   "kw": [
+    "4分33秒",
+    "偶然",
+    "无声"
+   ]
+  },
+  "vareze": {
+   "nm": "埃德加·瓦雷兹",
+   "en": "E. VARESE",
+   "yr": "1883 — 1965",
+   "robe": "#2c4f5a",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "我想要的就是乐器本身——有组织的声音。",
+   "qs": "20世纪 电子先声",
+   "kw": [
+    "电子",
+    "组织的声音",
+    "先声"
+   ]
+  },
+  "theremin": {
+   "nm": "列夫·特雷门",
+   "en": "L. THEREMIN",
+   "yr": "1896 — 1993",
+   "robe": "#7a5f20",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "不碰它也能响——手在电场里跳舞。",
+   "qs": "1920 特雷门琴",
+   "kw": [
+    "特雷门琴",
+    "电子",
+    "电场"
+   ]
+  },
+  "moog": {
+   "nm": "罗伯特·穆格",
+   "en": "R. MOOG",
+   "yr": "1934 — 2005",
+   "robe": "#8a3a24",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把电子声音装进琴键里——合成器上路了。",
+   "qs": "1964 合成器",
+   "kw": [
+    "合成器",
+    "电压控制",
+    "模块"
+   ]
+  },
+  "stockhausen": {
+   "nm": "卡尔海因茨·施托克豪森",
+   "en": "K. STOCKHAUSEN",
+   "yr": "1928 — 2007",
+   "robe": "#2c4f5a",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "电子棚里，声音可以从零开始造。",
+   "qs": "20世纪 电子音乐",
+   "kw": [
+    "电子音乐",
+    "序列",
+    "Studio"
+   ]
+  },
+  "heck": {
+   "nm": "库尔·赫克",
+   "en": "K. HECK",
+   "yr": "20 世纪",
+   "robe": "#7a5f20",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "机器学着人的口音——声音一步一步听你的话。",
+   "qs": "20世纪 电子",
+   "kw": [
+    "电子",
+    "音序",
+    "机器"
+   ]
+  },
+  "berliner": {
+   "nm": "埃米尔·贝林纳",
+   "en": "E. BERLINER",
+   "yr": "1851 — 1929",
+   "robe": "#8a3a24",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "圆盘比圆筒好放——唱片赢在了唱片机上。",
+   "qs": "1887 圆盘唱片",
+   "kw": [
+    "圆盘",
+    "留声机",
+    "工业"
+   ]
+  },
+  "fessenden": {
+   "nm": "雷吉纳德·费森登",
+   "en": "R. FESSENDEN",
+   "yr": "1866 — 1932",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "圣诞夜，电波里第一次送出了音乐。",
+   "qs": "1906 广播",
+   "kw": [
+    "广播",
+    "电波",
+    "首播"
+   ]
+  },
+  "gershwin": {
+   "nm": "乔治·格什温",
+   "en": "G. GERSHWIN",
+   "yr": "1898 — 1937",
+   "robe": "#a67f28",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "爵士进了音乐厅——蓝色狂想曲从两声单簧管开始。",
+   "qs": "1924 蓝色狂想曲",
+   "kw": [
+    "爵士",
+    "交响爵士",
+    "融合"
+   ]
+  },
+  "ellington": {
+   "nm": "艾灵顿公爵",
+   "en": "DUKE ELLINGTON",
+   "yr": "1899 — 1974",
+   "robe": "#8a3a24",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "我为乐队里的每个人写曲——他们就是我的乐器。",
+   "qs": "爵士 大乐队",
+   "kw": [
+    "大乐队",
+    "爵士",
+    "配器"
+   ]
+  },
+  "armstrong": {
+   "nm": "路易斯·阿姆斯特朗",
+   "en": "L. ARMSTRONG",
+   "yr": "1901 — 1971",
+   "robe": "#2c4f5a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "唱片把新奥尔良的声音送到了全世界。",
+   "qs": "爵士 录音",
+   "kw": [
+    "爵士",
+    "小号",
+    "传播"
+   ]
+  },
+  "nettl": {
+   "nm": "布鲁诺·内特尔",
+   "en": "B. NETTL",
+   "yr": "1930 — 2020",
+   "robe": "#a67f28",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "每个社会都有自己的「好音乐」账本——比较才有答案。",
+   "qs": "20世纪 民族音乐学",
+   "kw": [
+    "民族音乐学",
+    "比较",
+    "田野"
+   ]
+  }
+ }
+}

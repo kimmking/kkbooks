@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 234" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="234" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">流传史的一千年</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">红＝纸与唱片，蓝＝场与电波，金＝认定与档案。轴上间隔不等比。</text>
+<path d="M70,150 L620,150" fill="none" stroke="#4a443c" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M70.0,146 L70.0,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="70.0" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1025</text>
+<circle cx="70.0" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="70.0" y="128" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">线谱</text>
+<path d="M118.18181818181819,146 L118.18181818181819,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="118.18181818181819" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1300</text>
+<circle cx="118.18181818181819" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="118.18181818181819" y="128" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">有量</text>
+<path d="M166.36363636363637,146 L166.36363636363637,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="166.36363636363637" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1501</text>
+<circle cx="166.36363636363637" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="166.36363636363637" y="128" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">印刷</text>
+<path d="M214.54545454545453,146 L214.54545454545453,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="214.54545454545453" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1834</text>
+<circle cx="214.54545454545453" cy="150" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="214.54545454545453" y="128" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">批评</text>
+<path d="M262.72727272727275,146 L262.72727272727275,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="262.72727272727275" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1877</text>
+<circle cx="262.72727272727275" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="262.72727272727275" y="128" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">留声</text>
+<path d="M310.9090909090909,146 L310.9090909090909,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="310.9090909090909" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1887</text>
+<circle cx="310.9090909090909" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="310.9090909090909" y="128" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">圆盘</text>
+<path d="M359.09090909090907,146 L359.09090909090907,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="359.09090909090907" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1906</text>
+<circle cx="359.09090909090907" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="359.09090909090907" y="128" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">广播</text>
+<path d="M407.27272727272725,146 L407.27272727272725,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="407.27272727272725" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1923</text>
+<circle cx="407.27272727272725" cy="150" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="407.27272727272725" y="128" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">采风</text>
+<path d="M455.45454545454544,146 L455.45454545454544,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="455.45454545454544" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1948</text>
+<circle cx="455.45454545454544" cy="150" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="455.45454545454544" y="128" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">磁带</text>
+<path d="M503.6363636363636,146 L503.6363636363636,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="503.6363636363636" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1964</text>
+<circle cx="503.6363636363636" cy="150" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="503.6363636363636" y="128" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">合成器</text>
+<path d="M551.8181818181818,146 L551.8181818181818,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="551.8181818181818" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">1999</text>
+<circle cx="551.8181818181818" cy="150" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="551.8181818181818" y="128" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">流媒体</text>
+<path d="M600.0,146 L600.0,154" fill="none" stroke="#4a443c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="600.0" y="170" font-size="8.6" text-anchor="middle" fill="#8b8272">今天</text>
+<circle cx="600.0" cy="150" r="4" fill="#f5f1e6" stroke="#4a443c" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="600.0" y="128" font-size="8.8" text-anchor="middle" fill="#4a443c" class="h">本书</text>
+<text x="70" y="210" font-size="10" text-anchor="start" fill="#4a443c">接力棒一路换手——每次换手，曲子都走得更快、更远。</text>
+</svg>

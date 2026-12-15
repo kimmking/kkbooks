@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 226" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="226" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">最早的记谱</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">一条线，几个点——不是声音本身，是「声音的地图」。</text>
+<rect x="80" y="130" width="520" height="3" rx="0" fill="#4a443c" stroke="#4a443c" stroke-width="1.1"/>
+<circle cx="140" cy="122" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="200" cy="126" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="260" cy="118" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="330" cy="124" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="400" cy="114" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="470" cy="120" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<circle cx="540" cy="112" r="5" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6"/>
+<text x="80" y="108" font-size="9.5" text-anchor="start" fill="#8b8272">圣咏歌词上方的「纽姆符」：只提示走向，不定音高</text>
+<text x="80" y="176" font-size="10" text-anchor="start" fill="#4a443c">照它唱出来的，是「大概的样子」——真正的声音要靠会唱的人还原。</text>
+<text x="80" y="202" font-size="10" text-anchor="start" fill="#8a3a24">记谱从诞生起就是「有损压缩」。</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 246" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="246" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">流传的接力棒</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">记谱 → 印刷 → 听场 → 票房 → 唱片 → 广播 → 认定 → 档案 → 你。</text>
+<rect x="40.0" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M41.6,128 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="61.77777777777778" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">记谱</text>
+<path d="M86.55555555555556,142.0 L106.55555555555556,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="109.55555555555556" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M111.15555555555555,128 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="131.33333333333334" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">印刷</text>
+<path d="M156.11111111111111,142.0 L176.11111111111111,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="179.11111111111111" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M180.7111111111111,128 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="200.88888888888889" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">听场</text>
+<path d="M225.66666666666669,142.0 L245.66666666666669,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="248.66666666666669" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M250.26666666666668,128 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="270.44444444444446" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">票房</text>
+<path d="M295.22222222222223,142.0 L315.22222222222223,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="318.22222222222223" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M319.82222222222225,128 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">唱片</text>
+<path d="M364.77777777777777,142.0 L384.77777777777777,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="387.77777777777777" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M389.3777777777778,128 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="409.55555555555554" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">广播</text>
+<path d="M434.3333333333333,142.0 L454.3333333333333,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="457.33333333333337" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M458.9333333333334,128 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="479.11111111111114" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">认定</text>
+<path d="M503.8888888888889,142.0 L523.8888888888889,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="526.8888888888889" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M528.4888888888889,128 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="548.6666666666667" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">档案</text>
+<path d="M573.4444444444445,142.0 L593.4444444444445,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="596.4444444444445" y="120" width="43.55555555555556" height="44" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M598.0444444444445,128 v28" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="618.2222222222223" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">你</text>
+<text x="56" y="196" font-size="10" text-anchor="start" fill="#4a443c">每一棒都有人——曲子到你耳朵里的每一步，都有人付出了选择与劳动。</text>
+<text x="56" y="222" font-size="10" text-anchor="start" fill="#8a3a24">最后一棒此刻在你手里。</text>
+</svg>

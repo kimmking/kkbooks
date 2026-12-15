@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="330" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.h{font-weight:600}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">《蓝色狂想曲》的剧本</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">舞厅乐队的音调进了音乐厅——新声音三段式开场。</text>
+<rect x="180.0" y="116" width="89.33333333333333" height="52" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M181.6,124 v36" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="224.66666666666666" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">被骂</text>
+<path d="M272.3333333333333,142.0 L292.3333333333333,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="295.3333333333333" y="116" width="89.33333333333333" height="52" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M296.93333333333334,124 v36" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">被讨论</text>
+<path d="M387.66666666666663,142.0 L407.66666666666663,142.0" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="410.66666666666663" y="116" width="89.33333333333333" height="52" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M412.26666666666665,124 v36" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="455.3333333333333" y="144.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">被收编</text>
+<rect x="110" y="206" width="460" height="92" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M111.6,214 v76" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="234.39" font-size="12" text-anchor="middle" fill="#201c18" class="h">首演细节</text>
+<text x="340.0" y="254.64" font-size="12.5" text-anchor="middle" fill="#4a443c">格什温自己弹钢琴——「不专业」成了传奇的一部分</text>
+<text x="340.0" y="274.89" font-size="12.5" text-anchor="middle" fill="#4a443c">几年后进了音乐学院教材</text>
+</svg>
