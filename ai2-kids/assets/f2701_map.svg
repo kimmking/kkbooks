@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 254" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="254" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">一条链：数据 → 模型 → 决定 → 后果</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">八章各管其中一段；责任要落，先看每一格站着谁。</text>
+<rect x="70" y="100" width="125" height="70" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M71.6,108 v54" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="132.5" y="127.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">数据</text>
+<text x="132.5" y="148.20499999999998" font-size="12.5" text-anchor="middle" fill="#4a443c">谁的数据？</text>
+<path d="M195,135 L225,135" fill="none" stroke="#2c4f5a" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="225" y="100" width="125" height="70" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M226.6,108 v54" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="287.5" y="127.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">模型</text>
+<text x="287.5" y="148.20499999999998" font-size="12.5" text-anchor="middle" fill="#4a443c">谁的目标？</text>
+<path d="M350,135 L380,135" fill="none" stroke="#2c4f5a" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="380" y="100" width="125" height="70" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M381.6,108 v54" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="442.5" y="127.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">决定</text>
+<text x="442.5" y="148.20499999999998" font-size="12.5" text-anchor="middle" fill="#4a443c">谁签的字？</text>
+<path d="M505,135 L535,135" fill="none" stroke="#2c4f5a" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="535" y="100" width="125" height="70" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M536.6,108 v54" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="597.5" y="127.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">后果</text>
+<text x="597.5" y="148.20499999999998" font-size="12.5" text-anchor="middle" fill="#4a443c">谁承担？</text>
+<text x="70" y="206" font-size="11.5" text-anchor="start" fill="#4a443c">第一至四章补前面几格，第五至七章处理目标与规矩，第八章问边界。</text>
+<text x="70" y="228" font-size="12" text-anchor="start" fill="#a67f28" class="h">每一章末尾都回到这张图：这一格，是空的，还是有人站着的？</text>
+</svg>

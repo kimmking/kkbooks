@@ -1,0 +1,575 @@
+{
+ "title": "它做的决定算谁的？",
+ "sub": "从决定链到责任链 · 25 个关于「机器决定」的问题",
+ "vol": "第二十八册 · 人工智能下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "它做的决定",
+ "coverB": "算谁的？",
+ "meta": "第二十八册 · 人工智能下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条决定链",
+ "out": "ai2",
+ "footer": "<b>《它做的决定算谁的？》</b>· 第二十八册 人工智能下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "searle": {
+   "nm": "约翰·塞尔",
+   "en": "JOHN SEARLE",
+   "yr": "1932 — ",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "句法不是语义——房间里的符号，没有一样「关于」外面。",
+   "qs": "1980 中文房间",
+   "kw": [
+    "言语行为",
+    "中文房间",
+    "意识"
+   ]
+  },
+  "chalmers": {
+   "nm": "大卫·查尔默斯",
+   "en": "DAVID CHALMERS",
+   "yr": "1966 — ",
+   "robe": "#3a4550",
+   "disc": "#e7e1cf",
+   "hair": "wild",
+   "beard": "none",
+   "face": "narrow",
+   "q": "难题不是怎么处理信息，而是处理时为什么会有「感觉」。",
+   "qs": "1995 困难问题",
+   "kw": [
+    "困难问题",
+    "意识",
+    "哲学僵尸"
+   ]
+  },
+  "dennett": {
+   "nm": "丹尼尔·丹尼特",
+   "en": "DANIEL DENNETT",
+   "yr": "1942 — 2024",
+   "robe": "#4a4438",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "意识不是剧场里的聚光灯，是许多小过程竞争出来的故事。",
+   "qs": "1991 意识解释",
+   "kw": [
+    "意向立场",
+    "多重草稿",
+    "演化"
+   ]
+  },
+  "hofstadter": {
+   "nm": "侯世达",
+   "en": "DOUGLAS HOFSTADTER",
+   "yr": "1945 — ",
+   "robe": "#3d3f45",
+   "disc": "#e7e1cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "怪圈：系统回头看自己，意义就长出来了。",
+   "qs": "1979 GEB",
+   "kw": [
+    "自指",
+    "类比",
+    "怪圈"
+   ]
+  },
+  "bostrom": {
+   "nm": "尼克·博斯特罗姆",
+   "en": "NICK BOSTROM",
+   "yr": "1973 — ",
+   "robe": "#3a4350",
+   "disc": "#e7e1cf",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "先想清楚「对齐」失败的样子，再谈超级智能。",
+   "qs": "2014 超级智能",
+   "kw": [
+    "存在风险",
+    "对齐",
+    "模拟论证"
+   ]
+  },
+  "kurzweil": {
+   "nm": "雷·库兹韦尔",
+   "en": "RAY KURZWEIL",
+   "yr": "1948 — ",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "加速回报：技术变强，是往回看才看清的曲线。",
+   "qs": "2005 奇点临近",
+   "kw": [
+    "加速回报",
+    "奇点",
+    "预测"
+   ]
+  },
+  "weizenbaum": {
+   "nm": "约瑟夫·魏泽鲍姆",
+   "en": "JOSEPH WEIZENBAUM",
+   "yr": "1923 — 2008",
+   "robe": "#3f3f38",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "人会把机器当人——这不是机器的本事，是我们的软肋。",
+   "qs": "1966 ELIZA",
+   "kw": [
+    "ELIZA",
+    "计算限度",
+    "反工具理性"
+   ]
+  },
+  "russell": {
+   "nm": "斯图尔特·罗素",
+   "en": "STUART RUSSELL",
+   "yr": "1962 — ",
+   "robe": "#354a52",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "机器该优化的是人的偏好，不是人写下的目标。",
+   "qs": "2019 人类兼容",
+   "kw": [
+    "对齐",
+    "理性",
+    "人工智能"
+   ]
+  },
+  "zhangbo": {
+   "nm": "张钹",
+   "en": "ZHANG BO",
+   "yr": "1935 — ",
+   "robe": "#3d3a32",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "第三代人工智能，要把知识、数据、算法、算力放在一起。",
+   "qs": "中国人工智能奠基",
+   "kw": [
+    "知识驱动",
+    "混合智能",
+    "人工智能"
+   ]
+  },
+  "oneil": {
+   "nm": "凯西·奥尼尔",
+   "en": "CATHY O'NEIL",
+   "yr": "1972 — ",
+   "robe": "#3c3f4a",
+   "disc": "#e7e1cf",
+   "hair": "long",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "数学模型正在悄悄给老师、警察、银行打分——而它们不透明。",
+   "qs": "2016 数学毁灭武器",
+   "kw": [
+    "算法问责",
+    "大数据",
+    "不公平"
+   ]
+  },
+  "floris": {
+   "nm": "卢西亚诺·弗洛里迪",
+   "en": "LUCIANO FLORIDI",
+   "yr": "1964 — ",
+   "robe": "#3e3b3a",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "信息伦理：先问「这是谁的信息」，再谈怎么用。",
+   "qs": "信息伦理",
+   "kw": [
+    "信息哲学",
+    "伦理",
+    "数字秩序"
+   ]
+  },
+  "dreyfus": {
+   "nm": "休伯特·德雷福斯",
+   "en": "HUBERT DREYFUS",
+   "yr": "1929 — 2017",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "专家不是规则多，而是根本不用规则。",
+   "qs": "1972 计算机不能做什么",
+   "kw": [
+    "现象学",
+    "技能",
+    "具身"
+   ]
+  },
+  "brooks": {
+   "nm": "罗德尼·布鲁克斯",
+   "en": "RODNEY BROOKS",
+   "yr": "1954 — ",
+   "robe": "#3a4a45",
+   "disc": "#e7e1cf",
+   "hair": "wavy",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": false,
+   "q": "世界就是最好的模型——别在脑袋里重建它。",
+   "qs": "1990 行为机器人",
+   "kw": [
+    "行为主义",
+    "机器人",
+    "具身"
+   ]
+  },
+  "moravec": {
+   "nm": "汉斯·莫拉维克",
+   "en": "HANS MORAVEC",
+   "yr": "1948 — ",
+   "robe": "#3b3d44",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "让机器下棋容易，让它感知和走路难。",
+   "qs": "1988 莫拉维克悖论",
+   "kw": [
+    "机器人",
+    "悖论",
+    "具身"
+   ]
+  },
+  "thagard": {
+   "nm": "保罗·萨加德",
+   "en": "PAUL THAGARD",
+   "yr": "1950 — ",
+   "robe": "#3d3a35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "认知科学：哲学、心理学、神经科学、AI 坐一张桌子。",
+   "qs": "认知科学",
+   "kw": [
+    "认知科学",
+    "计算",
+    "解释"
+   ]
+  },
+  "cohen": {
+   "nm": "哈罗德·科恩",
+   "en": "HAROLD COHEN",
+   "yr": "1928 — 2016",
+   "robe": "#3a3d3a",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "short",
+   "face": "wide",
+   "glasses": true,
+   "q": "能自动证明定理的机器，也会自动发现自己的边界。",
+   "qs": "1960 自动定理证明",
+   "kw": [
+    "定理证明",
+    "AI",
+    "数学"
+   ]
+  },
+  "negroponte": {
+   "nm": "尼古拉斯·尼葛洛庞帝",
+   "en": "NICHOLAS NEGROPONTE",
+   "yr": "1943 — ",
+   "robe": "#3a4350",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "从原子到比特：被数字化的东西，规则会变。",
+   "qs": "1995 数字化生存",
+   "kw": [
+    "数字化",
+    "界面",
+    "媒体"
+   ]
+  },
+  "durkheim": {
+   "nm": "埃米尔·涂尔干",
+   "en": "ÉMILE DURKHEIM",
+   "yr": "1858 — 1917",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "社会事实是外在于个人的约束——算法也会变成一种社会事实。",
+   "qs": "社会学奠基",
+   "kw": [
+    "社会事实",
+    "分工",
+    "规范"
+   ]
+  },
+  "acemoglu": {
+   "nm": "达龙·阿西莫格鲁",
+   "en": "DARON ACEMOGLU",
+   "yr": "1967 — ",
+   "robe": "#38404a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "技术不自动决定谁受益，制度决定。",
+   "qs": "技术变革与制度",
+   "kw": [
+    "制度",
+    "不平等",
+    "自动化"
+   ]
+  },
+  "lessig": {
+   "nm": "劳伦斯·莱斯格",
+   "en": "LAWRENCE LESSIG",
+   "yr": "1961 — ",
+   "robe": "#3f3d3a",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "short",
+   "face": "wide",
+   "glasses": true,
+   "q": "代码就是法律：架构在管你，比条文更直接。",
+   "qs": "1999 代码",
+   "kw": [
+    "网络法",
+    "代码",
+    "规制"
+   ]
+  },
+  "sunstein": {
+   "nm": "卡斯·桑斯坦",
+   "en": "CASS SUNSTEIN",
+   "yr": "1954 — ",
+   "robe": "#3c3a35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "选择架构：默认值也是决定，而且是最有力的决定。",
+   "qs": "2008 助推",
+   "kw": [
+    "助推",
+    "规制",
+    "信息"
+   ]
+  },
+  "schoenberger": {
+   "nm": "维克托·迈尔-舍恩伯格",
+   "en": "VIKTOR MAYER-SCHÖNBERGER",
+   "yr": "1966 — ",
+   "robe": "#3a4350",
+   "disc": "#e7e1cf",
+   "hair": "shortbob",
+   "beard": "stubble",
+   "face": "narrow",
+   "glasses": true,
+   "q": "遗忘成了例外，记忆成了默认——这改变的是什么？",
+   "qs": "2009 删除",
+   "kw": [
+    "大数据",
+    "遗忘权",
+    "记忆"
+   ]
+  },
+  "asimov": {
+   "nm": "艾萨克·阿西莫夫",
+   "en": "ISAAC ASIMOV",
+   "yr": "1920 — 1992",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "三定律写得很清楚，可它们互相打架的时候呢？",
+   "qs": "1942 机器人三定律",
+   "kw": [
+    "机器人",
+    "科幻",
+    "伦理"
+   ]
+  },
+  "clarke": {
+   "nm": "阿瑟·克拉克",
+   "en": "ARTHUR C. CLARKE",
+   "yr": "1917 — 2008",
+   "robe": "#3a4350",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "足够先进的技术，看起来像魔法——但魔法也要人负责。",
+   "qs": "1962 技术预言",
+   "kw": [
+    "科幻",
+    "技术",
+    "预言"
+   ]
+  },
+  "shelley": {
+   "nm": "玛丽·雪莱",
+   "en": "MARY SHELLEY",
+   "yr": "1797 — 1851",
+   "robe": "#3f3a40",
+   "disc": "#e9dfc9",
+   "hair": "long",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "造物不问造物主，后果自己找上门。",
+   "qs": "1818 弗兰肯斯坦",
+   "kw": [
+    "科幻",
+    "创造",
+    "责任"
+   ]
+  },
+  "selfridge": {
+   "nm": "奥利弗·塞尔弗里奇",
+   "en": "OLIVER SELFRIDGE",
+   "yr": "1916 — 1960",
+   "robe": "#3d3f38",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "感知是层层特征从噪声里长出来——「妖怪」其实是结构。",
+   "qs": "1959 模式识别",
+   "kw": [
+    "模式识别",
+    "感知",
+    "学习"
+   ]
+  },
+  "bellman": {
+   "nm": "理查德·贝尔曼",
+   "en": "RICHARD BELLMAN",
+   "yr": "1919 — 1984",
+   "robe": "#3b3d3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "决策可以倒着算：每一步的最优，未必是全局最优。",
+   "qs": "1957 动态规划",
+   "kw": [
+    "动态规划",
+    "最优控制",
+    "决策"
+   ]
+  },
+  "vapnik": {
+   "nm": "弗拉基米尔·瓦普尼克",
+   "en": "VLADIMIR VAPNIK",
+   "yr": "1936 — ",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "别问模型在训练集上多好，问它在新数据上能多好。",
+   "qs": "统计学习理论",
+   "kw": [
+    "泛化",
+    "VC 维",
+    "支持向量"
+   ]
+  },
+  "ashby": {
+   "nm": "罗斯·阿希贝",
+   "en": "W. ROSS ASHBY",
+   "yr": "1903 — 1972",
+   "robe": "#3b3f3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "控制器必须能对付噪声——必要的多样性。",
+   "qs": "1952 控制论",
+   "kw": [
+    "控制论",
+    "多样性",
+    "适应"
+   ]
+  },
+  "hurwicz": {
+   "nm": "利奥尼德·赫维茨",
+   "en": "LEONID HURWICZ",
+   "yr": "1917 — 2008",
+   "robe": "#3a3d44",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "机制设计：没有全知的计划者，只有规则与激励。",
+   "qs": "机制设计",
+   "kw": [
+    "机制设计",
+    "激励",
+    "信息"
+   ]
+  }
+ }
+}
