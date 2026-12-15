@@ -1,0 +1,576 @@
+{
+ "title": "一句话怎么变成另一种话？",
+ "sub": "从声音到翻译 · 25 个关于「语言变化」的问题",
+ "vol": "第二十九册 · 语言上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一句话怎么",
+ "coverB": "变成另一种话？",
+ "meta": "第二十九册 · 语言上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条变化线",
+ "out": "lang1",
+ "footer": "<b>《一句话怎么变成另一种话？》</b>· 第二十九册 语言上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "grimm": {
+   "nm": "雅各布·格林",
+   "en": "JACOB GRIMM",
+   "yr": "1785 — 1863",
+   "robe": "#3d3a33",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "音变不是任意的，它有规律——规律一露头，语言就有了历史。",
+   "qs": "1822 格林定律",
+   "kw": [
+    "音变",
+    "格林定律",
+    "民间故事"
+   ]
+  },
+  "rask": {
+   "nm": "拉斯穆斯·拉斯克",
+   "en": "RASMUS RASK",
+   "yr": "1787 — 1832",
+   "robe": "#3a3d3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "先比语法，再比词汇——同源不是「听起来像」。",
+   "qs": "1818 同源研究",
+   "kw": [
+    "比较语言学",
+    "同源",
+    "语法比较"
+   ]
+  },
+  "bopp": {
+   "nm": "弗朗兹·博普",
+   "en": "FRANZ BOPP",
+   "yr": "1791 — 1867",
+   "robe": "#3d3a35",
+   "disc": "#e7e1cf",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把动词一层层拆开，印欧语的第一根支柱就立住了。",
+   "qs": "1816 动词变位",
+   "kw": [
+    "印欧语",
+    "动词",
+    "比较"
+   ]
+  },
+  "schleicher": {
+   "nm": "奥古斯特·施莱歇尔",
+   "en": "AUGUST SCHLEICHER",
+   "yr": "1821 — 1868",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "long",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "语言像树：有主干、有分枝，也有会掉下来的枝。",
+   "qs": "1861 谱系树",
+   "kw": [
+    "谱系树",
+    "重建",
+    "达尔文"
+   ]
+  },
+  "jones": {
+   "nm": "威廉·琼斯",
+   "en": "WILLIAM JONES",
+   "yr": "1746 — 1794",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "梵语、希腊语、拉丁语，像同一副骨架的三张脸。",
+   "qs": "1786 印欧语假说",
+   "kw": [
+    "梵语",
+    "印欧语",
+    "东方学"
+   ]
+  },
+  "saussure": {
+   "nm": "费尔迪南·德·索绪尔",
+   "en": "FERDINAND DE SAUSSURE",
+   "yr": "1857 — 1913",
+   "robe": "#3a3f45",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "符号是任意的；语言是一个系统，不是一堆词。",
+   "qs": "1916 普通语言学",
+   "kw": [
+    "符号",
+    "系统",
+    "共时"
+   ]
+  },
+  "sapir": {
+   "nm": "爱德华·萨丕尔",
+   "en": "EDWARD SAPIR",
+   "yr": "1884 — 1939",
+   "robe": "#3d3a30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "语言不只是工具，它也在悄悄整理你看见的世界。",
+   "qs": "1921 语言论",
+   "kw": [
+    "语言与思维",
+    "描写",
+    "人类学"
+   ]
+  },
+  "whorf": {
+   "nm": "本杰明·李·沃尔夫",
+   "en": "BENJAMIN LEE WHORF",
+   "yr": "1897 — 1941",
+   "robe": "#3b3d38",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "你说话的方式，可能决定你注意什么、忽略什么。",
+   "qs": "1956 语言、思维与现实",
+   "kw": [
+    "萨丕尔-沃尔夫",
+    "相对性",
+    "范畴"
+   ]
+  },
+  "bloomfield": {
+   "nm": "列昂纳德·布龙菲尔德",
+   "en": "LEONARD BLOOMFIELD",
+   "yr": "1887 — 1949",
+   "robe": "#3a3d3a",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "先记录，再解释——语言学要像自然科学那样做。",
+   "qs": "1933 语言论",
+   "kw": [
+    "描写主义",
+    "行为主义",
+    "结构"
+   ]
+  },
+  "jakobson": {
+   "nm": "罗曼·雅各布森",
+   "en": "ROMAN JAKOBSON",
+   "yr": "1896 — 1982",
+   "robe": "#3c3a40",
+   "disc": "#e7e1cf",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "翻译有三种：语内、语际、符际——没有一种能「原样搬运」。",
+   "qs": "1959 翻译的语言学",
+   "kw": [
+    "翻译",
+    "功能",
+    "音位"
+   ]
+  },
+  "jespersen": {
+   "nm": "奥托·叶斯柏森",
+   "en": "OTTO JESPERSEN",
+   "yr": "1860 — 1943",
+   "robe": "#3a3d35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "语法不该是拉丁文的尺子，得从活语言里长出来。",
+   "qs": "1924 语法哲学",
+   "kw": [
+    "语法",
+    "英语",
+    "改革"
+   ]
+  },
+  "harris": {
+   "nm": "泽里格·哈里斯",
+   "en": "ZELLIG HARRIS",
+   "yr": "1909 — 1992",
+   "robe": "#3d3a35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把句子拆成成分，再拆成更小的成分——结构主义的手艺。",
+   "qs": "1951 结构语言学",
+   "kw": [
+    "分布",
+    "结构",
+    "转换"
+   ]
+  },
+  "humboldt": {
+   "nm": "威廉·冯·洪堡特",
+   "en": "WILHELM VON HUMBOLDT",
+   "yr": "1767 — 1835",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "每种语言都是一种世界观；语言不是产品，是活动。",
+   "qs": "1836 论语言",
+   "kw": [
+    "语言与思维",
+    "内蕴形式",
+    "教育"
+   ]
+  },
+  "meyer": {
+   "nm": "安托万·梅耶",
+   "en": "ANTOINE MEILLET",
+   "yr": "1866 — 1936",
+   "robe": "#3a3d40",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "语言变化有社会原因：谁在学、谁在换、谁在迁。",
+   "qs": "1921 语言演变",
+   "kw": [
+    "社会语言学",
+    "演变",
+    "印欧"
+   ]
+  },
+  "labov": {
+   "nm": "威廉·拉波夫",
+   "en": "WILLIAM LABOV",
+   "yr": "1927 — ",
+   "robe": "#3a3f45",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "变化不在书里，在街上：录下来，数出来。",
+   "qs": "1966 社会语言学",
+   "kw": [
+    "社会分层",
+    "变异",
+    "纽约"
+   ]
+  },
+  "zhaoyuanren": {
+   "nm": "赵元任",
+   "en": "Y. R. CHAO",
+   "yr": "1892 — 1982",
+   "robe": "#3d3a32",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "声调是中文的骨头——把它拿掉，词就散了。",
+   "qs": "1940 中国话文法",
+   "kw": [
+    "声调",
+    "方言",
+    "语言学家"
+   ]
+  },
+  "luochangpei": {
+   "nm": "罗常培",
+   "en": "LUO CHANGPEI",
+   "yr": "1899 — 1958",
+   "robe": "#3b3a33",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "方言不是「土」，是古音的活档案。",
+   "qs": "1950 语言与文化",
+   "kw": [
+    "方言",
+    "音韵",
+    "少数民族语言"
+   ]
+  },
+  "lifanggui": {
+   "nm": "李方桂",
+   "en": "LI FANG-KUEI",
+   "yr": "1902 — 1987",
+   "robe": "#3a3a35",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "侗台语的比较，一个音一个音地钉住。",
+   "qs": "侗台语研究",
+   "kw": [
+    "侗台语",
+    "比较",
+    "音系"
+   ]
+  },
+  "wangli": {
+   "nm": "王力",
+   "en": "WANG LI",
+   "yr": "1900 — 1986",
+   "robe": "#3d3a30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "汉语史不是一本账，是一条一条音变的路。",
+   "qs": "1958 汉语史稿",
+   "kw": [
+    "汉语史",
+    "音韵",
+    "语法"
+   ]
+  },
+  "lvshuxiang": {
+   "nm": "吕叔湘",
+   "en": "LÜ SHUXIANG",
+   "yr": "1904 — 1998",
+   "robe": "#3a3d38",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "语法研究要从用法里来，不能从定义里推。",
+   "qs": "1942 中国文法要略",
+   "kw": [
+    "语法",
+    "现代汉语",
+    "用法"
+   ]
+  },
+  "lijinxi": {
+   "nm": "黎锦熙",
+   "en": "LI JINXI",
+   "yr": "1890 — 1978",
+   "robe": "#3f3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "白话文要有语法书，才算站住。",
+   "qs": "1924 新著国语文法",
+   "kw": [
+    "国语文法",
+    "白话",
+    "教育"
+   ]
+  },
+  "karlgren": {
+   "nm": "高本汉",
+   "en": "BERNHARD KARLGREN",
+   "yr": "1889 — 1978",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "《切韵》是一张地图，古音要靠它反推。",
+   "qs": "1915 中国音韵学研究",
+   "kw": [
+    "古音",
+    "切韵",
+    "方言"
+   ]
+  },
+  "xuanzang": {
+   "nm": "玄奘",
+   "en": "XUANZANG",
+   "yr": "602 — 664",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "monk",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "译经先定名：五种不翻，是给不可译留的座位。",
+   "qs": "唐 译经",
+   "kw": [
+    "译经",
+    "五不翻",
+    "唯识"
+   ]
+  },
+  "kumarajiva": {
+   "nm": "鸠摩罗什",
+   "en": "KUMĀRAJĪVA",
+   "yr": "344 — 413",
+   "robe": "#4a4033",
+   "disc": "#e9dfc9",
+   "hair": "monk",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "译文要读得懂，宁可失去一点字面。",
+   "qs": "后秦 译经",
+   "kw": [
+    "译经",
+    "意译",
+    "佛典"
+   ]
+  },
+  "halliday": {
+   "nm": "韩礼德",
+   "en": "M. A. K. HALLIDAY",
+   "yr": "1925 — 2018",
+   "robe": "#3a3d40",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "语言在做事：概念、人际、语篇，三种功能一起运转。",
+   "qs": "系统功能语法",
+   "kw": [
+    "功能",
+    "语篇",
+    "系统"
+   ]
+  },
+  "trubetzkoy": {
+   "nm": "尼古拉·特鲁别茨柯伊",
+   "en": "NIKOLAI TRUBETZKOY",
+   "yr": "1890 — 1938",
+   "robe": "#3d3a3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "音位不是声音，是「能区别意义」的对立。",
+   "qs": "1939 音位学原理",
+   "kw": [
+    "音位",
+    "对立",
+    "布拉格"
+   ]
+  },
+  "austin": {
+   "nm": "约翰·奥斯汀",
+   "en": "J. L. AUSTIN",
+   "yr": "1911 — 1960",
+   "robe": "#3a3d38",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "说话也是做事：承诺、命令、道歉，都是行动。",
+   "qs": "1962 如何以言行事",
+   "kw": [
+    "言语行为",
+    "语用",
+    "日常语言"
+   ]
+  },
+  "grice": {
+   "nm": "保罗·格莱斯",
+   "en": "PAUL GRICE",
+   "yr": "1913 — 1988",
+   "robe": "#3d3a35",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "话不必说全，听的人会按合作原则补上。",
+   "qs": "1975 逻辑与会话",
+   "kw": [
+    "会话含义",
+    "合作原则",
+    "语用"
+   ]
+  },
+  "mcwhorter": {
+   "nm": "约翰·麦克沃特",
+   "en": "JOHN MCWHORTER",
+   "yr": "1965 — ",
+   "robe": "#3a3d45",
+   "disc": "#e7e1cf",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "混杂不是退化，是语言在压力下长出的新结构。",
+   "qs": "克里奥尔语研究",
+   "kw": [
+    "克里奥尔",
+    "语言接触",
+    "社会"
+   ]
+  },
+  "bickerton": {
+   "nm": "德里克·比克顿",
+   "en": "DEREK BICKERTON",
+   "yr": "1926 — 2018",
+   "robe": "#3b3d38",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "孩子把混杂的碎片，补成一套完整的语法。",
+   "qs": "1981 语言起源",
+   "kw": [
+    "克里奥尔",
+    "语言本能",
+    "起源"
+   ]
+  }
+ }
+}

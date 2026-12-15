@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 362" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="362" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">方言之间也借词：通道与筛子</text>
+<rect x="70" y="96" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,104 v44" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="129.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">集市</text>
+<rect x="70" y="176" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M71.6,184 v44" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="209.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">婚姻</text>
+<rect x="70" y="256" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M71.6,264 v44" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="135.0" y="289.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">学校</text>
+<rect x="290" y="176" width="140" height="60" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M291.6,184 v44" stroke="#8b8272" stroke-width="3.5" stroke-linecap="round"/>
+<text x="360.0" y="209.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">借进来的词</text>
+<path d="M200,126 L290,206" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M200,206 L290,206" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M200,286 L290,206" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="490" y="176" width="130" height="60" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M491.6,184 v44" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="555.0" y="209.08" font-size="14" text-anchor="middle" fill="#201c18" class="h">按本地音改造</text>
+<path d="M430,206 L490,206" fill="none" stroke="#8a3a24" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="56" y="340" font-size="11" text-anchor="start" fill="#4a443c">借的是词，改造的是音；边界不是墙，是筛子。</text>
+</svg>

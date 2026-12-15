@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="232" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">两百年，十二个坐标</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">红＝思想，蓝＝方法，金＝社会。轴上间隔不等比。</text>
+<circle cx="70.0" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="70.0" y="116" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">琼斯</text>
+<circle cx="118.18181818181819" cy="140" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="118.18181818181819" y="168" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">博普</text>
+<circle cx="166.36363636363637" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="166.36363636363637" y="116" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">格林</text>
+<circle cx="214.54545454545453" cy="140" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="214.54545454545453" y="168" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">谱系树</text>
+<circle cx="262.72727272727275" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="262.72727272727275" y="116" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">索绪尔</text>
+<circle cx="310.9090909090909" cy="140" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="310.9090909090909" y="168" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">音位学</text>
+<circle cx="359.09090909090907" cy="140" r="4" fill="#f5f1e6" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="359.09090909090907" y="116" font-size="8.8" text-anchor="middle" fill="#2c4f5a" class="h">句法结构</text>
+<circle cx="407.27272727272725" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="407.27272727272725" y="168" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">翻译三型</text>
+<circle cx="455.45454545454544" cy="140" r="4" fill="#f5f1e6" stroke="#8a3a24" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="455.45454545454544" y="116" font-size="8.8" text-anchor="middle" fill="#8a3a24" class="h">会话原则</text>
+<circle cx="503.6363636363636" cy="140" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="503.6363636363636" y="168" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">濒危议题</text>
+<circle cx="551.8181818181818" cy="140" r="4" fill="#f5f1e6" stroke="#a67f28" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="551.8181818181818" y="116" font-size="8.8" text-anchor="middle" fill="#a67f28" class="h">数字语言</text>
+<circle cx="600.0" cy="140" r="4" fill="#f5f1e6" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.5"/>
+<text x="600.0" y="168" font-size="8.8" text-anchor="middle" fill="#8b8272" class="h">时点</text>
+<text x="70" y="210" font-size="10" text-anchor="start" fill="#4a443c">思想与方法在前，社会议题在后——语言学的每一次转向，都跟着问题走。</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">通用语：谁的话变成「大家的」</text>
+<circle cx="340" cy="150" r="60" fill="none" stroke="#2c4f5a" stroke-width="1.6" fill-opacity="1.8"/>
+<circle cx="440.0" cy="150.0" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<circle cx="390.0" cy="219.28203230275508" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<circle cx="290.0" cy="219.2820323027551" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<circle cx="240.0" cy="150.0" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<circle cx="289.99999999999994" cy="80.71796769724493" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<circle cx="390.0" cy="80.71796769724492" r="8" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.6" fill-opacity="1.2"/>
+<text x="340" y="155" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">通用语</text>
+<text x="56" y="278" font-size="11" text-anchor="start" fill="#4a443c">不是靠「优美」传播，是靠「有用」传播。</text>
+</svg>
