@@ -1,0 +1,576 @@
+{
+ "title": "画家是怎么骗过眼睛的？",
+ "sub": "从岩壁到画框 · 25 个关于「观看」的问题",
+ "vol": "第三十一册 · 艺术上卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "画家是怎么",
+ "coverB": "骗过眼睛的？",
+ "meta": "第三十一册 · 艺术上卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条观看线",
+ "out": "art1",
+ "footer": "<b>《画家是怎么骗过眼睛的？》</b>· 第三十一册 艺术上卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "gukaizhi": {
+   "nm": "顾恺之",
+   "en": "GU KAIZHI",
+   "yr": "约 348 — 约 409",
+   "robe": "#7c3220",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "传神写照，正在眼睛里。",
+   "qs": "东晋 论画",
+   "kw": [
+    "传神",
+    "眼睛",
+    "魏晋"
+   ]
+  },
+  "xiehe": {
+   "nm": "谢赫",
+   "en": "XIE HE",
+   "yr": "约活跃于 500 年前后",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "六法里，「气韵生动」排在「像不像」前面。",
+   "qs": "南朝 古画品录",
+   "kw": [
+    "六法",
+    "气韵",
+    "品评"
+   ]
+  },
+  "zhangyanyuan": {
+   "nm": "张彦远",
+   "en": "ZHANG YANYUAN",
+   "yr": "约 815 — 约 877",
+   "robe": "#7a5f20",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "一部《历代名画记》，画才有了家谱。",
+   "qs": "847 历代名画记",
+   "kw": [
+    "画史",
+    "收藏",
+    "鉴识"
+   ]
+  },
+  "wudaozi": {
+   "nm": "吴道子",
+   "en": "WU DAOZI",
+   "yr": "约 680 — 约 759",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "吴带当风：线条自己会飘。",
+   "qs": "唐 线条",
+   "kw": [
+    "线条",
+    "白描",
+    "壁画"
+   ]
+  },
+  "guoxi": {
+   "nm": "郭熙",
+   "en": "GUO XI",
+   "yr": "约 1000 — 约 1090",
+   "robe": "#2c4f5a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "看一座山有三条路：高远、深远、平远。",
+   "qs": "约 1117 林泉高致",
+   "kw": [
+    "三远",
+    "山水",
+    "构图"
+   ]
+  },
+  "fankuan": {
+   "nm": "范宽",
+   "en": "FAN KUAN",
+   "yr": "约 950 — 约 1032",
+   "robe": "#7a5f20",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "与其师人，不如师造化。",
+   "qs": "北宋 溪山行旅",
+   "kw": [
+    "立轴",
+    "主峰",
+    "雨点皴"
+   ]
+  },
+  "nizan": {
+   "nm": "倪瓒",
+   "en": "NI ZAN",
+   "yr": "1301 — 1374",
+   "robe": "#7c3220",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "逸笔草草，不求形似，聊以自娱。",
+   "qs": "元 简笔",
+   "kw": [
+    "留白",
+    "三段式",
+    "逸笔"
+   ]
+  },
+  "badashanren": {
+   "nm": "八大山人",
+   "en": "BADA SHANREN",
+   "yr": "1626 — 1705",
+   "robe": "#2c4f5a",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "寥寥几笔，鱼翻起白眼看人。",
+   "qs": "清 花鸟",
+   "kw": [
+    "白眼",
+    "简笔",
+    "变形"
+   ]
+  },
+  "shitao": {
+   "nm": "石涛",
+   "en": "SHI TAO",
+   "yr": "1642 — 约 1707",
+   "robe": "#7a5f20",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "笔墨当随时代。",
+   "qs": "清 画语录",
+   "kw": [
+    "一画",
+    "变化",
+    "笔墨"
+   ]
+  },
+  "qibaishi": {
+   "nm": "齐白石",
+   "en": "QI BAISHI",
+   "yr": "1864 — 1957",
+   "robe": "#7c3220",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "作画妙在似与不似之间。",
+   "qs": "近代 虾",
+   "kw": [
+    "似与不似",
+    "衰年变法",
+    "草虫"
+   ]
+  },
+  "huangbinhong": {
+   "nm": "黄宾虹",
+   "en": "HUANG BINHONG",
+   "yr": "1865 — 1955",
+   "robe": "#2c4f5a",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "五笔七墨，黑密厚重里藏光。",
+   "qs": "近代 积墨",
+   "kw": [
+    "积墨",
+    "五笔七墨",
+    "山水"
+   ]
+  },
+  "brunelleschi": {
+   "nm": "布鲁内莱斯基",
+   "en": "BRUNELLESCHI",
+   "yr": "1377 — 1446",
+   "robe": "#7a5f20",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一面镜子加一个孔：透视是可以算的。",
+   "qs": "约 1420 透视实验",
+   "kw": [
+    "透视",
+    "实验",
+    "建筑"
+   ]
+  },
+  "alberti": {
+   "nm": "阿尔贝蒂",
+   "en": "ALBERTI",
+   "yr": "1404 — 1472",
+   "robe": "#7c3220",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "《论绘画》：把透视写成人人可学的规则。",
+   "qs": "1435 论绘画",
+   "kw": [
+    "透视法",
+    "窗口",
+    "理论"
+   ]
+  },
+  "davinci": {
+   "nm": "达·芬奇",
+   "en": "DA VINCI",
+   "yr": "1452 — 1519",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "晕涂：轮廓不必硬，眼睛自己会补。",
+   "qs": "1503 蒙娜丽莎",
+   "kw": [
+    "晕涂",
+    "明暗",
+    "解剖"
+   ]
+  },
+  "holbein": {
+   "nm": "小霍尔拜因",
+   "en": "HOLBEIN",
+   "yr": "1497 — 1543",
+   "robe": "#7a5f20",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "斜着看，骷髅才站起来。",
+   "qs": "1533 大使们",
+   "kw": [
+    "变形",
+    "错觉",
+    "镶嵌画"
+   ]
+  },
+  "hokusai": {
+   "nm": "葛饰北斋",
+   "en": "HOKUSAI",
+   "yr": "1760 — 1849",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "换个视角，浪可以比富士山高。",
+   "qs": "1831 神奈川冲浪",
+   "kw": [
+    "视角",
+    "浮世绘",
+    "构图"
+   ]
+  },
+  "goethe": {
+   "nm": "歌德",
+   "en": "GOETHE",
+   "yr": "1749 — 1832",
+   "robe": "#2c4f5a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "颜色是光、眼睛和心一起商量出来的。",
+   "qs": "1810 色彩论",
+   "kw": [
+    "色彩",
+    "心理",
+    "对照"
+   ]
+  },
+  "itton": {
+   "nm": "约翰内斯·伊顿",
+   "en": "ITTTEN",
+   "yr": "1888 — 1946",
+   "robe": "#7a5f20",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "先学会看色，再学会画画。",
+   "qs": "1920s 包豪斯",
+   "kw": [
+    "色轮",
+    "对比",
+    "基础课"
+   ]
+  },
+  "seurat": {
+   "nm": "修拉",
+   "en": "SEURAT",
+   "yr": "1859 — 1891",
+   "robe": "#7c3220",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "颜色不调混，让眼睛自己混。",
+   "qs": "1886 大碗岛",
+   "kw": [
+    "点彩",
+    "并置",
+    "光学"
+   ]
+  },
+  "monet": {
+   "nm": "莫奈",
+   "en": "MONET",
+   "yr": "1840 — 1926",
+   "robe": "#2c4f5a",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "追着光画，同一个草垛画几十遍。",
+   "qs": "1890s 干草堆",
+   "kw": [
+    "外光",
+    "系列",
+    "瞬间"
+   ]
+  },
+  "vangogh": {
+   "nm": "梵高",
+   "en": "VAN GOGH",
+   "yr": "1853 — 1890",
+   "robe": "#7a5f20",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "颜色不是描摹，是表达。",
+   "qs": "1888 向日葵",
+   "kw": [
+    "互补",
+    "笔触",
+    "表达"
+   ]
+  },
+  "cezanne": {
+   "nm": "塞尚",
+   "en": "CEZANNE",
+   "yr": "1839 — 1906",
+   "robe": "#7c3220",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "把自然当作圆柱、球体来处理。",
+   "qs": "约 1900 圣维克多山",
+   "kw": [
+    "几何",
+    "多视点",
+    "结构"
+   ]
+  },
+  "picasso": {
+   "nm": "毕加索",
+   "en": "PICASSO",
+   "yr": "1881 — 1973",
+   "robe": "#2c4f5a",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "我不是画我看见的，是画我知道的。",
+   "qs": "1907 亚维农少女",
+   "kw": [
+    "立体派",
+    "多视点",
+    "拼装"
+   ]
+  },
+  "matisse": {
+   "nm": "马蒂斯",
+   "en": "MATISSE",
+   "yr": "1869 — 1954",
+   "robe": "#7a5f20",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "变形不是失真，是只取需要的。",
+   "qs": "1905 野兽派",
+   "kw": [
+    "野兽派",
+    "简化",
+    "剪纸"
+   ]
+  },
+  "kandinsky": {
+   "nm": "康定斯基",
+   "en": "KANDINSKY",
+   "yr": "1866 — 1944",
+   "robe": "#7c3220",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "线条和颜色自己会「响」。",
+   "qs": "1911 论点线面",
+   "kw": [
+    "抽象",
+    "点线面",
+    "联觉"
+   ]
+  },
+  "mondrian": {
+   "nm": "蒙德里安",
+   "en": "MONDRIAN",
+   "yr": "1872 — 1944",
+   "robe": "#2c4f5a",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把树画到最后，只剩垂直与水平。",
+   "qs": "1910s 系列",
+   "kw": [
+    "网格",
+    "抽象",
+    "三原色"
+   ]
+  },
+  "arnheim": {
+   "nm": "阿恩海姆",
+   "en": "ARNHEIM",
+   "yr": "1904 — 2007",
+   "robe": "#7a5f20",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "视觉不是照相机，它自己会组织。",
+   "qs": "1954 艺术与视知觉",
+   "kw": [
+    "视知觉",
+    "组织",
+    "格式塔"
+   ]
+  },
+  "woelfflin": {
+   "nm": "沃尔夫林",
+   "en": "WOELFFLIN",
+   "yr": "1864 — 1945",
+   "robe": "#7c3220",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "不看内容，看线性还是图绘。",
+   "qs": "1915 形式分析",
+   "kw": [
+    "形式分析",
+    "五对范畴",
+    "风格"
+   ]
+  },
+  "gombrich": {
+   "nm": "贡布里希",
+   "en": "GOMBRICH",
+   "yr": "1909 — 2001",
+   "robe": "#2c4f5a",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "先有图式，再修正：画画是对照世界改公式。",
+   "qs": "1950 艺术的故事",
+   "kw": [
+    "图式",
+    "修正",
+    "观看"
+   ]
+  },
+  "rubens": {
+   "nm": "鲁本斯",
+   "en": "RUBENS",
+   "yr": "1577 — 1640",
+   "robe": "#7a5f20",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "素描是画家的思考：线条会说话。",
+   "qs": "巴洛克 素描",
+   "kw": [
+    "素描",
+    "动势",
+    "巴洛克"
+   ]
+  }
+ }
+}

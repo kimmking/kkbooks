@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 406" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="406" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="16" text-anchor="start" fill="#201c18" class="h serif">颜色关系：色轮与互补</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">正对的两色互相推亮，相邻的色和谐相处。</text>
+<path d="M340.0,108.0 L340.0,90.0" fill="none" stroke="#8a3a24" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M399.1364600911616,129.52391123305404 L410.7066370655193,115.73511125691242" fill="none" stroke="#b0402a" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M430.60231327712313,184.02436765464242 L448.3288528313429,180.89870045663767" fill="none" stroke="#d08a6a" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M419.6743371481684,246.0 L435.2627944162883,255.0" fill="none" stroke="#a67f28" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M371.4658531859615,286.4517211123036 L377.62221576582357,303.3661882864499" fill="none" stroke="#c9a04a" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M308.5341468140385,286.4517211123036 L302.37778423417643,303.3661882864499" fill="none" stroke="#8aa04a" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M260.3256628518316,246.0 L244.73720558371173,255.0" fill="none" stroke="#2c4f5a" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M249.39768672287687,184.0243676546424 L231.67114716865711,180.89870045663764" fill="none" stroke="#4a6a78" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<path d="M280.8635399088384,129.52391123305404 L269.2933629344807,115.73511125691243" fill="none" stroke="#7a9aa8" stroke-width="6" stroke-opacity="0.7" stroke-linecap="round"/>
+<circle cx="340" cy="200" r="6" fill="#4a443c" stroke="#201c18" stroke-width="1.6" fill-opacity="1.4"/>
+<text x="340" y="226" font-size="10.5" text-anchor="middle" fill="#4a443c">色轮</text>
+<text x="120" y="360" font-size="10.5" text-anchor="start" fill="#8a3a24">互补：红—绿、蓝—橙、黄—紫，并置最亮</text>
+<text x="120" y="380" font-size="10.5" text-anchor="start" fill="#2c4f5a">冷暖：暖色拉近，冷色推远</text>
+</svg>

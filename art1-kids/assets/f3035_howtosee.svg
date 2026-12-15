@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="330" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">看画四问</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">前三问问画，最后一问问你。</text>
+<rect x="70" y="110" width="140" height="90" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,118 v74" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="140.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">① 材料</text>
+<text x="140.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">画在什么、用什么颜料</text>
+<path d="M210,155 L225,155" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="225" y="110" width="140" height="90" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M226.6,118 v74" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="295.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">② 技术</text>
+<text x="295.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">用了哪些骗眼手段</text>
+<path d="M365,155 L380,155" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="380" y="110" width="140" height="90" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M381.6,118 v74" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="450.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">③ 意图</text>
+<text x="450.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">在追求哪一种「真」</text>
+<path d="M520,155 L535,155" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="535" y="110" width="140" height="90" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M536.6,118 v74" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="605.0" y="147.955" font-size="14" text-anchor="middle" fill="#201c18" class="h">④ 自己</text>
+<text x="605.0" y="168.205" font-size="12.5" text-anchor="middle" fill="#4a443c">眼睛带到哪、补了啥</text>
+<text x="56" y="280" font-size="11" text-anchor="start" fill="#4a443c">材料 → 技术 → 意图 → 自己</text>
+<text x="56" y="300" font-size="10.5" text-anchor="start" fill="#8b8272">四问走完，一幅画的底细和你的关系，都清楚了。</text>
+</svg>

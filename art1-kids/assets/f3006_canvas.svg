@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="360" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="16" text-anchor="start" fill="#201c18" class="h serif">纸与画布：新材料的自由</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">自由 = 可厚、可薄、可层叠、可堆叠。</text>
+<rect x="90" y="100" width="200" height="160" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="190" y="124" font-size="12" text-anchor="middle" fill="#2c4f5a" class="h">纸：可层叠，有寿数</text>
+<text x="190" y="150" font-size="10.5" text-anchor="middle" fill="#2c4f5a">纸寿千年</text>
+<text x="190" y="175" font-size="10.5" text-anchor="middle" fill="#8b8272">但易折、怕水</text>
+<rect x="390" y="100" width="200" height="160" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<text x="490" y="124" font-size="12" text-anchor="middle" fill="#8a3a24" class="h">画布：可堆厚，可携带</text>
+<text x="490" y="150" font-size="10.5" text-anchor="middle" fill="#8a3a24">厚涂自由</text>
+<text x="490" y="175" font-size="10.5" text-anchor="middle" fill="#8b8272">运输、收藏、买卖</text>
+<path d="M290,180 L390,180" fill="none" stroke="#a67f28" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="340" y="170" font-size="9.5" text-anchor="middle" fill="#a67f28">画的"所有权"从墙上走下来</text>
+<text x="56" y="320" font-size="10.5" text-anchor="start" fill="#4a443c">材料给了画家新自由，也悄悄改了画的归属与「完成」的定义。</text>
+</svg>

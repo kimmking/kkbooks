@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 396" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="396" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="16" text-anchor="start" fill="#201c18" class="h serif">观看方式对照</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">载体决定观看的姿势与时长。</text>
+<rect x="70" y="100" width="540" height="56" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<rect x="70" y="100" width="6" height="56" rx="0" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.1"/>
+<text x="100" y="122" font-size="12" text-anchor="start" fill="#8a3a24" class="h">壁画</text>
+<text x="220" y="122" font-size="11" text-anchor="start" fill="#4a443c">仰视 / 环视</text>
+<text x="420" y="122" font-size="11" text-anchor="start" fill="#8b8272">场所，不可移动</text>
+<rect x="70" y="164" width="540" height="56" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<rect x="70" y="164" width="6" height="56" rx="0" fill="#2c4f5a" stroke="#2c4f5a" stroke-width="1.1"/>
+<text x="100" y="186" font-size="12" text-anchor="start" fill="#2c4f5a" class="h">手卷</text>
+<text x="220" y="186" font-size="11" text-anchor="start" fill="#4a443c">拉行，案上同看</text>
+<text x="420" y="186" font-size="11" text-anchor="start" fill="#8b8272">时间叙事，可卷</text>
+<rect x="70" y="228" width="540" height="56" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<rect x="70" y="228" width="6" height="56" rx="0" fill="#a67f28" stroke="#a67f28" stroke-width="1.1"/>
+<text x="100" y="250" font-size="12" text-anchor="start" fill="#a67f28" class="h">立轴</text>
+<text x="220" y="250" font-size="11" text-anchor="start" fill="#4a443c">登览，悬挂看</text>
+<text x="420" y="250" font-size="11" text-anchor="start" fill="#8b8272">空间与时间兼备</text>
+<rect x="70" y="292" width="540" height="56" rx="2" fill="#fdfbf3" stroke="#d9d0bd" stroke-width="1.1"/>
+<rect x="70" y="292" width="6" height="56" rx="0" fill="#4a443c" stroke="#4a443c" stroke-width="1.1"/>
+<text x="100" y="314" font-size="12" text-anchor="start" fill="#4a443c" class="h">架上</text>
+<text x="220" y="314" font-size="11" text-anchor="start" fill="#4a443c">远观，定点凝视</text>
+<text x="420" y="314" font-size="11" text-anchor="start" fill="#8b8272">可移动，精细</text>
+<text x="56" y="372" font-size="10.5" text-anchor="start" fill="#4a443c">先问「这画要被怎么看」，比急着看画面更要紧。</text>
+</svg>

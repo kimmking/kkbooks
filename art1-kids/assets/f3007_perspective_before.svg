@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 396" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="396" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="16" text-anchor="start" fill="#201c18" class="h serif">透视之前：按身份排大小</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">重要的人画得大，不看远近。</text>
+<rect x="90" y="100" width="500" height="220" rx="2" fill="#ece4d2" stroke="#d9d0bd" stroke-width="1.1"/>
+<polygon points="260,290 275,180 290,180 305,290" fill="#8a3a24" stroke="#8a3a24" stroke-width="1.6" fill-opacity="0.6"/>
+<text x="282" y="320" font-size="10.5" text-anchor="middle" fill="#8a3a24">王（最大）</text>
+<polygon points="140,290 150,230 160,230 170,290" fill="#4a443c" stroke="#4a443c" stroke-width="1.4" fill-opacity="0.5"/>
+<text x="155" y="320" font-size="9.5" text-anchor="middle" fill="#8b8272">臣（中）</text>
+<polygon points="380,290 388,245 396,245 404,290" fill="#4a443c" stroke="#4a443c" stroke-width="1.2" fill-opacity="0.4"/>
+<text x="392" y="320" font-size="9.5" text-anchor="middle" fill="#8b8272">侍（小）</text>
+<text x="56" y="360" font-size="10.5" text-anchor="start" fill="#4a443c">大小按身份，不按距离；空间不按几何，按等级。</text>
+</svg>
