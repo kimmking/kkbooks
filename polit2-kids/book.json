@@ -1,0 +1,577 @@
+{
+ "title": "一群人怎么决定一件大事？",
+ "sub": "从举手到预算案 · 25 个关于「集体决定」的问题",
+ "vol": "第十九册 · 政治中卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一群人怎么决定",
+ "coverB": "一件大事？",
+ "meta": "第十九册 · 政治中卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图",
+ "out": "polit2",
+ "footer": "<b>《一群人怎么决定一件大事？》</b>· 第十九册 · 政治中卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "condorcet": {
+   "nm": "孔多塞",
+   "en": "MARQUIS DE CONDORCET",
+   "yr": "1743 — 1794",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把每个人的偏好两两配对，多数可能绕成一个圈。",
+   "qs": "1785 投票悖论",
+   "kw": [
+    "投票悖论",
+    "多数",
+    "循环"
+   ]
+  },
+  "borda": {
+   "nm": "波达",
+   "en": "JEAN-CHARLES DE BORDA",
+   "yr": "1733 — 1799",
+   "robe": "#3f3a33",
+   "disc": "#e7e1cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "给候选人按名次打分再相加，也是一种决定规则。",
+   "qs": "1770 波达计数",
+   "kw": [
+    "波达计数",
+    "排序",
+    "计分"
+   ]
+  },
+  "black": {
+   "nm": "邓肯·布莱克",
+   "en": "DUNCAN BLACK",
+   "yr": "1909 — 1988",
+   "robe": "#3a3d3a",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把投票当成一门可以精确研究的学问。",
+   "qs": "1948 论集体决策",
+   "kw": [
+    "投票理论",
+    "排序",
+    "集体决策"
+   ]
+  },
+  "downs": {
+   "nm": "安东尼·唐斯",
+   "en": "ANTHONY DOWNS",
+   "yr": "1930 —",
+   "robe": "#46382f",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "投票也可能是不划算的：一票改变结果的概率太小。",
+   "qs": "1957 民主的经济理论",
+   "kw": [
+    "理性投票",
+    "搭便车",
+    "投票率"
+   ]
+  },
+  "gibbard": {
+   "nm": "吉伯德",
+   "en": "ALLAN GIBBARD",
+   "yr": "1943 —",
+   "robe": "#383c3a",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": true,
+   "q": "只要规则不是独裁，就一定有人有动机撒谎。",
+   "qs": "1973 策略性投票",
+   "kw": [
+    "策略投票",
+    "真实性",
+    "定理"
+   ]
+  },
+  "satterthwaite": {
+   "nm": "萨特思韦特",
+   "en": "MARK SATTERTHWAITE",
+   "yr": "1943 —",
+   "robe": "#4a4038",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "好的规则也要防住「假装喜欢」的人。",
+   "qs": "1975 策略与规则",
+   "kw": [
+    "策略",
+    "操纵",
+    "规则"
+   ]
+  },
+  "burke": {
+   "nm": "埃德蒙·伯克",
+   "en": "EDMUND BURKE",
+   "yr": "1729 — 1797",
+   "robe": "#3d3730",
+   "disc": "#e7e1cf",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "代表不是照着指令投票，而是带着判断来商量。",
+   "qs": "1774 代表的作用",
+   "kw": [
+    "代表",
+    "审慎",
+    "代议"
+   ]
+  },
+  "sieyes": {
+   "nm": "西耶斯",
+   "en": "EMMANUEL SIEYÈS",
+   "yr": "1748 — 1836",
+   "robe": "#4a3d30",
+   "disc": "#ece3d0",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "第三等级是什么？是一切。",
+   "qs": "1789 第三等级是什么",
+   "kw": [
+    "代议",
+    "主权",
+    "国民"
+   ]
+  },
+  "madison": {
+   "nm": "麦迪逊",
+   "en": "JAMES MADISON",
+   "yr": "1751 — 1836",
+   "robe": "#3f3a33",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "派系难免，办法不是消灭它，而是用制度让它互相牵制。",
+   "qs": "1787 联邦党人文集",
+   "kw": [
+    "派系",
+    "分权",
+    "共和"
+   ]
+  },
+  "paine": {
+   "nm": "潘恩",
+   "en": "THOMAS PAINE",
+   "yr": "1737 — 1809",
+   "robe": "#3a3d3a",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "代议制把古代的直接民主，搬进了幅员辽阔的现代国家。",
+   "qs": "1791 人的权利",
+   "kw": [
+    "代议",
+    "权利",
+    "古代",
+    "现代"
+   ]
+  },
+  "jefferson": {
+   "nm": "杰斐逊",
+   "en": "THOMAS JEFFERSON",
+   "yr": "1743 — 1826",
+   "robe": "#46382f",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "每隔一段时间，宪法该由活着的人重新审一遍。",
+   "qs": "1816 致麦迪逊信",
+   "kw": [
+    "民主",
+    "更新",
+    "代际"
+   ]
+  },
+  "robert": {
+   "nm": "罗伯特",
+   "en": "HENRY M. ROBERT",
+   "yr": "1837 — 1923",
+   "robe": "#383c3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "开会要有章法：谁发言、谁附议、何时表决，都要写清楚。",
+   "qs": "1876 议事规则",
+   "kw": [
+    "议事规则",
+    "程序",
+    "会议"
+   ]
+  },
+  "bryce": {
+   "nm": "布赖斯",
+   "en": "JAMES BRYCE",
+   "yr": "1838 — 1922",
+   "robe": "#4a4038",
+   "disc": "#ece3d0",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "民主的成功，靠的是无数普通人在地方上的 practice。",
+   "qs": "1888 美国 Commonwealth",
+   "kw": [
+    "民主",
+    "地方",
+    "观察"
+   ]
+  },
+  "laski": {
+   "nm": "拉斯基",
+   "en": "HAROLD LASKI",
+   "yr": "1893 — 1950",
+   "robe": "#3d3730",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "代议不是把权力交出去就完了，代表要能被人追问。",
+   "qs": "1930s 代议民主",
+   "kw": [
+    "代议",
+    "问责",
+    "民主"
+   ]
+  },
+  "michels": {
+   "nm": "米歇尔斯",
+   "en": "ROBERT MICHELS",
+   "yr": "1876 — 1936",
+   "robe": "#4a3d30",
+   "disc": "#eae2ce",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "组织越大，权力越往少数人手里集中——这是「寡头铁律」。",
+   "qs": "1911 政党社会学",
+   "kw": [
+    "寡头铁律",
+    "组织",
+    "权力"
+   ]
+  },
+  "mosca": {
+   "nm": "莫斯卡",
+   "en": "GAETANO MOSCA",
+   "yr": "1858 — 1941",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "任何社会都有统治的少数，问题在于它怎样补充与受限。",
+   "qs": "1896 统治阶级",
+   "kw": [
+    "精英",
+    "统治",
+    "少数"
+   ]
+  },
+  "buchanan": {
+   "nm": "布坎南",
+   "en": "JAMES BUCHANAN",
+   "yr": "1919 — 2013",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把经济学的方法用到政治上，才能看清决定的成本。",
+   "qs": "1962 同意的计算",
+   "kw": [
+    "公共选择",
+    "成本",
+    "一致"
+   ]
+  },
+  "musgrave": {
+   "nm": "马斯格雷夫",
+   "en": "RICHARD MUSGRAVE",
+   "yr": "1910 — 2007",
+   "robe": "#46382f",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "财政有三个活：配置资源、分配收入、稳定经济。",
+   "qs": "1959 公共财政",
+   "kw": [
+    "财政",
+    "配置",
+    "分配"
+   ]
+  },
+  "lindahl": {
+   "nm": "林达尔",
+   "en": "ERIK LINDAHL",
+   "yr": "1891 — 1960",
+   "robe": "#383c3a",
+   "disc": "#e5dcc7",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "公共品该由受益的人按各自评价来分担。",
+   "qs": "1919 公共品定价",
+   "kw": [
+    "公共品",
+    "分担",
+    "受益"
+   ]
+  },
+  "vickrey": {
+   "nm": "维克里",
+   "en": "WILLIAM VICKREY",
+   "yr": "1914 — 1996",
+   "robe": "#4a4038",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "设计一种机制，让人说真话反而对自己最好。",
+   "qs": "1961 拍卖与机制",
+   "kw": [
+    "机制设计",
+    "拍卖",
+    "真话"
+   ]
+  },
+  "clark": {
+   "nm": "爱德华·克拉克",
+   "en": "EDWARD H. CLARK",
+   "yr": "1868 — 1954",
+   "robe": "#3d3730",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "预算不该是一笔糊涂账，谁出钱、办什么事，要摆清楚。",
+   "qs": "1910s 预算改革",
+   "kw": [
+    "预算",
+    "公开",
+    "账目"
+   ]
+  },
+  "habermas": {
+   "nm": "哈贝马斯",
+   "en": "JÜRGEN HABERMAS",
+   "yr": "1929 —",
+   "robe": "#4a3d30",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "好的决定，来自让人人都能说话、以理服人的商谈。",
+   "qs": "1980s 协商民主",
+   "kw": [
+    "商谈",
+    "公共领域",
+    "程序"
+   ]
+  },
+  "ober": {
+   "nm": "约西亚·奥伯",
+   "en": "JOSIAH OBER",
+   "yr": "1948 —",
+   "robe": "#3f3a33",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "雅典民主不是乌托邦，它是一套有制度、有风险的实践。",
+   "qs": "1989 雅典民主",
+   "kw": [
+    "雅典",
+    "民主",
+    "制度"
+   ]
+  },
+  "hansen": {
+   "nm": "莫根斯·汉森",
+   "en": "MOGENS H. HANSEN",
+   "yr": "1923 —",
+   "robe": "#3a3d3a",
+   "disc": "#e5dcc7",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "要理解雅典人怎么开会，得把他们的制度还原到细节。",
+   "qs": "1990s 雅典政治",
+   "kw": [
+    "雅典",
+    "机构",
+    "细节"
+   ]
+  },
+  "fishkin": {
+   "nm": "费什金",
+   "en": "JAMES S. FISHKIN",
+   "yr": "1951 —",
+   "robe": "#46382f",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "让人先充分了解、互相讨论，再问他们怎么想。",
+   "qs": "1991 协商民意",
+   "kw": [
+    "协商",
+    "民意",
+    "知情"
+   ]
+  },
+  "pateman": {
+   "nm": "帕特曼",
+   "en": "CAROLE PATEMAN",
+   "yr": "1940 —",
+   "robe": "#383c3a",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "参与本身就是教育：人在决定的过程里学会做公民。",
+   "qs": "1970 参与与民主",
+   "kw": [
+    "参与",
+    "民主",
+    "教育"
+   ]
+  },
+  "barber": {
+   "nm": "巴伯",
+   "en": "BENJAMIN BARBER",
+   "yr": "1939 — 2005",
+   "robe": "#4a4038",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": true,
+   "q": "强势民主相信：公民能自己处理公共事务，不必全交给代表。",
+   "qs": "1984 强势民主",
+   "kw": [
+    "强势民主",
+    "公民",
+    "参与"
+   ]
+  },
+  "held": {
+   "nm": "赫尔德",
+   "en": "DAVID HELD",
+   "yr": "1951 —",
+   "robe": "#3d3730",
+   "disc": "#ece3d0",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "民主不是一种固定形态，它有很多种模式，也在跨出国界。",
+   "qs": "1995 民主的模式",
+   "kw": [
+    "民主模式",
+    "全球",
+    "多元"
+   ]
+  },
+  "pankhurst": {
+   "nm": "潘克赫斯特",
+   "en": "EMMELINE PANKHURST",
+   "yr": "1858 — 1928",
+   "robe": "#4a3d30",
+   "disc": "#e5dcc7",
+   "hair": "updo",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "决定这件事，不能只由一半人来做。",
+   "qs": "1900s 妇女选举权",
+   "kw": [
+    "选举权",
+    "妇女",
+    "平等"
+   ]
+  },
+  "douglass": {
+   "nm": "弗雷德里克·道格拉斯",
+   "en": "FREDERICK DOUGLASS",
+   "yr": "1818 — 1895",
+   "robe": "#3f3a33",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "把一个人排除在投票之外，就等于允许别人替他决定命运。",
+   "qs": "1860s 论选举权",
+   "kw": [
+    "选举权",
+    "平等",
+    "尊严"
+   ]
+  }
+ }
+}

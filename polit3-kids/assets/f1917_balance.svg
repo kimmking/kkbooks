@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="240" fill="#f5f1e6"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#4a443c}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#8b8272}.f{fill:#8b8272}.r{fill:#8a3a24}.t{fill:#2c4f5a}.g{fill:#a67f28}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">制衡：不让谁独大</text>
+<rect x="56.0" y="104" width="127.0" height="92" rx="4" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M57.8,113 v74" stroke="#8a3a24" stroke-width="3.4" stroke-linecap="round"/>
+<text x="119.5" y="144.465" font-size="13.5" text-anchor="middle" fill="#201c18" class="h">一国变强</text>
+<text x="119.5" y="161.475" font-size="10.5" text-anchor="middle" fill="#4a443c">打破平衡</text>
+<path d="M185.0,150.0 L201.0,150.0" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="203.0" y="104" width="127.0" height="92" rx="4" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M204.8,113 v74" stroke="#2c4f5a" stroke-width="3.4" stroke-linecap="round"/>
+<text x="266.5" y="144.465" font-size="13.5" text-anchor="middle" fill="#201c18" class="h">他国警惕</text>
+<text x="266.5" y="161.475" font-size="10.5" text-anchor="middle" fill="#4a443c">感到威胁</text>
+<path d="M332.0,150.0 L348.0,150.0" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="350.0" y="104" width="127.0" height="92" rx="4" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M351.8,113 v74" stroke="#a67f28" stroke-width="3.4" stroke-linecap="round"/>
+<text x="413.5" y="144.465" font-size="13.5" text-anchor="middle" fill="#201c18" class="h">结盟对抗</text>
+<text x="413.5" y="161.475" font-size="10.5" text-anchor="middle" fill="#4a443c">几家联合</text>
+<path d="M479.0,150.0 L495.0,150.0" fill="none" stroke="#8b8272" stroke-width="1.7" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="497.0" y="104" width="127.0" height="92" rx="4" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M498.8,113 v74" stroke="#8b8272" stroke-width="3.4" stroke-linecap="round"/>
+<text x="560.5" y="144.465" font-size="13.5" text-anchor="middle" fill="#201c18" class="h">恢复均势</text>
+<text x="560.5" y="161.475" font-size="10.5" text-anchor="middle" fill="#4a443c">重新平衡</text>
+<text x="56" y="230" font-size="10.5" text-anchor="start" fill="#4a443c">沃尔兹：无政府状态本身，就逼着各国彼此制衡。</text>
+</svg>

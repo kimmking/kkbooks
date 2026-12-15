@@ -1,0 +1,576 @@
+{
+ "title": "过去是怎么被今天用起来的？",
+ "sub": "从博物馆到教科书 · 25 个关于「记忆」的问题",
+ "vol": "第十八册 · 历史下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "过去是怎么被",
+ "coverB": "今天用起来的？",
+ "meta": "第十八册 · 历史下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图",
+ "out": "hist3",
+ "footer": "<b>《过去是怎么被今天用起来的？》</b>· 第十八册 · 历史下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "halbwachs": {
+   "nm": "哈布瓦赫",
+   "en": "MAURICE HALBWACHS",
+   "yr": "1877 — 1945",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "记忆从来不是一个人的事：是群体给了你回忆的框架。",
+   "qs": "1925 论集体记忆",
+   "kw": [
+    "集体记忆",
+    "社会框架",
+    "回忆"
+   ]
+  },
+  "janassmann": {
+   "nm": "扬·阿斯曼",
+   "en": "JAN ASSMANN",
+   "yr": "1938 — 2024",
+   "robe": "#3f3a33",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "文字与仪式，让一个社会记住自己是谁。",
+   "qs": "1992 文化记忆",
+   "kw": [
+    "文化记忆",
+    "文字",
+    "仪式"
+   ]
+  },
+  "aleida": {
+   "nm": "阿莱达·阿斯曼",
+   "en": "ALEIDA ASSMANN",
+   "yr": "1947 —",
+   "robe": "#3a3d3a",
+   "disc": "#ece3d0",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "记忆分两种：还活着的，和被存放起来的。",
+   "qs": "1999 记忆的空间",
+   "kw": [
+    "功能记忆",
+    "储存记忆",
+    "遗忘"
+   ]
+  },
+  "koselleck": {
+   "nm": "科塞勒克",
+   "en": "REINHART KOSELLECK",
+   "yr": "1923 — 2006",
+   "robe": "#46382f",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "stubble",
+   "face": "narrow",
+   "glasses": true,
+   "q": "概念是历史的沉积物，也是通往未来的地平线。",
+   "qs": "1979 过去与未来",
+   "kw": [
+    "概念史",
+    "历史时间",
+    "语义"
+   ]
+  },
+  "nora": {
+   "nm": "皮埃尔·诺拉",
+   "en": "PIERRE NORA",
+   "yr": "1931 — 2025",
+   "robe": "#383c3a",
+   "disc": "#eae2ce",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "记忆之场：自发的记忆消失后，只剩下一个个存放它的场所。",
+   "qs": "1984 记忆之场",
+   "kw": [
+    "记忆之场",
+    "场所",
+    "传承"
+   ]
+  },
+  "renan": {
+   "nm": "勒南",
+   "en": "ERNEST RENAN",
+   "yr": "1823 — 1892",
+   "robe": "#4a4038",
+   "disc": "#e9dfc9",
+   "hair": "baldlong",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "民族是一种灵魂；它由记忆构成，也由遗忘构成。",
+   "qs": "1882 民族是什么",
+   "kw": [
+    "民族",
+    "记忆",
+    "遗忘"
+   ]
+  },
+  "anderson": {
+   "nm": "本尼迪克特·安德森",
+   "en": "BENEDICT ANDERSON",
+   "yr": "1936 — 2018",
+   "robe": "#3d3730",
+   "disc": "#e7e1cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "民族是想象的共同体：多数成员永不谋面，却在同一心里相连。",
+   "qs": "1983 想象的共同体",
+   "kw": [
+    "想象",
+    "共同体",
+    "印刷"
+   ]
+  },
+  "smith": {
+   "nm": "安东尼·史密斯",
+   "en": "ANTHONY D. SMITH",
+   "yr": "1939 — 2016",
+   "robe": "#4a3d30",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "民族不是凭空想象的，它站在更古老的族裔记忆之上。",
+   "qs": "1986 族裔的根源",
+   "kw": [
+    "族裔",
+    "民族",
+    "神话"
+   ]
+  },
+  "connerton": {
+   "nm": "康纳顿",
+   "en": "PAUL CONNERTON",
+   "yr": "1937 —",
+   "robe": "#3f3a33",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "社会记忆不只在书里，也在身体和仪式里。",
+   "qs": "1989 社会如何记忆",
+   "kw": [
+    "身体",
+    "仪式",
+    "习惯"
+   ]
+  },
+  "winter": {
+   "nm": "杰伊·温特",
+   "en": "JAY WINTER",
+   "yr": "1947 —",
+   "robe": "#3a3d3a",
+   "disc": "#eae2ce",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "纪念不是把伤痛忘掉，而是给伤痛一个能与人共处的形式。",
+   "qs": "1995 战争与记忆",
+   "kw": [
+    "纪念",
+    "哀悼",
+    "创伤"
+   ]
+  },
+  "young": {
+   "nm": "詹姆斯·扬",
+   "en": "JAMES E. YOUNG",
+   "yr": "1951 —",
+   "robe": "#46382f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "纪念碑不是记忆本身，是记忆的形状；形状会说话，也会沉默。",
+   "qs": "1992 记忆的纹理",
+   "kw": [
+    "纪念碑",
+    "文本",
+    "沉默"
+   ]
+  },
+  "mayalin": {
+   "nm": "林璎",
+   "en": "MAYA LIN",
+   "yr": "1959 —",
+   "robe": "#383c3a",
+   "disc": "#e7e1cf",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "我不对名字作评判，只把它们排开，让沉默自己说话。",
+   "qs": "1982 越战纪念碑",
+   "kw": [
+    "纪念碑",
+    "名字",
+    "缺席"
+   ]
+  },
+  "luozhenyu": {
+   "nm": "罗振玉",
+   "en": "LUO ZHENYU",
+   "yr": "1866 — 1940",
+   "robe": "#4a4038",
+   "disc": "#ece3d0",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "甲骨一出土，文字就接上了三千年。",
+   "qs": "1910s 甲骨辑录",
+   "kw": [
+    "甲骨",
+    "敦煌",
+    "考据"
+   ]
+  },
+  "subingqi": {
+   "nm": "苏秉琦",
+   "en": "SU BINGQI",
+   "yr": "1909 — 1997",
+   "robe": "#3d3730",
+   "disc": "#e5dcc7",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "中国文明不是从一个中心扩散的，是满天星斗。",
+   "qs": "1990s 区系类型",
+   "kw": [
+    "考古",
+    "区系",
+    "多元"
+   ]
+  },
+  "zhangguangzhi": {
+   "nm": "张光直",
+   "en": "K. C. CHANG",
+   "yr": "1931 — 2001",
+   "robe": "#4a3d30",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "中国文明的形成靠政治权威，而不是一场技术革命。",
+   "qs": "1970s 文明起源",
+   "kw": [
+    "文明",
+    "政治",
+    "连续性"
+   ]
+  },
+  "xuhong": {
+   "nm": "许宏",
+   "en": "XU HONG",
+   "yr": "1963 —",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "二里头是最早的‘中国’：不是最早的国家，是最早的一套中国。",
+   "qs": "2017 最早的中国",
+   "kw": [
+    "二里头",
+    "都城",
+    "国家"
+   ]
+  },
+  "liangsicheng": {
+   "nm": "梁思成",
+   "en": "LIANG SICHENG",
+   "yr": "1901 — 1972",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "一座古城的独特秩序，一旦拆掉就再也拼不回来。",
+   "qs": "1950s 古城保护",
+   "kw": [
+    "建筑",
+    "古城",
+    "保护"
+   ]
+  },
+  "wangshixiang": {
+   "nm": "王世襄",
+   "en": "WANG SHIXIANG",
+   "yr": "1914 — 2009",
+   "robe": "#46382f",
+   "disc": "#ece3d0",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "明式家具的妙处，在简洁里藏着分寸。",
+   "qs": "1985 明式家具",
+   "kw": [
+    "家具",
+    "文物",
+    "匠心"
+   ]
+  },
+  "geertz": {
+   "nm": "格尔茨",
+   "en": "CLIFFORD GEERTZ",
+   "yr": "1926 — 2006",
+   "robe": "#383c3a",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "文化是一张网，人悬在自己亲手织的网里。",
+   "qs": "1973 文化的解释",
+   "kw": [
+    "阐释",
+    "文化",
+    "意义"
+   ]
+  },
+  "said": {
+   "nm": "萨义德",
+   "en": "EDWARD SAID",
+   "yr": "1935 — 2003",
+   "robe": "#4a4038",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "东方是被‘表述’出来的；谁在表述，谁就握着权力。",
+   "qs": "1978 东方学",
+   "kw": [
+    "东方主义",
+    "表述",
+    "权力"
+   ]
+  },
+  "haffner": {
+   "nm": "哈夫纳",
+   "en": "SEBASTIAN HAFFNER",
+   "yr": "1907 — 1999",
+   "robe": "#3d3730",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一个民族要长大，得先把过去背起来，再学会放下。",
+   "qs": "2000 记忆与历史",
+   "kw": [
+    "德国",
+    "记忆",
+    "认同"
+   ]
+  },
+  "appleby": {
+   "nm": "阿普尔比",
+   "en": "JOYCE APPLEBY",
+   "yr": "1929 — 2016",
+   "robe": "#4a3d30",
+   "disc": "#e7e1cf",
+   "hair": "updo",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "历史是集体记忆的产物，但记忆必须接受历史的检验。",
+   "qs": "2000 历史的真相",
+   "kw": [
+    "集体记忆",
+    "真相",
+    "检验"
+   ]
+  },
+  "evans": {
+   "nm": "理查德·埃文斯",
+   "en": "RICHARD J. EVANS",
+   "yr": "1947 —",
+   "robe": "#3f3a33",
+   "disc": "#ece3d0",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "记忆是当下的声音；历史的工作，是把它放回当时。",
+   "qs": "2012 历史与记忆",
+   "kw": [
+    "历史",
+    "记忆",
+    "语境"
+   ]
+  },
+  "baishouyi": {
+   "nm": "白寿彝",
+   "en": "BAI SHOUYI",
+   "yr": "1909 — 2000",
+   "robe": "#3a3d3a",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "史学要‘通’：通古今之变，才见中国之全。",
+   "qs": "1990s 史学史",
+   "kw": [
+    "通史",
+    "史学史",
+    "中国"
+   ]
+  },
+  "daiyi": {
+   "nm": "戴逸",
+   "en": "DAI YI",
+   "yr": "1926 — 2024",
+   "robe": "#46382f",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "清史不是一朝一代的事，它连着中国的近代。",
+   "qs": "2000s 清史",
+   "kw": [
+    "清史",
+    "近代",
+    "通贯"
+   ]
+  },
+  "fanshuzhi": {
+   "nm": "樊树志",
+   "en": "FAN SHUZHI",
+   "yr": "1937 —",
+   "robe": "#383c3a",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "晚明的繁华与溃败，是同一张纸的两面。",
+   "qs": "1990s 晚明史",
+   "kw": [
+    "晚明",
+    "繁华",
+    "崩溃"
+   ]
+  },
+  "maohaijian": {
+   "nm": "茅海建",
+   "en": "MAO HAIJIAN",
+   "yr": "1954 —",
+   "robe": "#4a4038",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "天朝的崩溃，不只败在船坚炮利，更败在观念。",
+   "qs": "1995 天朝的崩溃",
+   "kw": [
+    "鸦片战争",
+    "观念",
+    "制度"
+   ]
+  },
+  "shenzhihua": {
+   "nm": "沈志华",
+   "en": "SHEN ZHIHUA",
+   "yr": "1950 —",
+   "robe": "#3d3730",
+   "disc": "#ece3d0",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "档案一打开，许多‘定论’就得重写。",
+   "qs": "2000s 冷战史",
+   "kw": [
+    "档案",
+    "冷战",
+    "重写"
+   ]
+  },
+  "yangkuisong": {
+   "nm": "杨奎松",
+   "en": "YANG KUISONG",
+   "yr": "1953 —",
+   "robe": "#4a3d30",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "历史的复杂，往往藏在那些‘转折点’的细节里。",
+   "qs": "2000s 近现代史",
+   "kw": [
+    "转折",
+    "细节",
+    "复杂"
+   ]
+  },
+  "yaodali": {
+   "nm": "姚大力",
+   "en": "YAO DALI",
+   "yr": "1942 —",
+   "robe": "#3f3a33",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "元朝留下的，是一整套多民族相处的经验。",
+   "qs": "2010s 元史",
+   "kw": [
+    "元史",
+    "民族",
+    "多族"
+   ]
+  }
+ }
+}

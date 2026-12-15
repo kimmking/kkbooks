@@ -1,0 +1,576 @@
+{
+ "title": "我的权利是从哪儿来的？",
+ "sub": "从宪法到日常 · 25 个关于「权利」的问题",
+ "vol": "第二十一册 · 法律下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "我的权利是",
+ "coverB": "从哪儿来的？",
+ "meta": "第二十一册 · 法律下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图",
+ "out": "law2",
+ "footer": "<b>《我的权利是从哪儿来的？》</b>· 第二十一册 · 法律下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "brandeis": {
+   "nm": "布兰代斯",
+   "en": "LOUIS BRANDEIS",
+   "yr": "1856 — 1941",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "隐私，是独处的权利——被遗忘的权利。",
+   "qs": "1890 论隐私权",
+   "kw": [
+    "隐私",
+    "独处",
+    "被遗忘"
+   ]
+  },
+  "hand": {
+   "nm": "汉德",
+   "en": "LEARNED HAND",
+   "yr": "1872 — 1961",
+   "robe": "#3f3a33",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "自由的精神，在于对不确定保持耐心。",
+   "qs": "1940s 判词",
+   "kw": [
+    "自由",
+    "怀疑",
+    "判词"
+   ]
+  },
+  "brennan": {
+   "nm": "布伦南",
+   "en": "WILLIAM BRENNAN",
+   "yr": "1906 — 1997",
+   "robe": "#3a3d3a",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "宪法不是死文字，它要回应活生生的世界。",
+   "qs": "1960s 宪法判决",
+   "kw": [
+    "宪法",
+    "活解释",
+    "判决"
+   ]
+  },
+  "meiklejohn": {
+   "nm": "米克尔约翰",
+   "en": "ALEXANDER MEIKLEJOHN",
+   "yr": "1872 — 1964",
+   "robe": "#46382f",
+   "disc": "#e5dcc7",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "言论自由服务于自治，公共议题的讨论尤其不能受限。",
+   "qs": "1948 自由与自治",
+   "kw": [
+    "言论",
+    "自治",
+    "公共议题"
+   ]
+  },
+  "warren": {
+   "nm": "厄尔·沃伦",
+   "en": "EARL WARREN",
+   "yr": "1891 — 1974",
+   "robe": "#383c3a",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "法律面前平等，意味着每个人都被认真对待。",
+   "qs": "1954 布朗案",
+   "kw": [
+    "平等",
+    "正当程序",
+    "判决"
+   ]
+  },
+  "marshall": {
+   "nm": "瑟古德·马歇尔",
+   "en": "THURGOOD MARSHALL",
+   "yr": "1908 — 1993",
+   "robe": "#4a4038",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "平权不是施舍，是把历史的债还上。",
+   "qs": "1960s 民权",
+   "kw": [
+    "平权",
+    "平等",
+    "民权"
+   ]
+  },
+  "scalia": {
+   "nm": "斯卡利亚",
+   "en": "ANTONIN SCALIA",
+   "yr": "1936 — 2016",
+   "robe": "#3d3730",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "法律的意义，写在它被通过那一刻的文字里。",
+   "qs": "1980s 文本主义",
+   "kw": [
+    "文本主义",
+    "原意",
+    "解释"
+   ]
+  },
+  "raz": {
+   "nm": "拉兹",
+   "en": "JOSEPH RAZ",
+   "yr": "1939 —",
+   "robe": "#4a3d30",
+   "disc": "#ece3d0",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "权利是义务的理由：它告诉你别人该为你做什么。",
+   "qs": "1986 权利的道德",
+   "kw": [
+    "权利",
+    "义务",
+    "理由"
+   ]
+  },
+  "finnis": {
+   "nm": "菲尼斯",
+   "en": "JOHN FINNIS",
+   "yr": "1940 —",
+   "robe": "#3f3a33",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "有些基本的善，是任何社会都应保障的。",
+   "qs": "1980 自然法",
+   "kw": [
+    "自然法",
+    "基本善",
+    "共同善"
+   ]
+  },
+  "shklar": {
+   "nm": "施克莱",
+   "en": "JUDITH SHKLAR",
+   "yr": "1929 — 2015",
+   "robe": "#3a3d3a",
+   "disc": "#eae2ce",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "把不公正当首要之恶，权利才有了立足点。",
+   "qs": "1990 不公正的面孔",
+   "kw": [
+    "不公正",
+    "尊严",
+    "权利"
+   ]
+  },
+  "nussbaum": {
+   "nm": "纳斯鲍姆",
+   "en": "MARTHA NUSBAUM",
+   "yr": "1947 —",
+   "robe": "#46382f",
+   "disc": "#e9dfc9",
+   "hair": "long",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "衡量权利，要看人实际能做成什么。",
+   "qs": "2000 能力路径",
+   "kw": [
+    "能力",
+    "可行生活",
+    "尊严"
+   ]
+  },
+  "mansfield": {
+   "nm": "曼斯菲尔德",
+   "en": "LORD MANSFIELD",
+   "yr": "1705 — 1793",
+   "robe": "#383c3a",
+   "disc": "#e7e1cf",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "普通法的力量，在于它从一个个判决里长出来。",
+   "qs": "1750s 普通法",
+   "kw": [
+    "普通法",
+    "判例",
+    "先例"
+   ]
+  },
+  "wilberforce": {
+   "nm": "威尔伯福斯",
+   "en": "WILLIAM WILBERFORCE",
+   "yr": "1759 — 1833",
+   "robe": "#4a4038",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "把一个人当成财产，是对权利最深的否定。",
+   "qs": "1800s 废奴",
+   "kw": [
+    "废奴",
+    "人格",
+    "权利"
+   ]
+  },
+  "lincoln": {
+   "nm": "林肯",
+   "en": "ABRAHAM LINCOLN",
+   "yr": "1809 — 1865",
+   "robe": "#3d3730",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "民有、民治、民享的政府，永不从地球上消失。",
+   "qs": "1863 葛底斯堡演说",
+   "kw": [
+    "民有民治",
+    "平等",
+    "解放"
+   ]
+  },
+  "mandela": {
+   "nm": "曼德拉",
+   "en": "NELSON MANDELA",
+   "yr": "1918 — 2013",
+   "robe": "#4a3d30",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": true,
+   "q": "人人平等，是值得为之奋斗一生的信念。",
+   "qs": "1994 就职演说",
+   "kw": [
+    "平等",
+    "和解",
+    "尊严"
+   ]
+  },
+  "wujingxiong": {
+   "nm": "吴经熊",
+   "en": "JOHN C. H. WU",
+   "yr": "1899 — 1986",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "权利的根，扎在人的尊严里。",
+   "qs": "1930s 宪法",
+   "kw": [
+    "宪法",
+    "尊严",
+    "自然法"
+   ]
+  },
+  "qianduansheng": {
+   "nm": "钱端升",
+   "en": "QIAN DUANSHENG",
+   "yr": "1900 — 1990",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "宪法要能管住权力，才配叫宪法。",
+   "qs": "1930s 比较宪法",
+   "kw": [
+    "宪法",
+    "比较",
+    "约束"
+   ]
+  },
+  "gongxiangrui": {
+   "nm": "龚祥瑞",
+   "en": "GONG XIANGRUI",
+   "yr": "1911 — 1996",
+   "robe": "#46382f",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "行政权最容易越界，所以更要给它划清边界。",
+   "qs": "1980s 行政法",
+   "kw": [
+    "行政法",
+    "边界",
+    "控权"
+   ]
+  },
+  "wangshijie": {
+   "nm": "王世杰",
+   "en": "WANG SHIJIE",
+   "yr": "1891 — 1981",
+   "robe": "#383c3a",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "比较各国的制度，才能看清权利怎样落地。",
+   "qs": "1930s 比较宪法",
+   "kw": [
+    "比较宪法",
+    "制度",
+    "权利"
+   ]
+  },
+  "wutingfang": {
+   "nm": "伍廷芳",
+   "en": "WU TINGFANG",
+   "yr": "1842 — 1922",
+   "robe": "#4a4038",
+   "disc": "#eae2ce",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "法律要现代化，先要让人人享有平等的身份。",
+   "qs": "1900s 法律改革",
+   "kw": [
+    "法律改革",
+    "平等",
+    "身份"
+   ]
+  },
+  "qiujin": {
+   "nm": "秋瑾",
+   "en": "QIU JIN",
+   "yr": "1875 — 1907",
+   "robe": "#3d3730",
+   "disc": "#e9dfc9",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "女子也应当有读书、参与和选择的权利。",
+   "qs": "1900s 女权",
+   "kw": [
+    "女权",
+    "教育",
+    "参与"
+   ]
+  },
+  "tangqunying": {
+   "nm": "唐群英",
+   "en": "TANG QUNYING",
+   "yr": "1871 — 1937",
+   "robe": "#4a3d30",
+   "disc": "#e7e1cf",
+   "hair": "updo",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "权利不能只写在纸上，要真的争到手。",
+   "qs": "1910s 参政运动",
+   "kw": [
+    "参政",
+    "女权",
+    "争取"
+   ]
+  },
+  "zoutaofen": {
+   "nm": "邹韬奋",
+   "en": "ZOU TAOFEN",
+   "yr": "1895 — 1944",
+   "robe": "#3f3a33",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "言论与出版自由，是公众知情的前提。",
+   "qs": "1930s 出版",
+   "kw": [
+    "言论",
+    "出版",
+    "公众"
+   ]
+  },
+  "pulitzer": {
+   "nm": "普利策",
+   "en": "JOSEPH PULITZER",
+   "yr": "1847 — 1911",
+   "robe": "#3a3d3a",
+   "disc": "#e5dcc7",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "新闻自由，是照亮公共事务的一束光。",
+   "qs": "1900s 报业",
+   "kw": [
+    "新闻自由",
+    "监督",
+    "公共"
+   ]
+  },
+  "eor": {
+   "nm": "埃莉诺·罗斯福",
+   "en": "ELEANOR ROOSEVELT",
+   "yr": "1884 — 1962",
+   "robe": "#46382f",
+   "disc": "#eae2ce",
+   "hair": "updo",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "权利属于每一个人，不分出身与身份。",
+   "qs": "1948 人权宣言",
+   "kw": [
+    "人权",
+    "平等",
+    "尊严"
+   ]
+  },
+  "susanb": {
+   "nm": "苏珊·安东尼",
+   "en": "SUSAN B. ANTHONY",
+   "yr": "1820 — 1906",
+   "robe": "#383c3a",
+   "disc": "#e9dfc9",
+   "hair": "updo",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "投票权是公民的基本权利，不该按性别分配。",
+   "qs": "1870s 选举权",
+   "kw": [
+    "选举权",
+    "性别",
+    "平等"
+   ]
+  },
+  "stanton": {
+   "nm": "伊丽莎白·斯坦顿",
+   "en": "ELIZABETH C. STANTON",
+   "yr": "1815 — 1902",
+   "robe": "#4a4038",
+   "disc": "#e7e1cf",
+   "hair": "bun",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "权利宣言里的『人』，必须包括女人。",
+   "qs": "1848 权利宣言",
+   "kw": [
+    "权利宣言",
+    "性别",
+    "平等"
+   ]
+  },
+  "ginsburg": {
+   "nm": "金斯伯格",
+   "en": "RUTH BADER GINSBURG",
+   "yr": "1933 — 2020",
+   "robe": "#3d3730",
+   "disc": "#ece3d0",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "法律上的区别对待，若固化了旧偏见，就该被审视。",
+   "qs": "1970s 性别平等",
+   "kw": [
+    "性别平等",
+    "审视",
+    "判决"
+   ]
+  },
+  "oconnor": {
+   "nm": "奥康纳",
+   "en": "SANDRA DAY O'CONNOR",
+   "yr": "1930 —",
+   "robe": "#4a3d30",
+   "disc": "#e5dcc7",
+   "hair": "updo",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "具体情境里的权衡，常常比抽象原则更重要。",
+   "qs": "1980s 判词",
+   "kw": [
+    "权衡",
+    "情境",
+    "判决"
+   ]
+  },
+  "zola": {
+   "nm": "左拉",
+   "en": "ÉMILE ZOLA",
+   "yr": "1840 — 1902",
+   "robe": "#3f3a33",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "我控诉——说出真相，本身就是一种权利。",
+   "qs": "1898 我控诉",
+   "kw": [
+    "言论",
+    "真相",
+    "控诉"
+   ]
+  }
+ }
+}

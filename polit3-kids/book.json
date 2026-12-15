@@ -1,0 +1,576 @@
+{
+ "title": "国家之间凭什么讲道理？",
+ "sub": "从条约到无政府世界 · 25 个关于「国际秩序」的问题",
+ "vol": "第二十册 · 政治下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "国家之间凭什么",
+ "coverB": "讲道理？",
+ "meta": "第二十册 · 政治下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图",
+ "out": "polit3",
+ "footer": "<b>《国家之间凭什么讲道理？》</b>· 第二十册 · 政治下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "bodin": {
+   "nm": "博丹",
+   "en": "JEAN BODIN",
+   "yr": "1530 — 1596",
+   "robe": "#4a3d30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "主权是一个共同体里绝对而永久的权力。",
+   "qs": "1576 国家六论",
+   "kw": [
+    "主权",
+    "绝对",
+    "共同体"
+   ]
+  },
+  "vitoria": {
+   "nm": "维多利亚",
+   "en": "FRANCISCO DE VICTORIA",
+   "yr": "1483 — 1546",
+   "robe": "#3f3a33",
+   "disc": "#e7e1cf",
+   "hair": "monk",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "即便没有共同的上级，国与国之间也有天然的共同法。",
+   "qs": "1530s 万国法",
+   "kw": [
+    "万国法",
+    "自然法",
+    "共同体"
+   ]
+  },
+  "wilson": {
+   "nm": "伍德罗·威尔逊",
+   "en": "WOODROW WILSON",
+   "yr": "1856 — 1924",
+   "robe": "#3a3d3a",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "让每个民族自己决定自己的事，是长久和平的基础。",
+   "qs": "1918 十四点",
+   "kw": [
+    "民族自决",
+    "国际联盟",
+    "和平"
+   ]
+  },
+  "richelieu": {
+   "nm": "黎塞留",
+   "en": "CARDINAL RICHELIEU",
+   "yr": "1585 — 1642",
+   "robe": "#46382f",
+   "disc": "#e5dcc7",
+   "hair": "monk",
+   "beard": "pointed",
+   "face": "wide",
+   "glasses": false,
+   "q": "国家利益高于宗教与王朝的私利。",
+   "qs": "1630s 国家理性",
+   "kw": [
+    "国家理性",
+    "均势",
+    "利益"
+   ]
+  },
+  "metternich": {
+   "nm": "梅特涅",
+   "en": "KLEMENS VON METTERNICH",
+   "yr": "1773 — 1859",
+   "robe": "#383c3a",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "维持均势，让没有一个国家能独大。",
+   "qs": "1815 维也纳体系",
+   "kw": [
+    "均势",
+    "正统",
+    "体系"
+   ]
+  },
+  "talleyrand": {
+   "nm": "塔列朗",
+   "en": "CHARLES DE TALLEYRAND",
+   "yr": "1754 — 1838",
+   "robe": "#4a4038",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "谈判的艺术，是让对方觉得是他赢了。",
+   "qs": "1815 维也纳会议",
+   "kw": [
+    "外交",
+    "谈判",
+    "正统"
+   ]
+  },
+  "bismarck": {
+   "nm": "俾斯麦",
+   "en": "OTTO VON BISMARCK",
+   "yr": "1815 — 1898",
+   "robe": "#3d3730",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "政治是可能性的艺术，要算清力量再动手。",
+   "qs": "1860s 现实政治",
+   "kw": [
+    "现实政治",
+    "联盟",
+    "均势"
+   ]
+  },
+  "macartney": {
+   "nm": "马戛尔尼",
+   "en": "GEORGE MACARTNEY",
+   "yr": "1737 — 1806",
+   "robe": "#4a3d30",
+   "disc": "#ece3d0",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "两个帝国相遇，连见面的礼节都谈不拢。",
+   "qs": "1793 出使",
+   "kw": [
+    "外交",
+    "礼仪",
+    "朝贡"
+   ]
+  },
+  "lihongzhang": {
+   "nm": "李鸿章",
+   "en": "LI HONGZHANG",
+   "yr": "1823 — 1901",
+   "robe": "#3f3a33",
+   "disc": "#e5dcc7",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "办外交，要在强弱之间替国家争回一点余地。",
+   "qs": "1870s 洋务外交",
+   "kw": [
+    "外交",
+    "条约",
+    "强弱"
+   ]
+  },
+  "guweijun": {
+   "nm": "顾维钧",
+   "en": "WELLINGTON KOO",
+   "yr": "1888 — 1985",
+   "robe": "#3a3d3a",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "中国的立场，要在世界的法庭上用道理讲出来。",
+   "qs": "1919 巴黎和会",
+   "kw": [
+    "外交",
+    "巴黎和会",
+    "说理"
+   ]
+  },
+  "zhouenlai": {
+   "nm": "周恩来",
+   "en": "ZHOU ENLAI",
+   "yr": "1898 — 1976",
+   "robe": "#46382f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "求同存异，先找到能站在一起的地方。",
+   "qs": "1955 万隆会议",
+   "kw": [
+    "求同存异",
+    "万隆",
+    "共存"
+   ]
+  },
+  "clausewitz": {
+   "nm": "克劳塞维茨",
+   "en": "CARL VON CLAUSEWITZ",
+   "yr": "1780 — 1831",
+   "robe": "#383c3a",
+   "disc": "#e7e1cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "战争是政治用别的手段继续。",
+   "qs": "1832 战争论",
+   "kw": [
+    "战争",
+    "政治",
+    "手段"
+   ]
+  },
+  "sunzi": {
+   "nm": "孙子",
+   "en": "SUN TZU",
+   "yr": "约前 544 — 前 496",
+   "robe": "#4a4038",
+   "disc": "#ece3d0",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "不战而屈人之兵，是上策。",
+   "qs": "约前 500 孙子兵法",
+   "kw": [
+    "谋略",
+    "不战",
+    "胜负"
+   ]
+  },
+  "mahan": {
+   "nm": "马汉",
+   "en": "ALFRED T. MAHAN",
+   "yr": "1840 — 1914",
+   "robe": "#3d3730",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "谁控制了海洋，谁就控制了世界的交通与贸易。",
+   "qs": "1890 海权论",
+   "kw": [
+    "海权",
+    "贸易",
+    "交通"
+   ]
+  },
+  "mackinder": {
+   "nm": "麦金德",
+   "en": "HALFORD MACKINDER",
+   "yr": "1861 — 1947",
+   "robe": "#4a3d30",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "谁统治心脏地带，谁就掌握世界的枢纽。",
+   "qs": "1904 地理枢纽",
+   "kw": [
+    "陆权",
+    "心脏地带",
+    "地理"
+   ]
+  },
+  "schelling": {
+   "nm": "谢林",
+   "en": "THOMAS C. SCHELLING",
+   "yr": "1921 — 2016",
+   "robe": "#3f3a33",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "威慑的关键，是让对方相信你会真的还手。",
+   "qs": "1960 冲突的战略",
+   "kw": [
+    "威慑",
+    "博弈",
+    "信号"
+   ]
+  },
+  "morgenthau": {
+   "nm": "摩根索",
+   "en": "HANS MORGENTHAU",
+   "yr": "1904 — 1978",
+   "robe": "#3a3d3a",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "国际政治，是围绕权力展开的斗争。",
+   "qs": "1948 国家间政治",
+   "kw": [
+    "现实主义",
+    "权力",
+    "利益"
+   ]
+  },
+  "waltz": {
+   "nm": "沃尔兹",
+   "en": "KENNETH WALTZ",
+   "yr": "1924 — 2013",
+   "robe": "#46382f",
+   "disc": "#ece3d0",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "无政府状态本身，就逼着各国彼此制衡。",
+   "qs": "1979 国际政治理论",
+   "kw": [
+    "结构",
+    "无政府",
+    "制衡"
+   ]
+  },
+  "bull": {
+   "nm": "赫德利·布尔",
+   "en": "HEDLEY BULL",
+   "yr": "1932 — 1998",
+   "robe": "#383c3a",
+   "disc": "#e5dcc7",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "无政府不等于无序：国家之间仍构成一个社会。",
+   "qs": "1977 无政府社会",
+   "kw": [
+    "国际社会",
+    "秩序",
+    "规则"
+   ]
+  },
+  "nye": {
+   "nm": "约瑟夫·奈",
+   "en": "JOSEPH S. NYE",
+   "yr": "1937 —",
+   "robe": "#4a4038",
+   "disc": "#eae2ce",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "吸引力也能达到目的，不必只用命令和金钱。",
+   "qs": "1990 软实力",
+   "kw": [
+    "软实力",
+    "吸引",
+    "相互依赖"
+   ]
+  },
+  "keohane": {
+   "nm": "基欧汉",
+   "en": "ROBERT O. KEOHANE",
+   "yr": "1941 —",
+   "robe": "#3d3730",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "即使没有世界政府，制度也能让合作持续。",
+   "qs": "1984 霸权之后",
+   "kw": [
+    "制度",
+    "合作",
+    "相互依赖"
+   ]
+  },
+  "mearsheimer": {
+   "nm": "米尔斯海默",
+   "en": "JOHN J. MEARSHEIMER",
+   "yr": "1949 —",
+   "robe": "#4a3d30",
+   "disc": "#e7e1cf",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "大国注定要争夺地区霸权。",
+   "qs": "2001 大国政治悲剧",
+   "kw": [
+    "进攻现实主义",
+    "霸权",
+    "安全"
+   ]
+  },
+  "kissinger": {
+   "nm": "基辛格",
+   "en": "HENRY KISSINGER",
+   "yr": "1923 — 2023",
+   "robe": "#3f3a33",
+   "disc": "#ece3d0",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "秩序来自一种各方都能接受的均势安排。",
+   "qs": "1970s 均势外交",
+   "kw": [
+    "均势",
+    "缓和",
+    "秩序"
+   ]
+  },
+  "lauterpacht": {
+   "nm": "劳特派特",
+   "en": "HERSCH LAUTERPACHT",
+   "yr": "1897 — 1960",
+   "robe": "#3a3d3a",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "国际法要给权力套上规则的笼头。",
+   "qs": "1930s 国际法",
+   "kw": [
+    "国际法",
+    "规则",
+    "和平"
+   ]
+  },
+  "oppenheim": {
+   "nm": "奥本海姆",
+   "en": "LASSA OPPENHEIM",
+   "yr": "1858 — 1919",
+   "robe": "#46382f",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "把国际法整理成一门可教的学科。",
+   "qs": "1905 国际法",
+   "kw": [
+    "国际法",
+    "体系",
+    "学科"
+   ]
+  },
+  "humphrey": {
+   "nm": "汉弗莱",
+   "en": "JOHN P. HUMPHREY",
+   "yr": "1884 — 1966",
+   "robe": "#383c3a",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "权利不该只写在纸上，要成为可主张的东西。",
+   "qs": "1948 人权宣言",
+   "kw": [
+    "人权",
+    "宣言",
+    "制度"
+   ]
+  },
+  "fdr": {
+   "nm": "富兰克林·罗斯福",
+   "en": "FRANKLIN D. ROOSEVELT",
+   "yr": "1882 — 1945",
+   "robe": "#4a4038",
+   "disc": "#e7e1cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "四大自由，从言论到免于恐惧，是全球和平的地基。",
+   "qs": "1941 四大自由",
+   "kw": [
+    "四大自由",
+    "联合国",
+    "和平"
+   ]
+  },
+  "churchill": {
+   "nm": "丘吉尔",
+   "en": "WINSTON CHURCHILL",
+   "yr": "1874 — 1965",
+   "robe": "#3d3730",
+   "disc": "#ece3d0",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "胜利并不容易，但没有同盟就没有胜利。",
+   "qs": "1940s 同盟外交",
+   "kw": [
+    "同盟",
+    "战争",
+    "决心"
+   ]
+  },
+  "hammarskjold": {
+   "nm": "哈马舍尔德",
+   "en": "DAG HAMMARSKJÖLD",
+   "yr": "1905 — 1961",
+   "robe": "#4a3d30",
+   "disc": "#e5dcc7",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "联合国不是世界政府，是各国坐下来的地方。",
+   "qs": "1950s 联合国",
+   "kw": [
+    "联合国",
+    "维和",
+    "调停"
+   ]
+  },
+  "annan": {
+   "nm": "安南",
+   "en": "KOFI ANNAN",
+   "yr": "1938 — 2018",
+   "robe": "#3f3a33",
+   "disc": "#eae2ce",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "全球化让距离变短，也让彼此的责任变重。",
+   "qs": "2000s 全球治理",
+   "kw": [
+    "全球治理",
+    "责任",
+    "合作"
+   ]
+  }
+ }
+}
