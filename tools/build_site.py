@@ -258,7 +258,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
     <h1>给好奇心的一份书单<small>二十九册通识读物 · 分五辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
     <div class="stats">
       <div class="stat"><b>29</b><span>册</span></div>
-      <div class="stat"><b>84.4 万</b><span>字</span></div>
+      <div class="stat"><b>83.8 万</b><span>字</span></div>
       <div class="stat"><b>1,051</b><span>张图版</span></div>
       <div class="stat"><b>919</b><span>张人物卡</span></div>
       <div class="stat"><b>3,854</b><span>页</span></div>
