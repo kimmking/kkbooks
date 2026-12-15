@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="338" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">修复：在两个忠之间走钢丝</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">对画家本意的忠，对历史经历的忠——每一次干预都要记录在案。</text>
+<rect x="80" y="100" width="250" height="150" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v134" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="205.0" y="147.155" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">修旧如旧派</text>
+<text x="205.0" y="167.405" font-size="12.5" text-anchor="middle" fill="#4a443c">只处理危险部分</text>
+<text x="205.0" y="187.655" font-size="12.5" text-anchor="middle" fill="#4a443c">痕迹也是履历</text>
+<text x="205.0" y="207.905" font-size="12.5" text-anchor="middle" fill="#4a443c">修得太新 = 抹掉履历</text>
+<rect x="360" y="100" width="240" height="150" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M361.6,108 v134" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="480.0" y="147.155" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">修旧如初派</text>
+<text x="480.0" y="167.405" font-size="12.5" text-anchor="middle" fill="#4a443c">画家本意至上</text>
+<text x="480.0" y="187.655" font-size="12.5" text-anchor="middle" fill="#4a443c">当年的颜色更亮</text>
+<text x="480.0" y="207.905" font-size="12.5" text-anchor="middle" fill="#4a443c">修回落笔那一刻</text>
+<rect x="120" y="270" width="440" height="44" rx="3" fill="#eee7d6" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M121.6,278 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="294.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">现代主流：按对象取平衡——但永远忠于「可追溯」</text>
+</svg>

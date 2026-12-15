@@ -1,0 +1,576 @@
+{
+  "title": "一幅画凭什么挂进博物馆？",
+  "sub": "从赞助到复制 · 25 个关于「认定」的问题",
+  "vol": "第三十二册 · 艺术下卷",
+  "kicker": "给 12 — 15 岁",
+  "coverA": "一幅画",
+  "coverB": "凭什么挂进博物馆？",
+  "meta": "第三十二册 · 艺术下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条认定线",
+  "out": "art2",
+  "footer": "<b>《一幅画凭什么挂进博物馆？》</b>· 第三十二册 艺术下卷 · 全本 · 序章至附录",
+  "lines": [
+    "red",
+    "teal",
+    "gold"
+  ],
+  "palette": {
+    "paper": "#f5f1e6",
+    "ink": "#201c18",
+    "ink2": "#4a443c",
+    "ink3": "#8b8272",
+    "line": "#d9d0bd",
+    "red": "#8a3a24",
+    "teal": "#2c4f5a",
+    "gold": "#a67f28",
+    "dark_paper": "#16130f",
+    "dark_ink": "#ece5d8",
+    "dark_ink2": "#b8b0a0",
+    "dark_ink3": "#8d8574",
+    "dark_line": "#38332a",
+    "dark_red": "#d08a6a",
+    "dark_teal": "#7fb0bd",
+    "dark_gold": "#d4b268"
+  },
+  "people": {
+    "duchamp": {
+      "nm": "马塞尔·杜尚",
+      "en": "MARCEL DUCHAMP",
+      "yr": "1887 — 1968",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "给现成的瓶架签上名，它就变成艺术品。",
+      "qs": "1917 现成品",
+      "kw": [
+        "现成品",
+        "认定",
+        "观念"
+      ]
+    },
+    "warhol": {
+      "nm": "安迪·沃霍尔",
+      "en": "ANDY WARHOL",
+      "yr": "1928 — 1987",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "复制品重复出现，一次和一万次是一回事。",
+      "qs": "1962 复制与重复",
+      "kw": [
+        "复制",
+        "重复",
+        "量产"
+      ]
+    },
+    "michelangelo": {
+      "nm": "米开朗基罗",
+      "en": "MICHELANGELO",
+      "yr": "1475 — 1564",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "画被委托给谁，就为谁的荣誉服务。",
+      "qs": "1508 西斯廷天顶",
+      "kw": [
+        "赞助",
+        "天顶",
+        "委托"
+      ]
+    },
+    "raphael": {
+      "nm": "拉斐尔",
+      "en": "RAPHAEL",
+      "yr": "1483 — 1520",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "wide",
+      "glasses": false,
+      "q": "赞助人要的是体面，画就按体面来。",
+      "qs": "1508 教皇书房",
+      "kw": [
+        "赞助",
+        "体面",
+        "构图"
+      ]
+    },
+    "titian": {
+      "nm": "提香",
+      "en": "TITIAN",
+      "yr": "约 1488 — 1576",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "颜料的贵贱，写在颜色里。",
+      "qs": "1515 群青与朱砂",
+      "kw": [
+        "颜料",
+        "贵色",
+        "赞助"
+      ]
+    },
+    "goya": {
+      "nm": "弗朗西斯科·戈雅",
+      "en": "FRANCISCO GOYA",
+      "yr": "1746 — 1828",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "wavy",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "画给谁看，就按谁的规矩来，也不全按。",
+      "qs": "1800 宫廷与暗喻",
+      "kw": [
+        "宫廷",
+        "讽刺",
+        "黑暗"
+      ]
+    },
+    "manet": {
+      "nm": "爱德华·马奈",
+      "en": "ÉDOUARD MANET",
+      "yr": "1832 — 1883",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "画什么可以不按旧规矩，但得有人认。",
+      "qs": "1863 落选者沙龙",
+      "kw": [
+        "落选",
+        "沙龙",
+        "现代"
+      ]
+    },
+    "courbet": {
+      "nm": "古斯塔夫·库尔贝",
+      "en": "GUSTAVE COURBET",
+      "yr": "1819 — 1877",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "不在我画里的，我画；不认我的，我自己办展。",
+      "qs": "1855 落选展",
+      "kw": [
+        "独立",
+        "现实",
+        "反叛"
+      ]
+    },
+    "lebrun": {
+      "nm": "夏尔·勒布伦",
+      "en": "CHARLES LE BRUN",
+      "yr": "1619 — 1690",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "学院定的规矩，是给整个画行的标尺。",
+      "qs": "1668 学院纲领",
+      "kw": [
+        "学院",
+        "规范",
+        "准则"
+      ]
+    },
+    "medici": {
+      "nm": "洛伦佐·德·美第奇",
+      "en": "LORENZO DE' MEDICI",
+      "yr": "1449 — 1492",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "钱流向哪里，画就长在哪里。",
+      "qs": "1480 佛罗伦萨赞助",
+      "kw": [
+        "赞助",
+        "财富",
+        "佛罗伦萨"
+      ]
+    },
+    "julius2": {
+      "nm": "尤利乌斯二世",
+      "en": "POPE JULIUS II",
+      "yr": "1444 — 1513",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "权力要荣耀，画就给权力搭舞台。",
+      "qs": "1506 圣彼得工程",
+      "kw": [
+        "教皇",
+        "权力",
+        "委托"
+      ]
+    },
+    "reynolds": {
+      "nm": "约书亚·雷诺兹",
+      "en": "JOSHUA REYNOLDS",
+      "yr": "1723 — 1792",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "学院的裁决，是给画行定的历史。",
+      "qs": "1769 皇家学院",
+      "kw": [
+        "学院",
+        "历史画",
+        "裁决"
+      ]
+    },
+    "whistler": {
+      "nm": "詹姆斯·惠斯勒",
+      "en": "JAMES WHISTLER",
+      "yr": "1834 — 1903",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "wavy",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "画是为艺术，不是为给谁凑热闹。",
+      "qs": "1878 惠斯勒诉罗斯金",
+      "kw": [
+        "艺术",
+        "批评",
+        "诉讼"
+      ]
+    },
+    "ruskin": {
+      "nm": "约翰·罗斯金",
+      "en": "JOHN RUSKIN",
+      "yr": "1819 — 1900",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "艺术的价值，在它诚实地对待自己的材料。",
+      "qs": "1851 现代画家",
+      "kw": [
+        "批评",
+        "诚实",
+        "材料"
+      ]
+    },
+    "greenberg": {
+      "nm": "克莱门特·格林伯格",
+      "en": "CLEMENT GREENBERG",
+      "yr": "1909 — 1994",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": true,
+      "q": "批评的发言，能左右谁被认作艺术。",
+      "qs": "1940 现代主义批评",
+      "kw": [
+        "批评",
+        "认定",
+        "现代主义"
+      ]
+    },
+    "duveen": {
+      "nm": "约瑟夫·杜维恩",
+      "en": "JOSEPH DUVEEN",
+      "yr": "1869 — 1939",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "画的价格，一半在画，一半在谁在卖。",
+      "qs": "1900 画廊与交易",
+      "kw": [
+        "市场",
+        "交易",
+        "价格"
+      ]
+    },
+    "daguerre": {
+      "nm": "路易·达盖尔",
+      "en": "LOUIS DAGUERRE",
+      "yr": "1787 — 1851",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "照片一出现，「像」就有了对手。",
+      "qs": "1839 达盖尔摄影",
+      "kw": [
+        "摄影",
+        "复制",
+        "逼真"
+      ]
+    },
+    "niepce": {
+      "nm": "尼塞福尔·尼埃普斯",
+      "en": "NICEPHORE NIÉPCE",
+      "yr": "1765 — 1833",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "把光留在纸上，画的模仿就多了一种。",
+      "qs": "1826 第一张照片",
+      "kw": [
+        "摄影",
+        "光",
+        "复制"
+      ]
+    },
+    "eastman": {
+      "nm": "乔治·伊士曼",
+      "en": "GEORGE EASTMAN",
+      "yr": "1854 — 1932",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": true,
+      "q": "胶卷让拍照变便宜，复制就进了千家万户。",
+      "qs": "1888 柯达胶卷",
+      "kw": [
+        "胶卷",
+        "普及",
+        "复制"
+      ]
+    },
+    "durer": {
+      "nm": "阿尔布雷希特·丢勒",
+      "en": "ALBRECHT DÜRER",
+      "yr": "1471 — 1528",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "wavy",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "版画让一幅画可以被印成百份，画就离开了原作。",
+      "qs": "1495 版画复制",
+      "kw": [
+        "版画",
+        "复制",
+        "传播"
+      ]
+    },
+    "van_meegeren": {
+      "nm": "汉·范·米格伦",
+      "en": "HAN VAN MEEGEREN",
+      "yr": "1889 — 1947",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "伪造的画，戳破的是「谁说了算」的自信。",
+      "qs": "1940s 伪造风波",
+      "kw": [
+        "伪造",
+        "真伪",
+        "认定"
+      ]
+    },
+    "berenson": {
+      "nm": "伯纳德·贝伦森",
+      "en": "BERNARD BERENSON",
+      "yr": "1865 — 1959",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": true,
+      "q": "鉴定的发言，决定一幅画算不算真品。",
+      "qs": "1890 鉴定术",
+      "kw": [
+        "鉴定",
+        "真伪",
+        "归属"
+      ]
+    },
+    "morelli": {
+      "nm": "乔瓦尼·莫雷利",
+      "en": "GIOVANNI MORELLI",
+      "yr": "1816 — 1891",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "full",
+      "face": "wide",
+      "glasses": false,
+      "q": "看笔触和局部，能认出谁的手。",
+      "qs": "1870 科学鉴定",
+      "kw": [
+        "笔触",
+        "鉴定",
+        "局部"
+      ]
+    },
+    "panofsky": {
+      "nm": "欧文·帕诺夫斯基",
+      "en": "ERWIN PANOFSKY",
+      "yr": "1892 — 1968",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": true,
+      "q": "一幅画的意思，要读它背后的全部上下文。",
+      "qs": "1925 图像学",
+      "kw": [
+        "图像学",
+        "意思",
+        "语境"
+      ]
+    },
+    "dongqichang": {
+      "nm": "董其昌",
+      "en": "DONG QICHANG",
+      "yr": "1555 — 1636",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "画的品第，靠的是笔墨与格调的较量。",
+      "qs": "1600 南北宗论",
+      "kw": [
+        "品第",
+        "笔墨",
+        "格调"
+      ]
+    },
+    "qianlong": {
+      "nm": "乾隆",
+      "en": "QIANLONG",
+      "yr": "1711 — 1799",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "glasses": false,
+      "q": "御批的鉴定，是给天下画定的分量。",
+      "qs": "1751 御批鉴藏",
+      "kw": [
+        "御批",
+        "鉴藏",
+        "认定"
+      ]
+    },
+    "changshuhong": {
+      "nm": "常书鸿",
+      "en": "CHANG SHUHONG",
+      "yr": "1904 — 1994",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "把流散的画找回来、守住，是另一份认定。",
+      "qs": "1943 敦煌守护",
+      "kw": [
+        "守护",
+        "敦煌",
+        "流散"
+      ]
+    },
+    "fanjinshi": {
+      "nm": "樊锦诗",
+      "en": "FAN JINSHI",
+      "yr": "1938 —",
+      "robe": "#7c3220",
+      "disc": "#e9dfc9",
+      "hair": "receding",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "保护不是把画锁起来，是让它还能被看见。",
+      "qs": "1962 敦煌保护",
+      "kw": [
+        "保护",
+        "敦煌",
+        "延续"
+      ]
+    },
+    "linhuiyin": {
+      "nm": "林徽因",
+      "en": "LIN HUAIYIN",
+      "yr": "1904 — 1955",
+      "robe": "#24444e",
+      "disc": "#eee4cf",
+      "hair": "wavy",
+      "beard": "none",
+      "face": "wide",
+      "glasses": true,
+      "q": "整理与保护，让被遗忘的画重新有了户口。",
+      "qs": "1930 古建整理",
+      "kw": [
+        "整理",
+        "保护",
+        "传承"
+      ]
+    },
+    "brandi": {
+      "nm": "切萨雷·布兰迪",
+      "en": "CESARE BRANDI",
+      "yr": "1893 — 1970",
+      "robe": "#8a6a22",
+      "disc": "#e5d9c2",
+      "hair": "receding",
+      "beard": "wide",
+      "face": "wide",
+      "glasses": false,
+      "q": "修复是让画继续活着，不是把它擦回原样。",
+      "qs": "1950 修复理论",
+      "kw": [
+        "修复",
+        "延续",
+        "原貌"
+      ]
+    }
+  }
+}

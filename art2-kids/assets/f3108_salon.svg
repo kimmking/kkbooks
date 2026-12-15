@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 354" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="354" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">沙龙：一年一度的公开裁决</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">入围与落选，挂的位置都在说话——评审团握着认定权。</text>
+<rect x="70" y="96" width="540" height="44" rx="3" fill="#eee7d6" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M71.6,104 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="110.295" font-size="11" text-anchor="middle" fill="#201c18" class="h">入选区：视线高度 = 荣誉地带</text>
+<text x="340.0" y="130.54500000000002" font-size="12.5" text-anchor="middle" fill="#4a443c">顶天立地 = 边缘待遇</text>
+<rect x="110" y="150" width="120" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M111.6,158 v24" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="170.0" y="172.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">入选</text>
+<rect x="280" y="170" width="120" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M281.6,178 v24" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="192.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">入选</text>
+<rect x="450" y="190" width="120" height="40" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M451.6,198 v24" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="510.0" y="212.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">入选</text>
+<rect x="70" y="250" width="540" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M71.6,258 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="274.42" font-size="11" text-anchor="middle" fill="#201c18" class="h">落选区：退回画室——后来他们自己搭台（下一章）</text>
+<text x="56" y="330" font-size="10" text-anchor="start" fill="#4a443c">画家彼此打探「挂哪儿了」——一个词，就报出当年的地位。</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="320" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">真伪：证据链两股拧成</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">科学管材料，眼睛管笔触——缺一股都会断。</text>
+<rect x="70" y="100" width="290" height="160" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M71.6,108 v144" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="215.0" y="152.155" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">科学这条线</text>
+<text x="215.0" y="172.405" font-size="12.5" text-anchor="middle" fill="#4a443c">颜料成分分析</text>
+<text x="215.0" y="192.655" font-size="12.5" text-anchor="middle" fill="#4a443c">查「这个蓝当时还不存在」</text>
+<text x="215.0" y="212.905" font-size="12.5" text-anchor="middle" fill="#4a443c">显微镜看层次顺序</text>
+<rect x="390" y="100" width="220" height="160" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M391.6,108 v144" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="500.0" y="152.155" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">眼光这条线</text>
+<text x="500.0" y="172.405" font-size="12.5" text-anchor="middle" fill="#4a443c">「这一笔像不像他」</text>
+<text x="500.0" y="192.655" font-size="12.5" text-anchor="middle" fill="#4a443c">风格与习惯的比对</text>
+<text x="500.0" y="212.905" font-size="12.5" text-anchor="middle" fill="#4a443c">经验不可替代</text>
+<text x="56" y="296" font-size="10" text-anchor="start" fill="#4a443c">仪器读的是材料，认定靠两条线拧成一股——证据链必须可检验、可推翻。</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="304" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}.h{font-weight:600;fill:#201c18}.m{fill:#4a443c}</style>
+<text x="56" y="46" font-size="17" text-anchor="start" fill="#201c18" class="h serif">照片抢走了「像」</text>
+<text x="56" y="66" font-size="12" text-anchor="start" fill="#8b8272">拍一下，又快又像——画人像的手艺，有了更便宜的替代。</text>
+<rect x="80" y="100" width="250" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v124" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="205.0" y="142.265" font-size="12" text-anchor="middle" fill="#201c18" class="h">照片的优势</text>
+<text x="205.0" y="162.515" font-size="12.5" text-anchor="middle" fill="#4a443c">更快：几秒 vs 数日</text>
+<text x="205.0" y="182.765" font-size="12.5" text-anchor="middle" fill="#4a443c">更准：镜头的几何</text>
+<text x="205.0" y="203.015" font-size="12.5" text-anchor="middle" fill="#4a443c">门槛降到极低</text>
+<rect x="370" y="100" width="240" height="140" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M371.6,108 v124" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="490.0" y="142.265" font-size="12" text-anchor="middle" fill="#201c18" class="h">画家的出路</text>
+<text x="490.0" y="162.515" font-size="12.5" text-anchor="middle" fill="#4a443c">改行做摄影师</text>
+<text x="490.0" y="182.765" font-size="12.5" text-anchor="middle" fill="#4a443c">手艺还在，工具换了</text>
+<text x="490.0" y="203.015" font-size="12.5" text-anchor="middle" fill="#4a443c">构图用光抓神态全通用</text>
+<text x="56" y="280" font-size="10" text-anchor="start" fill="#4a443c">一门手艺的出口被堵住时，手艺常常绕道流进新技术里——画家的眼睛成了最早摄影师的眼睛。</text>
+</svg>
