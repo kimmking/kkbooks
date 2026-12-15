@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">更新是链条</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">今天的后验，就是明天的先验</text>
+<rect x="56" y="100" width="160" height="64" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M57.6,108 v48" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="136.0" y="126.245" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">第一件证据</text>
+<text x="136.0" y="143.255" font-size="10.5" text-anchor="middle" fill="#4a443c">信念动一点</text>
+<path d="M218,132 L250,138" fill="none" stroke="#8b8272" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="252" y="106" width="160" height="64" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M253.6,114 v48" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="332.0" y="132.245" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">第二件证据</text>
+<text x="332.0" y="149.255" font-size="10.5" text-anchor="middle" fill="#4a443c">再动一点</text>
+<path d="M414,138 L446,144" fill="none" stroke="#8b8272" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="448" y="112" width="160" height="64" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M449.6,120 v48" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="528.0" y="138.245" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">第三件证据</text>
+<text x="528.0" y="155.255" font-size="10.5" text-anchor="middle" fill="#4a443c">又动一点</text>
+<text x="340" y="224" font-size="11.5" text-anchor="middle" fill="#8b8272">证据一件一件来，信念一步一步挪</text>
+</svg>

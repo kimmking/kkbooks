@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">三条线的分工</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">红·证 管证据从哪来 · 蓝·试 管证据怎么验 · 金·偏 管证据怎么动与怎么画</text>
+<rect x="56" y="96" width="176" height="104" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M57.6,104 v88" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="144.0" y="133.04000000000002" font-size="13" text-anchor="middle" fill="#201c18" class="h">红 · 证</text>
+<text x="144.0" y="150.86" font-size="11" text-anchor="middle" fill="#4a443c">抽样 · 观察</text>
+<text x="144.0" y="168.68" font-size="11" text-anchor="middle" fill="#4a443c">证据从哪来</text>
+<rect x="252" y="96" width="176" height="104" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M253.6,104 v88" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="133.04000000000002" font-size="13" text-anchor="middle" fill="#201c18" class="h">蓝 · 试</text>
+<text x="340.0" y="150.86" font-size="11" text-anchor="middle" fill="#4a443c">对照 · 预测 · 伦理</text>
+<text x="340.0" y="168.68" font-size="11" text-anchor="middle" fill="#4a443c">证据怎么验</text>
+<rect x="448" y="96" width="176" height="104" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M449.6,104 v88" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="536.0" y="133.04000000000002" font-size="13" text-anchor="middle" fill="#201c18" class="h">金 · 偏</text>
+<text x="536.0" y="150.86" font-size="11" text-anchor="middle" fill="#4a443c">贝叶斯 · 画图 · 沿革</text>
+<text x="536.0" y="168.68" font-size="11" text-anchor="middle" fill="#4a443c">证据怎么动与怎么画</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 256" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="256" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">伯克森悖论</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">入院即入选——两个无关的病，在交集里手拉手</text>
+<circle cx="270" cy="140" r="72" fill="none" stroke="#8a3a24" stroke-width="2"/>
+<circle cx="390" cy="140" r="72" fill="none" stroke="#2c4f5a" stroke-width="2"/>
+<circle cx="225" cy="115" r="5" fill="#8a3a24"/>
+<circle cx="230" cy="152" r="5" fill="#8a3a24"/>
+<circle cx="252" cy="135" r="5" fill="#8a3a24"/>
+<circle cx="455" cy="115" r="5" fill="#2c4f5a"/>
+<circle cx="452" cy="152" r="5" fill="#2c4f5a"/>
+<circle cx="430" cy="135" r="5" fill="#2c4f5a"/>
+<circle cx="326" cy="128" r="5" fill="#a67f28"/>
+<circle cx="332" cy="150" r="5" fill="#a67f28"/>
+<circle cx="338" cy="138" r="5" fill="#a67f28"/>
+<text x="218" y="96" font-size="12" text-anchor="middle" fill="#8a3a24">疾病 A</text>
+<text x="442" y="96" font-size="12" text-anchor="middle" fill="#2c4f5a">疾病 B</text>
+<text x="330" y="236" font-size="11" text-anchor="middle" fill="#8b8272">住院 = 入选——交集里的两个病，看起来形影不离</text>
+</svg>

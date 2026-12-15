@@ -1,0 +1,546 @@
+{
+ "title": "样本凭什么代表总体？",
+ "sub": "从抽样到证据等级 · 25 个关于「推断与方法」的问题",
+ "vol": "第三十八册 · 统计下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "样本凭什么",
+ "coverB": "代表总体？",
+ "meta": "第三十八册 · 统计下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条推断线",
+ "out": "stat2",
+ "footer": "<b>《样本凭什么代表总体？》</b>· 第三十八册 统计下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "gelangpu": {
+   "nm": "盖洛普",
+   "en": "G GALLUP",
+   "yr": "1901 — 1984",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "用五万人读懂全国——抽样打败了两百四十万份回执。",
+   "qs": "1936 对文摘",
+   "kw": [
+    "抽样",
+    "民调"
+   ]
+  },
+  "luopo": {
+   "nm": "罗珀",
+   "en": "E ROPER",
+   "yr": "1900 — 1979",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "1948 也翻过车——翻车之后，学会了把误差报出来。",
+   "qs": "误差条",
+   "kw": [
+    "民调",
+    "误差"
+   ]
+  },
+  "crossley": {
+   "nm": "克罗斯利",
+   "en": "A CROSSLEY",
+   "yr": "1896 — 1985",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "广告调查出身——把「谁在回答」做成了学问。",
+   "qs": "无回答偏差",
+   "kw": [
+    "调查",
+    "无回答"
+   ]
+  },
+  "lexis": {
+   "nm": "莱克西斯",
+   "en": "W LEXIS",
+   "yr": "1837 — 1914",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "比率散得对不对，也能检验——样本有了体检表。",
+   "qs": "离散检验",
+   "kw": [
+    "抽样",
+    "检验"
+   ]
+  },
+  "bowley": {
+   "nm": "鲍利",
+   "en": "A BOWLEY",
+   "yr": "1869 — 1957",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把抽样调查写成教科书：问谁、问多少、怎么问。",
+   "qs": "抽样术",
+   "kw": [
+    "抽样",
+    "教科书"
+   ]
+  },
+  "hansen": {
+   "nm": "莫里斯·汉森",
+   "en": "M HANSEN",
+   "yr": "1910 — 1990",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "整群抽样再加权——美国调查体系的地基。",
+   "qs": "整群与加权",
+   "kw": [
+    "整群",
+    "加权"
+   ]
+  },
+  "lind": {
+   "nm": "林德",
+   "en": "J LIND",
+   "yr": "1716 — 1794",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "坏血病试了六种药——只有柑橘赢了，因为有人分了组。",
+   "qs": "1747 柑橘",
+   "kw": [
+    "对照",
+    "坏血病"
+   ]
+  },
+  "yates": {
+   "nm": "耶茨",
+   "en": "F YATES",
+   "yr": "1902 — 1994",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "把费希尔的设计落成表格——试验有了标准动作。",
+   "qs": "试验设计",
+   "kw": [
+    "设计",
+    "校正"
+   ]
+  },
+  "hill": {
+   "nm": "布拉德福德·希尔",
+   "en": "A HILL",
+   "yr": "1897 — 1991",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "吸烟与肺癌：观察数据也能立案，只要证据链够硬。",
+   "qs": "吸烟案",
+   "kw": [
+    "对照",
+    "因果标准"
+   ]
+  },
+  "snow": {
+   "nm": "斯诺",
+   "en": "J SNOW",
+   "yr": "1813 — 1858",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "一张地图一根泵柄——观察研究也能破案。",
+   "qs": "1854 宽街",
+   "kw": [
+    "地图",
+    "霍乱"
+   ]
+  },
+  "semmelweis": {
+   "nm": "塞麦尔维斯",
+   "en": "I SEMMELWEIS",
+   "yr": "1818 — 1865",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "洗手之前，产妇死亡率减半——数据赢了，同行输了。",
+   "qs": "洗手",
+   "kw": [
+    "对照",
+    "医院"
+   ]
+  },
+  "berkson": {
+   "nm": "伯克森",
+   "en": "J BERKSON",
+   "yr": "1899 — 1982",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "住院名单上的悖论：谁走进样本，谁就改了结局。",
+   "qs": "伯克森悖论",
+   "kw": [
+    "选择偏差",
+    "住院"
+   ]
+  },
+  "legendre": {
+   "nm": "勒让德",
+   "en": "A LEGENDRE",
+   "yr": "1752 — 1833",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "最小二乘：让误差平方和最小，轨道自己浮现。",
+   "qs": "最小二乘",
+   "kw": [
+    "拟合",
+    "误差"
+   ]
+  },
+  "newcomb": {
+   "nm": "纽科姆",
+   "en": "S NEWCOMB",
+   "yr": "1835 — 1909",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "算得出凌日的时刻，更敢报出误差的账。",
+   "qs": "金星凌日",
+   "kw": [
+    "预测",
+    "精度"
+   ]
+  },
+  "edgeworth": {
+   "nm": "埃奇沃思",
+   "en": "F Y EDGEWORTH",
+   "yr": "1845 — 1926",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "给相关系数上了户口——名字定了，旧账也要有人翻。",
+   "qs": "相关系数之名",
+   "kw": [
+    "命名",
+    "复核"
+   ]
+  },
+  "price": {
+   "nm": "普赖斯",
+   "en": "R PRICE",
+   "yr": "1723 — 1791",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "牧师替好友整理遗稿——贝叶斯定理因此活了下来。",
+   "qs": "1763 遗稿",
+   "kw": [
+    "贝叶斯",
+    "遗稿"
+   ]
+  },
+  "good": {
+   "nm": "古德",
+   "en": "I GOOD",
+   "yr": "1916 — 2009",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "图灵的同事——把贝叶斯算进了机器时代。",
+   "qs": "图灵的好友",
+   "kw": [
+    "贝叶斯",
+    "计算"
+   ]
+  },
+  "jeffreys": {
+   "nm": "杰弗里斯",
+   "en": "H JEFFREYS",
+   "yr": "1891 — 1989",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "把贝叶斯写成体系：先验不是偏见，是起点。",
+   "qs": "概率论",
+   "kw": [
+    "贝叶斯",
+    "先验"
+   ]
+  },
+  "minard": {
+   "nm": "米纳德",
+   "en": "C MINARD",
+   "yr": "1781 — 1870",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "一张图讲完俄役：宽度是兵，温度是命。",
+   "qs": "1861 流动图",
+   "kw": [
+    "地图",
+    "流动图"
+   ]
+  },
+  "venn": {
+   "nm": "维恩",
+   "en": "J VENN",
+   "yr": "1834 — 1923",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "圆圈画集合——逻辑的关系，几何的脸。",
+   "qs": "文氏图",
+   "kw": [
+    "集合",
+    "圆圈"
+   ]
+  },
+  "neurath": {
+   "nm": "纽拉特",
+   "en": "O NEURATH",
+   "yr": "1882 — 1945",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "流亡中做出 ISOTYPE——图标是穷人的图表。",
+   "qs": "ISOTYPE",
+   "kw": [
+    "图形",
+    "图标"
+   ]
+  },
+  "huff": {
+   "nm": "哈夫",
+   "en": "D HUFF",
+   "yr": "1913 — 2013",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "《统计数字会撒谎》——教人防身，不是教人撒谎。",
+   "qs": "五问法",
+   "kw": [
+    "误导",
+    "五问"
+   ]
+  },
+  "campbell": {
+   "nm": "坎贝尔",
+   "en": "D CAMPBELL",
+   "yr": "1916 — 1996",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "效度两问：真的有效吗？换到别处还行吗？",
+   "qs": "效度",
+   "kw": [
+    "效度",
+    "准实验"
+   ]
+  },
+  "davenport": {
+   "nm": "达文波特",
+   "en": "C DAVENPORT",
+   "yr": "1866 — 1944",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "生物统计引进美国——也被优生运动借了去。",
+   "qs": "生物统计",
+   "kw": [
+    "引进",
+    "伦理"
+   ]
+  },
+  "deming": {
+   "nm": "戴明",
+   "en": "W DEMING",
+   "yr": "1900 — 1993",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "把统计带进工厂：计划、做、检查、处理，转起来。",
+   "qs": "戴明环",
+   "kw": [
+    "质量",
+    "工厂"
+   ]
+  },
+  "rao": {
+   "nm": "拉奥",
+   "en": "C R RAO",
+   "yr": "1910 — 2012",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "估计的天花板：不等式与效率，一人写尽。",
+   "qs": "C-R 下界",
+   "kw": [
+    "估计",
+    "效率"
+   ]
+  },
+  "akaike": {
+   "nm": "赤池",
+   "en": "H AKAIKE",
+   "yr": "1927 — 2009",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "AIC：贴合一步，罚一步——模型不是越复杂越好。",
+   "qs": "AIC",
+   "kw": [
+    "模型选择",
+    "信息"
+   ]
+  },
+  "box": {
+   "nm": "博克斯",
+   "en": "G BOX",
+   "yr": "1919 — 2013",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "所有模型都是错的——但有些有用。",
+   "qs": "模型",
+   "kw": [
+    "模型",
+    "有用"
+   ]
+  },
+  "holland": {
+   "nm": "霍兰德",
+   "en": "P HOLLAND",
+   "yr": "1940 — 2009",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "潜在结果框架——把「为什么」写成可检验的句子。",
+   "qs": "因果框架",
+   "kw": [
+    "因果",
+    "潜在结果"
+   ]
+  },
+  "blackwell": {
+   "nm": "布莱克韦尔",
+   "en": "D BLACKWELL",
+   "yr": "1919 — 2010",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "看一眼数据，定一步——序贯分析里，证据分次收。",
+   "qs": "序贯分析",
+   "kw": [
+    "序贯",
+    "估计"
+   ]
+  }
+ }
+}

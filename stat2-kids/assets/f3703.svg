@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">抽水的三种抽法</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">简单随机 · 分层 · 整群——再加权，把抽偏的拉回来</text>
+<rect x="56" y="96" width="256" height="56" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M57.6,104 v40" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="184.0" y="117.95" font-size="13" text-anchor="middle" fill="#201c18" class="h">简单随机</text>
+<text x="184.0" y="135.77" font-size="11" text-anchor="middle" fill="#4a443c">抽签——每人机会均等</text>
+<rect x="368" y="96" width="256" height="56" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M369.6,104 v40" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="496.0" y="117.95" font-size="13" text-anchor="middle" fill="#201c18" class="h">分层</text>
+<text x="496.0" y="135.77" font-size="11" text-anchor="middle" fill="#4a443c">先分群，再在群内抽</text>
+<rect x="56" y="168" width="256" height="56" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M57.6,176 v40" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="184.0" y="189.95" font-size="13" text-anchor="middle" fill="#201c18" class="h">整群</text>
+<text x="184.0" y="207.76999999999998" font-size="11" text-anchor="middle" fill="#4a443c">抽群——整个村、整个班</text>
+<rect x="368" y="168" width="256" height="56" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M369.6,176 v40" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="496.0" y="189.95" font-size="13" text-anchor="middle" fill="#201c18" class="h">加权</text>
+<text x="496.0" y="207.76999999999998" font-size="11" text-anchor="middle" fill="#4a443c">抽得少的，权重调高</text>
+</svg>
