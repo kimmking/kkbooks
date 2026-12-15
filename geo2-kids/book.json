@@ -1,0 +1,546 @@
+{
+ "title": "一条河是怎么养活一座城的？",
+ "sub": "从渡口选址到城市层级 · 25 个关于「人文地理」的问题",
+ "vol": "第三十六册 · 地理下卷",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一条河",
+ "coverB": "怎么养活一座城？",
+ "meta": "第三十六册 · 地理下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条区位线",
+ "out": "geo2",
+ "footer": "<b>《一条河是怎么养活一座城的？》</b>· 第三十六册 地理下卷 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "duneng": {
+   "nm": "杜能",
+   "en": "J H VON THÜNEN",
+   "yr": "1783 — 1850",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "同心圆的农圈：离城的远近，决定地里种什么。",
+   "qs": "1826 孤立国",
+   "kw": [
+    "农业区位",
+    "同心圆"
+   ]
+  },
+  "aweber": {
+   "nm": "阿尔弗雷德·韦伯",
+   "en": "A WEBER",
+   "yr": "1868 — 1958",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "工业找位置：运费、劳力、集聚，三笔账定厂址。",
+   "qs": "1909 区位论",
+   "kw": [
+    "工业区位",
+    "集聚"
+   ]
+  },
+  "kristal": {
+   "nm": "克里斯塔勒",
+   "en": "CHRISTALLER",
+   "yr": "1893 — 1969",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "城镇像六边形的蜂窝：中心地的层级理论。",
+   "qs": "1933 中心地",
+   "kw": [
+    "中心地",
+    "六边形"
+   ]
+  },
+  "losch": {
+   "nm": "廖什",
+   "en": "A LÖSCH",
+   "yr": "1906 — 1945",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "市场区是六边形：需求决定网络的疏密。",
+   "qs": "1940 经济区位",
+   "kw": [
+    "市场区",
+    "网络"
+   ]
+  },
+  "huanhy": {
+   "nm": "胡焕庸",
+   "en": "HU HUANYONG",
+   "yr": "1901 — 1998",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一条线分人口：东西两侧，密疏两个世界。",
+   "qs": "1935 瑷珲—腾冲线",
+   "kw": [
+    "人口分界",
+    "胡焕庸线"
+   ]
+  },
+  "ludadao": {
+   "nm": "陆大道",
+   "en": "LU DADAO",
+   "yr": "1940 — 2021",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "点—轴系统：中国国土开发的骨架怎么排。",
+   "qs": "点轴理论",
+   "kw": [
+    "点轴",
+    "国土开发"
+   ]
+  },
+  "gedisi": {
+   "nm": "盖迪斯",
+   "en": "P GEDDES",
+   "yr": "1854 — 1932",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "调查先于规划：城市改造要看它本来的样子。",
+   "qs": "城市调查",
+   "kw": [
+    "调查",
+    "规划"
+   ]
+  },
+  "huohward": {
+   "nm": "霍华德",
+   "en": "E HOWARD",
+   "yr": "1850 — 1928",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "田园城市：把乡野装进城市，把阳光还给工人。",
+   "qs": "1898 田园城市",
+   "kw": [
+    "田园城市",
+    "规划"
+   ]
+  },
+  "yages": {
+   "nm": "雅各布斯",
+   "en": "J JACOBS",
+   "yr": "1916 — 2006",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "街道要有眼睛：多样性和密度才是城市的安全。",
+   "qs": "1961 美国大城市的死与生",
+   "kw": [
+    "街道",
+    "多样性"
+   ]
+  },
+  "mangfude": {
+   "nm": "芒福德",
+   "en": "L MUMFORD",
+   "yr": "1895 — 1990",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "城市是文化的容器：技术要为人服务，不是相反。",
+   "qs": "城市史",
+   "kw": [
+    "城市文化",
+    "技术"
+   ]
+  },
+  "hagesite": {
+   "nm": "哈格斯特朗",
+   "en": "T HÄGERSTRAND",
+   "yr": "1916 — 2004",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "扩散像波纹：新事物怎么在地图上传播。",
+   "qs": "扩散理论",
+   "kw": [
+    "扩散",
+    "时空"
+   ]
+  },
+  "duanyifu": {
+   "nm": "段义孚",
+   "en": "YI-FU TUAN",
+   "yr": "1930 — 2022",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "空间变成地方：人的情感才是地理的底色。",
+   "qs": "人文主义地理学",
+   "kw": [
+    "地方感",
+    "恋地"
+   ]
+  },
+  "weidaer": {
+   "nm": "维达尔·白兰士",
+   "en": "VIDAL DE LA BLACHE",
+   "yr": "1845 — 1918",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "可能论：环境给选项，人来选答案。",
+   "qs": "法国学派",
+   "kw": [
+    "可能论",
+    "区域"
+   ]
+  },
+  "demrj": {
+   "nm": "德芒戎",
+   "en": "A DEMANGEON",
+   "yr": "1872 — 1940",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "聚落的类型：村庄的长相，写着它的生活方式。",
+   "qs": "聚落地理",
+   "kw": [
+    "聚落",
+    "类型"
+   ]
+  },
+  "wuerman": {
+   "nm": "乌尔曼",
+   "en": "E ULLMAN",
+   "yr": "1912 — 1976",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "互赖决定区位：流量与中介机会，比距离更深。",
+   "qs": "空间互赖",
+   "kw": [
+    "流量",
+    "互赖"
+   ]
+  },
+  "pelu": {
+   "nm": "佩鲁",
+   "en": "F PERROUX",
+   "yr": "1903 — 1987",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "增长极：发展不是处处开花，是先点亮几点。",
+   "qs": "增长极理论",
+   "kw": [
+    "增长极",
+    "发展"
+   ]
+  },
+  "murdar": {
+   "nm": "缪尔达尔",
+   "en": "G MYRDAL",
+   "yr": "1898 — 1987",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "循环因果：穷者越穷的累积，怎么被政策打断。",
+   "qs": "循环累积因果",
+   "kw": [
+    "循环因果",
+    "区域差异"
+   ]
+  },
+  "helen": {
+   "nm": "赫希曼",
+   "en": "A HIRSCHMAN",
+   "yr": "1915 — 2012",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "不平衡增长：先造不平衡，再靠传导拉平。",
+   "qs": "发展战略",
+   "kw": [
+    "不平衡",
+    "传导"
+   ]
+  },
+  "xugq": {
+   "nm": "徐光启",
+   "en": "XU GUANGQI",
+   "yr": "1562 — 1633",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "农政全书：把农事当工程来算的先行者。",
+   "qs": "农政全书",
+   "kw": [
+    "农政",
+    "农事"
+   ]
+  },
+  "guyw": {
+   "nm": "顾炎武",
+   "en": "GU YANWU",
+   "yr": "1613 — 1682",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "天下郡国利病：一郡一县，逐处问病问利。",
+   "qs": "郡国利病书",
+   "kw": [
+    "郡国",
+    "利病"
+   ]
+  },
+  "guzuyu": {
+   "nm": "顾祖禹",
+   "en": "GU ZUYU",
+   "yr": "1631 — 1692",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "读史方舆纪要：兵事地理合一的巨著。",
+   "qs": "方舆纪要",
+   "kw": [
+    "军事地理",
+    "沿革"
+   ]
+  },
+  "houshi": {
+   "nm": "侯仁之",
+   "en": "HOU RENZHI",
+   "yr": "1911 — 2013",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "历史地理学：从沿革考证走向地理学的解释。",
+   "qs": "历史地理学",
+   "kw": [
+    "历史地理",
+    "城市起源"
+   ]
+  },
+  "suor": {
+   "nm": "苏尔",
+   "en": "C SAUER",
+   "yr": "1889 — 1975",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "文化景观：大地上的每一处模样，都有人的手笔。",
+   "qs": "景观形态学",
+   "kw": [
+    "文化景观",
+    "起源"
+   ]
+  },
+  "shnianhai": {
+   "nm": "史念海",
+   "en": "SHI NIANHAI",
+   "yr": "1912 — 2001",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "黄土高原的变迁：历史地理要为今天的治理出力。",
+   "qs": "历史地理",
+   "kw": [
+    "黄土",
+    "变迁"
+   ]
+  },
+  "zhoutb": {
+   "nm": "周廷儒",
+   "en": "ZHOU TINGRU",
+   "yr": "1909 — 1992",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "古地理：从岩层里读出几亿年前的海陆。",
+   "qs": "古地理学",
+   "kw": [
+    "古地理",
+    " reconstruction"
+   ]
+  },
+  "zhaosq": {
+   "nm": "赵松乔",
+   "en": "ZHAO SONGQIAO",
+   "yr": "1915 — 1996",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "干旱区的区划：把中国的沙与草分得清清楚楚。",
+   "qs": "干旱区区划",
+   "kw": [
+    "干旱区",
+    "区划"
+   ]
+  },
+  "prede": {
+   "nm": "普雷德",
+   "en": "A PRED",
+   "yr": "1936 — 2007",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "城市是决策的链：区位由一串人的选择累积而成。",
+   "qs": "行为区位",
+   "kw": [
+    "决策链",
+    "行为"
+   ]
+  },
+  "maikq": {
+   "nm": "麦肯齐",
+   "en": "R MCKENZIE",
+   "yr": "1883 — 1940",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "人文区位学：城市里的社区像生态群落一样竞争分布。",
+   "qs": "人文区位",
+   "kw": [
+    "生态社区",
+    "分布"
+   ]
+  },
+  "huoyite": {
+   "nm": "霍伊特",
+   "en": "H HOYT",
+   "yr": "1895 — 1984",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "扇形模型：城市沿着交通轴放射生长。",
+   "qs": "扇形模型",
+   "kw": [
+    "扇形",
+    "交通轴"
+   ]
+  },
+  "halis": {
+   "nm": "哈里斯",
+   "en": "C HARRIS",
+   "yr": "1914 — 2003",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "城市职能分类：每座城都在世界分工里有一个位置。",
+   "qs": "职能分类",
+   "kw": [
+    "城市职能",
+    "分工"
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 204" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="204" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">六本账合拢</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">选址 · 田野 · 交通 · 流动 · 灾害 · 区域</text>
+<rect x="80" y="92" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,100 v26" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="162.5" y="115.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">选址</text>
+<rect x="260" y="92" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M261.6,100 v26" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="342.5" y="115.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">田野</text>
+<rect x="440" y="92" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M441.6,100 v26" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="522.5" y="115.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">交通</text>
+<rect x="80" y="144" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,152 v26" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="162.5" y="167.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">流动</text>
+<rect x="260" y="144" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M261.6,152 v26" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="342.5" y="167.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">灾害</text>
+<rect x="440" y="144" width="165" height="42" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M441.6,152 v26" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="522.5" y="167.64" font-size="12" text-anchor="middle" fill="#201c18" class="h">区域</text>
+</svg>

@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一条河是怎么养活一座城的？</title>
+<meta name="author" content="kimmking">
+<meta name="version" content="20261213-v1">
+<style>
+  :root{--paper:#f5f1e6;--ink:#201c18;--ink2:#4a443c;--ink3:#8b8272;--line:#d9d0bd;--red:#8a3a24;--teal:#2c4f5a;--gold:#a67f28}
+  @media (prefers-color-scheme:dark){:root{--paper:#16130f;--ink:#ece5d8;--ink2:#b8b0a0;--ink3:#8d8574;--line:#38332a;--red:#d08a6a;--teal:#7fb0bd;--gold:#d4b268}}
+  :root{
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+    --measure:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+
+  /* 进度条 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;transition:width .1s linear}
+
+  .shell{display:grid;grid-template-columns:238px 1fr;max-width:1386px;margin:0 auto}
+  aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 18px 60px 24px;
+            border-right:1px solid var(--line);font-size:13px}
+  aside.toc .bk{font-family:var(--serif);font-size:14px;line-height:1.5;letter-spacing:.04em;margin-bottom:4px}
+  aside.toc .bk small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.16em;margin-top:4px}
+  aside.toc ol{list-style:none;margin-top:22px}
+  aside.toc li{margin-bottom:9px}
+  aside.toc a{color:var(--ink2);text-decoration:none;display:block;padding-left:12px;
+              border-left:2px solid transparent;line-height:1.5}
+  aside.toc a:hover{color:var(--ink)}
+  aside.toc a.on{color:var(--red);border-left-color:var(--red)}
+  aside.toc a .n{color:var(--ink3);font-size:10.5px;letter-spacing:.1em;margin-right:5px}
+  aside.toc a.sub{padding-left:22px;font-size:11.5px;line-height:1.55;color:var(--ink3);margin-top:-3px;letter-spacing:-.01em}
+
+  main{padding:0 32px;min-width:0}
+  .wrap{max-width:var(--measure);margin:0 auto}
+
+  /* 封面 */
+  .cover{padding:96px 0 64px;text-align:center}
+  .cover .kicker{font-size:12px;letter-spacing:.34em;color:var(--red);margin-bottom:26px}
+  .cover h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,76px);line-height:1.12;font-weight:600;letter-spacing:.02em}
+  .cover h1 em{font-style:normal;color:var(--red);border-bottom:none}
+  .cover .sub{margin-top:24px;font-size:16px;color:var(--ink2);letter-spacing:.06em}
+  .cover .meta{margin-top:12px;font-size:12px;color:var(--ink3);letter-spacing:.12em}
+  .cover .byline{margin-top:20px;font-size:11.5px;letter-spacing:.2em;color:var(--ink3);
+                 display:inline-block;border-top:1px solid var(--line);padding-top:10px}
+
+  /* 章 */
+  .chap{padding:72px 0 30px;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .chap-head{position:relative;margin-bottom:34px}
+  .chap-no{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--ink3)}
+  .chap h2{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+           line-height:1.24;letter-spacing:.02em;margin:10px 0 0}
+  .chap .q{margin-top:20px;font-size:17px;color:var(--ink2);max-width:760px}
+  .lines3{display:flex;gap:6px;margin-top:18px}
+  .lines3 span{height:4px;flex:1;background:var(--line);border-radius:2px}
+  .lines3 span.on{background:currentColor}
+
+  h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;margin:52px 0 14px;
+     padding-top:6px}
+  h4{font-size:15.5px;font-weight:600;margin:26px 0 8px}
+  p{margin-bottom:16px;max-width:790px}
+  ul,ol{margin:6px 0 20px;padding-left:1.45em;max-width:780px}
+  li{margin-bottom:9px;padding-left:2px}
+  li::marker{color:var(--red)}
+  ul{list-style:none}
+  ul li{position:relative}
+  ul li::before{content:"—";position:absolute;left:-1.45em;color:var(--gold)}
+  .drop::first-letter{font-weight:700;color:var(--red);font-size:1.06em;letter-spacing:0}
+  strong{font-weight:600}
+  i{font-style:italic}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+       background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14.5px;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{font-family:var(--serif);font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  /* 附录第 2 张表（25 个问题索引）：# 与 章 两列短，限定宽度，把空间让给「问题」 */
+  #appendix table:nth-of-type(2) th:first-child,
+  #appendix table:nth-of-type(2) td:first-child{width:3.2em}
+  #appendix table:nth-of-type(2) th:last-child,
+  #appendix table:nth-of-type(2) td:last-child{width:4.5em;white-space:nowrap}
+  em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* 图版 */
+  figure.plate{background:#f6f2e8;border:1px solid var(--line);border-radius:2px;
+               padding:18px 16px 12px;margin:34px 0 30px;color:#1b1a17;break-inside:avoid}
+  figure.plate svg{display:block;width:100%;height:auto}
+  figure.plate figcaption{margin-top:12px;font-size:12.5px;line-height:1.75;color:#6d675c;padding:0 4px}
+  figure.plate figcaption b{color:#a84b2f;font-weight:600}
+
+  /* 引文 */
+  blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold);
+             font-family:var(--serif);font-size:20px;line-height:1.8;color:var(--ink);max-width:740px}
+  blockquote cite{display:block;font-family:var(--sans);font-size:12px;color:var(--ink3);
+                  font-style:normal;margin-top:10px;letter-spacing:.04em}
+
+  /* 边栏 */
+  .aside{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:2px;
+         font-size:14.5px;line-height:1.85;max-width:840px}
+  .aside h4{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;
+            align-items:center;gap:8px}
+  .aside h4::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .aside p{margin-bottom:10px;max-width:none}
+  .aside p:last-child{margin-bottom:0}
+  .aside.cn{border-left:3px solid var(--gold);color:var(--ink2)} .aside.cn h4{color:var(--gold)}
+  .aside.do{border-left:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 5%,transparent)} .aside.do h4{color:var(--teal)}
+  .aside.shadow{border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)} .aside.shadow h4{color:var(--red)}
+  .aside.reply{border-left:3px solid var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent)} .aside.reply h4{color:var(--ink2)}
+  .aside.one{margin:44px 0;padding:22px 26px;border:none;border-top:1px solid var(--ink);
+             border-bottom:1px solid var(--ink);font-family:var(--serif);font-size:18px;line-height:1.8}
+  .aside.one h4{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:8px}
+
+  /* 状态标注：这条结论现在站得稳不稳 */
+  .status{margin:-14px 0 30px;padding:10px 16px 10px 14px;border-left:2px solid var(--ink3);
+          background:color-mix(in srgb,var(--ink3) 6%,transparent);max-width:820px;
+          font-size:13px;line-height:1.8;color:var(--ink3)}
+  .status b{color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-right:8px}
+  .status p{display:inline;margin:0;max-width:none}
+
+  details.deep{margin:26px 0;border:1px dashed var(--line);border-radius:2px;padding:0 18px}
+  details.deep summary{cursor:pointer;padding:12px 0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+  details.deep summary::marker{color:var(--red)}
+  details.deep[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  details.deep .in{padding-bottom:14px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+  details.deep .in p{max-width:none}
+
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px;margin:32px 0;max-width:900px}
+  .person{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--paper)}
+  .person .port{background:#f6f2e8;padding:12px 12px 0}
+  .person .port svg{display:block;width:100%;height:auto}
+  .person .b{padding:12px 14px 16px}
+  .person .nm{font-family:var(--serif);font-size:18px;letter-spacing:.03em;line-height:1.3}
+  .person .en{font-size:10px;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+  .person .yr{font-size:11.5px;color:var(--red);margin-top:5px;letter-spacing:.04em}
+  .person .q{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink2);
+             border-left:2px solid var(--gold);padding-left:9px}
+  .person .q small{display:block;color:var(--ink3);font-size:10px;margin-top:3px}
+  .kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .kw span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:11px;padding:1px 8px}
+
+  .footer{padding:70px 0 90px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:2}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    aside.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px 22px}
+    aside.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px}
+    aside.toc li{margin:0}
+    main{padding:0 22px}
+    .people{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  }
+  @page{size:A4 landscape;margin:13mm 14mm 15mm}
+  @media print{
+    /* 打印强制浅色：深色底会把整本印成黑页 */
+    :root{--paper:#ffffff;--ink:#171613;--ink2:#433e35;--ink3:#6e685b;--line:#d6cfbc;
+          --red:#96412a;--teal:#1b4650;--gold:#9c7a25}
+    html,body{background:#fff}
+    #bar{display:none}
+    /* 目录单独成页，放在正文之前 */
+    .shell{display:flex;flex-direction:column}
+    aside.toc{order:-1;position:static;height:auto;overflow:visible;border-right:0;
+              border-bottom:1px solid var(--line);padding:0 0 8mm;margin-bottom:8mm;
+              page-break-after:always;font-size:10pt;max-width:var(--measure);margin-left:auto;margin-right:auto}
+    aside.toc .bk{font-size:15pt;margin-bottom:4mm}
+    aside.toc ol{display:block;columns:3;column-gap:9mm;margin-top:3mm}
+    aside.toc li{break-inside:avoid;margin-bottom:1.2mm}
+    aside.toc a{line-height:1.28;padding-left:0;border-left:0;font-size:9pt}
+    aside.toc a.sub{font-size:8.6pt;line-height:1.3;padding-left:8pt;margin-top:0}
+    main{order:1;padding:0}
+    body{font-size:10.5pt;line-height:1.75}
+    .wrap{max-width:none}
+    .chap{page-break-before:always}
+    .cover{page-break-after:always;padding:40mm 0 0}
+    figure.plate,.people,.aside,.status,blockquote,details.deep{break-inside:avoid}
+    figure.plate{box-shadow:none;border:1px solid var(--line)}
+    details.deep{display:block}
+    details.deep summary{list-style:none}
+    details.deep .in{display:block}
+    a{color:inherit;text-decoration:none}
+    h2,h3{page-break-after:avoid}
+    p,li{orphans:2;widows:2}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="shell">
+<aside class="toc">
+  <div class="bk">一条河是怎么养活一座城的？<small>给 12 — 15 岁 · 第三十六册 · 地理下卷</small></div>
+  <ol><li><a href="#ch0"><span class="n">序</span>城市为什么长在这里</a></li><li><a class="sub" href="#一-从-自然地理-到-人文地理">一 从「自然地理」到「人文地理」</a></li><li><a class="sub" href="#一-一条河的账本">一 一条河的账本</a></li><li><a class="sub" href="#二-三条线索">二 三条线索</a></li><li><a class="sub" href="#五-本册的读法">五 本册的读法</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch1"><span class="n">一</span>选址的逻辑</a></li><li><a class="sub" href="#一-第一把尺-水">一 第一把尺：水</a></li><li><a class="sub" href="#二-第二把尺-路">二 第二把尺：路</a></li><li><a class="sub" href="#三-第三把尺-资源与险">三 第三把尺：资源与险</a></li><li><a class="sub" href="#四-城址的-搬家史">四 城址的「搬家史」</a></li><li><a class="sub" href="#五-城址的-身份证">五 城址的「身份证」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch2"><span class="n">二</span>田野与市场</a></li><li><a class="sub" href="#一-区位论的基本盘">一 区位论的基本盘</a></li><li><a class="sub" href="#二-圈的现实修正">二 圈的现实修正</a></li><li><a class="sub" href="#三-从农圈到城圈">三 从农圈到城圈</a></li><li><a class="sub" href="#四-胡焕庸线-人口分布的-国界线">四 胡焕庸线：人口分布的「国界线」</a></li><li><a class="sub" href="#五-竞价游戏-课堂版">五 竞价游戏：课堂版</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch3"><span class="n">三</span>交通改写地理</a></li><li><a class="sub" href="#一-运费的-折叠术">一 运费的「折叠术」</a></li><li><a class="sub" href="#二-枢纽的逻辑">二 枢纽的逻辑</a></li><li><a class="sub" href="#三-扩散-新事物怎么在地图上跑">三 扩散：新事物怎么在地图上跑</a></li><li><a class="sub" href="#四-时空收敛-世界变-小-了吗">四 时空收敛：世界变「小」了吗</a></li><li><a class="sub" href="#五-一张-折叠地图">五 一张「折叠地图」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch4"><span class="n">四</span>资源城市的一生</a></li><li><a class="sub" href="#一-春天-发现与涌入">一 春天：发现与涌入</a></li><li><a class="sub" href="#二-夏天-繁荣的结构">二 夏天：繁荣的结构</a></li><li><a class="sub" href="#三-秋天-见顶的时刻">三 秋天：见顶的时刻</a></li><li><a class="sub" href="#四-冬天-转型或衰落">四 冬天：转型或衰落</a></li><li><a class="sub" href="#五-给资源城市-体检">五 给资源城市「体检」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch5"><span class="n">五</span>人口的流动</a></li><li><a class="sub" href="#一-推与拉-迁移的第一模型">一 推与拉：迁移的第一模型</a></li><li><a class="sub" href="#二-城市化-人类最大的迁徙">二 城市化：人类最大的迁徙</a></li><li><a class="sub" href="#三-城市化进程的-S-曲线">三 城市化进程的 S 曲线</a></li><li><a class="sub" href="#四-流动的-新地图">四 流动的「新地图」</a></li><li><a class="sub" href="#五-迁移决策的-清单">五 迁移决策的「清单」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch6"><span class="n">六</span>灾害与选址</a></li><li><a class="sub" href="#一-为什么明知有险还住">一 为什么明知有险还住</a></li><li><a class="sub" href="#二-与灾害共处的技术史">二 与灾害共处的技术史</a></li><li><a class="sub" href="#三-风险的-不公平分布">三 风险的「不公平分布」</a></li><li><a class="sub" href="#四-预警与-最后一公里">四 预警与「最后一公里」</a></li><li><a class="sub" href="#五-灾害史的-教科书">五 灾害史的「教科书」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch7"><span class="n">七</span>边界与区域</a></li><li><a class="sub" href="#一-边界的种类">一 边界的种类</a></li><li><a class="sub" href="#二-中心地-城镇的层级">二 中心地：城镇的层级</a></li><li><a class="sub" href="#三-区域-给大地-分块研究">三 区域：给大地「分块研究」</a></li><li><a class="sub" href="#四-都市圈-边界让位于流">四 都市圈：边界让位于流</a></li><li><a class="sub" href="#五-你身边的-边界地图">五 你身边的「边界地图」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch8"><span class="n">八</span>地图与观念</a></li><li><a class="sub" href="#一-投影-不可避免的取舍">一 投影：不可避免的取舍</a></li><li><a class="sub" href="#二-制图史-观念的演化">二 制图史：观念的演化</a></li><li><a class="sub" href="#三-地图会-说谎">三 地图会「说谎」</a></li><li><a class="sub" href="#四-从-看图-到-用图">四 从「看图」到「用图」</a></li><li><a class="sub" href="#五-给自己画一张-观念地图">五 给自己画一张「观念地图」</a></li><li><a class="sub" href="#六-要点复盘">六 要点复盘</a></li><li><a class="sub" href="#三个常见误解">三个常见误解</a></li><li><a class="sub" href="#一句话">一句话</a></li><li><a href="#ch9"><span class="n">尾</span>地理下不给「位置」，给「关系」</a></li><li><a class="sub" href="#一-三个可以带走的判断">一 三个可以带走的判断</a></li><li><a class="sub" href="#二-一分钟收束全书">二 一分钟收束全书</a></li><li><a class="sub" href="#三-与上一册合读-完整的地理学">三 与上一册合读：完整的地理学</a></li><li><a class="sub" href="#四-这本书也有立场">四 这本书也有立场</a></li><li><a href="#ch10"><span class="n">附</span>年表 · 25 问 · 25 术语 · 区位对照 · 城市生长对照</a></li><li><a class="sub" href="#一-三十个节点-从货殖列传到都市圈">一 三十个节点：从货殖列传到都市圈</a></li><li><a class="sub" href="#二-25-问-这一册的自测题">二 25 问：这一册的自测题</a></li><li><a class="sub" href="#三-25-术语">三 25 术语</a></li><li><a class="sub" href="#四-区位对照-农业-vs-工业-vs-城市">四 区位对照（农业 vs 工业 vs 城市）</a></li><li><a class="sub" href="#五-城市生长对照">五 城市生长对照</a></li><li><a class="sub" href="#六-想继续读的">六 想继续读的</a></li><li><a class="sub" href="#七-这本书怎么用">七 这本书怎么用</a></li></ol>
+</aside>
+<main>
+<div class="wrap">
+<div class="cover"><div class="kicker">给 12 — 15 岁</div><h1>一条河<br><em>怎么养活一座城？</em></h1><div class="sub">从渡口选址到城市层级 · 25 个关于「人文地理」的问题</div><div class="meta">第三十六册 · 地理下卷 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条区位线</div><div class="byline">作者 kimmking　·　版本 20261213-v1</div></div><section class="chap" id="ch0"><div class="chap-head" style="margin-top:8px"><div class="chap-no">序</div><h2>城市为什么长在这里</h2><p class="q">渡口、山口、河口——位置的前世决定今生</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">打开任何一张人口地图，把灯光调暗——你会看到星星点点的亮斑。</p>
+<p>亮斑不是均匀撒的：有的地方密得连成一片，有的地方一望无际的黑。<strong>几百座大城市，挤在地球上很小的一串位置里：河口、海湾、山口、大道的交叉点。</strong></p>
+<p><strong>为什么偏偏是这里？</strong> 把每一座城的历史翻开，答案都会落回同一条逻辑：<strong>人类把家安在「路好走、水好取、货好换」的地方</strong>——位置的前世，决定城市的今生。</p>
+<figure class="plate"><!-- MISSING f3501 --><figcaption>全书一条线：选址 → 田野 → 交通 → 资源 → 流动 → 灾害 → 边界 → 观念——人文地理的八问。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-从-自然地理-到-人文地理">一 从「自然地理」到「人文地理」</h3>
+<p>上一册拆完了大自然的机器：阳光、风、水、海洋、大地——<strong>它们画出地表的「底稿」</strong>。</p>
+<p>这一册换主角：<strong>把人放回地图</strong>。同样一张底稿，人类在上面做了三件事——<strong>选位置（住哪）、排活动（种什么造什么运什么）、画边界（谁管哪段）</strong>——这三件事合起来，叫<strong>人文地理</strong>。</p>
+<p><strong>两册之间有一条铁律：底稿不改，但人类可以在底稿上「加戏」</strong>——沙漠里打出绿洲，海洋上铺出航线，高山里凿出隧道。<strong>自然的约束一直都在，人的选择决定了约束内的哪一种可能被实现</strong>。</p>
+<figure class="plate"><!-- MISSING f3502 --><figcaption>底稿与加戏：自然画出约束（灰），人类在约束里做出选择（彩）——人文地理研究的就是这幅「合作画」。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<h3 id="一-一条河的账本">一 一条河的账本</h3>
+<p>全书书名是一道题：<strong>一条河是怎么养活一座城的？</strong></p>
+<p>把这条河的「服务清单」列出来，你就拿到了人文地理的目录：<strong>水（饮用、灌溉、航运）、河口（贸易的接口）、冲击平原（田与城的场地）、渔产（最早的蛋白质）</strong>——但河也会「收费」：<strong>洪水、改道、泥沙淤积</strong>。</p>
+<p><strong>一座沿河城市的全部历史，就是在这本账上收支</strong>：享受服务、支付代价、抢占有利位置、修建设施改变账目——<strong>本册八章，就是这本账的八个栏目</strong>。</p>
+<h3 id="二-三条线索">二 三条线索</h3>
+<p><strong>🟥 址</strong>：选址的逻辑——为什么偏偏在这里——<strong>区位是第一章的词</strong>。</p>
+<p><strong>🟦 流</strong>：流动的秩序——人、货、车的移动怎么组织空间——<strong>「流」是城市的血液</strong>。</p>
+<p><strong>🟨 界</strong>：边界与观念——看不见的线怎么切分地面——<strong>界是人对空间的主张</strong>。</p>
+<p>三条线不是并列的：<strong>址生出流，流催生界，界又反过来改写址</strong>——<strong>一个循环，转了几千年</strong>。读每一章时留意它们怎么互相催生——<strong>这才是人文地理的动态</strong>。</p>
+<h3 id="五-本册的读法">五 本册的读法</h3>
+<p>两条读法，各有收获。</p>
+<p><strong>顺着读</strong>：跟着「一座城的成长史」走——选址、种地、通路、长大、迁人、防灾、划界、画图——八章就是城市的八个成长阶段——读完你「养育」过一座城。</p>
+<p><strong>问题驱动读</strong>：带着具体问题来——为什么我的城市在这里？为什么小城没有三甲医院？为什么高铁通了我家乡人却走更多？——每个问题指向一章——读完问题就解了。</p>
+<p><strong>与上一册对照读</strong>：地理上给底稿，本册看选择——两册对照，人地关系才完整。</p>
+<aside class="status"><b>这一册的边界</b><p>本册讲人文地理的机制与历史脉络，不涉及任何领土边界争议；城市与区域案例均为历史或公开数据案例；发展议题只讲机制与学说史，不评价现行政策；「截至写作时的通行做法」均带时点标注。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p><strong>「城市是随便长出来的。」</strong> 城市的位置几乎都有硬理由——水、路、资源、防御——<strong>「随便」感来自理由早已退到历史背后</strong>。追到建城那一年，理由都会现形。</p>
+<p><strong>「地理决定论：位置定一切。」</strong> 位置给的是「选项集」，不是答案——<strong>同一条河口的两个城市，可以走出完全不同的命运</strong>（制度、人、运气都参与）——<strong>约束与选择并重，是本册的方法论</strong>。</p>
+<p><strong>「选择」还有一层意思</strong>：<strong>你的观察与提问也是选择</strong>——同一座城市，旅游者看景点、商人看客流、地理学者看结构——<strong>本册训练的是第三种眼光</strong>——<strong>学会之后，你获得的是一座「永不关门的展览馆」</strong>。</p>
+<p><strong>「人文地理就是记地名特产。」</strong> 记录是材料，解释才是学问——<strong>本册要给你的是「为什么偏偏在这里」的推理工具</strong>。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>位置的前世决定城市的今生：自然给选项，人类做选择，历史记账本。 <strong>用法提示</strong>：读完任何一座城市的历史，都试着替它填一张「区位账单」——水、路、资源、边界——<strong>四栏填完，城市性格立现</strong>。 <strong>进阶提示</strong>：账单还可以加第五栏——「未来约束」：气候变化、技术更替——<strong>今天的选址逻辑，明天可能换页</strong>。</p></aside>
+<p>出发前的最后一个练习：<strong>选一座你熟悉的城市，今晚就试着回答「它为什么在这里」</strong>——答不全没关系——带着这个没答完的问题进入八章——八章就是八份答题材料——读完合书再答一次——两次答案的差距，就是你在这册学到的全部。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="胡焕庸 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">胡焕庸</div><div class="en">HU HUANYONG</div><div class="yr">1901 — 1998</div><div class="q">「一条线分人口：东西两侧，密疏两个世界。」<small>1935 瑷珲—腾冲线</small></div><div class="kw"><span>人口分界</span><span>胡焕庸线</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="维达尔·白兰士 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">维达尔·白兰士</div><div class="en">VIDAL DE LA BLACHE</div><div class="yr">1845 — 1918</div><div class="q">「可能论：环境给选项，人来选答案。」<small>法国学派</small></div><div class="kw"><span>可能论</span><span>区域</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="段义孚 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">段义孚</div><div class="en">YI-FU TUAN</div><div class="yr">1930 — 2022</div><div class="q">「空间变成地方：人的情感才是地理的底色。」<small>人文主义地理学</small></div><div class="kw"><span>地方感</span><span>恋地</span></div></div></div></div>
+<p>下一章进入第一章：把选址的逻辑一条条摊开——城市的第一块地基是怎么打下的？</p></section>
+<section class="chap" id="ch1"><div class="chap-head"><div class="chap-no">一</div><h2>选址的逻辑</h2><p class="q">水、路、资源——三样东西决定第一批定居点</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">考古学家在世界各地挖出最早的城址，发现它们几乎都站在同一类地方：<strong>河边、泉边、两河交汇处、山海的接口</strong>。</p>
+<p><strong>不是巧合，是账</strong>。一座城每天要喝的水、要吃的粮、要走的路、要防的敌——<strong>每一样都指向固定的候选位置</strong>。选址的逻辑，是人文地理的第一课。</p>
+<figure class="plate"><!-- MISSING f3503 --><figcaption>选址的三把尺：水（生存底线）、路（对外接口）、险（防御成本）——三尺同高之处，城市长出来。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-第一把尺-水">一 第一把尺：水</h3>
+<p><strong>水是定居的硬约束</strong>——一天离开水，人就会渴死；一季离开水，庄稼就会枯死。</p>
+<p><strong>候选位置因此高度可预测</strong>：<strong>河流沿岸（取水近）、泉眼与绿洲（沙漠里的锚）、湖泊与地下水的出露处</strong>。<strong>世界四大古文明——两河、埃及、印度河、黄河——全部长在大河沿岸</strong>，不是古人的巧合，是水的账。</p>
+<p><strong>水的「质量」也在账里</strong>：饮水要淡水，航运要水深，灌溉要引流方便——<strong>同一条河，不同河段的「水质账」不同</strong>，城市扎堆的河段，常常是「水量大 + 水位稳 + 支流汇口」的三优段。</p>
+<h3 id="二-第二把尺-路">二 第二把尺：路</h3>
+<p><strong>城市不是孤岛，它是网络的节点</strong>——路决定它能跟谁做生意、跟谁交换消息。</p>
+<p><strong>古代的「路」主要靠水</strong>：海运、河运是最便宜的运输方式——<strong>河口与海湾因此成了天然的「接口城市」</strong>：河船在此卸货换海船，海船在此补给再出发。<strong>今天世界最大的城市群，多数仍是当年的河口港</strong>——路的优势，几千年没变过本质。</p>
+<p><strong>陆路的关键位置是「山口」与「渡口」</strong>：山脉是屏障，山口是唯一的门户——<strong>扼守山口的关城，商业与军事价值双高</strong>。<strong>平原上的十字路口</strong>也会长出城市——<strong>它们是物流的「换乘站」</strong>。</p>
+<h3 id="三-第三把尺-资源与险">三 第三把尺：资源与险</h3>
+<p><strong>资源型选址</strong>：矿脉、盐井、渔场——<strong>「有东西可拿」的地方会长出矿镇、盐城、渔港</strong>（第四章专门讲它们的一生）。</p>
+<p><strong>防御型选址</strong>：居高临下的丘陵、背山面水的地势、易守难攻的隘口——<strong>古代城市的「险」优先级极高</strong>——城墙选在山脊，码头选在河湾，<strong>防御的账本与商业的账本常常重叠</strong>。</p>
+<p><strong>三把尺一起用</strong>：把水、路、资源、险四层地图叠在一起——<strong>重叠分数最高的地方，就是历史上真实出现的城址</strong>。<strong>这套「叠图选址法」今天仍是城市规划与选址分析的基本功</strong>——工具从绢与纸换成了卫星与数据库，逻辑一模一样。</p>
+<figure class="plate"><!-- MISSING f3504 --><figcaption>城址的家谱：把一座城的历史翻开，水、路、资源、险的理由都会现形。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><!-- MISSING f3505 --><figcaption>从「不得不」到「可选择」：技术每放宽一步约束，选址的自由就多一分。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<figure class="plate"><!-- MISSING f3506 --><figcaption>叠图选址法：把水、路、资源、险四层透明图叠起来——高分处就是城址。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="四-城址的-搬家史">四 城址的「搬家史」</h3>
+<p><strong>城址不是一次定终身</strong>——河流改道、港口淤积、资源枯竭、战火毁城，都会让城市搬家或衰落。</p>
+<p><strong>搬家史的教科书案例</strong>：因河道改移，一些古渡口城市从繁荣到萧条——<strong>「河死了，城跟着死」</strong>；港口淤积让某些千年商港让位于深水新港——<strong>「船变大了，港就得搬家」</strong>。<strong>城址的兴衰史，就是水路与资源变迁的编年史</strong>——<strong>读懂一条河的脾气，才能读懂沿河城市的家谱</strong>。</p>
+<p><strong>「搬家」还有一个方向性规律</strong>：技术进步让人类的选址从「不得不」走向「可以选择」——<strong>打井技术让城市离开河岸，铁路让内陆崛起，空调让炎热地带可以居住</strong>——<strong>每一项技术，都在放宽自然约束</strong>——<strong>约束放宽不等于消失</strong>：水与能源的新账本，只是换了页码。</p>
+<h3 id="五-城址的-身份证">五 城址的「身份证」</h3>
+<p>给任何一座城办一张身份证，栏位是现成的。</p>
+<p><strong>基本栏</strong>：建城时间、最初名称、建城者。<strong>水栏</strong>：水源是什么（河、泉、井）、取水难度、洪水记录。<strong>路栏</strong>：当年靠什么连接外界（漕运、驿道、铁路）、今天的交通地位。<strong>资源栏</strong>：当初因什么而聚（盐、矿、粮、商）。<strong>险栏</strong>：地形防御、灾害史。</p>
+<p><strong>五栏填完，这座城的「出身」一目了然</strong>：哪些优势至今仍在吃利息，哪些约束至今仍在付成本——<strong>身份证是本章送你的第一个工具</strong>——<strong>用它读城，比读一百篇旅游攻略更快看懂一座城</strong>。</p>
+<details class="deep"><summary>深水区：区位是「点」还是「关系」</summary><div class="in"><p>初学者常把区位理解为一个「坐标点」——<strong>纬度经度一标，区位就定了</strong>。但区位论的真正含义是<strong>关系</strong>：<strong>一个地方的价值，取决于它与别处的连接</strong>。</p>
+<p>一座城是「港口」，意味着它连接着海与内陆；是「枢纽」，意味着它是多条线路的中转。<strong>拿掉连接，区位清零</strong>——把一条铁路改道，曾经的枢纽就变「过路站」；把河口淤死，港口就变成「普通河岸」。</p>
+<p><strong>区位的这一层含义，是全书最重要的观念升级</strong>：<strong>位置本身没有价值，位置之间的关系才有</strong>——这也是为什么「交通改写地理」（第三章）如此深刻：<strong>它改的不是地面，是关系</strong>。 <strong>先信模型找秩序，再找偏差读人心——这段话值得抄在扉页——本册所有理论（区位、扩散、推拉）都该这样读。</strong> <strong>「人的因素」还有一个名字叫「路径依赖」</strong>——<strong>早期的选址决定，会通过基础设施、产业聚集、社会网络自我强化</strong>——<strong>即使原始约束消失，城市也不会搬家</strong>——<strong>「锁定」是区位史最深刻的现象之一——它解释了为什么改选址比建新城难得多</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、四层叠图</strong>——水、路、资源、险——选址的全部硬约束。</p>
+<p><strong>二、区位是关系</strong>——坐标无价值，连接有价值——拿掉连接，区位清零。</p>
+<p><strong>三、技术放宽约束</strong>——打井、铁路、空调——每一项都在改写选址账本——约束放宽，不等于消失。</p>
+<p>本章与上一册的关系值得一提：水栏与险栏的机制，全部来自上一册——河流脾气、灾害分布——两册的知识在这里咬合——这就是「底稿」与「选择」的第一次握手。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲选址的一般逻辑，不评价任何具体城市的规划得失；古代案例为公开考古与史料共识；技术放宽约束的论述不涉及具体工程决策。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都把「决定」想得太简单——<strong>选址是动态的、多因的、有历史的</strong>。</p>
+<p><strong>「有水就能长出大城市。」</strong> 水只是入场券——<strong>还要看路与资源的账</strong>；世界河岸漫长，长出大城的河段屈指可数——<strong>三尺同高才是命门</strong>。</p>
+<p><strong>「现代城市不再依赖区位。」</strong> 技术放宽了约束，但没有取消——<strong>数据中心挑电价与气候，金融中心挑时区与制度</strong>——<strong>区位的账本换了科目，没换账本</strong>。</p>
+<p><strong>「古人对选址是『碰运气』。」</strong> 相反——<strong>古代择址的实践经验极丰富</strong>：观水文、察地脉、相土尝水——<strong>经验里全是今天才能讲清的机制</strong>。</p>
+<p>三条误解的共同盲区是「把选址当一次性决定」——选址是持续的过程：城市在长大、在调整、在重选——选址的学问要按「动态」读。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>选址是四层图的叠法：水是底线，路是接口，资源是筹码，险是成本——高分处就是城。 <strong>用法提示</strong>：给任何一座城市画「区位账单」，先分「建城时」与「现在」两栏——<strong>两栏的差异，就是一部城市史</strong>。 <strong>进阶提示</strong>：对比同城的两条河岸——为什么一边繁华一边冷清——<strong>同一座城内部，选址逻辑照样在起作用</strong>。</p></aside>
+<p>一个边界案例：<strong>建在岛上的城市</strong>——威尼斯没有传统淡水河，靠蓄雨、船运淡水、盐业与海运立城——水约束被贸易破解——「三把尺」在特殊环境下会重新配权——没有万能公式，只有因地制宜的账。</p>
+<p>本章的收束练习：<strong>给家乡办一张五栏身份证</strong>——水、路、资源、险、未来——查资料填实——填完你会对家乡重新认识一次——这就是地理学的第一份礼物：把熟悉的地方变成可解释的地方。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="侯仁之 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">侯仁之</div><div class="en">HOU RENZHI</div><div class="yr">1911 — 2013</div><div class="q">「历史地理学：从沿革考证走向地理学的解释。」<small>历史地理学</small></div><div class="kw"><span>历史地理</span><span>城市起源</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="顾祖禹 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">顾祖禹</div><div class="en">GU ZUYU</div><div class="yr">1631 — 1692</div><div class="q">「读史方舆纪要：兵事地理合一的巨著。」<small>方舆纪要</small></div><div class="kw"><span>军事地理</span><span>沿革</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="苏尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">苏尔</div><div class="en">C SAUER</div><div class="yr">1889 — 1975</div><div class="q">「文化景观：大地上的每一处模样，都有人的手笔。」<small>景观形态学</small></div><div class="kw"><span>文化景观</span><span>起源</span></div></div></div></div>
+<p>下一章把镜头从城移到田：离城远近，决定地里种什么——农业区位的账怎么算？</p></section>
+<section class="chap" id="ch2"><div class="chap-head"><div class="chap-no">二</div><h2>田野与市场</h2><p class="q">离城远近决定地里种什么——农业区位的账</p><div class="lines3" style="color:var(--teal)"><span class=""></span><span class="on"></span><span class=""></span></div></div><p class="drop">十九世纪初，一位德国庄园主在账本上算了一道看似简单的题：<strong>他的庄园离城几十公里，种什么最划算？</strong></p>
+<p>他把运输成本、地租、市场价一层层代入，画出了著名的同心圆：<strong>鲜奶蔬菜贴城，薪柴略远，谷物更远，牧地最外</strong>——<strong>离城的远近，决定地里种什么</strong>。</p>
+<p><strong>这就是农业区位论的开山之作</strong>——也是「把地理算成经济账」的第一份完整作业。</p>
+<figure class="plate"><!-- MISSING f3507 --><figcaption>杜能圈：鲜奶蔬菜 → 薪柴 → 谷物 → 牧地——离城越近，越种「娇贵」的作物。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-区位论的基本盘">一 区位论的基本盘</h3>
+<p><strong>区位论回答一个问题：同样的钱与地，做什么最划算？</strong></p>
+<p><strong>公式很朴素</strong>：<strong>利润 = 卖价 − 生产成本 − 运费</strong>。<strong>三项里最「地理」的是运费</strong>——它随距离变化；<strong>卖价与成本由技术与市场定</strong>。<strong>运费把「距离」变成了经济变量</strong>——<strong>这就是区位的灵魂</strong>。</p>
+<p><strong>杜能的同心圆从公式里长出来</strong>：产品越不耐运输（鲜奶易腐、蔬菜压秤），越要贴着市场种；<strong>耐储运、单价低的作物，可以承受远距离运费</strong>——<strong>圈的次序，是易腐性与经济性的排序</strong>。</p>
+<h3 id="二-圈的现实修正">二 圈的现实修正</h3>
+<p><strong>真实的田野不会正好是同心圆</strong>——理论要过三道现实修正：</p>
+<p><strong>地形修正</strong>：道路差的方向，圈会被「拉长」——<strong>运费在陆上比水上贵，河岸的圈顺河伸展</strong>。<strong>土壤修正</strong>：肥力不同的地块，租金不同——<strong>好地的圈会「凸出」</strong>。<strong>市场修正</strong>：多城竞争时，各城的圈互相挤压——<strong>圈与圈之间出现「分水岭」</strong>。</p>
+<p><strong>三道修正的共同精神：理论给骨架，现实加肉</strong>——<strong>骨架让思考有序，修正让预测落地</strong>。这也是区位论一百多年长盛不衰的原因：<strong>它简单到人人可算，又弹性到处处可用</strong>。</p>
+<h3 id="三-从农圈到城圈">三 从农圈到城圈</h3>
+<p><strong>同样的逻辑搬到城市内部</strong>——城市土地利用的圈层：</p>
+<p><strong>市中心</strong>：可达性最高，地租最贵——<strong>只有「利润率最高」的用途付得起</strong>：商业、金融——<strong>中心永远是「最会花钱的用途」的天下</strong>。<strong>中环</strong>：住宅、一般商业。<strong>外围</strong>：工业、仓储、农业——<strong>越靠外，越「耐得了便宜地价」</strong>。</p>
+<p><strong>「地租竞价」是城市圈层的引擎</strong>：<strong>每一种用途都在出价，价高者得</strong>——<strong>城市空间的秩序，是无数笔竞价的总和</strong>。<strong>这套竞价逻辑与杜能农圈完全同构</strong>——<strong>从田到城，一本账</strong>。</p>
+<figure class="plate"><!-- MISSING f3508 --><figcaption>从农圈到城圈：同样的竞价逻辑，不同的出价者——从田到城，一本账。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><!-- MISSING f3509 --><figcaption>胡焕庸线：东西两侧的密与疏——自然的底稿与历史的进程合画的线。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<figure class="plate"><!-- MISSING f3510 --><figcaption>地租竞价：各用途都在出价，价高者得——城市圈层是竞价的总和。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="四-胡焕庸线-人口分布的-国界线">四 胡焕庸线：人口分布的「国界线」</h3>
+<p><strong>一九三五年，一位中国地理学家在地图上画了一条线：从黑龙江瑷珲到云南腾冲</strong>——<strong>线东南，国土四成多，人口九成多；线西北，国土一半多，人口不足一成</strong>。</p>
+<p><strong>这条线的惊人之处在于「稳定」</strong>：近一个世纪过去，两侧的人口比例几乎没变——<strong>它画出了中国人口分布的深层结构</strong>：东南侧是季风湿润区 + 平原丘陵 + 千年农耕的积累；西北侧是干旱高寒 + 草原绿洲——<strong>自然的底稿（上一册）与历史的进程（本册）合力画出了这条线</strong>。</p>
+<p><strong>胡焕庸线的存在提醒我们</strong>：<strong>人口分布不是「随便分布」，它有结构、有成因、有顽固性</strong>——<strong>任何「改变分布」的政策，都是在与这条线背后的机制对话</strong>——<strong>读懂线，才能动线</strong>。</p>
+<h3 id="五-竞价游戏-课堂版">五 竞价游戏：课堂版</h3>
+<p>地租竞价可以变成一个课堂游戏。</p>
+<p><strong>道具</strong>：一条街，五个地块（从市中心到郊外）。<strong>玩家</strong>：四类用途——奢侈品店、超市、工厂、农田。<strong>规则</strong>：每轮从市中心开始，各用途按「利润能力」出价，价高者得地块。</p>
+<p><strong>玩三轮，结论自动浮现</strong>：奢侈品店抢下市中心；超市退居次环；工厂要大场地与便宜地价，落在近郊；农田「出价最低」——被挤到最外——<strong>每一轮的分配结果，就是杜能与阿隆索理论的现场重演</strong>。</p>
+<p><strong>游戏的深意</strong>：城市空间的秩序不是谁安排的，是<strong>无数次出价的涌现结果</strong>——<strong>理解了竞价，就理解了为什么城市长成现在这个样子</strong>。</p>
+<details class="deep"><summary>深水区：区位论的「理性人」假设</summary><div class="in"><p>区位论假定决策者理性：<strong>利润最大化的计算，人人都会做</strong>。但现实里，决策还受信息、习惯、风险偏好与社会关系影响——<strong>有人守着低效的田地，因为祖辈都在这里；有人选厂址，只因为离家近</strong>。</p>
+<p><strong>行为地理学的修正</strong>：<strong>人不是计算器，是「满意就好」的决策者</strong>——他们收集有限信息、走习惯路径、被情感牵动——<strong>区位决策是「有限理性」的产物</strong>。</p>
+<p><strong>但这不是区位论的失败</strong>：<strong>作为「基准模型」，它告诉你「如果人人理性，格局应该怎样」</strong>——<strong>实际格局与基准的偏差，恰恰标出了「人的因素」在哪里起作用</strong>。<strong>模型是尺子，偏差是故事</strong>——两样合起来，才是完整的人文地理。 <strong>读结构的人不轻许「移山」，但知道在哪里「点灯」——西部城市的崛起，正是「点灯」的成功案例——线未动，点亮了。</strong> <strong>「基准—偏差」的读法还能升级</strong>：<strong>偏差的大小与方向本身就是数据</strong>——<strong>偏差集中在哪类人、哪类地、哪类年代，集中处就是「未写进模型的变量」的藏身处</strong>——<strong>好的研究者见到偏差会兴奋，因为那是新发现的入口</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、运费公式</strong>——利润 = 卖价 − 成本 − 运费——距离从此可算。</p>
+<p><strong>二、竞价引擎</strong>——城市圈层是出价的总和——中心是动态的冠军。</p>
+<p><strong>三、胡焕庸线</strong>——分布有结构、有韧性——点可以亮，面难以改。</p>
+<p>本章的方法论礼物是「把地理算成账」——这个思维此后贯穿全书：交通算时间账、迁移算清单账、灾害算风险账——区位论是所有「空间账本」的祖师爷。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲农业与城市区位论的机制，不评价任何现行土地政策；胡焕庸线只讲分布事实与成因框架；「截至写作时的通行做法」为公开统计口径。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都关于「谁来决定」——<strong>理论给秩序，人给偏差——两样都在起作用</strong>。</p>
+<p><strong>「种什么由土壤说了算。」</strong> 土壤是约束，市场与运费才是指挥棒——<strong>同样的好地，离城远近不同，种的东西完全不同</strong>。</p>
+<p><strong>「城市中心一定最繁华。」</strong> 繁华是「用途出价」的结果，不是位置的天赋——<strong>产业转移、交通变化都能让中心迁移</strong>——<strong>中心是动态的冠军，不是永久的地标</strong>。</p>
+<p><strong>「人口分布可以按政策随意调。」</strong> 分布背后是自然底稿与千年进程——<strong>政策能移人，难移结构</strong>——<strong>任何调分布的方案，都要先读懂线的成因</strong>。</p>
+<p>三条误解的共同盲区是「把理论当铁律」——区位论是基准不是判决——基准给秩序，偏差给故事——两样合起来才算读懂。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>利润 = 卖价 − 成本 − 运费：运费把距离变成变量，圈层把距离变成地图。 <strong>用法提示</strong>：看任何产业园、新城区，先问三个问题——<strong>运费账、地租账、出价者是谁</strong>——<strong>三问答完，成败预判有了七成</strong>。 <strong>进阶提示</strong>：剩下三成看「执行」——同样的区位账，不同团队做出不同结果——<strong>地理给骨架，人来填血肉</strong>。</p></aside>
+<p>一个边界案例：<strong>城中的农田</strong>——东京的「生产绿地」在高地价中坚持种菜——政策锁定与传承意愿让它「违反」竞价规律——理论的例外，往往标出制度与文化的力量。</p>
+<p>本章的收束练习：<strong>沿你家附近的主街走一遍</strong>——记录每家店的类型与位置——回来对照本章的圈层与竞价逻辑——你会发现一条街就是一部微观区位论——理论离你只有一条街的距离。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="杜能 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">杜能</div><div class="en">J H VON THÜNEN</div><div class="yr">1783 — 1850</div><div class="q">「同心圆的农圈：离城的远近，决定地里种什么。」<small>1826 孤立国</small></div><div class="kw"><span>农业区位</span><span>同心圆</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="徐光启 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">徐光启</div><div class="en">XU GUANGQI</div><div class="yr">1562 — 1633</div><div class="q">「农政全书：把农事当工程来算的先行者。」<small>农政全书</small></div><div class="kw"><span>农政</span><span>农事</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="廖什 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">廖什</div><div class="en">A LÖSCH</div><div class="yr">1906 — 1945</div><div class="q">「市场区是六边形：需求决定网络的疏密。」<small>1940 经济区位</small></div><div class="kw"><span>市场区</span><span>网络</span></div></div></div></div>
+<p>下一章看「流」的主角登场：交通每一次提速，都重画一次地图。</p></section>
+<section class="chap" id="ch3"><div class="chap-head"><div class="chap-no">三</div><h2>交通改写地理</h2><p class="q">运河、铁路、航线：每次提速都重画一次地图</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">运河开通那年，一座内陆小城突然「到了海边」——船队从它门口直达远洋；铁路通车那年，另一座驿站小城一夜之间变得「偏远」——快车不再停靠。</p>
+<p><strong>两座城都没挪动一寸，命运却彻底改写</strong>——<strong>交通改写的不是地面，是「关系」</strong>。</p>
+<figure class="plate"><!-- MISSING f3511 --><figcaption>交通革命的四棒：水运 → 铁路 → 公路与航空 → 数据网络——每一棒都重画「远近」。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-运费的-折叠术">一 运费的「折叠术」</h3>
+<p><strong>交通技术的本质，是「折叠空间」</strong>：<strong>把两地的「有效距离」缩短</strong>。</p>
+<p><strong>水运时代</strong>：运费最低、速度最慢——<strong>城市必须贴着水</strong>——<strong>沿河沿海的带状繁荣</strong>。<strong>铁路时代</strong>：运费降、速度升——<strong>内陆第一次可以大规模外运</strong>——<strong>铁路枢纽城市崛起，驿站小城衰落</strong>——<strong>「沿线」成了新的黄金位置</strong>。<strong>公路与航空</strong>：灵活性大增——<strong>「门到门」让分散布局成为可能</strong>——<strong>城市不再必须一字排开</strong>。<strong>数据网络</strong>：把「信息距离」折叠到零——<strong>远程协作、电商物流重写商业区位</strong>——<strong>「数据线的位置」成为新地图上的新笔迹</strong>。</p>
+<p><strong>每一棒都有赢家输家</strong>：<strong>赢家是「在新网络上占据节点」的地方，输家是「旧网络的节点」</strong>——<strong>交通革命是一场「关系的大洗牌」</strong>。</p>
+<h3 id="二-枢纽的逻辑">二 枢纽的逻辑</h3>
+<p><strong>枢纽城市的价值 = 它在网络中的连接数与不可替代性</strong>。</p>
+<p><strong>枢纽不是越大越好</strong>：<strong>小枢纽若独一无二，价值惊人</strong>（唯一的山口关城）；<strong>大枢纽若可替代，价值平平</strong>（旁边多修一条平行高速，车流立减）。<strong>「不可替代性」是枢纽的灵魂</strong>——<strong>它由地形、制度、历史共同铸成</strong>。</p>
+<p><strong>枢纽还会「寄生」新枢纽</strong>：物流枢纽带动金融，金融带动总部——<strong>节点升级链条</strong>。<strong>看懂一座城市的产业史，常常就是看懂它「在网络里站了什么位置、怎么升级」</strong>——<strong>枢纽地位是城市的「社交名片」</strong>。</p>
+<figure class="plate"><!-- MISSING f3512 --><figcaption>枢纽升级链：物流带动金融，金融带动总部——节点的「升级梯」。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><!-- MISSING f3513 --><figcaption>扩散的门槛：成本越高扩散越慢，收益越明显扩散越快——每代新技术的普及曲线。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<h3 id="三-扩散-新事物怎么在地图上跑">三 扩散：新事物怎么在地图上跑</h3>
+<p><strong>任何新事物——技术、店铺、流行语——都在地图上「跑」</strong>：<strong>扩散理论</strong>把它的路线画出来。</p>
+<p><strong>扩散的基本形状</strong>：<strong>从中心向外的波纹</strong>——<strong>近处先受影响，远处后到</strong>——<strong>但传播沿「关系线」走，不只按直线距离</strong>：<strong>同乡网络、行业圈子、交通干线，都是扩散的「高速公路」</strong>。</p>
+<p><strong>扩散的速度还有「门槛」</strong>：<strong>采用成本越高，扩散越慢</strong>；<strong>收益越明显，扩散越快</strong>——<strong>每一代新技术（电话、手机、智能手机）的普及曲线，都是同一个逻辑的翻拍</strong>。<strong>地理学给这张曲线加了地图维度</strong>：<strong>谁先谁后，是有空间规律的</strong>。</p>
+<figure class="plate"><!-- MISSING f3514 --><figcaption>扩散的波纹：从中心向外，沿关系线走——同乡、行业圈与干线是传播的高速公路。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="四-时空收敛-世界变-小-了吗">四 时空收敛：世界变「小」了吗</h3>
+<p><strong>「时空收敛」是交通地理的核心概念</strong>：<strong>两地之间的「时间距离」在历史上不断缩短</strong>——北京到上海，骑马一个月、火车一天半、飞机两小时、高铁四小时半。</p>
+<p><strong>收敛改变了「够得着」的范围</strong>：<strong>一个人的「生活圈」从县城扩大到全国乃至全球</strong>——<strong>通勤、求学、生意、婚恋的地理半径全面扩张</strong>——<strong>「远」与「近」的定义被技术重写</strong>。</p>
+<p><strong>但收敛也有反面</strong>：<strong>距离消失，位置的差异也被抹平</strong>——<strong>同一条高铁沿线的城市，可能因「都被拉平」而失去特色</strong>——<strong>「缩短一切」的时代，稀缺的不再是可达性，而是独特性</strong>——<strong>这是交通地理留给当代城市的新考题</strong>。</p>
+<h3 id="五-一张-折叠地图">五 一张「折叠地图」</h3>
+<p>时空收敛可以画成一张特别的地图：<strong>用「时间」代替「公里」</strong>。</p>
+<p><strong>画法</strong>：把某城市出发的高铁三小时圈画出来——<strong>圈内的城市，比地理上更远但无高铁的城市「更近」</strong>——<strong>地图上明明更远的城市，在时间图上反而更近</strong>。</p>
+<p><strong>这张「折叠地图」的读法</strong>：<strong>通勤圈、物流圈、周末游圈，全按时间画</strong>——<strong>房产广告里的「三十分钟生活圈」，就是折叠地图的商业版</strong>。</p>
+<p><strong>自己动手画一张</strong>：以你家为圆心，按公共交通的时刻表画「一小时圈」——<strong>你生活的真实半径，与直觉的距离感会完全不同</strong>——<strong>折叠地图是这个时代最诚实的地图</strong>。</p>
+<details class="deep"><summary>深水区：交通投资会「带来」发展吗</summary><div class="in"><p>直觉答案「会」——但地理学的答案更精细：<strong>交通是「搬运工」，不创造货，只改变货与人的流向</strong>。</p>
+<p><strong>交通投资的效果取决于「流向」</strong>：若它把人流物流<strong>引向</strong>本地——发展；若它<strong>路过</strong>本地、把资源<strong>吸走</strong>——反而衰落——<strong>「虹吸效应」是高铁时代最著名的反直觉</strong>：小城通了高铁，人才更快流向大城。</p>
+<p><strong>判断的钥匙</strong>：<strong>本地有没有「值得被搬」的东西</strong>——产业、人才、独特资源——<strong>有，则交通放大优势；没有，则交通放大劣势</strong>。<strong>「要想富先修路」是半个真理</strong>：路是放大器，不是发动机——<strong>放大器放大什么，取决于机器本身</strong>。 <strong>修路之前先修产业，路才不是过路财神——本册的每一章，都在教你分辨「机器」与「放大器」。</strong> <strong>「时空收敛」还有一个哲学尾声</strong>：<strong>收敛之后，人类如何重新分配「距离的价值」</strong>——<strong>通勤省下的两小时去了哪里？被工作吞掉，还是变成了生活</strong>——<strong>折叠空间容易，折叠时间的生活艺术更难——这是技术留给每个人的新题</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、折叠空间</strong>——交通改的是「关系」不是地面——枢纽重排，赢输换座。</p>
+<p><strong>二、放大器原理</strong>——交通放大优势也放大劣势——先问机器，再问放大器。</p>
+<p><strong>三、扩散与门槛</strong>——新事物沿关系线传播——成本定速度，收益定范围。</p>
+<p>本章还有一个隐藏主题：「远」与「近」是历史概念——古人的一天路程是三十里，今天是一千公里——读任何「偏远」的描述，都要先问「哪个时代」——地理的尺子也在流变。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲交通与区位关系的机制，不评价任何具体线路与投资决策；扩散理论为通行框架；时空收敛数据为公开统计口径，随技术演进更新。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都高估了「路」——<strong>路是放大器，是关系，是过程——不是万灵药</strong>。</p>
+<p><strong>「交通改善必然带来繁荣。」</strong> 交通是放大器——<strong>放大优势也放大劣势</strong>；虹吸效应下，中小城市可能「越通越空」——<strong>先看机器，再看放大器</strong>。</p>
+<p><strong>「网络时代地理不重要了。」</strong> 数据折叠了信息距离，<strong>但物流、人流的物理移动依旧</strong>——电商越发达，仓储与快递的「地理选址」越关键——<strong>地理没有退场，只是换了赛道</strong>。</p>
+<p><strong>「枢纽地位一劳永逸。」</strong> 枢纽随网络而变——<strong>每一轮交通革命都重排一次座位</strong>——<strong>不升级就会被「绕过」</strong>——枢纽的座位是租来的。</p>
+<p>三条误解的共同盲区是「把交通当万能」——交通搬运而不创造——先问机器（本地有什么可搬），再问放大器（路怎么修）。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>交通不搬地面，搬「关系」：每次提速都是一次空间折叠，一次枢纽重排。 <strong>用法提示</strong>：评估任何「新路通到哪」的新闻，先问两问——<strong>流的流向是进是出？本地有没有值得被搬的东西</strong>——<strong>答案决定它是机遇还是虹吸</strong>。 <strong>进阶提示</strong>：时间窗口很重要——<strong>通车后的头三年是定向期</strong>——人才与资本的流向一旦定型，后期很难反转。</p></aside>
+<p>一个边界案例：<strong>运河的重生</strong>——京杭大运河的漕运功能早已消失，但南水北调与文旅给它安排了新角色——旧通道的新功能，是交通史的常见彩蛋——通道比用途长寿。</p>
+<p>本章的收束练习：<strong>画一张以家为圆心的「折叠地图」</strong>——按公共交通时刻表画一小时圈——圈出你能日常到达的所有地方——这张图会重新定义你对自己城市规模的认知。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="乌尔曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">乌尔曼</div><div class="en">E ULLMAN</div><div class="yr">1912 — 1976</div><div class="q">「互赖决定区位：流量与中介机会，比距离更深。」<small>空间互赖</small></div><div class="kw"><span>流量</span><span>互赖</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="阿尔弗雷德·韦伯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">阿尔弗雷德·韦伯</div><div class="en">A WEBER</div><div class="yr">1868 — 1958</div><div class="q">「工业找位置：运费、劳力、集聚，三笔账定厂址。」<small>1909 区位论</small></div><div class="kw"><span>工业区位</span><span>集聚</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="哈格斯特朗 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">哈格斯特朗</div><div class="en">T HÄGERSTRAND</div><div class="yr">1916 — 2004</div><div class="q">「扩散像波纹：新事物怎么在地图上传播。」<small>扩散理论</small></div><div class="kw"><span>扩散</span><span>时空</span></div></div></div></div>
+<p>下一章看一种特殊的城：为资源而生的城市——它们的一生，为什么像一场完整的四季？</p></section>
+<section class="chap" id="ch4"><div class="chap-head"><div class="chap-no">四</div><h2>资源城市的一生</h2><p class="q">煤都、油城、矿镇——兴起、繁荣、转型</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">一口油井喷出原油，五年后，井架四周长出一座几万人的城：商店、学校、电影院、体育场——样样都有。</p>
+<p><strong>几十年后，油田产量见顶，年轻人开始离开，街上店铺一间间关门——城在「变老」</strong>。</p>
+<p><strong>资源城市的生命周期，像一场完整的四季</strong>：发现是春天，繁荣是夏天，产量见顶是秋天，转型或衰落是冬天。<strong>本章讲这场四季的机制</strong>——它不是宿命，<strong>读懂机制的城市，可以改写自己的冬天</strong>。</p>
+<figure class="plate"><!-- MISSING f3515 --><figcaption>资源城市四季：发现（春）→ 繁荣（夏）→ 见顶（秋）→ 转型或衰落（冬）——机制可读，冬天可改写。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-春天-发现与涌入">一 春天：发现与涌入</h3>
+<p><strong>资源城市的出生往往极快</strong>：<strong>矿脉被发现 → 资本涌入 → 人口聚集 → 基础设施速成</strong>——<strong>一座城从无到有，常常只要几年</strong>。</p>
+<p><strong>「快」是资源城市的基因</strong>：<strong>需求是全球性的（能源、金属人人要），供给是本地性的（矿只在少数地方）</strong>——<strong>全球市场瞬间灌入一个山沟</strong>——<strong>城市的规模与节奏，由外部需求指挥</strong>。</p>
+<p><strong>春天也有隐患</strong>：<strong>快速生长的城市往往「规划不足」</strong>——房屋简陋、配套仓促——<strong>这些「先天不足」会在秋天变成转型的负担</strong>。</p>
+<h3 id="二-夏天-繁荣的结构">二 夏天：繁荣的结构</h3>
+<p><strong>繁荣期的资源城市，经济结构像一棵「独干树」</strong>：<strong>资源产业是主干，其他行业全是枝叶</strong>——<strong>主干一晃，全城都摇</strong>。</p>
+<p><strong>「独干」的机制</strong>：<strong>本地收入几乎全部来自资源出口</strong>——工资高、消费旺，但<strong>消费的钱转一圈又回到「服务资源产业」</strong>——<strong>其他产业缺乏独立成长的土壤</strong>。</p>
+<p><strong>繁荣期还有一条「价格过山车」</strong>：<strong>国际大宗商品价格周期性波动</strong>——<strong>价高狂欢、价低裁员</strong>——<strong>资源城市对全球经济波动的敏感度远超普通城市</strong>——<strong>它们的日历，挂在伦敦与芝加哥的期货报价上</strong>。</p>
+<figure class="plate"><!-- MISSING f3516 --><figcaption>价格过山车：国际商品价的周期，就是资源城市的情绪周期。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><!-- MISSING f3517 --><figcaption>收缩循环：就业、财政、人口三者互相加强——深秋动手，成本翻倍。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<h3 id="三-秋天-见顶的时刻">三 秋天：见顶的时刻</h3>
+<p><strong>任何矿藏都有开采寿命</strong>——<strong>品位下降、深度增加、成本上升</strong>——<strong>产量曲线终将见顶</strong>。</p>
+<p><strong>见顶期的城市面临「三重挤压」</strong>：<strong>就业收缩（矿业减员）、财政收缩（资源税减）、人口收缩（年轻人外流）</strong>——<strong>三者互相加强，形成收缩循环</strong>。</p>
+<p><strong>「收缩循环」最伤的是「人心」</strong>：<strong>预期改变之后，投资与消费同时转冷</strong>——<strong>城市的老化快于数据的恶化</strong>——<strong>所以转型的窗口期，最好开在夏天</strong>：<strong>趁财政充裕、人心向暖时布局新产业</strong>——<strong>等到深秋才动手，成本翻倍</strong>。</p>
+<h3 id="四-冬天-转型或衰落">四 冬天：转型或衰落</h3>
+<p><strong>转型的历史样本</strong>各有路线：<strong>有的依托原有技术转向相关产业（矿业机械 → 装备制造）</strong>；<strong>有的利用存量资产转向新功能（工业遗产 → 文旅）</strong>；<strong>有的依托区位转向物流与贸易</strong>——<strong>共同点是「找到第二个可输出的产品」</strong>——<strong>城市从「卖资源」转向「卖能力」</strong>。</p>
+<p><strong>衰落的城市也有共同的机制</strong>：<strong>人口流失 → 税基萎缩 → 服务下降 → 更难留人</strong>——<strong>「收缩城市」的治理成为当代新课题</strong>：<strong>与其强行「回血」，不如「体面收缩」</strong>——<strong>把资源集中在少数有生机的片区</strong>——<strong>承认规模变化，也是一种城市规划</strong>。</p>
+<figure class="plate"><!-- MISSING f3518 --><figcaption>转型三条路：卖能力（技术转移）、卖体验（工业遗产）、卖通道（区位物流）——共同点是找到第二个可输出的产品。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="五-给资源城市-体检">五 给资源城市「体检」</h3>
+<p>判断一座资源城市的健康度，看四个指标。</p>
+<p><strong>一、替代产业成熟度</strong>：除了资源产业，还有哪些能「输出」的行业？——<strong>数得出三个以上，冬天就不可怕</strong>。</p>
+<p><strong>二、财政的用法</strong>：资源收入进了「能力投资」（教育、基建、转型基金）还是「排场消费」？——<strong>账本里藏着城市的性格</strong>。</p>
+<p><strong>三、人口结构</strong>：年轻人在增多还是流失？——<strong>人口是城市活力的先行指标</strong>。</p>
+<p><strong>四、环境负债</strong>：开采留下的生态账（塌陷区、污染）有多大？——<strong>负债越重，转型成本越高</strong>。</p>
+<p><strong>四项体检的用处</strong>：<strong>在你关心的城市变成新闻之前，就看清它的秋天还有多远</strong>——<strong>机制的用处，是提前知道</strong>。</p>
+<details class="deep"><summary>深水区：「资源诅咒」是真的吗</summary><div class="in"><p>经济学里有个著名命题：<strong>资源丰富的经济体，长期增长反而更慢</strong>——被称为「资源诅咒」。<strong>机制有好几层</strong>：资源出口带来汇率升值，挤压制造业（「荷兰病」）；资源收益滋养寻租，弱化制度；资源部门的暴利让人才离开创新行业。</p>
+<p><strong>对资源城市的启示</strong>：<strong>诅咒不在资源，在「依赖」</strong>——<strong>把资源收入当「能力的替代品」，诅咒生效；把资源收入当「能力的孵化器」，诅咒破除</strong>——<strong>同样的油田，可以养出锈带，也可以养出转型基金</strong>——<strong>区别在于财政怎么花、人才怎么育</strong>。</p>
+<p><strong>「诅咒」这个词也要慎用</strong>：<strong>它是统计规律，不是铁律</strong>——<strong>成功的反例一直存在</strong>——<strong>规律告诉你风险在哪里，不告诉你结局是什么</strong>——<strong>这也是地理学对一切「宿命论」的态度</strong>。 <strong>读到冬天不必悲观——机制可读，冬天可写——这正是本册对宿命论的完整回答。</strong> <strong>「体面收缩」需要全社会重新学习</strong>——<strong>我们的文化习惯把「增长」当默认、把「收缩」当失败</strong>——<strong>但城市的规模本应随功能而变</strong>——<strong>接受收缩、管好收缩，是把城市当「生命体」而非「永动机」的成熟心态</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、四季模型</strong>——发现、繁荣、见顶、转型——资源城市的生命周期有章可循。</p>
+<p><strong>二、独干树</strong>——单一支柱的结构风险——第二棵树要种在夏天。</p>
+<p><strong>三、诅咒可破</strong>——资源不是宿命，依赖才是——财政花在能力上，诅咒失效。</p>
+<p>本章的深层启示是「多样化」：独干树的风险适用于一切系统——城市、企业、家庭、个人技能——「第二能力」是通用的抗风险设计——地理课读出了人生课。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲资源城市生命周期的机制与历史案例，不评价任何具体城市的转型政策；「资源诅咒」为经济学通行议题的通俗转述；案例细节以公开研究为准。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都把「命运」说死了——<strong>生命周期有干预点——冬天可以改写</strong>。</p>
+<p><strong>「资源枯竭 = 城市必然死亡。」</strong> 资源寿命是有限的，<strong>城市能力不是</strong>——<strong>「卖能力」的城市能熬过资源冬天</strong>——死亡的是「依赖」，不是城市。</p>
+<p><strong>「资源城市的问题是没有产业。」</strong> 常常相反——<strong>产业只有一棵</strong>——<strong>问题是「独干树」结构</strong>——转型的核心是种植「第二棵树」，而不是把第一棵救活。</p>
+<p><strong>「转型靠一次大项目。」</strong> 单个大项目容易成为「第二棵独干树」——<strong>可持续转型是生态式的：多个中等规模、相互配套的产业群</strong>——<strong>森林比参天大树更抗风</strong>。</p>
+<p>三条误解的共同盲区是「把生命周期当宿命」——四季是机制推演——春夏秋冬都有干预点——冬天尤其可以改写。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>资源城市的一生是一场四季：发现即春天，依赖是夏天的病，见顶是秋天的钟，转型是冬天的答卷。 <strong>用法提示</strong>：判断一座资源城市的前景，看两样——<strong>夏天的财政花在什么上面（能力还是排场），秋天来得多早</strong>——<strong>答案都在账本里</strong>。 <strong>进阶提示</strong>：把四项体检用于任何「单一支柱」的东西——城市、公司、家庭——<strong>独干树的结构风险是通用的</strong>。</p></aside>
+<p>一个边界案例：<strong>因港而衰、因港而兴</strong>——同一座港口城，集装箱革命让老码头衰落（水深不足），深水新港又让它复兴——「资源」不只是矿，港口水深也是资源——也会枯竭。</p>
+<p>本章的收束练习：<strong>找一座你听说过的资源城市</strong>——查它的主导资源、产业现状、人口趋势——对照四项体检——给它的「季节」下一个判断——这就是机制的实战应用。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="赫希曼 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">赫希曼</div><div class="en">A HIRSCHMAN</div><div class="yr">1915 — 2012</div><div class="q">「不平衡增长：先造不平衡，再靠传导拉平。」<small>发展战略</small></div><div class="kw"><span>不平衡</span><span>传导</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="佩鲁 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">佩鲁</div><div class="en">F PERROUX</div><div class="yr">1903 — 1987</div><div class="q">「增长极：发展不是处处开花，是先点亮几点。」<small>增长极理论</small></div><div class="kw"><span>增长极</span><span>发展</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="缪尔达尔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">缪尔达尔</div><div class="en">G MYRDAL</div><div class="yr">1898 — 1987</div><div class="q">「循环因果：穷者越穷的累积，怎么被政策打断。」<small>循环累积因果</small></div><div class="kw"><span>循环因果</span><span>区域差异</span></div></div></div></div>
+<p>下一章把镜头对准「流」的另一半：人——人口为什么往亮处走，城市化怎么改写社会？</p></section>
+<section class="chap" id="ch5"><div class="chap-head"><div class="chap-no">五</div><h2>人口的流动</h2><p class="q">迁移、城市化：人为什么往亮处走</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">春运时刻的火车站，是地球上最壮观的人口奇观之一：几十亿人次在几周内南北对流。</p>
+<p><strong>人为什么移动？</strong> 一句话：<strong>从「机会少的地方」走向「机会多的地方」</strong>——<strong>但「机会」的账比想象中复杂</strong>：工作、教育、医疗、家人、气候、甚至一口熟悉的饭菜——<strong>迁移是半生积蓄与半生牵挂的总决算</strong>。</p>
+<figure class="plate"><!-- MISSING f3519 --><figcaption>迁移的推拉账：推力（本地机会少）+ 拉力（远方机会多）+ 中间的摩擦（距离、成本、牵挂）——三力合成迁移。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-推与拉-迁移的第一模型">一 推与拉：迁移的第一模型</h3>
+<p><strong>迁移研究的开山模型只有两个字：推、拉</strong>。</p>
+<p><strong>推力</strong>：本地让人想走的东西——<strong>工作难找、灾害频发、上升空间见顶</strong>。<strong>拉力</strong>：远方让人想去的东西——<strong>工作机会、学校医院、更高的工资</strong>。<strong>摩擦</strong>：路上的成本——<strong>车票、语言、制度门槛、离家的情感成本</strong>。</p>
+<p><strong>三力合成</strong>：<strong>拉力 > 推力 + 摩擦，人就走</strong>——<strong>模型朴素，解释力惊人</strong>：<strong>任何一次大规模人口移动，都能在这三力里找到各自的账目</strong>。</p>
+<p><strong>模型还有一个重要推论</strong>：<strong>想减少外流，与其堵「拉力」（做不到），不如降「摩擦」或增「本地拉力」</strong>——<strong>异地就业服务、本地产业培育、通勤网络建设——都是在对三力下手</strong>。</p>
+<h3 id="二-城市化-人类最大的迁徙">二 城市化：人类最大的迁徙</h3>
+<p><strong>城市化的本质是一次持续几百年的超级迁移</strong>：<strong>人类从乡村走向城市</strong>——<strong>全球城市人口占比从十九世纪的一成上下，涨到今天的一半以上</strong>。</p>
+<p><strong>城市化的引擎是「集聚经济」</strong>：<strong>人与产业扎堆，产生单独存在时没有的效率</strong>——<strong>分工更细、匹配更快、知识外溢更密</strong>——<strong>城市的工资溢价，就是对「扎堆红利」的定价</strong>——<strong>这正是「人往亮处走」的经济学内核</strong>。</p>
+<figure class="plate"><!-- MISSING f3520 --><figcaption>集聚的红利：分工更细、匹配更快、知识外溢——城市工资是扎堆红利的定价。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><!-- MISSING f3521 --><figcaption>流动的新地图：回流、候鸟、退休迁移、数字游民——颗粒度从「人生」变「阶段」。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<p><strong>城市化也有「账单」</strong>：<strong>住房紧张、通勤拥堵、环境压力</strong>——<strong>城市的治理史，就是一部「集聚红利与集聚代价」的平衡史</strong>——<strong>第三十九册（社会上）会从社会结构角度再回到这个话题</strong>——<strong>两册合读，城市才是立体的</strong>。</p>
+<h3 id="三-城市化进程的-S-曲线">三 城市化进程的 S 曲线</h3>
+<p><strong>城市化率的历史是一条 S 形曲线</strong>：<strong>起步缓慢 → 中期加速 → 后期放缓</strong>。</p>
+<p><strong>加速段对应工业化</strong>：<strong>工厂吸走农业劳动力</strong>——<strong>这是多数国家城市化最快的三十年</strong>。<strong>放缓段对应「城镇化的成熟」</strong>：<strong>农村人口比例降至低位，增长从「进城」转向「城市之间的流动」</strong>——<strong>城市群、都市圈成为新的空间语言</strong>。</p>
+<p><strong>S 曲线还有一个「国际分工」版本</strong>：<strong>早期工业化国家的城市化已完成</strong>，<strong>后发国家的曲线更陡（时间被压缩）</strong>——<strong>用几十年走完别人一百多年的路</strong>——<strong>好处是快，代价是「城市病」集中爆发</strong>——<strong>时间压缩也让规划经验「来不及积累」</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="gf3522-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3522-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3522-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3522-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3522-h gf3522-serif">城址的家谱</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">翻开历史 · 理由现形</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3522-h">水</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3522-h">路</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3522-h">资源</text>
+<rect x="80" y="256" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M81.6,264 v28" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="280.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3522-h">险</text>
+</svg><figcaption>城市化的 S 曲线：起步慢、中期陡、后期缓——后发国家把一百年压进三十年。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="四-流动的-新地图">四 流动的「新地图」</h3>
+<p><strong>当代的人口流动，出现了一批新形态</strong>：</p>
+<p><strong>回流与双向流动</strong>：<strong>大城市经验返乡创业——流动不再是单程票</strong>。<strong>候鸟式流动</strong>：<strong>务工季节性往返</strong>——<strong>家庭被拆成「两地书」</strong>。<strong>退休迁移</strong>：<strong>向气候宜人、生活便宜的中小城市</strong>——<strong>「养老区位」成为新学科</strong>。<strong>数字游民</strong>：<strong>工作在网上，居所在选择</strong>——<strong>「生活方式迁移」首次与就业地脱钩</strong>。</p>
+<p><strong>新形态的共同底色</strong>：<strong>流动的「颗粒度」变细</strong>——<strong>过去按「人生」迁移（一去不返），现在按「阶段」迁移（随需往返）</strong>——<strong>人口地图从「静态分布」变成「动态流量」</strong>——<strong>未来的地理学，越来越是一门「流」的学问</strong>。</p>
+<h3 id="五-迁移决策的-清单">五 迁移决策的「清单」</h3>
+<p>把一次真实迁移拆成清单，你会发现它的复杂度。</p>
+<p><strong>收入清单</strong>：两地工资差 × 预期年限 − 求职空窗期损失。<strong>成本清单</strong>：搬家、住房差价、通勤时间折算。<strong>家庭清单</strong>：伴侣的工作、孩子的学校、老人的照护。<strong>心理清单</strong>：离家远近、朋友圈重建、方言与饮食。</p>
+<p><strong>四张清单加总，才是「净收益」</strong>——<strong>这就是为什么工资差两倍未必让人迁移（成本与牵挂太重），工资差三成未必留得住人（别处总账更优）</strong>。</p>
+<p><strong>清单还有一个用途</strong>：<strong>看懂政策</strong>——落户放宽降的是哪一项成本？人才补贴补的是哪一栏？——<strong>用清单读政策，比听口号准得多</strong>。</p>
+<details class="deep"><summary>深水区：胡焕庸线会被流动打破吗</summary><div class="in"><p>上一章那条稳定的人口分界线，在流动时代是否松动？<strong>答案：局部松动，全局稳固</strong>。</p>
+<p><strong>局部松动</strong>：西部中心城市（成都、西安等）吸走了跨省流动人口——<strong>线内的「点」在变亮</strong>。<strong>全局稳固</strong>：胡焕庸线背后是降水线与地形阶梯——<strong>自然底稿没有变，农业与生态的约束依旧</strong>——<strong>点可以亮，面难以改</strong>。</p>
+<p><strong>这告诉我们一个深刻的方法论</strong>：<strong>「分布结构」的韧性远超单点的变化</strong>——<strong>政策与流动可以重排「点」，很难改写「面」</strong>——<strong>读懂结构的人，不会轻许「移山」的承诺；但知道在哪里「点灯」</strong>。 <strong>谁在流动、流向哪里、为什么停——三个问题的答案，就是未来的人口地图——流，比点更有信息量。</strong> <strong>「流动的颗粒度变细」还有一个深远推论</strong>：<strong>「故乡」的概念在重组</strong>——<strong>有人有多重故乡，有人一生无故乡</strong>——<strong>迁移研究最终会走向「归属感地理」——人在哪里扎根，越来越是一个主动的设计问题，而非命运的安排</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、三力合成</strong>——推力、拉力、摩擦——迁移的第一公式。</p>
+<p><strong>二、集聚双刃</strong>——红利与账单并存——城市治理是平衡术。</p>
+<p><strong>三、颗粒度变细</strong>——从人生迁移到阶段迁移——人口地图正在变成流量地图。</p>
+<p>本章与第七章的连接：人口的流动在改写边界内的公共服务需求——学区、医保、通勤——流动的每一站，都在挑战边界的容量与设计——「流」与「界」的谈判，是当代城市治理的主旋律。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲迁移与城市化的机制框架，不评价任何户籍与迁移政策；城市化数据为公开统计口径；流动新形态的表述为「截至写作时的通行做法」，随时代更新。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都简化了「人」——<strong>迁移是人生总账——穷、楼、流动都只是其中一行</strong>。</p>
+<p><strong>「迁移是因为家乡穷。」</strong> 贫穷本身不足以引发迁移——<strong>「穷且有希望走出去」才走</strong>；最穷困的地方常常走不出人（摩擦太大）——<strong>迁移需要「够得着的希望」</strong>。</p>
+<p><strong>「城市化就是盖楼。」</strong> 楼是壳，<strong>集聚经济才是芯</strong>——没有产业与人的扎堆，高楼只是「垂直的空村」——<strong>城市化的体检指标是「匹配效率」，不是天际线</strong>。</p>
+<p><strong>「流动会无限继续。」</strong> 流动有饱和点——<strong>工资差距缩小、生活成本对冲、心理成本累积</strong>——<strong>流动会在「净收益归零」处刹车</strong>——<strong>每个都市圈都有自己的刹车点</strong>。</p>
+<p>三条误解的共同盲区是「把迁移当单变量」——三力之外还有家庭、心理、制度——迁移是人生总账，不是工资对比。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>迁移是三力的合成：推力、拉力、摩擦——人往亮处走，走到「净收益归零」为止。 <strong>用法提示</strong>：看任何「抢人」政策，用三力拆解——<strong>拉力给了什么？摩擦降了多少？</strong>——<strong>只喊口号不给账目的人才政策，算不出净流入</strong>。 <strong>进阶提示</strong>：迁移清单也适用于自己——<strong>每个「要不要去大城市」的决定，都值得四张清单过一遍</strong>。</p></aside>
+<p>一个边界案例：<strong>不迁的人</strong>——多数人一生不离开家乡——迁移研究只盯着「走的人」，容易忘掉留下的大多数——「不迁」同样是三力合成的结果：本地拉力（家、熟悉、归属）足够强。</p>
+<p>本章的收束练习：<strong>问家里长辈的迁移史</strong>——他们（或祖辈）为什么来到现在住的地方——用推拉模型拆一遍——家庭史就是微观的迁移史——每个人都是流动地图上的一个点。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="普雷德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">普雷德</div><div class="en">A PRED</div><div class="yr">1936 — 2007</div><div class="q">「城市是决策的链：区位由一串人的选择累积而成。」<small>行为区位</small></div><div class="kw"><span>决策链</span><span>行为</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="麦肯齐 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">麦肯齐</div><div class="en">R MCKENZIE</div><div class="yr">1883 — 1940</div><div class="q">「人文区位学：城市里的社区像生态群落一样竞争分布。」<small>人文区位</small></div><div class="kw"><span>生态社区</span><span>分布</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="霍伊特 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">霍伊特</div><div class="en">H HOYT</div><div class="yr">1895 — 1984</div><div class="q">「扇形模型：城市沿着交通轴放射生长。」<small>扇形模型</small></div><div class="kw"><span>扇形</span><span>交通轴</span></div></div></div></div>
+<p>下一章看流动与定居的永恒谈判：灾害频发的土地上，人们为什么还住在那里？</p></section>
+<section class="chap" id="ch6"><div class="chap-head"><div class="chap-no">六</div><h2>灾害与选址</h2><p class="q">洪泛区、地震带——人们为什么还住在那里</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">地图上把历史上的洪水平原全部涂红，你会发现：<strong>涂红的地方，恰恰是全球最繁华的城市带</strong>。</p>
+<p><strong>在明知有风险的地方定居，不是无知，是一笔「精算过的账」</strong>：<strong>洪水冲出的平原土壤肥沃、水运便利、水源充足</strong>——<strong>收益每天可取，风险几十年一遇</strong>——<strong>人类的定居史，就是与灾害讨价还价的历史</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3523-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3523-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3523-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3523-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3523-h gf3523-serif">技术放宽约束</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">打井 · 铁路 · 空调——选址自由多一分</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3523-h">古代</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3523-h">近代</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3523-h">现代</text>
+</svg><figcaption>风险与收益的讨价还价：肥沃与便利 每天 可取，灾害几十年一遇——定居是精算，不是冒险。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-为什么明知有险还住">一 为什么明知有险还住</h3>
+<p><strong>第一层：收益的密度</strong>。<strong>洪泛平原、河口三角洲、火山山麓——这些「灾害高发区」同时是全球最肥沃、最宜居的地带</strong>——<strong>火山灰养田、河流养城、三角洲养港</strong>——<strong>灾害与恩赐，常常是同一件东西的两面</strong>。</p>
+<p><strong>第二层：概率的错觉</strong>。<strong>几十年一遇的灾害，对个体来说像「传说」</strong>——<strong>记忆会衰减，戒备会松弛</strong>——<strong>两代人的时间，足够让一场大水从「亲历」变成「听说」</strong>——<strong>灾害记忆的代际衰减，是选址史最深的教训</strong>。</p>
+<p><strong>第三层：退出成本</strong>。<strong>祖屋、田地、生计、社会关系都搬不走</strong>——<strong>「离开」的成本高于「硬扛」</strong>——<strong>所以人们选择「留下来防」而不是「搬走避」</strong>——<strong>修堤、加固、储粮——防御性定居</strong>。</p>
+<h3 id="二-与灾害共处的技术史">二 与灾害共处的技术史</h3>
+<p><strong>人类与灾害的谈判，留下了厚厚的技术档案</strong>：</p>
+<p><strong>对洪水</strong>：<strong>堤防（挡）、水库（蓄）、分洪区（疏）、高台建筑（躲）</strong>——<strong>从大禹的「疏」到现代的「库」，两千年演进</strong>。<strong>对地震</strong>：<strong>抗震结构、避难场所、预警系统</strong>——<strong>「房子不怕震」比「预报地震」现实得多</strong>——<strong>工程抗震是真正的主力</strong>。<strong>对台风</strong>：<strong>防风建筑、避风港、预警撤离</strong>——<strong>预报进步让伤亡大幅下降</strong>——<strong>预警系统是最划算的公共投资之一</strong>。</p>
+<p><strong>技术史的总规律</strong>：<strong>人类没有消灭任何一种灾害——只是把损失曲线压低了</strong>——<strong>「与灾害共处」比「战胜灾害」更诚实</strong>。</p>
+<h3 id="三-风险的-不公平分布">三 风险的「不公平分布」</h3>
+<p><strong>灾害的打击不是均匀的</strong>：<strong>同样的暴雨，贫民区比富人区损失更重</strong>——<strong>选址余地、建筑质量、恢复能力，处处与资源挂钩</strong>。</p>
+<p><strong>「脆弱性」是灾害研究的核心概念</strong>：<strong>灾害 = 危险 × 脆弱性</strong>——<strong>同样的地震，规范建筑的伤亡与违章建筑的伤亡是两个数量级</strong>——<strong>减灾的真正杠杆，在于降低脆弱性</strong>：<strong>建筑标准、基础设施、社会保障</strong>——<strong>这些「平时不起眼」的东西，是灾害日的生死线</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3524-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3524-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3524-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3524-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3524-h gf3524-serif">从农圈到城圈</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">同样的竞价逻辑 · 不同的出价者</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3524-h">农圈</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3524-h">城圈</text>
+</svg><figcaption>脆弱性的落差：同一场灾害，两种损失——发展与不平等在灾害日精确兑现。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3525-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3525-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3525-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3525-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3525-h gf3525-serif">胡焕庸线</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">东西两侧 · 密疏两个世界</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3525-h">东南 · 九成人口</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3525-h">西北 · 一成人口</text>
+</svg><figcaption>分区共处：高风险清退、中风险防护、低风险建设——把「是否」变成「在哪、多少」。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<p><strong>所以「防灾」不只是工程问题</strong>——<strong>它是发展问题的阴影面</strong>——<strong>发展的不平等，会在灾害日精确兑现</strong>——<strong>读懂这一点，才算真正读懂了「灾害与选址」</strong>。</p>
+<h3 id="四-预警与-最后一公里">四 预警与「最后一公里」</h3>
+<p><strong>现代防灾的最大进步是预警</strong>：<strong>台风路径预报以「百公里」为单位进步</strong>，<strong>地震预警争取到几秒到几十秒</strong>——<strong>每一秒都价值连城</strong>。</p>
+<p><strong>但预警有「最后一公里」问题</strong>：<strong>预测得再准，居民收不到、不信、不会动，等于零</strong>——<strong>撤离演练、信息触达、信任建设——「软工程」与「硬工程」同样重要</strong>——<strong>防灾是技术与社会学的合订本</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3526-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3526-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3526-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3526-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3526-h gf3526-serif">枢纽升级链</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">物流 → 金融 → 总部 · 节点的升级梯</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3526-h">物流</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3526-h">金融</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3526-h">总部</text>
+</svg><figcaption>预警的最后一公里：预测 → 送达 → 相信 → 行动——四环缺一不可，软工程与硬工程同样重要。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="五-灾害史的-教科书">五 灾害史的「教科书」</h3>
+<p>每一次大灾，都会给人类留下一批「制度遗产」。</p>
+<p><strong>大洪水的遗产</strong>：流域管理机构、堤防标准、蓄滞洪区——<strong>一次大水，常常推动一批水利制度的诞生</strong>。</p>
+<p><strong>大地震的遗产</strong>：建筑抗震规范的升级、预警系统的建设——<strong>今天的每一页建筑规范，背后都有一场灾难的名字</strong>。</p>
+<p><strong>大台风的遗产</strong>：预警发布制度、避难场所网络——<strong>预报的每一次进步，都写着过往的教训</strong>。</p>
+<p><strong>「灾害制度史」的读法</strong>：<strong>制度不是天生的，是用沉重的代价换来的</strong>——<strong>读灾害史，一半在学机制，一半在学珍惜</strong>——<strong>那些写入规范血的教训，值得每一次认真对待</strong>。</p>
+<details class="deep"><summary>深水区：应该禁止在危险区定居吗</summary><div class="in"><p>直觉答案「应该」——但地理学的答案是「分情况」。</p>
+<p><strong>禁止的成本</strong>：<strong>危险区往往也是生计区</strong>——渔村离不开海，河谷离不开田——<strong>强行迁离会摧毁生计</strong>；<strong>「安全」的新居所未必有对应的就业</strong>——<strong>搬迁返贫是真实风险</strong>。</p>
+<p><strong>更现实的方案是「分层共处」</strong>：<strong>高风险带（行洪道、断裂带正上方）严格清退</strong>；<strong>中风险带（百年一遇洪泛区）工程防护 + 限制新增</strong>；<strong>低风险带正常建设</strong>——<strong>把「全面禁止」改为「分区管理」</strong>——<strong>尊重生计逻辑，同时压缩脆弱性</strong>。</p>
+<p><strong>这个案例给我们的方法论启示</strong>：<strong>地理决策很少是「要不要」，通常是「在哪、多少、怎么办」</strong>——<strong>空间化的思维，让争论从口号变成设计</strong>。 <strong>硬工程挡住物理冲击，软工程保障人的行动——下一次灾害来临时的伤亡数字，是两本「合订本」共同批改的成绩单。</strong> <strong>「分区管理」还有一个「时间维度」</strong>：<strong>风险区不是固定的</strong>——气候变化正在移动洪水线与台风路径——<strong>今天的百年一遇，可能是明天的十年一遇——分区图需要定期重画——防灾是永远做不完的动态作业</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、精算定居</strong>——危险区的「收益每天可取」——选址是风险与收益的日常平衡。</p>
+<p><strong>二、脆弱性杠杆</strong>——灾害 = 危险 × 脆弱性——减灾的功夫全在右边。</p>
+<p><strong>三、分区共处</strong>——清退、防护、限制的分层方案——空间化思维让争论变成设计。</p>
+<p>本章的情感基调值得体会：它不煽情也不冷漠——灾害不是「天谴」，定居不是「冒险」——都是账目——把账目算清、把脆弱性降下来，是对生命最实在的尊重。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲灾害与定居的机制与防御技术史，不评价任何具体区域的防灾决策；灾害案例为公开历史事件；「脆弱性」框架为灾害学通行概念。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都错在「推给天」——<strong>灾害的损失一半是人算的——减灾靠算账不靠认命</strong>。</p>
+<p><strong>「技术进步终将消灭灾害。」</strong> 技术压低损失曲线，<strong>但危险源（地震、台风、洪水）是自然过程，不会消失</strong>——「防灾」永远是进行时。</p>
+<p><strong>「撤离是防灾的万能答案。」</strong> 撤离对台风有效，对地震（无预警窗口）几乎无效——<strong>不同灾害要配不同的「剧本」</strong>——抗震靠房子，避台靠预案。</p>
+<p><strong>「受灾是因为住错了地方。」</strong> 危险区常常同时是资源区——<strong>住得住错，错在脆弱性没有管住</strong>——<strong>降低脆弱性比谴责选址更有用</strong>。</p>
+<p>三条误解的共同盲区是「把灾害当自然事件」——损失等于危险乘脆弱性——自然给危险，社会给损失——减灾的社会属性常常被低估。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>与灾害讨价还价：收益每天可取，风险几十年一遇——定居是精算，减灾是守住精算。 <strong>用法提示</strong>：评估任何「灾害新闻」，用公式「灾害 = 危险 × 脆弱性」拆解——<strong>危险不可改，脆弱性可以</strong>——<strong>减灾的全部功夫在乘号的右边</strong>。 <strong>进阶提示</strong>：脆弱性不只指建筑——<strong>信息、组织、保险、预案都是「软脆弱性」</strong>——<strong>灾害日考验的是整个系统的韧性</strong>。</p></aside>
+<p>一个边界案例：<strong>无声的灾害</strong>——有些灾害不毁建筑只毁收成（长期干旱）——没有惊险画面，却影响更多人的生计——灾害研究不能只盯着上新闻的——慢灾害影响更广。</p>
+<p>本章的收束练习：<strong>查你所在地区的首要灾害风险</strong>——再查本地的应急预案——对照本章的「脆弱性」概念——给家里做一份简易的家庭应急清单——机制的最终用处，是保护生活。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="史念海 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">史念海</div><div class="en">SHI NIANHAI</div><div class="yr">1912 — 2001</div><div class="q">「黄土高原的变迁：历史地理要为今天的治理出力。」<small>历史地理</small></div><div class="kw"><span>黄土</span><span>变迁</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="赵松乔 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">赵松乔</div><div class="en">ZHAO SONGQIAO</div><div class="yr">1915 — 1996</div><div class="q">「干旱区的区划：把中国的沙与草分得清清楚楚。」<small>干旱区区划</small></div><div class="kw"><span>干旱区</span><span>区划</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="盖迪斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">盖迪斯</div><div class="en">P GEDDES</div><div class="yr">1854 — 1932</div><div class="q">「调查先于规划：城市改造要看它本来的样子。」<small>城市调查</small></div><div class="kw"><span>调查</span><span>规划</span></div></div></div></div>
+<p>下一章看人怎么在地上画线：边界与区域——看不见的线怎么切分地面？</p></section>
+<section class="chap" id="ch7"><div class="chap-head"><div class="chap-no">七</div><h2>边界与区域</h2><p class="q">行政区、经济圈——看不见的线怎么切分地面</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">从高空看，大地没有界线——山川河流自然延展，村庄城市连绵不绝。</p>
+<p><strong>可任何一张政区地图上，大地都被切成了一块块</strong>：省、市、县，国与国——<strong>这些线在地面看不见，却决定着你上哪所学校、交哪里的税、看哪里的新闻</strong>。</p>
+<p><strong>边界是人画在空间上的「主张」</strong>——这一章看这些线怎么画、怎么变、怎么影响生活。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3527-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3527-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3527-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3527-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3527-h gf3527-serif">扩散的门槛</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">成本定速度 · 收益定范围</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3527-h">高成本低扩散</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3527-h">高收益快扩散</text>
+</svg><figcaption>看不见的线：政区、经济区、流域、规划区——多套边界叠在同一块地上。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-边界的种类">一 边界的种类</h3>
+<p><strong>同一块地面，被多套边界同时切分</strong>：</p>
+<p><strong>行政边界</strong>：<strong>管理的格子</strong>——决定学校、户籍、执法——<strong>与每个人的日常生活绑定最深</strong>。<strong>经济边界</strong>：<strong>市场的势力范围</strong>——商圈、经济区、产业带——<strong>它们常无视行政线</strong>：相邻两省的县城，可能同属一个都市圈的通勤圈。<strong>自然边界</strong>：<strong>流域、生态区</strong>——<strong>水系不管行政区划</strong>——上下游的关系被行政线切割，是环境治理的经典难题。<strong>规划边界</strong>：<strong>未来的格子</strong>——城市开发边界、生态红线——<strong>画的是「明天」</strong>。</p>
+<p><strong>多套边界互相打架是常态</strong>：<strong>一条河两岸两个省，治污责任难分</strong>；<strong>一个都市圈横跨几个行政区，通勤的人每天跨省</strong>——<strong>「边界摩擦」是区域治理的核心议题</strong>——<strong>跨区域协调机制（流域委员会、都市圈规划）就是对症的工具</strong>。</p>
+<h3 id="二-中心地-城镇的层级">二 中心地：城镇的层级</h3>
+<p><strong>一九三三年，一位德国地理学家提出一个优雅的问题：城镇的分布有规律吗？</strong></p>
+<p><strong>他数了德国南部数千个城镇，画出了层级结构</strong>：<strong>小村落的日用品在小卖部买；不常见的货品要去镇上；更专业的服务要去县城；最稀有的服务只在大城市</strong>——<strong>每一层中心地服务一圈腹地，六边形的格子铺满大地</strong>。</p>
+<p><strong>中心地理论的洞见</strong>：<strong>城镇体系的「疏密大小」不是偶然，是「服务半径」竞争出来的均衡</strong>——<strong>「为什么这里没有大城市」有了答案：它的服务半径被邻近的中心地占满了</strong>。</p>
+<p><strong>理论的现实修正</strong>：<strong>交通线会拉伸腹地、特殊产业会造「单极城市」</strong>——<strong>六边形很少完美出现</strong>——<strong>但「层级 + 腹地」的骨架至今是城市体系分析的第一工具</strong>——<strong>规划新城、布局医院学校，用的都是它的思想</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3528-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3528-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3528-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3528-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3528-h gf3528-serif">价格过山车</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">国际商品价 · 资源城市的情绪周期</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3528-h">高价</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3528-h">低价</text>
+</svg><figcaption>中心地的层级：日用品近处买、专业服务进城——六边形腹地铺满大地。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<h3 id="三-区域-给大地-分块研究">三 区域：给大地「分块研究」</h3>
+<p><strong>「区域」是地理学的基本工作单元</strong>：<strong>把相似的地方归成块，一块一块研究</strong>。</p>
+<p><strong>分块的依据随时代演进</strong>：<strong>自然区划（按气候地形）→ 农业区划（按作物）→ 经济区划（按产业分工）→ 功能区划（按主体功能）</strong>——<strong>每一次演进，都是对「大地怎么组织」认识的加深</strong>。</p>
+<p><strong>区域分析的要诀是「找差异」</strong>：<strong>两个区域为什么不同？</strong>——<strong>资源禀赋、区位条件、历史路径、制度安排</strong>——<strong>四问之下，区域的个性浮现</strong>——<strong>「因地制宜」这四个字，是区域研究的全部精髓</strong>——<strong>它反对「一刀切」，主张「每块地有自己的最优解」</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3529-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3529-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3529-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3529-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3529-h gf3529-serif">收缩循环</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">就业 · 财政 · 人口互相加强</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3529-h">就业</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3529-h">财政</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3529-h">人口</text>
+</svg><figcaption>四问找差异：禀赋、区位、历史、制度——区域个性的来路。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<h3 id="四-都市圈-边界让位于流">四 都市圈：边界让位于流</h3>
+<p><strong>当代最显著的空间趋势是「都市圈化」</strong>：<strong>城市群的边界越来越由「通勤流、产业链、数据流」定义</strong>，而<strong>不是行政线</strong>。</p>
+<p><strong>都市圈的「溶解效应」</strong>：<strong>中心与外围的边界模糊</strong>——<strong>卫星城承接产业、中心城升级服务</strong>——<strong>「住在 A 城、工作在 B 城」成为常态</strong>——<strong>人的生活半径以「小时」计，不再以「行政辖区」计</strong>。</p>
+<p><strong>都市圈给治理出的难题</strong>：<strong>基础设施谁出钱？公共服务能不能通？规划怎么协调？</strong>——<strong>「跨界治理」成为大国治理的新章节</strong>——<strong>一边是边界固有的「摩擦」，一边是流动本能的「越界」——区域治理的当代史，就是这两者的谈判史</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3530-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3530-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3530-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3530-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3530-h gf3530-serif">集聚的红利</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">分工 · 匹配 · 外溢——工资是扎堆的定价</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3530-h">分工</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3530-h">匹配</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3530-h">外溢</text>
+</svg><figcaption>都市圈：通勤流与产业链让边界模糊——人以小时计的生活半径，不再以行政辖区计。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="五-你身边的-边界地图">五 你身边的「边界地图」</h3>
+<p>边界不只在地图册上——<strong>它在你每天的通勤里</strong>。</p>
+<p><strong>画一张个人的边界地图</strong>：<strong>你每天跨越哪些行政边界</strong>（上班跨区？跨市？）——<strong>你消费的服务来自哪个辖区</strong>（学校、医院、水电气）——<strong>你的通勤时间圈有多大</strong>——<strong>这张个人地图，就是都市圈的微观样本</strong>。</p>
+<p><strong>个人地图的发现常常惊人</strong>：<strong>许多人每天跨越的边界比他们知道的更多</strong>——<strong>一次跨区的就诊、一笔跨市的快递、一条跨省的通勤线</strong>——<strong>边界早已织进日常，只是我们平时感觉不到</strong>——<strong>感觉不到的时候，是边界设计得好；感觉到了，往往是摩擦出现了</strong>。</p>
+<details class="deep"><summary>深水区：边界的「两面性」</summary><div class="in"><p>边界常被当成「障碍」——但<strong>边界也是「保护」</strong>：行政边界让公共服务有明确的责任人；市场边界让本地产业有成长缓冲；规划边界让生态有喘息空间。</p>
+<p><strong>边界的能力边界</strong>：<strong>它管得住「身份」（谁归谁管），管不住「流」（人、货、信息照跨）</strong>——<strong>所以好的边界设计是「稳身份、畅流动」</strong>：<strong>责任清清楚楚，通道宽宽大大</strong>——<strong>「画地牢」式的边界管理，在网络时代注定失灵</strong>。</p>
+<p><strong>边界还是「发展的台阶」</strong>：<strong>特区、开发区、自贸区——本质是「在边界内试验，向边界外扩散」</strong>——<strong>边界既是墙，也是窗</strong>——<strong>什么时候当墙、什么时候当窗，是空间治理最微妙的技艺</strong>。</p>
+<p><strong>边界管理的高境界，是让人感觉不到边界——除了该收税和该投票的时候。</strong></p>
+<p><strong>「都市圈治理」还有一个终极追问</strong>：<strong>人的身份认同会不会也「都市圈化」</strong>——<strong>「我是这个圈的人，不是哪一城的人」</strong>——<strong>当认同跟着流走，边界对「心」的约束会先于对「身」的约束消失——这是区域研究最有想象力的前沿</strong>。</p></div></details>
+<p>一个边界案例：<strong>一城两制的口岸</strong>——历史上一些边境城市以「双城」形态并存——同一片地理，两套制度——<strong>边界的「制度厚度」可以大于地理距离</strong>。</p>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、多套边界</strong>——行政、经济、自然、规划叠在一块地上——摩擦常发生在「叠差」处。</p>
+<p><strong>二、层级与腹地</strong>——中心地理论给城镇体系第一把尺——服务半径竞争出层级。</p>
+<p><strong>三、边界两面</strong>——墙与窗——稳身份、畅流动是设计目标。</p>
+<p>本章与第五章的谈判主题值得再看一眼：流动要「畅」，身份要「稳」——一切空间治理的难题，几乎都是这对矛盾的变奏——读懂这对矛盾，就读懂了都市圈时代的治理新闻。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲边界与区域的机制，不涉及任何领土争议与具体行政区划调整；中心地理论为通行分析框架；都市圈表述为「截至写作时的通行做法」。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都在「取消」与「固化」之间摇摆——<strong>边界的设计学在两者之间</strong>。</p>
+<p><strong>「边界越少越利于发展。」</strong> 边界有管理功能——<strong>「零边界」意味着责任悬空</strong>；目标不是取消边界，是<strong>降低边界的摩擦成本</strong>。</p>
+<p><strong>「行政边界决定经济边界。」</strong> 经济流无视行政线——<strong>强扭的经济区划常常徒劳</strong>——<strong>顺势而为的「都市圈」优于强行拼凑的「行政区经济」</strong>。</p>
+<p><strong>「区域规划可以复制粘贴。」</strong> 区域的个性由禀赋与历史铸成——<strong>照搬别人的模式常常水土不服</strong>——<strong>区域规划的第一课是「认识自己的差异」</strong>。</p>
+<p>三条误解的共同盲区是「把边界当障碍物」——边界同时是责任的容器——好的边界设计稳身份、畅流动——不是取消，是设计。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>边界是人画在空间上的主张：稳身份、畅流动——好边界是墙，也是窗。 <strong>用法提示</strong>：遇到任何「跨区域」难题（治污、通勤、产业），先数一数它横跨了几套边界——<strong>边界摩擦找到了，方案的形状就出来了</strong>。</p>
+<p><strong>进阶提示</strong>：跨界协调的成熟工具箱——流域委员会、联合规划、数据共享——工具很多，难在利益分配。</p></aside>
+<p>本章的收束练习：<strong>数一数你每天跨越的边界</strong>——行政区、学区、商圈、配送区——哪条边界摩擦最大——摩擦最大处，就是最值得改进的地方——边界的学问从数边界开始。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="克里斯塔勒 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e5d9c2"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">克里斯塔勒</div><div class="en">CHRISTALLER</div><div class="yr">1893 — 1969</div><div class="q">「城镇像六边形的蜂窝：中心地的层级理论。」<small>1933 中心地</small></div><div class="kw"><span>中心地</span><span>六边形</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="霍华德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">霍华德</div><div class="en">E HOWARD</div><div class="yr">1850 — 1928</div><div class="q">「田园城市：把乡野装进城市，把阳光还给工人。」<small>1898 田园城市</small></div><div class="kw"><span>田园城市</span><span>规划</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="哈里斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">哈里斯</div><div class="en">C HARRIS</div><div class="yr">1914 — 2003</div><div class="q">「城市职能分类：每座城都在世界分工里有一个位置。」<small>职能分类</small></div><div class="kw"><span>城市职能</span><span>分工</span></div></div></div></div>
+<p>最后一章看边界的「纸面版本」：地图——大地是怎么被画进纸里的，观念怎么藏在投影里。</p></section>
+<section class="chap" id="ch8"><div class="chap-head"><div class="chap-no">八</div><h2>地图与观念</h2><p class="q">制图、投影、媒介——大地是怎么被画进纸里的</p><div class="lines3" style="color:var(--red)"><span class="on"></span><span class=""></span><span class=""></span></div></div><p class="drop">把一颗橙子剥开，摊平——果皮必然裂开。</p>
+<p><strong>把地球「摊平」成一张纸，同样必然「裂开」</strong>：<strong>球面无法无变形地变成平面</strong>——<strong>每一张世界地图，都是一套「变形的取舍」</strong>：<strong>保了形状就歪面积，保了面积就弯形状</strong>。</p>
+<p><strong>地图从来不是「大地的照片」，是「大地的翻译」</strong>——这一章看翻译的艺术，以及藏在每张图里的观念。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3531-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3531-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3531-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3531-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3531-h gf3531-serif">流动的新地图</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">回流 · 候鸟 · 退休 · 数字游民</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3531-h">回流</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3531-h">候鸟</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3531-h">数字游民</text>
+</svg><figcaption>投影的取舍：把球摊成纸必然变形——保形状、保面积、保方向，最多保两样。</figcaption></figure>
+<p>这段的机制在课堂上可以做成小实验：用一张地图、几枚图钉、一条绳子模拟「运费」与「距离」——动手一次，理解更深一层。</p>
+<p>顺手做一个「翻译练习」：把这段机制翻成一句大白话讲给家人听——翻译成功，就是真正掌握。</p>
+<p>这一段的实操价值在于「可迁移」：同样的机制换一座城、换一条河、换一条铁路，照样成立——学地理的乐趣，就在这种「规律到处都认识你」的体验里。</p>
+<p>这张图的用法：与正文对照着看，先自己复述一遍逻辑，再看图验证——两张都对上，机制就长在脑子里了。</p>
+<h3 id="一-投影-不可避免的取舍">一 投影：不可避免的取舍</h3>
+<p><strong>所有投影都在三种「保真」之间做选择</strong>：</p>
+<p><strong>等角投影</strong>：<strong>保形状与方向</strong>——<strong>航海图的最爱</strong>（航线是直线）——<strong>代价：高纬面积爆炸</strong>（格陵兰看起来比非洲还大）。<strong>等积投影</strong>：<strong>保面积</strong>——<strong>看「谁的地盘大」用它们</strong>——<strong>代价：形状扭曲</strong>。<strong>折中投影</strong>：<strong>什么都不极致，什么都过得去</strong>——<strong>教科书与新闻地图的常见选择</strong>。</p>
+<p><strong>「选哪种投影」从来不是技术问题，是「你要说什么」的问题</strong>——<strong>航海选等角，统计选等积</strong>——<strong>用错投影的地图，是「诚实的错误」</strong>——<strong>看懂取舍，才看懂地图的立场</strong>。</p>
+<h3 id="二-制图史-观念的演化">二 制图史：观念的演化</h3>
+<p><strong>地图史的每个阶段，都印着当时的观念</strong>：</p>
+<p><strong>古代的地图常常「自我为中心」</strong>：<strong>本国画在中间、放大</strong>——<strong>这不是傲慢，是「以我观物」的自然视角</strong>。<strong>大航海时代的地图「以实用为纲」</strong>：<strong>海岸线越来越准，内陆还留白</strong>——<strong>「已知与未知的边界」在图上诚实呈现</strong>。<strong>科学制图时代</strong>：<strong>比例尺、经纬网、图例统一</strong>——<strong>地图成为可校验的数据产品</strong>。<strong>数字地图时代</strong>：<strong>动态、分层、个性化</strong>——<strong>你的手机地图，与别人的不是同一张</strong>（推送与路径不同）。</p>
+<p><strong>制图史的深层规律</strong>：<strong>地图精度的每一次跃升，都对应一次「空间权力」的转移</strong>——<strong>谁掌握测绘，谁掌握地理话语</strong>——<strong>这也是为什么古代王朝把测图当国之重器</strong>。</p>
+<h3 id="三-地图会-说谎">三 地图会「说谎」</h3>
+<p><strong>地图的变形与取材，让它天然携带「立场」</strong>——<strong>不是制图者撒谎，是「翻译」必然取舍</strong>：</p>
+<p><strong>投影的变形</strong>：<strong>面积与形状的失真会让读者「高估」或「低估」某地</strong>。<strong>取材的偏见</strong>：<strong>绘得详细的地方「显得重要」，空白区「显得无足轻重」</strong>——<strong>其实空白可能只是「没测过」</strong>。<strong>符号的放大</strong>：<strong>一个星号代表首都，圆点大小代表人口——符号大小与地面积毫不相干</strong>——<strong>读者却常常被视觉权重带偏</strong>。<strong>裁剪的选择</strong>：<strong>框住哪里，决定读者「看见什么」</strong>——<strong>同一张新闻地图，裁框不同，叙事完全不同</strong>。</p>
+<p><strong>「读图素养」因此成为现代公民的基本功</strong>：<strong>看地图先看三样——投影是什么、比例尺多大、图例怎么定</strong>——<strong>三看之后，地图的「立场」基本现形</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3532-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3532-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3532-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3532-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3532-h gf3532-serif">脆弱性的落差</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">同一场灾害 · 两种损失</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3532-h">规范建筑</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3532-h">违章建筑</text>
+</svg><figcaption>裁框的叙事：同一份地图，框住哪里，决定读者看见什么。</figcaption></figure>
+<p>补充一个跨册连接：这一机制的另一面，在上册的对应章节里出现过——两册合读，机制才有「另一半」。</p>
+<p>数据敏感的读者可以试着给这段机制找数字：公开统计年鉴与政府数据平台都查得到——亲手验一次，胜过读十遍。</p>
+<p>补充一个历史注脚：这一机制在教科书写成之前几十年，就被实践者凭经验掌握了——理论与经验的差距，往往只有命名与证明。</p>
+<p>图的另一层信息常被忽略：对比两侧的「语气」——一侧是约束，一侧是选择——人文地理的每一张对照图，都是约束与选择的对话。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3533-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3533-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3533-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3533-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3533-h gf3533-serif">分区共处</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">清退 · 防护 · 限制——把「是否」变「在哪」</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3533-h">清退</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3533-h">防护</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3533-h">限制</text>
+</svg><figcaption>从看图到用图：导航指挥移动、GIS 铺数据、众源人人标注。</figcaption></figure>
+<p>本段机制的「版本差异」值得一提：不同国家、不同年代的具体表现各异——机制不变，参数常变——这正是「规律」与「现象」的区别。</p>
+<p>这段机制还有一个「反例体检」：找出不符合的案例，问「哪里不同」——例外往往指向被忽略的变量。</p>
+<p>对照阅读建议：把这一段与上一册对应章节并排读——自然的约束与人的选择，在这里各占一行——两行对齐，就是完整的解释。</p>
+<p>读图时留意箭头与框线的方向：它们是因果的方向——图不是装饰，是论证本身。</p>
+<h3 id="四-从-看图-到-用图">四 从「看图」到「用图」</h3>
+<p><strong>数字时代，地图从「阅读品」变成「工具」</strong>：</p>
+<p><strong>导航</strong>：<strong>实时路径规划——地图第一次「反向指挥」人的移动</strong>。<strong>地理信息（GIS）</strong>：<strong>把统计数据铺在地图上</strong>——<strong>「哪里的问题」一眼可见</strong>——<strong>公共卫生、城市规划、商业选址，全部 GIS 化</strong>。<strong>众源地图</strong>：<strong>人人可以标注</strong>——<strong>地图的生产者从机构变成所有人</strong>——<strong>信息更丰富，质量更参差</strong>。</p>
+<p><strong>「用图」时代的新素养</strong>：<strong>不只是「会看」，还要「会问」</strong>——<strong>这张图的数据从哪来？更新到几月？谁有权编辑？</strong>——<strong>问这三个问题的习惯，就是数字时代的读图素养</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="gf3534-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3534-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3534-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3534-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3534-h gf3534-serif">四问找差异</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">禀赋 · 区位 · 历史 · 制度——区域个性的来路</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3534-h">禀赋</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3534-h">区位</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3534-h">历史</text>
+<rect x="80" y="256" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#4a443c" stroke-width="1.2"/>
+<path d="M81.6,264 v28" stroke="#4a443c" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="280.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3534-h">制度</text>
+</svg><figcaption>读图素养三问：投影是什么、比例尺多大、数据谁提供——三问之后，地图的立场现形。</figcaption></figure>
+<p>这里补一个「提问模板」：机制讲完，试着自己造一个新问题——「如果是……会怎样」——能造问题，才算学活。</p>
+<p>把这段与本书其他章节连线：机制从来不是孤岛——这一条接住了前面哪一章的伏笔，自己标出来。</p>
+<p>容易忽略的细节：这段机制在「小尺度」与「大尺度」上表现不同—— neighbourhood 与洲际各有版本——读地理永远要问「尺度多大」。</p>
+<p>把这张图讲给朋友听——能两分钟讲清，就说明真正读懂了；讲不清的地方，就是回去重读的页码。</p>
+<h3 id="五-给自己画一张-观念地图">五 给自己画一张「观念地图」</h3>
+<p>读图素养的最后一课：<strong>检查自己脑中的世界地图</strong>。</p>
+<p><strong>测试一：凭记忆画一张世界轮廓</strong>——<strong>再对照真图</strong>——<strong>你会发现自己放大了熟悉的区域、压缩了陌生的大洲</strong>——<strong>这不是你的错，是媒体曝光的偏差</strong>。</p>
+<p><strong>测试二：把「新闻里出现的国家」标在地图上</strong>——<strong>你会看到「观念中的世界」比真实世界小得多</strong>。</p>
+<p><strong>测试三：查一个你从未关注的国家的基本数据</strong>——<strong>你会惊讶它的人口与规模</strong>。</p>
+<p><strong>三个测试合起来，是一堂「认知校准课」</strong>：<strong>脑中的地图需要主动更新</strong>——<strong>读图素养的最高层，是持续校准自己脑中的那张图</strong>。</p>
+<details class="deep"><summary>深水区：「地图是权力」的两层含义</summary><div class="in"><p>第一层：<strong>制图权即话语权</strong>——<strong>古代帝国垄断测绘，近代列强借助地图划定势力范围</strong>——<strong>「谁画的图」从来不只是技术问题</strong>。</p>
+<p>第二层：<strong>地图塑造「想象中的世界」</strong>——<strong>一代人看着同一张世界地图长大，那张图的比例与排序，会内化成「世界常识」</strong>——<strong>换成另一张投影，同一代人的「世界感」会不同</strong>——<strong>地图是集体认知的地基</strong>。</p>
+<p><strong>两层含义合起来，是本章的真正主题</strong>：<strong>地图不只是地理的工具，也是地理的「观念载体」</strong>——<strong>读图，读的不只是大地，还有画图人的时代</strong>——<strong>这也是本册书名里「观念」二字的分量</strong>。 <strong>本册教你读纸上的图，更希望你校准脑中的图——后一张，才是一生要用的那张。</strong> <strong>「校准脑中的地图」还有一个日常工具</strong>：<strong>主动消费「非我立场」的地图</strong>——<strong>看别国的教科书地图、看不同投影的新闻图</strong>——<strong>认知的弹性，来自输入的多样性——地图素养的最高境界，是对自己脑中那张图保持怀疑与更新</strong>。</p></div></details>
+<h3 id="六-要点复盘">六 要点复盘</h3>
+<p><strong>一、投影取舍</strong>——球摊成纸必有变形——选投影就是选立场。</p>
+<p><strong>二、地图说谎</strong>——变形、取材、符号、裁框——四类失真各有对策。</p>
+<p><strong>三、读图三问</strong>——投影、比例尺、数据源——数字时代加一问：算法给我看的是什么。</p>
+<p>本章为全书收束在「观念」层——地理的终局是「人如何理解空间」——从选址的账到地图的观念，八个章节走过了从「物」到「心」的全程——地理学，最终是研究人如何栖居大地的学问。</p>
+<aside class="status"><b>这一章的边界</b><p>本章讲制图原理与地图观念史，不涉及任何领土与边界争议表述；投影案例为教学示例；数字地图的表述为「截至写作时的通行做法」。</p></aside>
+<h3 id="三个常见误解">三个常见误解</h3>
+<p>三条误解都忘了「翻译必有取舍」——<strong>地图的诚实，从承认变形开始</strong>。</p>
+<p><strong>「有一张『正确』的世界地图。」</strong> 所有平面地图都在变形——<strong>没有「最正确」，只有「适合什么用途」</strong>——选图的正确姿势是先问用途。</p>
+<p><strong>「地图上的大小就是真实大小。」</strong> 除非等积投影——<strong>多数常用地图的高纬被放大</strong>——比较面积，请认准等积图。</p>
+<p><strong>「数字地图没有立场。」</strong> 数字地图的选择更多：<strong>底图、图层、算法排序、个性化推送</strong>——<strong>立场的形态变了，立场本身没有消失</strong>——数字读图素养更重要。</p>
+<p>三条误解的共同盲区是「把地图当镜子」——地图是翻译不是镜子——每张图都有取舍——读图的素养从承认这一点开始。</p>
+<h3 id="一句话">一句话</h3>
+<aside class="aside one"><h4>一句话</h4><p>地图是大地的翻译：球摊成纸必有取舍——读懂取舍，就读懂了画图人的时代。 <strong>用法提示</strong>：养成「读图三问」——投影、比例尺、数据源——<strong>三问之下，任何地图都会交出它的立场</strong>。 <strong>进阶提示</strong>：数字地图还要加第四问——<strong>「算法给我看的」与「客观存在的」差在哪</strong>——<strong>个性化是把双刃剑</strong>。</p></aside>
+<p>一个边界案例：<strong>地铁线路图的「谎言」</strong>——它牺牲地理距离换清晰度（站点间距均匀化）——全世界都接受这种功能性失真——地图的取舍最终服务用途——读图先问用途，永远成立。</p>
+<p>本章的收束练习：<strong>凭记忆画一张中国轮廓</strong>——再对照真图修正——把「脑中的地图」与「真实的地图」叠一次——你会带走两样东西：一张更准的地图，和一个校准地图的习惯。</p>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="雅各布斯 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">雅各布斯</div><div class="en">J JACOBS</div><div class="yr">1916 — 2006</div><div class="q">「街道要有眼睛：多样性和密度才是城市的安全。」<small>1961 美国大城市的死与生</small></div><div class="kw"><span>街道</span><span>多样性</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="芒福德 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">芒福德</div><div class="en">L MUMFORD</div><div class="yr">1895 — 1990</div><div class="q">「城市是文化的容器：技术要为人服务，不是相反。」<small>城市史</small></div><div class="kw"><span>城市文化</span><span>技术</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="陆大道 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#3d4a52"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M54,90 q-6,-52 46,-52 q52,0 46,52 q-6,-14 -16,-20 q-30,10 -60,0 q-10,6 -16,20 z" fill="#5a4a33"/>
+<path d="M50,94 q-10,22 -2,38 q9,4 12,-4 q-6,-16 -2,-30 z" fill="#5a4a33"/>
+<path d="M150,94 q10,22 2,38 q-9,4 -12,-4 q6,-16 2,-30 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<circle cx="86" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<circle cx="114" cy="83" r="12" fill="none" stroke="#4a463f" stroke-width="2"/>
+<path d="M98,83 h4" stroke="#4a463f" stroke-width="2"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M64,96 q3,50 36,54 q33,-4 36,-54 q-15,15 -36,15 q-21,0 -36,-15 z" fill="#b5a381"/>
+<path d="M83,101 q17,10 34,0 q-6,11 -17,11 q-11,0 -17,-11 z" fill="#c9a877"/>
+</svg></div><div class="b"><div class="nm">陆大道</div><div class="en">LU DADAO</div><div class="yr">1940 — 2021</div><div class="q">「点—轴系统：中国国土开发的骨架怎么排。」<small>点轴理论</small></div><div class="kw"><span>点轴</span><span>国土开发</span></div></div></div></div>
+<p>尾声把八问收成一页：这一册给你的是「人文地理的眼睛」——带着它，每座城市都会开口说话。</p></section>
+<section class="chap" id="ch9"><div class="chap-head"><div class="chap-no">尾</div><h2>地理下不给「位置」，给「关系」</h2><p class="q">区位研究的是「哪里」之间的「为什么」</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><p class="drop">八章走完，回到序章那道题：<strong>一条河是怎么养活一座城的？</strong></p>
+<p>现在可以给出完整的答案了：<strong>河给了水与通道（选址的账）→ 沿岸平原给了农业腹地（田野的账）→ 航运把腹地与远方连起来（交通的账）→ 城市在集聚中长大（流动的账）→ 它也学会了与洪水谈判（灾害的账）→ 它的辐射范围被层级与边界组织起来（区域的账）→ 它的样子最终被画进地图（观念的账）</strong>——<strong>六本账合起来，才是完整答案</strong>。</p>
+<p><strong>单看任何一本，都是半个答案——人文地理的答案，永远在关系的合计里</strong>。</p>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" role="img">
+<defs><marker id="gf3535-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3535-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3535-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="224" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3535-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3535-h gf3535-serif">裁框的叙事</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">框住哪里 · 决定看见什么</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3535-h">框 A</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3535-h">框 B</text>
+</svg><figcaption>六本账合拢：选址、田野、交通、流动、灾害、区域——一条河养活一座城的完整答案。</figcaption></figure>
+<h3 id="一-三个可以带走的判断">一 三个可以带走的判断</h3>
+<p><strong>判断一：位置的价值在关系里。</strong> 坐标不产生价值，<strong>连接才产生</strong>——评估任何地方，先画它的「关系图」——<strong>关系变了，价值就变</strong>。</p>
+<p><strong>判断二：约束与选择并重。</strong> 自然给选项集，人类做选择——<strong>地理决定论与「自由意志论」都是错的</strong>——<strong>好答案永远是「约束下的最优」</strong>。</p>
+<p><strong>判断三：分布有结构，流动有规律。</strong> 人口有胡焕庸线，城镇有层级，扩散有波纹——<strong>读懂结构，才能预判变化</strong>——<strong>结构比单点顽固，流动比分布快</strong>。</p>
+<h3 id="二-一分钟收束全书">二 一分钟收束全书</h3>
+<ol><li>选址是四层图的叠法——水、路、资源、险——高分处就是城。——给家乡办张身份证，就懂了</li><li>运费把距离变成变量——从农圈到城圈，一本竞价账。——一条主街就是微观区位论</li><li>交通不搬地面，搬关系——每次提速都是枢纽重排。——放大器原理先问机器</li><li>资源城市的一生是四季——转型要种「第二棵树」，不是救活第一棵。——独干树的风险是通用的</li><li>迁移是三力合成——推力、拉力、摩擦——人走到净收益归零为止。——家庭史就是微观迁移史</li><li>灾害 = 危险 × 脆弱性——危险不可改，减灾的功夫全在右边。——分区管理让争论变设计</li><li>边界稳身份、畅流动——好边界是墙，也是窗。——数一数你每天跨的边界</li><li>地图是大地的翻译——读懂取舍，读懂时代。——脑中的图也要常校准</li></ol>
+<h3 id="三-与上一册合读-完整的地理学">三 与上一册合读：完整的地理学</h3>
+<p><strong>地理上拆了自然的机器，本册加了人的选择</strong>——<strong>两册合起来，才是这门学科的全貌</strong>。</p>
+<p><strong>上一册的「底稿」在本册处处现身</strong>：胡焕庸线背后是季风与地形，资源城市的分布跟着矿脉走，灾害与河流的关系写在地质与气候里——<strong>自然的约束从未离场</strong>。</p>
+<p><strong>本册的「选择」也给自然反馈</strong>：城市地面改变水循环（上一册第四章），绿化改写蒸发（上一册第七章），碳排放改写收支账（上一册第八章）——<strong>人地关系是一个双向闭环</strong>——<strong>这正是地理学的终极主题</strong>：<strong>它研究的是「人与地球如何互相塑造」</strong>——<strong>两册读完，你手里已经有了这个闭环的完整地图</strong>。</p>
+<h3 id="四-这本书也有立场">四 这本书也有立场</h3>
+<p><strong>本册把「区位」讲成了「关系」</strong>——这是一种立场：<strong>反对把空间当背景板</strong>。</p>
+<p><strong>它也反对宿命论</strong>：<strong>资源诅咒可破、收缩可以体面、脆弱性可以降低</strong>——<strong>每个「地理宿命」背后，都有一套可干预的机制</strong>——<strong>机制思维是希望的来源</strong>。</p>
+<p><strong>本册同样警惕「技术万能论」</strong>：<strong>交通是放大器不是发动机，数字网络没有消灭地理</strong>——<strong>敬畏约束、善用机制、算清账目</strong>——<strong>这三句话，是本册想交给你的姿态</strong>——<strong>带着它们去看任何一座城市，它都会开口说话</strong>。</p>
+<p><strong>「开口说话」还有一个仪式感的建议</strong>：<strong>每去一座新城，给自己出一道题</strong>——「这座城市靠什么活」——<strong>答案可能是港口、可能是大学、可能是某个总部、可能是一段历史</strong>——<strong>答得出，你就读懂了它；答不出，你就有了下一次来的理由</strong>——<strong>地理学的旅行，永远比观光多一层</strong>。</p>
+<aside class="aside one"><h4>一句话</h4><p>地理下不给「位置」，给「关系」：区位的答案永远写在连接里，写在约束与选择的谈判里。 <strong>用法提示</strong>：把六本账（选址、田野、交通、流动、灾害、区域）抄成一张卡片——<strong>遇到任何城市问题，六问过一遍</strong>——<strong>这就是随身的人文地理机器</strong>。 <strong>进阶提示</strong>：六问之后再补一问——<strong>「这个问题五年后还是问题吗」</strong>——<strong>时间维度是人文地理的隐藏维度</strong>。</p></aside>
+<div class="people"><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="顾炎武 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#f0e6d4"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">顾炎武</div><div class="en">GU YANWU</div><div class="yr">1613 — 1682</div><div class="q">「天下郡国利病：一郡一县，逐处问病问利。」<small>郡国利病书</small></div><div class="kw"><span>郡国</span><span>利病</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="德芒戎 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#eee4cf"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#4a443c"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M62,84 q-2,-44 38,-44 q40,0 38,44 q-12,-22 -20,-26 q-18,6 -36,0 q-8,4 -20,26 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">德芒戎</div><div class="en">A DEMANGEON</div><div class="yr">1872 — 1940</div><div class="q">「聚落的类型：村庄的长相，写着它的生活方式。」<small>聚落地理</small></div><div class="kw"><span>聚落</span><span>类型</span></div></div></div><div class="person"><div class="port"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="周廷儒 头像">
+<rect width="200" height="200" fill="#f6f2e8"/>
+<circle cx="100" cy="94" r="68" fill="#e9dfc9"/>
+<path d="M24,200 Q32,150 100,150 Q168,150 176,200 Z" fill="#5a3d2e"/>
+<ellipse cx="100" cy="76" rx="44" ry="46" fill="#f6edda"/>
+<path d="M56,88 q-5,-50 44,-50 q49,0 44,50 q-8,-19 -23,-25 q-21,10 -42,0 q-15,6 -23,25 z" fill="#5a4a33"/>
+<path d="M78,77 q8,-4 16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122,77 q-8,-4 -16,-1" fill="none" stroke="#8a7350" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="86" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<ellipse cx="114" cy="83" rx="4.6" ry="4" fill="#3b352c"/>
+<path d="M100,78 v9" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+<path d="M95,87 q5,4 10,0" stroke="#d8bf99" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg></div><div class="b"><div class="nm">周廷儒</div><div class="en">ZHOU TINGRU</div><div class="yr">1909 — 1992</div><div class="q">「古地理：从岩层里读出几亿年前的海陆。」<small>古地理学</small></div><div class="kw"><span>古地理</span><span> reconstruction</span></div></div></div></div>
+<p>下一册换一个全新的战场：统计上《平均数会骗人吗？》——从地理的空间，走向数据的世界。</p></section>
+<section class="chap" id="ch10"><div class="chap-head"><div class="chap-no">附</div><h2>年表 · 25 问 · 25 术语 · 区位对照 · 城市生长对照</h2><p class="q">把这本书折成一页</p><div class="lines3" style="color:var(--gold)"><span class=""></span><span class=""></span><span class="on"></span></div></div><h3 id="一-三十个节点-从货殖列传到都市圈">一 三十个节点：从货殖列传到都市圈</h3>
+<table><thead><tr><th>年份</th><th>事件</th><th>它留下了什么</th></tr></thead><tbody><tr><td>约前 100</td><td>司马迁《货殖列传》</td><td>最早的经济地理分区观察</td></tr><tr><td>3 世纪</td><td>裴秀制图六体</td><td>制图的数学规矩</td></tr><tr><td>6 世纪</td><td>郦道元《水经注》</td><td>水系与人文合账</td></tr><tr><td>明中期</td><td>顾祖禹《读史方舆纪要》前身脉络</td><td>军事地理的系统化</td></tr><tr><td>1639</td><td>《农政全书》刊行</td><td>农业的区位与工程思维</td></tr><tr><td>1662</td><td>顾炎武《天下郡国利病书》</td><td>逐县问利问病</td></tr><tr><td>1826</td><td>杜能《孤立国》</td><td>农业区位论诞生</td></tr><tr><td>1898</td><td>霍华德田园城市</td><td>城市规划的新理想</td></tr><tr><td>1909</td><td>阿尔弗雷德·韦伯工业区位</td><td>工业选址三笔账</td></tr><tr><td>1913</td><td>麦肯齐人文区位学</td><td>城市社区生态竞争</td></tr><tr><td>1933</td><td>克里斯塔勒中心地理论</td><td>城镇层级的第一工具</td></tr><tr><td>1935</td><td>胡焕庸线提出</td><td>中国人口分布的结构</td></tr><tr><td>1939</td><td>霍伊特扇形模型</td><td>城市生长的交通轴</td></tr><tr><td>1945</td><td>廖什市场区体系</td><td>需求决定网络</td></tr><tr><td>1950s</td><td>增长极与不平衡增长</td><td>发展经济学的空间化</td></tr><tr><td>1957</td><td>默达尔循环因果</td><td>区域差距的机制化</td></tr><tr><td>1961</td><td>雅各布斯《美国大城市的死与生》</td><td>街道多样性的辩护</td></tr><tr><td>1965</td><td>苏尔文化景观学派影响深远</td><td>人的手笔写进景观</td></tr><tr><td>1970s</td><td>哈格斯特朗扩散模型普及</td><td>新事物的空间传播规律</td></tr><tr><td>1970s</td><td>GIS 技术起步</td><td>空间分析数字化</td></tr><tr><td>1980s</td><td>行为地理学与普雷德决策链</td><td>区位研究引入人</td></tr><tr><td>1990s</td><td>数字地图商用</td><td>地图从纸到屏</td></tr><tr><td>2000s</td><td>高铁网络扩展</td><td>时空收敛加速</td></tr><tr><td>2010s</td><td>都市圈规划通行</td><td>边界让位于流</td></tr><tr><td>2010s</td><td>电商物流重塑商业区位</td><td>数据线成为新笔迹</td></tr><tr><td>2010s</td><td>「收缩城市」研究兴起</td><td>体面收缩成为课题</td></tr><tr><td>2020s</td><td>众源地图普及</td><td>人人都是制图者</td></tr><tr><td>2025</td><td>本章写作时点</td><td>通勤圈仍在扩大</td></tr><tr><td>2026</td><td>本册付梓</td><td>流动颗粒度继续变细</td></tr><tr><td>—</td><td>下一批城市的故事</td><td>等待新的观测者</td></tr></tbody></table>
+<figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img">
+<defs><marker id="gf3536-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="gf3536-at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="gf3536-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="276" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.gf3536-serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="gf3536-h gf3536-serif">从看图到用图</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">导航 · GIS · 众源——人人都是制图者</text>
+<rect x="80" y="100" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M81.6,108 v28" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="124.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3536-h">导航</text>
+<rect x="80" y="152" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M81.6,160 v28" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="176.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3536-h">GIS</text>
+<rect x="80" y="204" width="520" height="44" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M81.6,212 v28" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.0" y="228.75" font-size="12.5" text-anchor="middle" fill="#201c18" class="gf3536-h">众源</text>
+</svg><figcaption>两千年，二十九个坐标：从货殖列传到都市圈——区位思想的成长史。</figcaption></figure>
+<h3 id="二-25-问-这一册的自测题">二 25 问：这一册的自测题</h3>
+<ol><li>选址的四层图是哪四层？</li><li>为什么河口与山口是天然的「接口城市」？</li><li>城址搬家的常见原因有哪些？</li><li>区位的「点」与「关系」有什么区别？</li><li>杜能圈的第一圈为什么是鲜奶蔬菜？</li><li>地租竞价怎么解释城市圈层？</li><li>胡焕庸线为什么近百年保持稳定？</li><li>区位论的「理性人」假设在哪里失灵？</li><li>交通技术怎么「折叠空间」？</li><li>枢纽的不可替代性由什么决定？</li><li>扩散为什么沿「关系线」走？</li><li>什么叫时空收敛？</li><li>交通投资什么时候是机遇、什么时候是虹吸？</li><li>资源城市的「独干树」结构是什么意思？</li><li>转型的窗口期为什么最好开在夏天？</li><li>「资源诅咒」的机制有哪几层？</li><li>迁移三力是什么？</li><li>集聚经济怎么解释「人往亮处走」？</li><li>城市化 S 曲线的三段各是什么？</li><li>灾害 = 危险 × 脆弱性，减灾的杠杆在哪边？</li><li>预警的「最后一公里」指什么？</li><li>多套边界打架的典型场景是什么？</li><li>中心地理论的「层级 + 腹地」怎么用？</li><li>都市圈的「溶解效应」是什么？</li><li>地图会「说谎」的四种方式是什么？</li></ol>
+<h3 id="三-25-术语">三 25 术语</h3>
+<table><thead><tr><th>术语</th><th>一句话解释</th></tr></thead><tbody><tr><td>区位</td><td>位置在关系网中的价值</td></tr><tr><td>叠图法</td><td>多层约束图叠加选址</td></tr><tr><td>胡焕庸线</td><td>中国人口分布的东西分界</td></tr><tr><td>杜能圈</td><td>围绕市场的农业同心圆</td></tr><tr><td>地租竞价</td><td>各用途出价竞争区位</td></tr><tr><td>中心地理论</td><td>城镇层级与六边形腹地</td></tr><tr><td>市场区</td><td>一个供应点覆盖的需求范围</td></tr><tr><td>增长极</td><td>先点亮带动全局的发展节点</td></tr><tr><td>循环因果</td><td>优势劣势自我强化的机制</td></tr><tr><td>扩散</td><td>新事物在空间上的传播</td></tr><tr><td>时空收敛</td><td>两地时间距离不断缩短</td></tr><tr><td>虹吸效应</td><td>交通把资源引向大城</td></tr><tr><td>集聚经济</td><td>扎堆产生的额外效率</td></tr><tr><td>城市化率</td><td>城市人口占比</td></tr><tr><td>S 曲线</td><td>城市化进程的慢—快—慢</td></tr><tr><td>推拉模型</td><td>迁移的推力拉力摩擦合成</td></tr><tr><td>资源诅咒</td><td>资源依赖弱化长期发展</td></tr><tr><td>独干树</td><td>单一产业支撑的经济结构</td></tr><tr><td>收缩城市</td><td>人口持续流出的城市</td></tr><tr><td>脆弱性</td><td>承灾能力的高低</td></tr><tr><td>预警最后一公里</td><td>从预测到行动的断点</td></tr><tr><td>行政边界</td><td>管理责任的空间格子</td></tr><tr><td>都市圈</td><td>以通勤流定义的城市群</td></tr><tr><td>投影</td><td>球面转平面的数学方法</td></tr><tr><td>读图三问</td><td>投影、比例尺、数据源</td></tr></tbody></table>
+<h3 id="四-区位对照-农业-vs-工业-vs-城市">四 区位对照（农业 vs 工业 vs 城市）</h3>
+<table><thead><tr><th>对象</th><th>核心变量</th><th>关键约束</th><th>典型形态</th></tr></thead><tbody><tr><td>农业</td><td>运费与易腐性</td><td>土壤与气候</td><td>杜能同心圆</td></tr><tr><td>工业</td><td>运费 + 劳力 + 集聚</td><td>原料与市场距离</td><td>沿交通轴布局</td></tr><tr><td>城市</td><td>集聚经济</td><td>地租与通勤</td><td>圈层 + 扇形 + 多核</td></tr></tbody></table>
+<h3 id="五-城市生长对照">五 城市生长对照</h3>
+<table><thead><tr><th>阶段</th><th>主导力量</th><th>空间形态</th><th>典型问题</th></tr></thead><tbody><tr><td>港口起步</td><td>水运节点</td><td>点状码头城</td><td>防御与水利</td></tr><tr><td>铁路时代</td><td>干线网络</td><td>沿线带状</td><td>枢纽竞争</td></tr><tr><td>汽车时代</td><td>公路网格</td><td>摊开式蔓延</td><td>通勤与污染</td></tr><tr><td>都市圈时代</td><td>通勤与数据流</td><td>多核网络</td><td>跨界治理</td></tr></tbody></table>
+<h3 id="六-想继续读的">六 想继续读的</h3>
+<ul><li>想读区位思想史：从杜能到克里斯塔勒的原文导读——三份「把地理算成账」的奠基之作。</li><li>想读城市：雅各布斯与芒福德的经典——两本「为街道与容器辩护」的书。</li><li>想读中国：胡焕庸线相关研究与历史地理学的城市起源论文——看清分布的深层结构。</li><li>想读方法：GIS 入门——亲手把一张统计表铺上地图。</li></ul>
+<h3 id="七-这本书怎么用">七 这本书怎么用</h3>
+<p><strong>当自测清单用</strong>：第二节的二十五问，合书自答——每问对应一节。</p>
+<p><strong>当区位账单模板用</strong>：给任何城市填四栏——水、路、资源、险——<strong>建城时与现在各填一遍</strong>——两栏差异即城市史。</p>
+<p><strong>当城市观察手册用</strong>：坐车经过任何城镇，用「中心地」的眼光估它的层级——<strong>数一数它有银行、电影院、专科医院吗</strong>——<strong>服务的种类就是它的层级</strong>。</p>
+<p><strong>自测三步</strong>：第一步背「一分钟收束」八句（骨架）；第二步做二十五问（细节）；第三步给家乡写一份「区位账单 + 城市体检」（应用）——三步全过，本册归你。</p>
+<p><strong>给老师和家长</strong>：本册不涉及领土争议、不评价现行规划与政策。课堂用法：让学生给自己的城市画「区位账单」，比任何记忆题都更能激活地理思维——<strong>只讲机制与历史，不预设结论</strong>。</p>
+<aside class="status"><b>附录的边界</b><p>年表年份与事件为公开史实或通行说法；区位对照与城市生长对照为教学简化；术语为本书用法，不替代专业定义。</p></aside>
+<p>附录到这里就结束了。<strong>把这一册压成一句口诀</strong>：位置的价值在关系里——<strong>带着这句去看城市，每一条街道都在讲区位的故事</strong>。</p></section>
+<div class="footer">
+  <p><b>《一条河是怎么养活一座城的？》</b>· 第三十六册 地理下卷 · 全本 · 序章至附录</p>
+  <p>图形全部手写内联 SVG，无外链、无 CDN；关闭 JavaScript 也可完整阅读。打印走 A4 横版分页。</p>
+  <p>正文以 Markdown 为源，经 <code>tools/bookkit.py</code> 生成本文件——请勿直接编辑 HTML。</p>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'), as=document.querySelectorAll('aside.toc a'),
+      secs=[].map.call(as,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function onScroll(){
+    var h=document.documentElement, y=h.scrollTop||document.body.scrollTop,
+        max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(y/max*100)+'%';
+    var idx=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop-140<=y) idx=i; });
+    as.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
