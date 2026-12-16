@@ -1,0 +1,546 @@
+{
+ "title": "偏见是怎么长出来的？",
+ "sub": "从机制到沿革 · 25 个关于「偏见与来路」的问题",
+ "vol": "第四十册 · 社会下",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "偏见是怎么",
+ "coverB": "长出来的？",
+ "meta": "第四十册 · 社会下 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条来路线",
+ "out": "soc2",
+ "footer": "<b>《偏见是怎么长出来的？》</b>· 第四十册 社会下 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "tarde": {
+   "nm": "塔尔德",
+   "en": "GABRIEL TARDE",
+   "yr": "1843 — 1904",
+   "robe": "#3e3a52",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "full",
+   "face": "narrow",
+   "glasses": false,
+   "q": "公众是精神上的集合：人不相见，却在同一晚读同一页纸。",
+   "qs": "1901 年《舆论与群众》",
+   "kw": [
+    "公众",
+    "模仿律"
+   ]
+  },
+  "allport": {
+   "nm": "奥尔波特",
+   "en": "GORDON ALLPORT",
+   "yr": "1897 — 1967",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "头脑爱走捷径，捷径抄得多了，就成了刻在心里的图景。",
+   "qs": "1954 年《偏见的本质》",
+   "kw": [
+    "刻板印象",
+    "偏见的定义"
+   ]
+  },
+  "becker": {
+   "nm": "贝克尔",
+   "en": "HOWARD S. BECKER",
+   "yr": "1928 — 2023",
+   "robe": "#2c4f5a",
+   "disc": "#e4ddc4",
+   "hair": "bald",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": true,
+   "q": "越轨不是行为自带的名牌，是旁人给它贴上的标签。",
+   "qs": "1963 年《局外人》",
+   "kw": [
+    "标签理论",
+    "局外人"
+   ]
+  },
+  "sherif": {
+   "nm": "谢里夫",
+   "en": "MUZAFER SHERIF",
+   "yr": "1906 — 1988",
+   "robe": "#6b3d2a",
+   "disc": "#eadfc7",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "把两营人放进同一片荒野，敌意会长出来；把难题放进同一辆抛锚的卡车，合作也会长出来。",
+   "qs": "1954 年罗伯斯山洞实验",
+   "kw": [
+    "群际冲突",
+    "上位目标"
+   ]
+  },
+  "adorno": {
+   "nm": "阿多诺",
+   "en": "THEODOR W. ADORNO",
+   "yr": "1903 — 1969",
+   "robe": "#33313f",
+   "disc": "#e8dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "有人把服从当美德，把不同当威胁——这本合上的书，是可以打开读的。",
+   "qs": "1950 年《权威人格》",
+   "kw": [
+    "权威人格",
+    "人格量表"
+   ]
+  },
+  "elias": {
+   "nm": "埃利亚斯",
+   "en": "NORBERT ELIAS",
+   "yr": "1897 — 1990",
+   "robe": "#4a443c",
+   "disc": "#e6dcc6",
+   "hair": "baldlong",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "老住户的体面，常常是把新来者挡在门外攒出来的。",
+   "qs": "1965 年《老住户与外来者》",
+   "kw": [
+    "确立与外来",
+    "过程社会学"
+   ]
+  },
+  "wollstonecraft": {
+   "nm": "沃斯通克拉夫特",
+   "en": "MARY WOLLSTONECRAFT",
+   "yr": "1759 — 1797",
+   "robe": "#5c4257",
+   "disc": "#ecdcc9",
+   "hair": "updo",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "我不请求恩赐，我要求一份写在纸上的资格。",
+   "qs": "1792 年《为女权辩护》",
+   "kw": [
+    "女权",
+    "立法语言"
+   ]
+  },
+  "dubois": {
+   "nm": "杜波依斯",
+   "en": "W. E. B. DU BOIS",
+   "yr": "1868 — 1963",
+   "robe": "#3a3a3a",
+   "disc": "#e7dcc4",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "二十世纪的题目，写在肤色界线的两侧。",
+   "qs": "1903 年《黑人的灵魂》",
+   "kw": [
+    "肤色界线",
+    "双重意识"
+   ]
+  },
+  "ambedkar": {
+   "nm": "安贝德卡尔",
+   "en": "B. R. AMBEDKAR",
+   "yr": "1891 — 1956",
+   "robe": "#54322a",
+   "disc": "#ecd8bd",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "不平等既然写进过法里，就要从法里一笔一笔划掉。",
+   "qs": "1950 年印度宪法",
+   "kw": [
+    "不可接触制",
+    "立宪"
+   ]
+  },
+  "lippmann": {
+   "nm": "李普曼",
+   "en": "WALTER LIPPMANN",
+   "yr": "1889 — 1974",
+   "robe": "#35414f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "我们不是先看见再定义，而是先定义再看见。",
+   "qs": "1922 年《公众舆论》",
+   "kw": [
+    "拟态环境",
+    "刻板印象"
+   ]
+  },
+  "park": {
+   "nm": "帕克",
+   "en": "ROBERT E. PARK",
+   "yr": "1864 — 1944",
+   "robe": "#4f3b30",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "移民的报纸是他们的家书——报摊上的语言，就是街道上的语言。",
+   "qs": "1922 年《移民报刊及其控制》",
+   "kw": [
+    "人类生态学",
+    "移民报刊"
+   ]
+  },
+  "lazarsfeld": {
+   "nm": "拉扎斯菲尔德",
+   "en": "PAUL LAZARSFELD",
+   "yr": "1901 — 1976",
+   "robe": "#2f3a4d",
+   "disc": "#e5dfcc",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "观点不在报纸上换手，在饭桌上换手。",
+   "qs": "1944 年《人民的选择》",
+   "kw": [
+    "两级传播",
+    "意见领袖"
+   ]
+  },
+  "michelet": {
+   "nm": "米什莱",
+   "en": "JULES MICHELET",
+   "yr": "1798 — 1874",
+   "robe": "#4d3b52",
+   "disc": "#eadcc6",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "历史是把死去的年代再叫醒一次，让它们替活着的人说话。",
+   "qs": "1869 年《法国史》序言",
+   "kw": [
+    "复苏",
+    "人民史"
+   ]
+  },
+  "warburg": {
+   "nm": "瓦尔堡",
+   "en": "ABY WARBURG",
+   "yr": "1866 — 1929",
+   "robe": "#3c3450",
+   "disc": "#e5dcc8",
+   "hair": "wild",
+   "beard": "short",
+   "face": "wide",
+   "glasses": false,
+   "q": "图像有记性：几百年前的姿势，还能在今天的手势里还魂。",
+   "qs": "1929 年记忆女神图集",
+   "kw": [
+    "图像记忆",
+    "情态程式"
+   ]
+  },
+  "bartlett": {
+   "nm": "巴特莱特",
+   "en": "FREDERIC BARTLETT",
+   "yr": "1886 — 1969",
+   "robe": "#42464f",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "记忆不是放电影，是每次都重新排一遍戏。",
+   "qs": "1932 年《记忆》",
+   "kw": [
+    "图式",
+    "重构"
+   ]
+  },
+  "gandhi": {
+   "nm": "甘地",
+   "en": "MOHANDAS GANDHI",
+   "yr": "1869 — 1948",
+   "robe": "#e9e2d2",
+   "disc": "#d9cfb6",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "以眼还眼，全世界都要瞎。",
+   "qs": "历史案例 · 非暴力运动",
+   "kw": [
+    "非暴力",
+    "公民不服从"
+   ]
+  },
+  "king": {
+   "nm": "马丁·路德·金",
+   "en": "MARTIN LUTHER KING JR.",
+   "yr": "1929 — 1968",
+   "robe": "#33302c",
+   "disc": "#e7dcc6",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "拖延太久的公义，就不是公义了。",
+   "qs": "1963 年《伯明翰狱中书信》",
+   "kw": [
+    "公民不服从",
+    "直接行动"
+   ]
+  },
+  "tilly": {
+   "nm": "梯利",
+   "en": "CHARLES TILLY",
+   "yr": "1929 — 2008",
+   "robe": "#454248",
+   "disc": "#e6dcc6",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "群众不是天生的，是组织、话语和时机拼出来的。",
+   "qs": "2004 年《社会运动 1768 — 2004》",
+   "kw": [
+    "抗争剧目",
+    "政治机会"
+   ]
+  },
+  "lombroso": {
+   "nm": "龙勃罗梭",
+   "en": "CESARE LOMBROSO",
+   "yr": "1835 — 1909",
+   "robe": "#3f3226",
+   "disc": "#e8dcc3",
+   "hair": "receding",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": false,
+   "q": "他说罪犯的面相写在脸上——后世证明，相不在脸上，在档案里。",
+   "qs": "1876 年《犯罪人论》",
+   "kw": [
+    "犯罪人类学",
+    "实证转向"
+   ]
+  },
+  "sutherland": {
+   "nm": "爱德温·萨瑟兰",
+   "en": "EDWIN H. SUTHERLAND",
+   "yr": "1883 — 1950",
+   "robe": "#2e3d46",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "体面人的官司不进警局名册，进了也换一个体面的名字。",
+   "qs": "1939 年白领犯罪演讲",
+   "kw": [
+    "白领犯罪",
+    "差异交往"
+   ]
+  },
+  "foucault": {
+   "nm": "福柯",
+   "en": "MICHEL FOUCAULT",
+   "yr": "1926 — 1984",
+   "robe": "#37333d",
+   "disc": "#e7ddc5",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "惩罚从广场搬进了档案室——监视不再需要围观。",
+   "qs": "1975 年《规训与惩罚》",
+   "kw": [
+    "规训",
+    "全景敞视"
+   ]
+  },
+  "wallerstein": {
+   "nm": "沃勒斯坦",
+   "en": "IMMANUEL WALLERSTEIN",
+   "yr": "1930 — 2019",
+   "robe": "#3d3a2e",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "wide",
+   "face": "wide",
+   "glasses": true,
+   "q": "没有单纯的「我们这里」——世界的账本一页印着所有地名。",
+   "qs": "1974 年《现代世界体系》",
+   "kw": [
+    "世界体系",
+    "中心与边缘"
+   ]
+  },
+  "robertson": {
+   "nm": "罗伯逊",
+   "en": "ROLAND ROBERTSON",
+   "yr": "1938 — 2022",
+   "robe": "#2b4348",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "全球化不是把地方抹平，是把「本地」装进全球的镜子。",
+   "qs": "1992 年《全球化》",
+   "kw": [
+    "全球场域",
+    "全球地方化"
+   ]
+  },
+  "bauman": {
+   "nm": "鲍曼",
+   "en": "ZYGMUNT BAUMAN",
+   "yr": "1925 — 2017",
+   "robe": "#46324a",
+   "disc": "#e9dcc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "现代性从固体变成了液体——关系、身份、规矩，都在流动。",
+   "qs": "2000 年《流动的现代性》",
+   "kw": [
+    "流动性",
+    "液态时代"
+   ]
+  },
+  "mannheim": {
+   "nm": "曼海姆",
+   "en": "KARL MANNHEIM",
+   "yr": "1893 — 1947",
+   "robe": "#313c46",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "每一代人带着同一批问题长大——答案不同，问题代代相传。",
+   "qs": "1929 年《意识形态与乌托邦》",
+   "kw": [
+    "知识社会学",
+    "世代"
+   ]
+  },
+  "dahrendorf": {
+   "nm": "达伦多夫",
+   "en": "RALF DAHRENDORF",
+   "yr": "1929 — 2009",
+   "robe": "#3a2f38",
+   "disc": "#eadcc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "冲突不是制度的故障，是制度的常客——要紧的是给出口装上阀门。",
+   "qs": "1959 年《工业社会中的阶级和阶级冲突》",
+   "kw": [
+    "冲突论",
+    "强制协作团体"
+   ]
+  },
+  "gouldner": {
+   "nm": "古尔德纳",
+   "en": "ALVIN W. GOULDNER",
+   "yr": "1920 — 1980",
+   "robe": "#443c30",
+   "disc": "#e8dcc6",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "先把自己的椅子搬进画面，再去画别人。",
+   "qs": "1970 年《西方社会学面临的危机》",
+   "kw": [
+    "反身社会学",
+    "学术科层"
+   ]
+  },
+  "lapiere": {
+   "nm": "拉皮埃尔",
+   "en": "RICHARD LAPIERE",
+   "yr": "1899 — 1986",
+   "robe": "#2f4242",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "问卷上说不，餐桌上做的是另一回事——态度与行为之间隔着一条街。",
+   "qs": "1934 年旅行实验",
+   "kw": [
+    "态度",
+    "行为落差"
+   ]
+  },
+  "moscovici": {
+   "nm": "莫斯科维奇",
+   "en": "SERGE MOSCOVICI",
+   "yr": "1925 — 2014",
+   "robe": "#4a3a28",
+   "disc": "#e9ddc4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "少数派不必赢下每一次表决——只要不改口，多数人的耳朵会自己松动。",
+   "qs": "1969 年少数派影响实验",
+   "kw": [
+    "少数影响",
+    "社会表征"
+   ]
+  },
+  "washington": {
+   "nm": "布克·华盛顿",
+   "en": "BOOKER T. WASHINGTON",
+   "yr": "1856 — 1915",
+   "robe": "#3e3128",
+   "disc": "#e8dcc4",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "先把手艺练成别人离不开的本事，再谈桌子边的座位。",
+   "qs": "1895 年亚特兰大演讲",
+   "kw": [
+    "工业教育",
+    "路线之争"
+   ]
+  }
+ }
+}
