@@ -1,0 +1,546 @@
+{
+ "title": "一群人怎么把一件事做成？",
+ "sub": "从分工到管理的边界 · 25 个关于「协作与组织」的问题",
+ "vol": "第四十一册 · 管理上",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一群人怎么",
+ "coverB": "把一件事做成？",
+ "meta": "第四十一册 · 管理上 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条协作线",
+ "out": "mgr1",
+ "footer": "<b>《一群人怎么把一件事做成？》</b>· 第四十一册 管理上 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "taylor": {
+   "nm": "泰勒",
+   "en": "FREDERICK W. TAYLOR",
+   "yr": "1856 — 1915",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "科学管理不是鞭子，是秒表——把活计拆到数得出来。",
+   "qs": "1911 年《科学管理原理》",
+   "kw": [
+    "科学管理",
+    "时间研究"
+   ]
+  },
+  "mayo": {
+   "nm": "梅奥",
+   "en": "ELTON MAYO",
+   "yr": "1880 — 1949",
+   "robe": "#4a5568",
+   "disc": "#efe6cf",
+   "hair": "short",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "工人先要被看见，然后才谈得上被激励。",
+   "qs": "1933 年霍桑研究",
+   "kw": [
+    "霍桑实验",
+    "社会人"
+   ]
+  },
+  "barnard": {
+   "nm": "巴纳德",
+   "en": "CHESTER BARNARD",
+   "yr": "1886 — 1961",
+   "robe": "#3e3a52",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "组织是两个人以上有意识协调的活动系统——权威在下面，不在上面。",
+   "qs": "1938 年《经理人员的职能》",
+   "kw": [
+    "合作系统",
+    "权威接受"
+   ]
+  },
+  "ford": {
+   "nm": "福特",
+   "en": "HENRY FORD",
+   "yr": "1863 — 1947",
+   "robe": "#2e3b3f",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "流水线不追人——人跟着线走，线替所有人记着节奏。",
+   "qs": "1913 年高地园装配线",
+   "kw": [
+    "流水线",
+    "标准化"
+   ]
+  },
+  "gilbreth_f": {
+   "nm": "弗兰克·吉尔布雷思",
+   "en": "FRANK GILBRETH",
+   "yr": "1868 — 1924",
+   "robe": "#54503a",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "full",
+   "face": "narrow",
+   "glasses": false,
+   "q": "砌砖十八个动作，减到四个半——多出来的都是浪费。",
+   "qs": "1909 年动作研究",
+   "kw": [
+    "动作研究",
+    "动素"
+   ]
+  },
+  "gilbreth_l": {
+   "nm": "莉莲·吉尔布雷思",
+   "en": "LILLIAN GILBRETH",
+   "yr": "1878 — 1972",
+   "robe": "#6b4a52",
+   "disc": "#efe6d2",
+   "hair": "shortbob",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "车间里住着人，不是手——心理没跟上，动作白拆。",
+   "qs": "1914 年《管理心理学》",
+   "kw": [
+    "管理心理",
+    "人的因素"
+   ]
+  },
+  "gantt": {
+   "nm": "甘特",
+   "en": "HENRY GANTT",
+   "yr": "1861 — 1919",
+   "robe": "#3f4a5a",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "short",
+   "face": "narrow",
+   "glasses": false,
+   "q": "把时间画在纸上，浪费自己就会现形。",
+   "qs": "1917 年甘特图",
+   "kw": [
+    "甘特图",
+    "进度"
+   ]
+  },
+  "fayol": {
+   "nm": "法约尔",
+   "en": "HENRI FAYOL",
+   "yr": "1841 — 1925",
+   "robe": "#42414e",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "管理是一种活动，人人每天都在做一点——区别只在做得多好。",
+   "qs": "1916 年《工业管理与一般管理》",
+   "kw": [
+    "五大职能",
+    "十四条原则"
+   ]
+  },
+  "follett": {
+   "nm": "福列特",
+   "en": "MARY PARKER FOLLETT",
+   "yr": "1868 — 1933",
+   "robe": "#4a4360",
+   "disc": "#efe8d4",
+   "hair": "long",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "命令的去处不是人，是情形——情形比老板更会下命令。",
+   "qs": "1920 年代讲座",
+   "kw": [
+    "情形法则",
+    "整合"
+   ]
+  },
+  "mcgregor": {
+   "nm": "麦格雷戈",
+   "en": "DOUGLAS MCGREGOR",
+   "yr": "1906 — 1964",
+   "robe": "#544a30",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "你把人当什么，人就长成什么样——管理假设是自实现的。",
+   "qs": "1960 年《企业的人性面》",
+   "kw": [
+    "X 理论",
+    "Y 理论"
+   ]
+  },
+  "herzberg": {
+   "nm": "赫茨伯格",
+   "en": "FREDERICK HERZBERG",
+   "yr": "1923 — 2000",
+   "robe": "#3e4a3a",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "满意的反面不是不满意，是没有满意——两本账别记混。",
+   "qs": "1959 年双因素理论",
+   "kw": [
+    "双因素",
+    "激励因素"
+   ]
+  },
+  "mcclelland": {
+   "nm": "麦克利兰",
+   "en": "DAVID McCLELLAND",
+   "yr": "1917 — 1998",
+   "robe": "#4f4436",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "有人为成就熬夜，有人为情面留席——动机拿的不是一把尺。",
+   "qs": "1961 年《成就社会》",
+   "kw": [
+    "成就动机",
+    "三种需要"
+   ]
+  },
+  "sloan": {
+   "nm": "斯隆",
+   "en": "ALFRED SLOAN",
+   "yr": "1875 — 1966",
+   "robe": "#3a3f45",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "诸位，先不拍板——等我们把分歧听完。",
+   "qs": "1920 年代通用汽车",
+   "kw": [
+    "事业部制",
+    "分权"
+   ]
+  },
+  "march": {
+   "nm": "马奇",
+   "en": "JAMES G. MARCH",
+   "yr": "1916 — 2018",
+   "robe": "#46505c",
+   "disc": "#efe8d4",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "组织常常先行动，后找理由——决定是从一堆流动的料里捞出来的。",
+   "qs": "1972 年垃圾桶模型",
+   "kw": [
+    "垃圾桶模型",
+    "有限理性"
+   ]
+  },
+  "parkinson": {
+   "nm": "帕金森",
+   "en": "C. NORTHCOTE PARKINSON",
+   "yr": "1909 — 1993",
+   "robe": "#5a4a3a",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "工作会自动膨胀，直到占满给它留的全部时间。",
+   "qs": "1955 年帕金森定律",
+   "kw": [
+    "帕金森定律",
+    "会议膨胀"
+   ]
+  },
+  "drucker": {
+   "nm": "德鲁克",
+   "en": "PETER F. DRUCKER",
+   "yr": "1909 — 2005",
+   "robe": "#3d3a44",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "组织的目的，是让平凡人做出不平凡的事。",
+   "qs": "1946 年《公司的概念》",
+   "kw": [
+    "分权",
+    "知识工作者"
+   ]
+  },
+  "handy": {
+   "nm": "汉迪",
+   "en": "CHARLES HANDY",
+   "yr": "1932 — 2024",
+   "robe": "#4a4038",
+   "disc": "#efe6cf",
+   "hair": "bald",
+   "beard": "full",
+   "face": "round",
+   "glasses": false,
+   "q": "公司是一台机器，也是一个社群——两样都当真，才养得活人。",
+   "qs": "1989 年《非理性时代》",
+   "kw": [
+    "三叶草组织",
+    "组合生涯"
+   ]
+  },
+  "toffler": {
+   "nm": "托夫勒",
+   "en": "ALVIN TOFFLER",
+   "yr": "1928 — 2016",
+   "robe": "#444a42",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "未来不是匀速来的——冲击属于被变化甩开的人。",
+   "qs": "1970 年《未来的冲击》",
+   "kw": [
+    "临时系统",
+    "变化管理"
+   ]
+  },
+  "bennis": {
+   "nm": "本尼斯",
+   "en": "WARREN BENNIS",
+   "yr": "1925 — 2014",
+   "robe": "#503a3a",
+   "disc": "#e9dfc9",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "管理者把事做对，领导者做对的事——两句话不是一件事。",
+   "qs": "1989 年《成为领导者》",
+   "kw": [
+    "领导者",
+    "管理者"
+   ]
+  },
+  "burns": {
+   "nm": "詹姆斯·伯恩斯",
+   "en": "JAMES MACGREGOR BURNS",
+   "yr": "1918 — 2014",
+   "robe": "#3f3d52",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "变革型领导不是给你糖，是把你抬到你自己的更高一层。",
+   "qs": "1978 年《领袖论》",
+   "kw": [
+    "变革型领导",
+    "交易型领导"
+   ]
+  },
+  "stogdill": {
+   "nm": "斯托格迪尔",
+   "en": "RALPH STOGDILL",
+   "yr": "1904 — 1978",
+   "robe": "#43424c",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "找了三十年『天生的领袖』，名单越找越长，结论越来越简单：看情形。",
+   "qs": "1948 年特质研究综述",
+   "kw": [
+    "特质研究",
+    "情境"
+   ]
+  },
+  "lewin": {
+   "nm": "勒温",
+   "en": "KURT LEWIN",
+   "yr": "1890 — 1947",
+   "robe": "#3a4650",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "改行为不是改一句话：先解冻，再移动，再重新冻结。",
+   "qs": "1947 年变革三阶段",
+   "kw": [
+    "解冻",
+    "再冻结"
+   ]
+  },
+  "argyris": {
+   "nm": "阿吉里斯",
+   "en": "CHRIS ARGYRIS",
+   "yr": "1923 — 2013",
+   "robe": "#4a3d3d",
+   "disc": "#e9dfc9",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "组织像人一样护短——它护的不是面子，是习以为常。",
+   "qs": "1977 年组织防御",
+   "kw": [
+    "组织防御",
+    "双环学习"
+   ]
+  },
+  "schoen": {
+   "nm": "唐纳德·舍恩",
+   "en": "DONALD SCHON",
+   "yr": "1930 — 1997",
+   "robe": "#463f52",
+   "disc": "#efe8d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "最好的学习发生在事情进行不下去的那一刻——边做边想。",
+   "qs": "1983 年《反思性实践者》",
+   "kw": [
+    "行动中反思",
+    "组织学习"
+   ]
+  },
+  "brooks": {
+   "nm": "弗雷德里克·布鲁克斯",
+   "en": "FREDERICK P. BROOKS JR.",
+   "yr": "1931 — 2022",
+   "robe": "#3c4a44",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "给延期的项目加人，只会让它更延期——人月不是能堆的砖。",
+   "qs": "1975 年《人月神话》",
+   "kw": [
+    "人月神话",
+    "布鲁克斯定律"
+   ]
+  },
+  "jaques": {
+   "nm": "杰奎斯",
+   "en": "ELLIOTT JAQUES",
+   "yr": "1917 — 2003",
+   "robe": "#3f4550",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "层级不是面子，是时间——谁被授权替多远的将来拍板。",
+   "qs": "1956 年时间跨度研究",
+   "kw": [
+    "时间跨度",
+    "必要组织"
+   ]
+  },
+  "koontz": {
+   "nm": "孔茨",
+   "en": "HAROLD KOONTZ",
+   "yr": "1908 — 1984",
+   "robe": "#4a4a3e",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "管理不是一片丛林里的独木，是一整片丛林——每派都只看得见一段。",
+   "qs": "1961 年《管理理论的丛林》",
+   "kw": [
+    "管理丛林",
+    "流派"
+   ]
+  },
+  "fiedler": {
+   "nm": "费德勒",
+   "en": "FRED FIEDLER",
+   "yr": "1922 — 2017",
+   "robe": "#44503e",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "风格没有好坏，只有配不配情形——先认情形，再挑风格。",
+   "qs": "1962 年权变模型",
+   "kw": [
+    "权变理论",
+    "情境匹配"
+   ]
+  },
+  "boulding": {
+   "nm": "博尔丁",
+   "en": "KENNETH BOULDING",
+   "yr": "1910 — 1993",
+   "robe": "#3c4348",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "组织无处不在——每种手段都在买一样东西，付一样代价。",
+   "qs": "1953 年《组织的革命》",
+   "kw": [
+    "组织革命",
+    "交换"
+   ]
+  },
+  "vroom": {
+   "nm": "弗鲁姆",
+   "en": "VICTOR H. VROOM",
+   "yr": "1932 — 2023",
+   "robe": "#474050",
+   "disc": "#efe8d4",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "动力是三道乘法：能成吗、成了给吗、给的是我要吗——一项为零，全盘归零。",
+   "qs": "1964 年《工作与激励》",
+   "kw": [
+    "期望理论",
+    "效价"
+   ]
+  }
+ }
+}
