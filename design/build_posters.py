@@ -7,8 +7,8 @@ build_posters.py — kkbooks 十六比九系列海报（七张）
   3) 第三辑 · 八册「人怎么一起活」
   4) 第四辑 · 七册「机制怎么造出来」
   5) 第五辑 · 六册「意义怎么长出来」
-  6) 第六辑 · 四册「秩序怎么长出来」（规划八册，已交付四册）
-  7) 全书 · 三十八册「给 12—15 岁的好奇心」
+  6) 第六辑 · 八册「秩序怎么长出来」
+  7) 全书 · 四十二册「给 12—15 岁的好奇心」
 
 固定 1600×900 画布，单文件 HTML（内联 CSS / 内联 SVG / 零外链 / 零 JS）。
 用本机 Chrome 出 2× 位图（3200×1800，适合投影与打印）。
@@ -156,9 +156,21 @@ SIXTH = [
     dict(no="三十八", name="统计下", book="样本凭什么代表总体？", q="一个样本，凭什么代表所有人？",
          lines=[("证", "red"), ("试", "teal"), ("偏", "gold")],
          w="29,306", fig="36", card="30", page="117"),
+    dict(no="三十九", name="社会上", book="一群人是怎么「社会」起来的？", q="没有人下令，队伍怎么自己排起来？",
+         lines=[("群", "red"), ("层", "teal"), ("变", "gold")],
+         w="26,606", fig="36", card="30", page="112"),
+    dict(no="四十", name="社会下", book="偏见是怎么长出来的？", q="一句「他们都那样」，省掉了什么？",
+         lines=[("见", "red"), ("制", "teal"), ("迁", "gold")],
+         w="26,672", fig="36", card="30", page="113"),
+    dict(no="四十一", name="管理上", book="一群人怎么把一件事做成？", q="五个人，为什么干不完一个人的活？",
+         lines=[("工", "red"), ("序", "teal"), ("人", "gold")],
+         w="26,647", fig="36", card="30", page="102"),
+    dict(no="四十二", name="管理下", book="一家公司是怎么长大的？", q="从手艺到生意，差的是什么？",
+         lines=[("值", "red"), ("择", "teal"), ("长", "gold")],
+         w="26,605", fig="36", card="30", page="99"),
 ]
 
-TOTAL = [("1,059,150", "正文字数"), ("1,375", "手写 SVG"), ("1,189", "人物卡"), ("4,900", "PDF 页"), ("418", "章")]
+TOTAL = [("1,165,680", "正文字数"), ("1,519", "手写 SVG"), ("1,309", "人物卡"), ("5,326", "PDF 页"), ("462", "章")]
 
 CSS = r"""
 :root{
@@ -619,54 +631,53 @@ def poster_sixth():
     <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
     <div class="canvas p4 p5 p6">
       <div class="left">
-        <div class="eyebrow">KKBOOKS　·　第六辑 · 四册（规划八册）</div>
+        <div class="eyebrow">KKBOOKS　·　第六辑 · 八册全交付</div>
         <h1 class="big">秩序怎么<br>长出来</h1>
-        <div class="sub">地理上下　·　统计上下</div>
+        <div class="sub">地理 · 统计 · 社会 · 管理（各上下）</div>
         <div class="rule" style="margin:20px 0 0"></div>
         <div class="intro">
           <div class="ilabel">这 一 辑 的 思 路</div>
-          <p>第六辑规划八册——地理、统计、社会、管理各上下，回答同一个问题：<b>没有中央指挥的东西，凭什么不散架</b>？
-          已交付前四册：地理上下追<b>自然的空间秩序</b>——为什么这里下雨那里旱、为什么城长在河边；
-          统计上下追<b>数据的推断秩序</b>——平均数怎么骗人、样本凭什么代表总体。
+          <p>第六辑八册——地理、统计、社会、管理各上下，回答同一个问题：<b>没有中央指挥的东西，凭什么不散架</b>？
+          自然的分布（地理）、数据的推断（统计）、人群的合作（社会）、组织的协作（管理）。
           共同的方法只有一条——<b>先看清分布与误差，再下结论</b>。</p>
         </div>
         <div class="p4pull">没有中央指挥，秩序也<em>自己长出来</em>。</div>
         <div class="stats" style="margin-top:auto">
-          <div class="stat"><b>110,397</b><span>字数</span></div>
-          <div class="stat"><b>144</b><span>图版</span></div>
-          <div class="stat"><b>120</b><span>人物卡</span></div>
-          <div class="stat"><b>442</b><span>页</span></div>
+          <div class="stat"><b>216,927</b><span>字数</span></div>
+          <div class="stat"><b>288</b><span>图版</span></div>
+          <div class="stat"><b>240</b><span>人物卡</span></div>
+          <div class="stat"><b>868</b><span>页</span></div>
         </div>
       </div>
       <div class="right">{''.join(rows)}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　第六辑 · 已交付四册（规划八册）</span>
-      <span>地理上下 · 统计上下　秩序怎么长出来</span></div>
+    <div class="foot"><span><b>kkbooks</b>　第六辑 · 八册全交付</span>
+      <span>地理 · 统计 · 社会 · 管理　秩序怎么长出来</span></div>
     """
     css = """
     .p6{display:grid;grid-template-columns:560px 1fr;gap:48px}
     .p6 .left{display:flex;flex-direction:column}
     .p6 .big{font-size:86px;margin-top:18px}
     .p6 .sub{font-size:18px;color:var(--ink2);margin-top:20px;letter-spacing:.1em}
-    .p6 .intro{margin-top:22px}
-    .p6 .p4pull{font-size:22px;font-weight:600;margin-top:22px;font-family:var(--serif)}
+    .p6 .intro{margin-top:18px}
+    .p6 .p4pull{font-size:20px;font-weight:600;margin-top:16px;font-family:var(--serif)}
     .p6 .p4pull em{font-style:normal;color:var(--red)}
     .p6 .right{display:flex;flex-direction:column}
-    .p6 .trow{flex:1;display:grid;grid-template-columns:110px 6px 1fr auto;gap:16px;
+    .p6 .trow{flex:1;display:grid;grid-template-columns:82px 5px 1fr auto;gap:10px;
           align-items:center;border-top:1px solid var(--line)}
     .p6 .trow:last-child{border-bottom:1px solid var(--line)}
-    .p6 .tno{font-size:32px;width:110px;text-align:center;line-height:1}
-    .p6 .tbar{width:6px;align-self:stretch;margin:16px 0}
-    .p6 .tname{font-size:26px;font-weight:600}
-    .p6 .tbook{font-size:16px;color:var(--ink2);margin-left:10px}
-    .p6 .tq{font-size:13px;color:var(--ink3);margin:6px 0 7px}
-    .p6 .tthreads{display:flex;gap:18px}
-    .p6 .tdata{text-align:right;padding-left:10px}
-    .p6 .tdata .w{font-size:26px;font-weight:600}
-    .p6 .tdata .w em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:3px}
-    .p6 .tdata .wsub{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:.02em}
+    .p6 .tno{font-size:23px;width:82px;text-align:center;line-height:1}
+    .p6 .tbar{width:5px;align-self:stretch;margin:9px 0}
+    .p6 .tname{font-size:19px;font-weight:600}
+    .p6 .tbook{font-size:12px;color:var(--ink2);margin-left:7px}
+    .p6 .tq{font-size:10.5px;color:var(--ink3);margin:2px 0 3px}
+    .p6 .tthreads{display:flex;gap:10px}
+    .p6 .tdata{text-align:right;padding-left:8px}
+    .p6 .tdata .w{font-size:18px;font-weight:600}
+    .p6 .tdata .w em{font-style:normal;font-size:10px;color:var(--ink3);margin-left:2px}
+    .p6 .tdata .wsub{font-size:9px;color:var(--ink3);margin-top:3px;letter-spacing:.02em}
     """
-    return shell("kkbooks · 第六辑 四册 · 海报", css, body)
+    return shell("kkbooks · 第六辑 八册 · 海报", css, body)
 
 
 # ─────────────────────────── 海报 7：全书 ───────────────────────────
@@ -682,7 +693,8 @@ def poster_all():
           ("二十八", "人工智能下")]
     g5 = [("二十九", "语言上"), ("三十", "语言下"), ("三十一", "艺术上"),
           ("三十二", "艺术下"), ("三十三", "音乐上"), ("三十四", "音乐下")]
-    g6 = [("三十五", "地理上"), ("三十六", "地理下"), ("三十七", "统计上"), ("三十八", "统计下")]
+    g6 = [("三十五", "地理上"), ("三十六", "地理下"), ("三十七", "统计上"), ("三十八", "统计下"),
+          ("三十九", "社会上"), ("四十", "社会下"), ("四十一", "管理上"), ("四十二", "管理下")]
 
     def row(label, items, color):
         t = "".join(f'<span class="ti"><b>{n}</b>{s}</span>' for n, s in items)
@@ -695,10 +707,10 @@ def poster_all():
         <div class="tleft">
           <div class="eyebrow">KKBOOKS　·　通识书稿</div>
           <h1 class="big">给 12—15 岁的<br>好奇心</h1>
-          <div class="sub">三十八册 · 分六辑 · 每一册都能单独打开阅读</div>
+          <div class="sub">四十二册 · 分六辑 · 每一册都能单独打开阅读</div>
         </div>
         <div class="tright">
-          <div class="gnum ghost">38</div>
+          <div class="gnum ghost">42</div>
           <div class="gcap">册</div>
         </div>
       </div>
@@ -746,15 +758,15 @@ def poster_all():
         </div>
         <div class="ed">
           <div class="edbar c-teal"></div>
-          <div class="edhead"><span class="edname serif">第六辑 · 四册</span>
+          <div class="edhead"><span class="edname serif">第六辑 · 八册</span>
             <span class="edtheme">秩序怎么长出来</span></div>
-          <p class="eddesc">地理上下追自然的空间秩序，统计上下追数据的推断秩序。
-          四册只做一件事——先看清分布与误差，再下结论（规划八册，余社会、管理四册在写）。</p>
-          <div class="ednums"><b>110,397</b> 字　/　144 图　/　120 卡　/　442 页</div>
+          <p class="eddesc">地理追自然的空间秩序，统计追数据的推断秩序，社会追人群的合作秩序，管理追组织的协作秩序。
+          八册只做一件事——先看清分布与误差，再下结论。</p>
+          <div class="ednums"><b>216,927</b> 字　/　288 图　/　240 卡　/　868 页</div>
         </div>
       </div>
 
-      <div class="creed serif">三十八册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
+      <div class="creed serif">四十二册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
 
       <div class="totalbar">
         {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' + ('<div class="sq-sep"></div>' if i < len(TOTAL)-1 else '') for i, (v, l) in enumerate(TOTAL))}
@@ -762,7 +774,7 @@ def poster_all():
 
       <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}{row("第四辑", g4, "red")}{row("第五辑", g5, "teal")}{row("第六辑", g6, "gold")}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　三十八册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
+    <div class="foot"><span><b>kkbooks</b>　四十二册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
       <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
@@ -1355,6 +1367,62 @@ BOOKS = [
                    ("把数画清楚", "可视化——好图是论证的一部分"),
                    ("数据的伦理", "隐私、误导、算法偏差——统计的社会责任"),
                    ("统计的两百年", "从一张台球桌到一次模型选择——问题换了，方法跟着换")]),
+    dict(slug="soc1", vol="三十九", subject="社会 · 上", title="一群人是怎么「社会」起来的？",
+         hook="没有人下令的秩序", line="群 · 层 · 变",
+         intro="一家新店门口，头一个人站住，队伍就慢慢长出来——没人喊口令，可谁插队都会招来眼神。"
+               "这一册从身边的小场景出发，放大成群体机制：社会化、角色、群体、分层、城市、组织、变迁，"
+               "最后练一副「社会学的想象力」。读完看人不再只问好坏，先问位置。",
+         quote="社会上不给「应该」，给「机制」", w="26,606", fig="36", card="30", page="112",
+         chapters=[("从人到社会人", "你怎么学会了像大家一样"),
+                   ("角色与身份", "一个人怎么占着好几个位置"),
+                   ("群体的形状", "多一个人，为什么换了几何"),
+                   ("分层与流动", "看得见与看不见的台阶"),
+                   ("城市与社区", "大城市怎么改变了关系"),
+                   ("组织无处不在", "家庭学校公司，科层为什么长这样"),
+                   ("社会怎么变", "技术观念代际，变迁从哪里开始"),
+                   ("社会学的想象力", "个人烦恼怎么连到公共议题")]),
+    dict(slug="soc2", vol="四十", subject="社会 · 下", title="偏见是怎么长出来的？",
+         hook="一句没说完的话", line="见 · 制 · 迁",
+         intro="「听说他们那儿的人都——」话没说完，那位新同学已经被这句话站好了位置。"
+               "这一册把偏见的机制与制度的沿革一层层拆开：分类、立法、媒体、记忆、运动、标签、全球，"
+               "最后照见社会学的边界。不评当下、不贴标签，只给来路。",
+         quote="社会下不给「立场」，给「来路」", w="26,672", fig="36", card="30", page="113",
+         chapters=[("偏见的机制", "分类是本能，偏见是习惯"),
+                   ("规矩怎么变的", "反歧视立法的沿革——规矩跟着观念走"),
+                   ("媒体与议程", "谁在决定大家都在谈什么"),
+                   ("集体记忆", "一个社会怎么记住，怎么忘"),
+                   ("变革怎么发生", "运动的机制：组织、话语、时机"),
+                   ("越轨与控制", "规范、惩罚、标签——秩序的另一面"),
+                   ("全球与本地", "连通的时代，地方性还剩多少"),
+                   ("社会学的边界", "这门学问能解释什么、不能解释什么")]),
+    dict(slug="mgr1", vol="四十一", subject="管理 · 上", title="一群人怎么把一件事做成？",
+         hook="五个人的小组作业", line="工 · 序 · 人",
+         intro="五个人做一张海报，两节课下来还不如一个人做得好——人数相加，为什么不等于力量相加？"
+               "这一册从小组作业式的小场景出发，长出组织机制：分工、协调、激励、拍板、形状、领导、变革、边界。"
+               "每种手段背后，都对应一道协作难题。",
+         quote="管理上不给「套路」，给「机制」", w="26,647", fig="36", card="30", page="102",
+         chapters=[("分工的账", "制针厂的启示——分工为什么提效"),
+                   ("协调的账", "计划流程会议——让各干各的接起来"),
+                   ("激励的账", "为什么发奖金不总是管用"),
+                   ("信息与拍板", "谁拍板、怎么传话，信息怎么走样"),
+                   ("组织的形状", "科层扁平矩阵，一百年换了几副骨架"),
+                   ("领导从哪来", "职位权力与个人威信——跟随为什么发生"),
+                   ("变革的难", "组织为什么改不动，又怎么改得动"),
+                   ("管理的边界", "哪些事管不了——管理不是万能胶")]),
+    dict(slug="mgr2", vol="四十二", subject="管理 · 下", title="一家公司是怎么长大的？",
+         hook="从手艺到生意", line="值 · 择 · 长",
+         intro="老木匠的椅子做得最好，却没开成公司；隔壁年轻人手艺不如他，生意却做起来了——差的是什么？"
+               "这一册跟着一家公司从生到长到转身：价值、竞争、规模、战略、品牌、结构、危机，"
+               "最后回望管理学的百年。案例全部截止历史，不给成功学。",
+         quote="管理下不给「成功学」，给「历史」", w="26,605", fig="36", card="30", page="99",
+         chapters=[("生意从哪来", "先有人付钱，才有公司"),
+                   ("竞争的规矩", "为什么价格战大家都输"),
+                   ("规模的病", "长大之后，官僚迟钝与创新的两难"),
+                   ("战略是取舍", "做什么、不做什么"),
+                   ("品牌与信任", "名字凭什么值钱"),
+                   ("结构跟着战略走", "钱德勒命题——战略变了骨架得换"),
+                   ("危机与转身", "转型的生死时刻"),
+                   ("管理学的百年", "从车间到学院，这门学问怎么长出来")]),
 ]
 
 
@@ -1431,7 +1499,7 @@ def build_book_gallery():
     """生成 design/book-posters.html：三十八册缩略图画廊。"""
     groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13),
               ("第三辑 · 八册", 13, 21), ("第四辑 · 七册", 21, 28),
-              ("第五辑 · 六册", 28, 34), ("第六辑 · 四册（规划八册）", 34, 38)]
+              ("第五辑 · 六册", 28, 34), ("第六辑 · 八册", 34, 42)]
     secs = []
     for label, a, z in groups:
         figs = []
@@ -1573,7 +1641,7 @@ def build_cheatsheet(export_pdf=False):
     r3 = "".join(row(b) for b in BOOKS[13:21])
     r4 = "".join(row(b) for b in BOOKS[21:28])
     r5 = "".join(row(b) for b in BOOKS[28:34])
-    r6 = "".join(row(b) for b in BOOKS[34:38])
+    r6 = "".join(row(b) for b in BOOKS[34:42])
     th = ('<table><colgroup><col style="width:33%"><col style="width:47%"><col style="width:20%"></colgroup>'
           '<thead><tr><th>册 · 书名</th><th>这一册讲什么</th><th>收束金句</th></tr></thead>'
           '<tbody>@@BODY@@</tbody></table>')
@@ -1587,7 +1655,7 @@ def build_cheatsheet(export_pdf=False):
 <div class="sheet">
   <div class="hd">
     <div class="ttl"><h1>kkbooks　三十八册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
-    <div class="meta">主题与收束金句 · 六辑 38 册<br>1,059,150 字 / 1,375 图 / 1,189 卡</div>
+    <div class="meta">主题与收束金句 · 六辑 42 册<br>1,165,680 字 / 1,519 图 / 1,309 卡</div>
   </div>
   <p class="lede">一句话读懂这套书的态度：38 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
   每册先替这门学科划一条边界，讲清它不能给你什么，再谈它能给你什么。</p>
@@ -1619,7 +1687,7 @@ def build_cheatsheet(export_pdf=False):
   </div>
 
   <div class="sec brk">
-    <h2>第六辑 · 四册（规划八册） <span>秩序怎么长出来 — 地理上下 / 统计上下</span></h2>
+    <h2>第六辑 · 八册 <span>秩序怎么长出来 — 地理 / 统计 / 社会 / 管理各上下</span></h2>
     @@T6@@
   </div>
 
@@ -1704,7 +1772,7 @@ def build_cheatsheet(export_pdf=False):
                 ("三", "第三辑 · 八册 — 人怎么一起活", BOOKS[13:21]),
                 ("四", "第四辑 · 七册 — 机制怎么造出来", BOOKS[21:28]),
                 ("五", "第五辑 · 六册 — 意义怎么长出来", BOOKS[28:34]),
-                ("六", "第六辑 · 四册（规划八册） — 秩序怎么长出来", BOOKS[34:38]),
+                ("六", "第六辑 · 八册 — 秩序怎么长出来", BOOKS[34:42]),
             ]
             cnt = 0
             top = w.add_outline_item(title="kkbooks · 三十八册 速查表", page_number=0)

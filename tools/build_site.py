@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""构建 kkbooks 静态站点：书架首页 + 三十八册单文件 HTML。
+"""构建 kkbooks 静态站点：书架首页 + 四十二册单文件 HTML。
 
 用法：python3 tools/build_site.py
 产出：dist/site/index.html + dist/site/<slug>.html
@@ -60,11 +60,15 @@ BOOKS = [
     ("art2",        "art2-kids",       "卷三十二", "艺术下",   "钱 · 复制 · 认定",      "认定权一路流转"),
     ("music1",      "music1-kids",     "卷三十三", "音乐上",   "音高 · 组织 · 张力",    "只讲组织，不教鉴赏"),
     ("music2",      "music2-kids",     "卷三十四", "音乐下",   "记谱 · 听场 · 流传",    "流传是一场跨越世代的合唱"),
-    # 第六辑：秩序怎么长出来（规划八册，已交付前四册）
+    # 第六辑：秩序怎么长出来（八册全交付）
     ("geo1",        "geo1-kids",       "卷三十五", "地理上",   "水 · 热 · 风",          "每一种分布背后都有一条物理理由"),
     ("geo2",        "geo2-kids",       "卷三十六", "地理下",   "址 · 流 · 界",          "为什么偏偏在这里"),
     ("stat1",       "stat1-kids",      "卷三十七", "统计上",   "数 · 样 · 断",          "每个数字先问：样本多大、怎么来的"),
     ("stat2",       "stat2-kids",      "卷三十八", "统计下",   "证 · 试 · 偏",          "会给证据排级，才不会被数字牵着走"),
+    ("soc1",        "soc1-kids",       "卷三十九", "社会上",   "群 · 层 · 变",          "看人先看清位置，再谈选择"),
+    ("soc2",        "soc2-kids",       "卷四十",   "社会下",   "见 · 制 · 迁",          "偏见有机制，制度有历史——先给来路"),
+    ("mgr1",        "mgr1-kids",       "卷四十一", "管理上",   "工 · 序 · 人",          "每种管理手段背后都有一道协作难题"),
+    ("mgr2",        "mgr2-kids",       "卷四十二", "管理下",   "值 · 择 · 长",          "每家公司都在解题，没有标准答案"),
 ]
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
@@ -72,8 +76,8 @@ TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 # 站点附加件：(源文件, 目标文件名, 说明)——海报图册 / 单张海报 / 速查表
 EXTRA = [
     ("posters.html",            "posters.html",            "七张系列海报（六辑 + 总览）"),
-    ("book-posters.html",       "book-posters.html",       "三十八册逐册海报"),
-    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "三十八册主题与收束金句速查表"),
+    ("book-posters.html",       "book-posters.html",       "四十二册逐册海报"),
+    ("kkbooks-cheatsheet.html", "kkbooks-cheatsheet.html", "四十二册主题与收束金句速查表"),
     ("kkbooks-cheatsheet.pdf",  "kkbooks-cheatsheet.pdf",  "速查表 PDF（A4 七页，带书签）"),
     ("poster-fifth.html",       "poster-fifth.html",       "第五辑竖版主视觉（语言/艺术/音乐）"),
     ("poster-fifth.png",        "poster-fifth.png",        ""),
@@ -89,7 +93,7 @@ BOOK_SLUGS = ["philosophy", "psychology", "economics", "biology", "astronomy",
               "hist", "hist2", "hist3", "polit", "polit2", "polit3", "law", "law2",
               "fin1", "fin2", "fin3", "comp1", "comp2", "ai1", "ai2",
               "lang1", "lang2", "art1", "art2", "music1", "music2",
-              "geo1", "geo2", "stat1", "stat2"]
+              "geo1", "geo2", "stat1", "stat2", "soc1", "soc2", "mgr1", "mgr2"]
 EXTRA += [(f"book-{s}.{ext}", f"book-{s}.{ext}", "")
           for s in BOOK_SLUGS for ext in ("html", "png")]
 
@@ -105,7 +109,7 @@ def extra_card(href: str, kicker: str, title: str, desc: str, cta: str) -> str:
 
 EXTRAS_SECTION = """
   <section id="extras">
-    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报四十五张（七张系列 + 三十八册逐册）· 第三批竖版主视觉 · A4 速查表</p></div>
+    <div class="sec-head"><h2>附 · 海报与速查表</h2><p>16:9 海报四十九张（七张系列 + 四十二册逐册）· 第三批竖版主视觉 · A4 速查表</p></div>
     <div class="grid">
 @@XCARDS@@
     </div>
@@ -162,13 +166,13 @@ def build() -> None:
 
     xcards = [
         extra_card("posters.html", "海报 · 系列", "七张系列海报",
-                   "第一辑五卷、第二辑八册、第三辑八册、第四辑七册、第五辑六册、第六辑四册、三十八册总览，16:9 横版。",
+                   "第一辑五卷、第二辑八册、第三辑八册、第四辑七册、第五辑六册、第六辑八册、四十二册总览，16:9 横版。",
                    "看图册"),
-        extra_card("book-posters.html", "海报 · 逐册", "三十八册逐册海报",
+        extra_card("book-posters.html", "海报 · 逐册", "四十二册逐册海报",
                    "每册一张：讲什么 + 八章一路 + 这一册的收束。",
                    "看图册"),
         extra_card("kkbooks-cheatsheet.html", "速查 · 网页版", "主题与收束金句速查表",
-                   "三十八册一页看清讲什么、收在哪一句。支持明暗切换。",
+                   "四十二册一页看清讲什么、收在哪一句。支持明暗切换。",
                    "打开速查表"),
         extra_card("kkbooks-cheatsheet.pdf", "速查 · PDF", "速查表 PDF（A4 · 七页）",
                    "带书签目录，直接打印或归档；作者 kimmking。",
@@ -197,8 +201,8 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通识书稿 · 三十八册</title>
-<meta name="description" content="给 12—15 岁读者写的通识读物，三十八册，全部图版手写内联 SVG。">
+<title>通识书稿 · 四十二册</title>
+<meta name="description" content="给 12—15 岁读者写的通识读物，四十二册，全部图版手写内联 SVG。">
 <style>
   :root{
     --paper:#f6f2e8; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478;
@@ -268,13 +272,13 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       </g>
     </svg>
     <div class="kicker">KKBOOKS · 通识书稿</div>
-    <h1>给好奇心的一份书单<small>三十八册通识读物 · 分六辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
+    <h1>给好奇心的一份书单<small>四十二册通识读物 · 分六辑 · 面向 12—15 岁 · 每册可单独打开阅读</small></h1>
     <div class="stats">
-      <div class="stat"><b>38</b><span>册</span></div>
-      <div class="stat"><b>105.9 万</b><span>字</span></div>
-      <div class="stat"><b>1,375</b><span>张图版</span></div>
-      <div class="stat"><b>1,189</b><span>张人物卡</span></div>
-      <div class="stat"><b>4,900</b><span>页</span></div>
+      <div class="stat"><b>42</b><span>册</span></div>
+      <div class="stat"><b>116.6 万</b><span>字</span></div>
+      <div class="stat"><b>1,519</b><span>张图版</span></div>
+      <div class="stat"><b>1,309</b><span>张人物卡</span></div>
+      <div class="stat"><b>5,326</b><span>页</span></div>
     </div>
   </header>
 
@@ -314,7 +318,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
   </section>
 
   <section>
-    <div class="sec-head"><h2>第六辑 · 四册（规划八册）</h2><p>秩序怎么长出来 —— 地理、统计已交付；社会、管理打磨中</p></div>
+    <div class="sec-head"><h2>第六辑 · 八册</h2><p>秩序怎么长出来 —— 地理、统计、社会、管理各上下，八册全交付</p></div>
     <div class="grid">
 @@CARDS6@@
     </div>
@@ -322,7 +326,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 @@EXTRAS@@
 
   <footer>
-    <span>三十八册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
+    <span>四十二册互相独立，任何一册都能单独读。正文单文件 HTML · 内联 SVG · 零外链 · 零 JS。</span>
     <span>作者 kimmking · build @@BUILD_DATE@@ · <a href="https://github.com/kimmking/kkbooks">github.com/kimmking/kkbooks</a></span>
   </footer>
 </div>
