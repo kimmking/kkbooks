@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="300" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">标签的回路</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">贴标签—收紧—认领</text>
+<path d="M358.00012482486386,116.4800000000524 L411.4754047676457,157.6073235159487" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="278.00012482486386" y="96.4800000000524" width="124" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M279.6001248248639,104.4800000000524 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="340.00012482486386" y="119.0100000000524" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">初级越轨</text>
+<path d="M411.4754047676457,157.6073235159487 L413.29889712692005,224.15266365444728" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="367.4754047676457" y="137.6073235159487" width="124" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M369.07540476764575,145.6073235159487 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="429.4754047676457" y="160.1373235159487" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">被贴标签</text>
+<path d="M377.29889712692005,224.15266365444728 L302.70130484403023,224.15275649016058" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="333.29889712692005" y="204.15266365444728" width="124" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M334.8988971269201,212.15266365444728 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="395.29889712692005" y="226.68266365444728" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">处境收紧</text>
+<path d="M266.70130484403023,224.15275649016058 L268.5245180867238,157.60747372747562" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="222.70130484403023" y="204.15275649016058" width="124" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M224.30130484403023,212.15275649016058 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="284.70130484403023" y="226.68275649016059" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">身份认领</text>
+<path d="M268.5245180867238,157.60747372747562 L322.00012482486386,116.4800000000524" fill="none" stroke="#8b8272" stroke-width="1.4" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="188.52451808672376" y="137.60747372747562" width="124" height="40" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M190.12451808672375,145.60747372747562 v24" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="250.52451808672376" y="160.13747372747562" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">次级越轨</text>
+<text x="340" y="268" font-size="11.5" text-anchor="middle" fill="#8b8272">标签「果然」自我兑现</text>
+</svg>
