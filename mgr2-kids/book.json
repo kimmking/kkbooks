@@ -1,0 +1,546 @@
+{
+ "title": "一家公司是怎么长大的？",
+ "sub": "从作坊到巨头到转身 · 25 个关于「经营与战略」的问题",
+ "vol": "第四十二册 · 管理下",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一家公司",
+ "coverB": "是怎么长大的？",
+ "meta": "第四十二册 · 管理下 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条生长线",
+ "out": "mgr2",
+ "footer": "<b>《一家公司是怎么长大的？》</b>· 第四十二册 管理下 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "levi": {
+   "nm": "利瓦伊·施特劳斯",
+   "en": "LEVI STRAUSS",
+   "yr": "1829 — 1902",
+   "robe": "#3a3f45",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "full",
+   "face": "narrow",
+   "glasses": false,
+   "q": "布料卖不动，就把它做成淘金人要的裤子——生意从别人的难处开始。",
+   "qs": "1873 年牛仔裤专利",
+   "kw": [
+    "牛仔裤",
+    "帆布"
+   ]
+  },
+  "mccormick": {
+   "nm": "塞勒斯·麦考密克",
+   "en": "CYRUS McCORMICK",
+   "yr": "1809 — 1884",
+   "robe": "#4a4436",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "收割机卖出去只是开始——零件跟着走，收成才有着落。",
+   "qs": "1831 年收割机",
+   "kw": [
+    "收割机",
+    "分期付款"
+   ]
+  },
+  "rosenwald": {
+   "nm": "朱利叶斯·罗森沃尔德",
+   "en": "JULIUS ROSENWALD",
+   "yr": "1862 — 1932",
+   "robe": "#3e3a48",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "先让顾客放心，再谈赚钱——邮购生意赢在『不合适就退』。",
+   "qs": "1895 年西尔斯",
+   "kw": [
+    "邮购目录",
+    "退货承诺"
+   ]
+  },
+  "levitt": {
+   "nm": "西奥多·莱维特",
+   "en": "THEODORE LEVITT",
+   "yr": "1925 — 2006",
+   "robe": "#424a52",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "顾客买的不是四分之一英寸的钻头，是墙上那个洞。",
+   "qs": "1960 年营销近视症",
+   "kw": [
+    "营销近视",
+    "顾客价值"
+   ]
+  },
+  "candler": {
+   "nm": "阿萨·坎德勒",
+   "en": "ASA GRIGGS CANDLER",
+   "yr": "1851 — 1929",
+   "robe": "#4a3d38",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "糖浆一瓶不值钱，值钱的是每个人都认得它。",
+   "qs": "1888 年可口可乐公司",
+   "kw": [
+    "可口可乐",
+    "特许装瓶"
+   ]
+  },
+  "hershey": {
+   "nm": "米尔顿·好时",
+   "en": "MILTON HERSHEY",
+   "yr": "1857 — 1945",
+   "robe": "#50413a",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "巧克力要有名字——名字后面住着人和镇子。",
+   "qs": "1894 年好时公司",
+   "kw": [
+    "好时镇",
+    "牛奶巧克力"
+   ]
+  },
+  "vanderbilt": {
+   "nm": "科尼利厄斯·范德比尔特",
+   "en": "CORNELIUS VANDERBILT",
+   "yr": "1794 — 1877",
+   "robe": "#38343c",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "我不怕价格战——我怕的是打完之后，路还是大家的。",
+   "qs": "1860 年代航运与铁路",
+   "kw": [
+    "价格战",
+    "铁路"
+   ]
+  },
+  "swift": {
+   "nm": "古斯塔夫斯·斯威夫特",
+   "en": "GUSTAVUS SWIFT",
+   "yr": "1839 — 1903",
+   "robe": "#3c4a44",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "把冰车开起来，全美国的餐桌都是我的市场。",
+   "qs": "1878 年冷藏车厢",
+   "kw": [
+    "冷藏链",
+    "分销"
+   ]
+  },
+  "rockefeller": {
+   "nm": "约翰·洛克菲勒",
+   "en": "JOHN D. ROCKEFELLER",
+   "yr": "1839 — 1937",
+   "robe": "#333a40",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "成本每降一分，胜算就多一分——但托拉斯教会了美国另一课。",
+   "qs": "1870 年标准石油",
+   "kw": [
+    "标准石油",
+    "托拉斯"
+   ]
+  },
+  "christensen": {
+   "nm": "克里斯坦森",
+   "en": "CLAYTON M. CHRISTENSEN",
+   "yr": "1952 — 2020",
+   "robe": "#3f4a4a",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "打垮大公司的不是更差的对手，是更便宜的那一个。",
+   "qs": "1997 年创新者的两难",
+   "kw": [
+    "颠覆式创新",
+    "价值网络"
+   ]
+  },
+  "peter": {
+   "nm": "劳伦斯·彼得",
+   "en": "LAURENCE J. PETER",
+   "yr": "1919 — 1990",
+   "robe": "#46404e",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "层层晋升的尽头，是一屋子到顶的人。",
+   "qs": "1969 年彼得原理",
+   "kw": [
+    "彼得原理",
+    "层级"
+   ]
+  },
+  "insull": {
+   "nm": "塞缪尔·英萨尔",
+   "en": "SAMUEL INSULL",
+   "yr": "1859 — 1938",
+   "robe": "#403a44",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "帝国越是庞大，塌下来的那一天就越安静不了。",
+   "qs": "1932 年帝国崩塌",
+   "kw": [
+    "公用事业",
+    "规模"
+   ]
+  },
+  "henderson": {
+   "nm": "布鲁斯·亨德森",
+   "en": "BRUCE HENDERSON",
+   "yr": "1915 — 1992",
+   "robe": "#44503e",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "增长的市场会养出明星，也会养出问题——先看清谁在哪个格子里。",
+   "qs": "1970 年波士顿矩阵",
+   "kw": [
+    "BCG 矩阵",
+    "经验曲线"
+   ]
+  },
+  "andrews": {
+   "nm": "肯尼斯·安德鲁斯",
+   "en": "KENNETH ANDREWS",
+   "yr": "1916 — 2005",
+   "robe": "#4a443a",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "战略是公司能做什么、会做什么、想做什么的交点。",
+   "qs": "1971 年公司战略概念",
+   "kw": [
+    "公司战略",
+    "SWOT"
+   ]
+  },
+  "ansoff": {
+   "nm": "伊戈尔·安索夫",
+   "en": "IGOR ANSOFF",
+   "yr": "1918 — 2002",
+   "robe": "#3c4348",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "新产品进新市场是最大的险——先想清楚你拿什么去赌。",
+   "qs": "1957 年产品—市场矩阵",
+   "kw": [
+    "产品市场矩阵",
+    "协同"
+   ]
+  },
+  "lipton": {
+   "nm": "托马斯·利普顿",
+   "en": "THOMAS LIPTON",
+   "yr": "1848 — 1931",
+   "robe": "#3a4438",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "full",
+   "face": "round",
+   "glasses": false,
+   "q": "从茶园直接到茶壶——省下的每道中间商，都变成便宜与信任。",
+   "qs": "1890 年立顿茶叶",
+   "kw": [
+    "直供",
+    "品牌"
+   ]
+  },
+  "heinz": {
+   "nm": "亨利·海因茨",
+   "en": "HENRY J. HEINZ",
+   "yr": "1844 — 1919",
+   "robe": "#4c3c34",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "五十七种——其实远不止，但好记的数字比完整清单有用。",
+   "qs": "1896 年 57 变",
+   "kw": [
+    "57 变",
+    "透明工厂"
+   ]
+  },
+  "kroc": {
+   "nm": "雷·克罗克",
+   "en": "RAY KROC",
+   "yr": "1902 — 1984",
+   "robe": "#3e3830",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "卖汉堡不是卖味道，是卖『哪家都一样』的确定性。",
+   "qs": "1955 年麦当劳公司",
+   "kw": [
+    "特许经营",
+    "标准化"
+   ]
+  },
+  "chandler": {
+   "nm": "钱德勒",
+   "en": "ALFRED D. CHANDLER JR.",
+   "yr": "1918 — 2007",
+   "robe": "#3d424a",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "结构跟着战略走——先定去哪儿，再搭什么样的骨架。",
+   "qs": "1962 年《战略与结构》",
+   "kw": [
+    "钱德勒命题",
+    "经理式资本主义"
+   ]
+  },
+  "dupont": {
+   "nm": "皮埃尔·杜邦",
+   "en": "PIERRE S. DU PONT",
+   "yr": "1870 — 1954",
+   "robe": "#42474e",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "让每条产品线自己算账——总部只看账本。",
+   "qs": "1920 年代通用汽车重组",
+   "kw": [
+    "M 型结构",
+    "多元事业"
+   ]
+  },
+  "williamson": {
+   "nm": "奥利弗·威廉姆森",
+   "en": "OLIVER E. WILLIAMSON",
+   "yr": "1932 — 2020",
+   "robe": "#43484a",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "round",
+   "glasses": true,
+   "q": "什么时候用市场买、什么时候自己造——交易成本说了算。",
+   "qs": "1975 年《市场与层级》",
+   "kw": [
+    "交易成本",
+    "层级"
+   ]
+  },
+  "trippe": {
+   "nm": "胡安·特里普",
+   "en": "JUAN TRIPPE",
+   "yr": "1899 — 1981",
+   "robe": "#36404a",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "把飞越大西洋的票价降到人人可及——也把帝国推向了下坡。",
+   "qs": "泛美航空 1927 — 1991",
+   "kw": [
+    "泛美",
+    "航空霸主"
+   ]
+  },
+  "iacocca": {
+   "nm": "李·艾柯卡",
+   "en": "LEE IACOCCA",
+   "yr": "1924 — 2019",
+   "robe": "#4a3a3a",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "公司病了，先说实话，再谈治病——雄辩救不了现金流。",
+   "qs": "1980 年代克莱斯勒",
+   "kw": [
+    "危机",
+    "转身"
+   ]
+  },
+  "jobs": {
+   "nm": "史蒂夫·乔布斯",
+   "en": "STEVE JOBS",
+   "yr": "1955 — 2011",
+   "robe": "#3a3a40",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "被自己请出去，再回来看清公司该做什么——转身是主人的功课。",
+   "qs": "1997 年苹果回归",
+   "kw": [
+    "回归",
+    "聚焦"
+   ]
+  },
+  "wharton": {
+   "nm": "约瑟夫·沃顿",
+   "en": "JOSEPH WHARTON",
+   "yr": "1826 — 1909",
+   "robe": "#3e4034",
+   "disc": "#e6dfc8",
+   "hair": "bald",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "给商业立一所学院——让生意人读得懂科学。",
+   "qs": "1881 年沃顿商学院",
+   "kw": [
+    "商学院",
+    "沃顿"
+   ]
+  },
+  "mckinsey": {
+   "nm": "詹姆斯·麦肯锡",
+   "en": "JAMES O. McKINSEY",
+   "yr": "1889 — 1937",
+   "robe": "#40454e",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "把账本读成诊断书——咨询这一行，从会提问开始。",
+   "qs": "1926 年麦肯锡公司",
+   "kw": [
+    "咨询",
+    "会计"
+   ]
+  },
+  "ishikawa": {
+   "nm": "石川馨",
+   "en": "KAORU ISHIKAWA",
+   "yr": "1915 — 1989",
+   "robe": "#3f4640",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "质量不是检验出来的，是让每个人把手上那道活当回事。",
+   "qs": "1960 年代质量圈",
+   "kw": [
+    "质量圈",
+    "因果图"
+   ]
+  },
+  "matsushita": {
+   "nm": "松下幸之助",
+   "en": "KONOSUKE MATSUSHITA",
+   "yr": "1894 — 1989",
+   "robe": "#403a36",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "round",
+   "glasses": false,
+   "q": "企业的使命像自来水：好东西便宜、管够，就是路。",
+   "qs": "1932 年自来水哲学",
+   "kw": [
+    "自来水哲学",
+    "经营理念"
+   ]
+  },
+  "honda": {
+   "nm": "本田宗一郎",
+   "en": "SOICHIRO HONDA",
+   "yr": "1906 — 1991",
+   "robe": "#3c4042",
+   "disc": "#e6dfc8",
+   "hair": "short",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "别坐在办公室里想零件——到现场去，摸一摸它有多烫。",
+   "qs": "三现主义",
+   "kw": [
+    "现场",
+    "实物"
+   ]
+  },
+  "walton": {
+   "nm": "山姆·沃尔顿",
+   "en": "SAM WALTON",
+   "yr": "1918 — 1992",
+   "robe": "#44403a",
+   "disc": "#e6dfc8",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "每天早上的店，和十年前的店，差别在哪——答案就在顾客手里。",
+   "qs": "1962 年沃尔玛",
+   "kw": [
+    "折扣零售",
+    "天天平价"
+   ]
+  }
+ }
+}
