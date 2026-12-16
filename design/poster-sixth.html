@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>kkbooks · 第六辑 四册 · 海报</title>
+<style>
+:root{
+  --paper:#f6f2e8; --ink:#1b1a17; --ink2:#4a463f; --ink3:#8a8478; --line:#d8d0bd;
+  --red:#a84b2f; --teal:#1f4b57; --gold:#b8912f;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ded8c8}
+.poster{position:relative;width:1600px;height:900px;background:var(--paper);color:var(--ink);
+        font-family:var(--sans);overflow:hidden}
+.poster::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 82% 0%, rgba(0,0,0,.028), transparent 55%),
+             radial-gradient(120% 90% at 0% 100%, rgba(0,0,0,.02), transparent 60%)}
+.band{position:absolute;left:0;top:0;height:8px;width:100%;display:flex}
+.band i{flex:1}
+.band .r{background:var(--red)} .band .t{background:var(--teal)} .band .g{background:var(--gold)}
+.canvas{position:absolute;inset:64px 64px 84px 64px}
+.eyebrow{font-size:14px;letter-spacing:.3em;font-weight:700;color:var(--red)}
+.serif{font-family:var(--serif)}
+.ghost{color:var(--line);font-family:var(--serif);font-weight:600}
+.rule{height:1px;background:var(--ink);opacity:.9}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
+.dot{width:10px;height:10px;display:inline-block}
+.c-red{background:var(--red)} .c-teal{background:var(--teal)} .c-gold{background:var(--gold)}
+.c-red-t{color:var(--red)} .c-teal-t{color:var(--teal)} .c-gold-t{color:var(--gold)}
+.foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;
+      font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.foot b{color:var(--ink);font-family:var(--serif);font-weight:600;letter-spacing:.04em}
+.big{font-family:var(--serif);font-weight:600;line-height:.98;letter-spacing:.01em}
+
+/* 整辑思想脉络：一段话，带一条竖线 */
+.intro{margin-top:30px;max-width:520px;border-left:2px solid var(--red);padding-left:20px}
+.intro .ilabel{font-size:11px;letter-spacing:.26em;color:var(--red);font-weight:700;margin-bottom:10px}
+.intro p{font-size:14.5px;line-height:1.95;color:var(--ink2);text-align:justify}
+.intro b{color:var(--ink);font-weight:600}
+.pull{margin-top:26px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.45;
+      letter-spacing:.01em;color:var(--ink)}
+.pull em{font-style:normal;color:var(--red)}
+
+.stats{display:flex;align-items:flex-end;gap:32px}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat b{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1;letter-spacing:.01em}
+.stat span{font-size:12px;color:var(--ink3);letter-spacing:.12em}
+.sq-sep{width:1px;height:46px;background:var(--line);margin-bottom:5px}
+
+
+    .p6{display:grid;grid-template-columns:560px 1fr;gap:48px}
+    .p6 .left{display:flex;flex-direction:column}
+    .p6 .big{font-size:86px;margin-top:18px}
+    .p6 .sub{font-size:18px;color:var(--ink2);margin-top:20px;letter-spacing:.1em}
+    .p6 .intro{margin-top:22px}
+    .p6 .p4pull{font-size:22px;font-weight:600;margin-top:22px;font-family:var(--serif)}
+    .p6 .p4pull em{font-style:normal;color:var(--red)}
+    .p6 .right{display:flex;flex-direction:column}
+    .p6 .trow{flex:1;display:grid;grid-template-columns:110px 6px 1fr auto;gap:16px;
+          align-items:center;border-top:1px solid var(--line)}
+    .p6 .trow:last-child{border-bottom:1px solid var(--line)}
+    .p6 .tno{font-size:32px;width:110px;text-align:center;line-height:1}
+    .p6 .tbar{width:6px;align-self:stretch;margin:16px 0}
+    .p6 .tname{font-size:26px;font-weight:600}
+    .p6 .tbook{font-size:16px;color:var(--ink2);margin-left:10px}
+    .p6 .tq{font-size:13px;color:var(--ink3);margin:6px 0 7px}
+    .p6 .tthreads{display:flex;gap:18px}
+    .p6 .tdata{text-align:right;padding-left:10px}
+    .p6 .tdata .w{font-size:26px;font-weight:600}
+    .p6 .tdata .w em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:3px}
+    .p6 .tdata .wsub{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:.02em}
+    
+</style></head>
+<body><div class="poster">
+
+    <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
+    <div class="canvas p4 p5 p6">
+      <div class="left">
+        <div class="eyebrow">KKBOOKS　·　第六辑 · 四册（规划八册）</div>
+        <h1 class="big">秩序怎么<br>长出来</h1>
+        <div class="sub">地理上下　·　统计上下</div>
+        <div class="rule" style="margin:20px 0 0"></div>
+        <div class="intro">
+          <div class="ilabel">这 一 辑 的 思 路</div>
+          <p>第六辑规划八册——地理、统计、社会、管理各上下，回答同一个问题：<b>没有中央指挥的东西，凭什么不散架</b>？
+          已交付前四册：地理上下追<b>自然的空间秩序</b>——为什么这里下雨那里旱、为什么城长在河边；
+          统计上下追<b>数据的推断秩序</b>——平均数怎么骗人、样本凭什么代表总体。
+          共同的方法只有一条——<b>先看清分布与误差，再下结论</b>。</p>
+        </div>
+        <div class="p4pull">没有中央指挥，秩序也<em>自己长出来</em>。</div>
+        <div class="stats" style="margin-top:auto">
+          <div class="stat"><b>110,397</b><span>字数</span></div>
+          <div class="stat"><b>144</b><span>图版</span></div>
+          <div class="stat"><b>120</b><span>人物卡</span></div>
+          <div class="stat"><b>442</b><span>页</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="trow">
+          <div class="tno ghost">三十五</div>
+          <div class="tbar c-red"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">地理上</span>
+              <span class="tbook serif">《为什么这里下雨那里旱？》</span></div>
+            <div class="tq">为什么同纬度可以一边是沙漠一边是雨林？</div>
+            <div class="tthreads"><span class="chip"><i class="dot c-red"></i>水</span><span class="chip"><i class="dot c-teal"></i>热</span><span class="chip"><i class="dot c-gold"></i>风</span></div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">27,428<em>字</em></div>
+            <div class="wsub">36 图 · 30 卡 · 112 页</div>
+          </div>
+        </div>
+        <div class="trow">
+          <div class="tno ghost">三十六</div>
+          <div class="tbar c-red"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">地理下</span>
+              <span class="tbook serif">《一条河是怎么养活一座城的？》</span></div>
+            <div class="tq">城市为什么偏偏长在这里？</div>
+            <div class="tthreads"><span class="chip"><i class="dot c-red"></i>址</span><span class="chip"><i class="dot c-teal"></i>流</span><span class="chip"><i class="dot c-gold"></i>界</span></div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">27,039<em>字</em></div>
+            <div class="wsub">36 图 · 30 卡 · 100 页</div>
+          </div>
+        </div>
+        <div class="trow">
+          <div class="tno ghost">三十七</div>
+          <div class="tbar c-red"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">统计上</span>
+              <span class="tbook serif">《平均数会骗人吗？》</span></div>
+            <div class="tq">平均一样，两个班真的一样吗？</div>
+            <div class="tthreads"><span class="chip"><i class="dot c-red"></i>数</span><span class="chip"><i class="dot c-teal"></i>样</span><span class="chip"><i class="dot c-gold"></i>断</span></div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">26,624<em>字</em></div>
+            <div class="wsub">36 图 · 30 卡 · 113 页</div>
+          </div>
+        </div>
+        <div class="trow">
+          <div class="tno ghost">三十八</div>
+          <div class="tbar c-red"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">统计下</span>
+              <span class="tbook serif">《样本凭什么代表总体？》</span></div>
+            <div class="tq">一个样本，凭什么代表所有人？</div>
+            <div class="tthreads"><span class="chip"><i class="dot c-red"></i>证</span><span class="chip"><i class="dot c-teal"></i>试</span><span class="chip"><i class="dot c-gold"></i>偏</span></div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">29,306<em>字</em></div>
+            <div class="wsub">36 图 · 30 卡 · 117 页</div>
+          </div>
+        </div></div>
+    </div>
+    <div class="foot"><span><b>kkbooks</b>　第六辑 · 已交付四册（规划八册）</span>
+      <span>地理上下 · 统计上下　秩序怎么长出来</span></div>
+    
+</div></body></html>

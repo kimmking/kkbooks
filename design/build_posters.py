@@ -1,18 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-build_posters.py — kkbooks 十六比九系列海报（五张）
+build_posters.py — kkbooks 十六比九系列海报（七张）
 
   1) 第一辑 · 五卷「从人走向世界」
   2) 第二辑 · 八册「三块基石」
   3) 第三辑 · 八册「人怎么一起活」
   4) 第四辑 · 七册「机制怎么造出来」
-  5) 全书 · 三十四册「给 12—15 岁的好奇心」
+  5) 第五辑 · 六册「意义怎么长出来」
+  6) 第六辑 · 四册「秩序怎么长出来」（规划八册，已交付四册）
+  7) 全书 · 三十八册「给 12—15 岁的好奇心」
 
 固定 1600×900 画布，单文件 HTML（内联 CSS / 内联 SVG / 零外链 / 零 JS）。
 用本机 Chrome 出 2× 位图（3200×1800，适合投影与打印）。
 
 用法：
-  python3 design/build_posters.py          # 生成六张系列 html + 逐册画廊 + 速查表
+  python3 design/build_posters.py          # 生成七张系列 html + 逐册画廊 + 速查表
   python3 design/build_posters.py --png    # 再出 2× PNG
   python3 design/build_posters.py --pdf    # 速查表另出带书签 PDF
 """
@@ -111,10 +113,10 @@ FOURTH = [
          w="24,410", fig="36", card="30", page="131"),
     dict(no="二十六", name="计算机下", book="一条消息是怎么送到的？", q="按下发送之后，这一秒里发生了什么？",
          lines=[("结构", "red"), ("秩序", "teal"), ("信任", "gold")],
-         w="25,785", fig="36", card="30", page="114"),
+         w="25,766", fig="36", card="30", page="126"),
     dict(no="二十七", name="人工智能上", book="它是在学，还是在背？", q="它凭什么在这次做对了？",
          lines=[("规则", "red"), ("规律", "teal"), ("概率", "gold")],
-         w="24,108", fig="36", card="30", page="117"),
+         w="24,108", fig="36", card="30", page="125"),
     dict(no="二十八", name="人工智能下", book="它做的决定算谁的？", q="一个决定，三个嫌疑人，谁负责？",
          lines=[("责任", "red"), ("偏差", "teal"), ("共识", "gold")],
          w="25,178", fig="36", card="30", page="122"),
@@ -141,7 +143,22 @@ FIFTH = [
          w="27,101", fig="36", card="30", page="115"),
 ]
 
-TOTAL = [("948,772", "正文字数"), ("1,231", "手写 SVG"), ("1,069", "人物卡"), ("4,458", "PDF 页"), ("374", "章")]
+SIXTH = [
+    dict(no="三十五", name="地理上", book="为什么这里下雨那里旱？", q="为什么同纬度可以一边是沙漠一边是雨林？",
+         lines=[("水", "red"), ("热", "teal"), ("风", "gold")],
+         w="27,428", fig="36", card="30", page="112"),
+    dict(no="三十六", name="地理下", book="一条河是怎么养活一座城的？", q="城市为什么偏偏长在这里？",
+         lines=[("址", "red"), ("流", "teal"), ("界", "gold")],
+         w="27,039", fig="36", card="30", page="100"),
+    dict(no="三十七", name="统计上", book="平均数会骗人吗？", q="平均一样，两个班真的一样吗？",
+         lines=[("数", "red"), ("样", "teal"), ("断", "gold")],
+         w="26,624", fig="36", card="30", page="113"),
+    dict(no="三十八", name="统计下", book="样本凭什么代表总体？", q="一个样本，凭什么代表所有人？",
+         lines=[("证", "red"), ("试", "teal"), ("偏", "gold")],
+         w="29,306", fig="36", card="30", page="117"),
+]
+
+TOTAL = [("1,059,150", "正文字数"), ("1,375", "手写 SVG"), ("1,189", "人物卡"), ("4,900", "PDF 页"), ("418", "章")]
 
 CSS = r"""
 :root{
@@ -464,7 +481,7 @@ def poster_fourth():
         </div>
         <div class="p4pull">机器不神奇，它是<em>被造出来的</em>。</div>
         <div class="stats" style="margin-top:auto">
-          <div class="stat"><b>183,547</b><span>字数</span></div>
+          <div class="stat"><b>183,528</b><span>字数</span></div>
           <div class="stat"><b>252</b><span>图版</span></div>
           <div class="stat"><b>210</b><span>人物卡</span></div>
           <div class="stat"><b>878</b><span>页</span></div>
@@ -577,7 +594,82 @@ def poster_fifth():
     return shell("kkbooks · 第五辑 六册 · 海报", css, body)
 
 
-# ─────────────────────────── 海报 4：全书 ───────────────────────────
+# ─────────────────────────── 海报 6：第六辑 ───────────────────────────
+def poster_sixth():
+    rows = []
+    for v in SIXTH:
+        dots = "".join(
+            f'<span class="chip"><i class="dot c-{c}"></i>{lbl}</span>' for lbl, c in v["lines"])
+        rows.append(f"""
+        <div class="trow">
+          <div class="tno ghost">{v['no']}</div>
+          <div class="tbar c-{v['lines'][0][1]}"></div>
+          <div class="tmain">
+            <div class="thead"><span class="tname serif">{v['name']}</span>
+              <span class="tbook serif">《{v['book']}》</span></div>
+            <div class="tq">{v['q']}</div>
+            <div class="tthreads">{dots}</div>
+          </div>
+          <div class="tdata">
+            <div class="w serif">{v['w']}<em>字</em></div>
+            <div class="wsub">{v['fig']} 图 · {v['card']} 卡 · {v['page']} 页</div>
+          </div>
+        </div>""")
+    body = f"""
+    <div class="band"><i class="r"></i><i class="t"></i><i class="g"></i></div>
+    <div class="canvas p4 p5 p6">
+      <div class="left">
+        <div class="eyebrow">KKBOOKS　·　第六辑 · 四册（规划八册）</div>
+        <h1 class="big">秩序怎么<br>长出来</h1>
+        <div class="sub">地理上下　·　统计上下</div>
+        <div class="rule" style="margin:20px 0 0"></div>
+        <div class="intro">
+          <div class="ilabel">这 一 辑 的 思 路</div>
+          <p>第六辑规划八册——地理、统计、社会、管理各上下，回答同一个问题：<b>没有中央指挥的东西，凭什么不散架</b>？
+          已交付前四册：地理上下追<b>自然的空间秩序</b>——为什么这里下雨那里旱、为什么城长在河边；
+          统计上下追<b>数据的推断秩序</b>——平均数怎么骗人、样本凭什么代表总体。
+          共同的方法只有一条——<b>先看清分布与误差，再下结论</b>。</p>
+        </div>
+        <div class="p4pull">没有中央指挥，秩序也<em>自己长出来</em>。</div>
+        <div class="stats" style="margin-top:auto">
+          <div class="stat"><b>110,397</b><span>字数</span></div>
+          <div class="stat"><b>144</b><span>图版</span></div>
+          <div class="stat"><b>120</b><span>人物卡</span></div>
+          <div class="stat"><b>442</b><span>页</span></div>
+        </div>
+      </div>
+      <div class="right">{''.join(rows)}</div>
+    </div>
+    <div class="foot"><span><b>kkbooks</b>　第六辑 · 已交付四册（规划八册）</span>
+      <span>地理上下 · 统计上下　秩序怎么长出来</span></div>
+    """
+    css = """
+    .p6{display:grid;grid-template-columns:560px 1fr;gap:48px}
+    .p6 .left{display:flex;flex-direction:column}
+    .p6 .big{font-size:86px;margin-top:18px}
+    .p6 .sub{font-size:18px;color:var(--ink2);margin-top:20px;letter-spacing:.1em}
+    .p6 .intro{margin-top:22px}
+    .p6 .p4pull{font-size:22px;font-weight:600;margin-top:22px;font-family:var(--serif)}
+    .p6 .p4pull em{font-style:normal;color:var(--red)}
+    .p6 .right{display:flex;flex-direction:column}
+    .p6 .trow{flex:1;display:grid;grid-template-columns:110px 6px 1fr auto;gap:16px;
+          align-items:center;border-top:1px solid var(--line)}
+    .p6 .trow:last-child{border-bottom:1px solid var(--line)}
+    .p6 .tno{font-size:32px;width:110px;text-align:center;line-height:1}
+    .p6 .tbar{width:6px;align-self:stretch;margin:16px 0}
+    .p6 .tname{font-size:26px;font-weight:600}
+    .p6 .tbook{font-size:16px;color:var(--ink2);margin-left:10px}
+    .p6 .tq{font-size:13px;color:var(--ink3);margin:6px 0 7px}
+    .p6 .tthreads{display:flex;gap:18px}
+    .p6 .tdata{text-align:right;padding-left:10px}
+    .p6 .tdata .w{font-size:26px;font-weight:600}
+    .p6 .tdata .w em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:3px}
+    .p6 .tdata .wsub{font-size:11.5px;color:var(--ink3);margin-top:5px;letter-spacing:.02em}
+    """
+    return shell("kkbooks · 第六辑 四册 · 海报", css, body)
+
+
+# ─────────────────────────── 海报 7：全书 ───────────────────────────
 def poster_all():
     g1 = [("一", "哲学"), ("二", "心理学"), ("三", "经济学"), ("四", "生物学"), ("五", "天文学")]
     g2 = [("六", "数学上"), ("七", "数学中"), ("八", "数学下"), ("九", "物理上"),
@@ -590,6 +682,7 @@ def poster_all():
           ("二十八", "人工智能下")]
     g5 = [("二十九", "语言上"), ("三十", "语言下"), ("三十一", "艺术上"),
           ("三十二", "艺术下"), ("三十三", "音乐上"), ("三十四", "音乐下")]
+    g6 = [("三十五", "地理上"), ("三十六", "地理下"), ("三十七", "统计上"), ("三十八", "统计下")]
 
     def row(label, items, color):
         t = "".join(f'<span class="ti"><b>{n}</b>{s}</span>' for n, s in items)
@@ -602,10 +695,10 @@ def poster_all():
         <div class="tleft">
           <div class="eyebrow">KKBOOKS　·　通识书稿</div>
           <h1 class="big">给 12—15 岁的<br>好奇心</h1>
-          <div class="sub">三十四册 · 分五辑 · 每一册都能单独打开阅读</div>
+          <div class="sub">三十八册 · 分六辑 · 每一册都能单独打开阅读</div>
         </div>
         <div class="tright">
-          <div class="gnum ghost">34</div>
+          <div class="gnum ghost">38</div>
           <div class="gcap">册</div>
         </div>
       </div>
@@ -641,7 +734,7 @@ def poster_all():
             <span class="edtheme">机制怎么造出来</span></div>
           <p class="eddesc">金融拆钱的制度，计算机拆机器的步骤，人工智能拆学习与责任。
           七册只做一件事——先看清机制，再决定信它多少。</p>
-          <div class="ednums"><b>183,547</b> 字　/　252 图　/　210 卡　/　878 页</div>
+          <div class="ednums"><b>183,528</b> 字　/　252 图　/　210 卡　/　878 页</div>
         </div>
         <div class="ed">
           <div class="edbar c-gold"></div>
@@ -651,17 +744,25 @@ def poster_all():
           音乐上下拆怎么组织与怎么流传。六册只做一件事——按沿革讲，不排名。</p>
           <div class="ednums"><b>162,366</b> 字　/　216 图　/　180 卡　/　711 页</div>
         </div>
+        <div class="ed">
+          <div class="edbar c-teal"></div>
+          <div class="edhead"><span class="edname serif">第六辑 · 四册</span>
+            <span class="edtheme">秩序怎么长出来</span></div>
+          <p class="eddesc">地理上下追自然的空间秩序，统计上下追数据的推断秩序。
+          四册只做一件事——先看清分布与误差，再下结论（规划八册，余社会、管理四册在写）。</p>
+          <div class="ednums"><b>110,397</b> 字　/　144 图　/　120 卡　/　442 页</div>
+        </div>
       </div>
 
-      <div class="creed serif">三十四册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
+      <div class="creed serif">三十八册，一条线：<em>先学会看，再学会问，最后学会说理由</em>。</div>
 
       <div class="totalbar">
         {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' + ('<div class="sq-sep"></div>' if i < len(TOTAL)-1 else '') for i, (v, l) in enumerate(TOTAL))}
       </div>
 
-      <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}{row("第四辑", g4, "red")}{row("第五辑", g5, "teal")}</div>
+      <div class="index">{row("第一辑", g1, "red")}{row("第二辑", g2, "teal")}{row("第三辑", g3, "gold")}{row("第四辑", g4, "red")}{row("第五辑", g5, "teal")}{row("第六辑", g6, "gold")}</div>
     </div>
-    <div class="foot"><span><b>kkbooks</b>　三十四册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
+    <div class="foot"><span><b>kkbooks</b>　三十八册已交付　·　单文件 HTML · 内联 SVG · 零外链</span>
       <span>kimmking.cn/kkbooks</span></div>
     """
     css = """
@@ -672,7 +773,7 @@ def poster_all():
     .tright{text-align:right;display:flex;align-items:flex-start;gap:10px;padding-top:16px}
     .gnum{font-size:196px;line-height:.8;letter-spacing:-.02em}
     .gcap{font-size:26px;color:var(--ink3);margin-top:16px;font-family:var(--serif)}
-    .editions{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .editions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px}
     .ed{border-top:1px solid var(--line);padding-top:12px}
     .edbar{height:6px;width:52px;margin-bottom:11px}
     .edhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -695,7 +796,7 @@ def poster_all():
     .ti{font-size:14px;color:var(--ink2);white-space:nowrap}
     .ti b{font-family:var(--serif);color:var(--ink);font-weight:600;margin-right:3px}
     """
-    return shell("kkbooks · 三十四册 · 海报", css, body)
+    return shell("kkbooks · 三十八册 · 海报", css, body)
 
 
 def shell(title, extra_css, body):
@@ -1198,6 +1299,62 @@ BOOKS = [
                    ("谁决定什么算好", "认定的四道门：批评、奖项、排行榜、学院"),
                    ("新声音怎么被接受", "被骂、被讨论、被收编——边界每次都更宽"),
                    ("传到今天靠什么", "三条命的最优策略是都走；流传是合唱")]),
+    dict(slug="geo1", vol="三十五", subject="地理 · 上", title="为什么这里下雨那里旱？",
+         hook="一张地图上的两个世界", line="水 · 热 · 风",
+         intro="同一颗地球上，为什么同纬度可以一边是沙漠一边是雨林？这一册每章摆一张「同一颗地球，两种样子」的对照——"
+               "撒哈拉对亚马逊、赤道对两极：从地球分层、阳光分配、大气与风、水循环、洋流，到地表、土壤植被与气候刻度，"
+               "一层层拆出每一种分布背后的物理理由。",
+         quote="地理上不给「答案」，给「分布」", w="27,428", fig="36", card="30", page="112",
+         chapters=[("地球的分层", "岩石圈、水圈、大气圈：地表是三层系统的交界面"),
+                   ("阳光怎么分配", "纬度、四季、气候带：太阳是第一推动"),
+                   ("大气与风", "大气环流、信风、季风：风是热驱动的搬运工"),
+                   ("水的旅行", "蒸发、降水、径流、地下水：水循环是地球的传送带"),
+                   ("海洋", "洋流与海气交换：最大的水库怎么当恒温器"),
+                   ("地表的样子", "板块、造山、侵蚀：地貌是抬升与削平的拔河"),
+                   ("土壤与植被", "气候决定景观：从雨林到荒漠的一条谱线"),
+                   ("气候的刻度", "观测、分类、变迁：把「天气」和「气候」分开")]),
+    dict(slug="geo2", vol="三十六", subject="地理 · 下", title="一条河是怎么养活一座城的？",
+         hook="城市为什么长在这里", line="址 · 流 · 界",
+         intro="城市为什么长在这里？这一册每章回答一个「为什么偏偏在这里」：选址、田野与市场、交通改写地理、"
+               "资源城市的一生、人口流动、灾害、边界区域、地图与观念——从渡口、山口、河口一路讲到城市层级，"
+               "读的是「哪里」之间的「为什么」。",
+         quote="地理下不给「位置」，给「关系」", w="27,039", fig="36", card="30", page="100",
+         chapters=[("选址的逻辑", "水、路、资源——三样东西决定第一批定居点"),
+                   ("田野与市场", "离城远近决定地里种什么——农业区位的账"),
+                   ("交通改写地理", "运河、铁路、航线：每次提速都重画一次地图"),
+                   ("资源城市的一生", "煤都、油城、矿镇——兴起、繁荣、转型"),
+                   ("人口的流动", "迁移、城市化：人为什么往亮处走"),
+                   ("灾害与选址", "洪泛区、地震带——人们为什么还住在那里"),
+                   ("边界与区域", "行政区、经济圈——看不见的线怎么切分地面"),
+                   ("地图与观念", "制图、投影、媒介——大地是怎么被画进纸里的")]),
+    dict(slug="stat1", vol="三十七", subject="统计 · 上", title="平均数会骗人吗？",
+         hook="两张平均分一样的成绩单", line="数 · 样 · 断",
+         intro="平均数会骗人吗？这一册每章从一个「听起来合理的结论」出发，一路拆到漏掉的那一步："
+               "数据从哪来、集中与分散、图表的诚实、概率的直觉坑、相关不是因果、大数与小样本、p 值、悖论展览。"
+               "读完不背公式，只多一份对数字的警觉。",
+         quote="统计上不给「结论」，给「可靠性」", w="26,624", fig="36", card="30", page="113",
+         chapters=[("数据从哪来", "总体与样本——你数的永远只是一部分"),
+                   ("集中与分散", "均值、中位数、方差——一个数概括一群数的代价"),
+                   ("图表的诚实", "坐标轴截断、面积失真——图也会说话也会撒谎"),
+                   ("概率的直觉坑", "赌徒谬误、幸存者偏差——直觉在概率面前不可靠"),
+                   ("相关不是因果", "冰淇淋与溺水——第三变量是最大嫌疑人"),
+                   ("大数与小样本", "大数定律的直觉——样本多大才够"),
+                   ("一个显著的结论", "p 值到底在说什么"),
+                   ("悖论展览", "辛普森悖论、安斯库姆四重奏——分组与合并打架")]),
+    dict(slug="stat2", vol="三十八", subject="统计 · 下", title="样本凭什么代表总体？",
+         hook="一次著名的翻车", line="证 · 试 · 偏",
+         intro="民调为什么会翻车？这一册每章讲一种「收集证据的套路」，也讲这种套路自带哪根软肋："
+               "抽样的艺术、对照实验、观察研究的边界、置信区间、贝叶斯更新、把数画清楚、数据伦理，"
+               "最后回到统计的两百年。",
+         quote="统计下不给「真相」，给「证据等级」", w="29,306", fig="36", card="30", page="117",
+         chapters=[("抽样的艺术", "随机、分层、加权——怎么让样本像总体"),
+                   ("对照实验", "随机对照试验——为什么是证据的金标准"),
+                   ("观察研究的边界", "看不见的选择偏差——谁主动走进样本"),
+                   ("预测的诚实", "置信区间——给结论带上误差条"),
+                   ("更新与先验", "贝叶斯的直觉——观点怎么随证据移动"),
+                   ("把数画清楚", "可视化——好图是论证的一部分"),
+                   ("数据的伦理", "隐私、误导、算法偏差——统计的社会责任"),
+                   ("统计的两百年", "从一张台球桌到一次模型选择——问题换了，方法跟着换")]),
 ]
 
 
@@ -1271,10 +1428,10 @@ def poster_book(b):
 
 
 def build_book_gallery():
-    """生成 design/book-posters.html：三十四册缩略图画廊。"""
+    """生成 design/book-posters.html：三十八册缩略图画廊。"""
     groups = [("第一辑 · 五卷", 0, 5), ("第二辑 · 八册", 5, 13),
               ("第三辑 · 八册", 13, 21), ("第四辑 · 七册", 21, 28),
-              ("第五辑 · 六册", 28, 34)]
+              ("第五辑 · 六册", 28, 34), ("第六辑 · 四册（规划八册）", 34, 38)]
     secs = []
     for label, a, z in groups:
         figs = []
@@ -1287,7 +1444,7 @@ def build_book_gallery():
       </figure>""")
         secs.append(f'<h2>{label}</h2>\n    <div class="grid">{"".join(figs)}</div>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 三十四册海报</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>kkbooks · 三十八册海报</title>
 <style>
   :root{--paper:#f6f2e8;--ink:#1b1a17;--ink2:#4a463f;--ink3:#8a8478;--line:#d8d0bd;--teal:#1f4b57;
         --red:#a84b2f;--serif:"Songti SC","Noto Serif SC",Georgia,serif;
@@ -1313,7 +1470,7 @@ def build_book_gallery():
   .home:hover{border-color:var(--teal)}
 </style></head><body><div class="wrap">
   <a class="home" href="index.html">← 返回书架</a>
-  <h1>kkbooks · 三十四册单册海报</h1>
+  <h1>kkbooks · 三十八册单册海报</h1>
   <div class="sub">每册一张 16:9　·　3200×1800　·　左栏讲这一册的思想脉络与金句，右栏八章一路</div>
   @@SECS@@
 </div></body></html>"""
@@ -1416,22 +1573,23 @@ def build_cheatsheet(export_pdf=False):
     r3 = "".join(row(b) for b in BOOKS[13:21])
     r4 = "".join(row(b) for b in BOOKS[21:28])
     r5 = "".join(row(b) for b in BOOKS[28:34])
+    r6 = "".join(row(b) for b in BOOKS[34:38])
     th = ('<table><colgroup><col style="width:33%"><col style="width:47%"><col style="width:20%"></colgroup>'
           '<thead><tr><th>册 · 书名</th><th>这一册讲什么</th><th>收束金句</th></tr></thead>'
           '<tbody>@@BODY@@</tbody></table>')
     html_doc = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="kimmking">
-<title>kkbooks · 三十四册 主题与收束金句 速查表</title>
+<title>kkbooks · 三十八册 主题与收束金句 速查表</title>
 <style>@@CSS@@</style></head><body>
 <a class="home-btn" href="index.html">← 书架</a>
 <button id="themeBtn" class="theme-btn" type="button" aria-label="切换明暗模式">☾ 深色</button>
 <div class="sheet">
   <div class="hd">
-    <div class="ttl"><h1>kkbooks　三十四册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
-    <div class="meta">主题与收束金句 · 五辑 34 册<br>948,772 字 / 1,231 图 / 1,069 卡</div>
+    <div class="ttl"><h1>kkbooks　三十八册 · 速查表</h1><div class="byline">作 者 · K I M M K I N G</div></div>
+    <div class="meta">主题与收束金句 · 六辑 38 册<br>1,059,150 字 / 1,375 图 / 1,189 卡</div>
   </div>
-  <p class="lede">一句话读懂这套书的态度：34 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
+  <p class="lede">一句话读懂这套书的态度：38 句收束金句几乎都是「否定式」——不是、不给、不承诺、不负责、不解释。
   每册先替这门学科划一条边界，讲清它不能给你什么，再谈它能给你什么。</p>
 
   <div class="sec s1">
@@ -1458,6 +1616,11 @@ def build_cheatsheet(export_pdf=False):
   <div class="sec brk">
     <h2>第五辑 · 六册 <span>意义怎么长出来 — 语言 / 艺术 / 音乐</span></h2>
     @@T5@@
+  </div>
+
+  <div class="sec brk">
+    <h2>第六辑 · 四册（规划八册） <span>秩序怎么长出来 — 地理上下 / 统计上下</span></h2>
+    @@T6@@
   </div>
 
   <div class="ft"><span>作者 kimmking　·　kkbooks　·　全部图版手写内联 SVG · 零外链</span>
@@ -1494,7 +1657,8 @@ def build_cheatsheet(export_pdf=False):
                 .replace("@@T2@@", th.replace("@@BODY@@", r2))
                 .replace("@@T3@@", th.replace("@@BODY@@", r3))
                 .replace("@@T4@@", th.replace("@@BODY@@", r4))
-                .replace("@@T5@@", th.replace("@@BODY@@", r5)))
+                .replace("@@T5@@", th.replace("@@BODY@@", r5))
+                .replace("@@T6@@", th.replace("@@BODY@@", r6)))
     path = os.path.join(ROOT, "kkbooks-cheatsheet.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(html_doc)
@@ -1519,53 +1683,40 @@ def build_cheatsheet(export_pdf=False):
             w = PdfWriter(clone_from=pdf)
             w.add_metadata({
                 "/Author": "kimmking",
-                "/Title": "kkbooks 三十四册 · 主题与收束金句 速查表",
-                "/Subject": "kkbooks 三十四册速查表",
+                "/Title": "kkbooks 三十八册 · 主题与收束金句 速查表",
+                "/Subject": "kkbooks 三十八册速查表",
                 "/Creator": "kkbooks · build_posters.py",
                 "/Keywords": "kkbooks, 通识书稿, 速查表, kimmking",
             })
-            p2 = 1 if n > 1 else 0
-            p3 = 2 if n > 2 else p2
-            p4 = 4 if n > 4 else p3
-            p5 = 5 if n > 5 else p4
+            import unicodedata
+            _rd = PdfReader(pdf)
+            _ptxt = [unicodedata.normalize("NFKC", (pg.extract_text() or "")) for pg in _rd.pages]
+
+            def _sec_idx(label):
+                for i, t in enumerate(_ptxt):
+                    if label in t:
+                        return i
+                return 0
+
+            secs = [
+                ("一", "第一辑 · 五卷 — 从人走向世界", BOOKS[:5]),
+                ("二", "第二辑 · 八册 — 三块基石", BOOKS[5:13]),
+                ("三", "第三辑 · 八册 — 人怎么一起活", BOOKS[13:21]),
+                ("四", "第四辑 · 七册 — 机制怎么造出来", BOOKS[21:28]),
+                ("五", "第五辑 · 六册 — 意义怎么长出来", BOOKS[28:34]),
+                ("六", "第六辑 · 四册（规划八册） — 秩序怎么长出来", BOOKS[34:38]),
+            ]
             cnt = 0
-            top = w.add_outline_item(title="kkbooks · 三十四册 速查表", page_number=0)
+            top = w.add_outline_item(title="kkbooks · 三十八册 速查表", page_number=0)
             cnt += 1
-            s1 = w.add_outline_item(title="第一辑 · 五卷 — 从人走向世界",
-                                    page_number=0, parent=top)
-            cnt += 1
-            for b in BOOKS[:5]:
-                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
-                                   page_number=0, parent=s1)
+            for cn, label, books in secs:
+                pidx = _sec_idx("第" + cn + "辑")
+                sec = w.add_outline_item(title=label, page_number=pidx, parent=top)
                 cnt += 1
-            s2 = w.add_outline_item(title="第二辑 · 八册 — 三块基石",
-                                    page_number=p2, parent=top)
-            cnt += 1
-            for b in BOOKS[5:13]:
-                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
-                                   page_number=p2, parent=s2)
-                cnt += 1
-            s3 = w.add_outline_item(title="第三辑 · 八册 — 人怎么一起活",
-                                    page_number=p3, parent=top)
-            cnt += 1
-            for b in BOOKS[13:21]:
-                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
-                                   page_number=p3, parent=s3)
-                cnt += 1
-            s4 = w.add_outline_item(title="第四辑 · 七册 — 机制怎么造出来",
-                                    page_number=p4, parent=top)
-            cnt += 1
-            for b in BOOKS[21:28]:
-                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
-                                   page_number=p4, parent=s4)
-                cnt += 1
-            s5 = w.add_outline_item(title="第五辑 · 六册 — 意义怎么长出来",
-                                    page_number=p5, parent=top)
-            cnt += 1
-            for b in BOOKS[28:34]:
-                w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
-                                   page_number=p4, parent=s5)
-                cnt += 1
+                for b in books:
+                    w.add_outline_item(title="第%s册 · %s《%s》" % (b["vol"], b["subject"], b["title"]),
+                                       page_number=pidx, parent=sec)
+                    cnt += 1
             with open(pdf, "wb") as f:
                 w.write(f)
             print("  + metadata: 作者 kimmking · outline: %d 个书签 / %d 页" % (cnt, n))
@@ -1580,6 +1731,7 @@ FILES = [
     ("poster-third.html", poster_third),
     ("poster-fourth.html", poster_fourth),
     ("poster-fifth.html", poster_fifth),
+    ("poster-sixth.html", poster_sixth),
     ("poster-all.html", poster_all),
 ]
 FILES += [("book-%s.html" % b["slug"], (lambda b=b: poster_book(b))) for b in BOOKS]
