@@ -1,0 +1,549 @@
+{
+ "title": "一群人是怎么「社会」起来的？",
+ "sub": "从社会化到社会学的想象力 · 25 个关于「群体与结构」的问题",
+ "vol": "第三十九册 · 社会上",
+ "kicker": "给 12 — 15 岁",
+ "coverA": "一群人是怎么",
+ "coverB": "「社会」起来的？",
+ "meta": "第三十九册 · 社会上 &nbsp;|&nbsp; 八章 · 三十张人物卡 · 三十六张图 · 一条群体线",
+ "out": "soc1",
+ "footer": "<b>《一群人是怎么「社会」起来的？》</b>· 第三十九册 社会上 · 全本 · 序章至附录",
+ "lines": [
+  "red",
+  "teal",
+  "gold"
+ ],
+ "palette": {
+  "paper": "#f5f1e6",
+  "ink": "#201c18",
+  "ink2": "#4a443c",
+  "ink3": "#8b8272",
+  "line": "#d9d0bd",
+  "red": "#8a3a24",
+  "teal": "#2c4f5a",
+  "gold": "#a67f28",
+  "dark_paper": "#16130f",
+  "dark_ink": "#ece5d8",
+  "dark_ink2": "#b8b0a0",
+  "dark_ink3": "#8d8574",
+  "dark_line": "#38332a",
+  "dark_red": "#d08a6a",
+  "dark_teal": "#7fb0bd",
+  "dark_gold": "#d4b268"
+ },
+ "people": {
+  "ferguson": {
+   "nm": "弗格森",
+   "en": "ADAM FERGUSON",
+   "yr": "1723 — 1816",
+   "robe": "#5a3d2e",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "short",
+   "face": "wide",
+   "glasses": false,
+   "q": "钟表匠不认识秩序，秩序却自己排齐了。",
+   "qs": "1767 年论文",
+   "kw": [
+    "自发秩序",
+    "道德哲学"
+   ]
+  },
+  "tarde": {
+   "nm": "塔德",
+   "en": "GABRIEL TARDE",
+   "yr": "1843 — 1904",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "full",
+   "face": "wide",
+   "glasses": true,
+   "q": "社会就是模仿的世界——一层浪追着一层浪。",
+   "qs": "模仿律",
+   "kw": [
+    "模仿",
+    "浪潮"
+   ]
+  },
+  "thomas": {
+   "nm": "托马斯",
+   "en": "W. I. THOMAS",
+   "yr": "1863 — 1947",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "short",
+   "face": "wide",
+   "glasses": false,
+   "q": "人把情境定义成真，后果就是真的。",
+   "qs": "情境定义",
+   "kw": [
+    "情境定义",
+    "波兰农民"
+   ]
+  },
+  "mead": {
+   "nm": "米德",
+   "en": "GEORGE H. MEAD",
+   "yr": "1863 — 1931",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "自己跟自己说话——「我」就是这么生出来的。",
+   "qs": "概化他人",
+   "kw": [
+    "概化他人",
+    "符号互动论"
+   ]
+  },
+  "cooley": {
+   "nm": "库利",
+   "en": "CHARLES COOLEY",
+   "yr": "1864 — 1929",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "我在你的眼睛里看见的，就是我。",
+   "qs": "镜中我",
+   "kw": [
+    "镜中我",
+    "初级群体"
+   ]
+  },
+  "dewey": {
+   "nm": "杜威",
+   "en": "JOHN DEWEY",
+   "yr": "1859 — 1952",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "教育不是灌满，是经验的重新编排。",
+   "qs": "做中学",
+   "kw": [
+    "民主与教育",
+    "经验"
+   ],
+   "beardcol": "#cfc4ae"
+  },
+  "goffman": {
+   "nm": "戈夫曼",
+   "en": "ERVING GOFFMAN",
+   "yr": "1922 — 1982",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "幕布一拉开，人人都在演。",
+   "qs": "前台与后台",
+   "kw": [
+    "拟剧论",
+    "面子工夫"
+   ]
+  },
+  "linton": {
+   "nm": "林顿",
+   "en": "RALPH LINTON",
+   "yr": "1893 — 1953",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "地位是位置，角色是坐法。",
+   "qs": "人的研究",
+   "kw": [
+    "地位与角色",
+    "文化与人格"
+   ]
+  },
+  "turner": {
+   "nm": "特纳",
+   "en": "VICTOR TURNER",
+   "yr": "1920 — 1983",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": false,
+   "q": "门里谁也不是——同路人就是这么结的。",
+   "qs": "阈限",
+   "kw": [
+    "阈限",
+    "同路人"
+   ]
+  },
+  "simmel": {
+   "nm": "齐美尔",
+   "en": "GEORG SIMMEL",
+   "yr": "1858 — 1918",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "pointed",
+   "face": "wide",
+   "glasses": false,
+   "q": "多一个人，就多三种站位。",
+   "qs": "二元与三元",
+   "kw": [
+    "二元三元",
+    "陌生人"
+   ],
+   "beardcol": "#9a9082"
+  },
+  "coser": {
+   "nm": "科泽",
+   "en": "LEWIS COSER",
+   "yr": "1913 — 2003",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "共同的敌人，是群体内部的胶水。",
+   "qs": "社会冲突的功能",
+   "kw": [
+    "冲突功能",
+    "外群体"
+   ]
+  },
+  "homans": {
+   "nm": "霍曼斯",
+   "en": "GEORGE HOMANS",
+   "yr": "1910 — 1989",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "小群体，就是每个人都来得及跟每个人说话。",
+   "qs": "人类群体",
+   "kw": [
+    "小群体",
+    "交换"
+   ]
+  },
+  "sorokin": {
+   "nm": "索罗金",
+   "en": "PITIRIM SOROKIN",
+   "yr": "1889 — 1968",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "short",
+   "face": "wide",
+   "glasses": false,
+   "q": "爬、滑、横着走——流动有三个方向。",
+   "qs": "社会流动",
+   "kw": [
+    "社会流动",
+    "分层"
+   ]
+  },
+  "bourdieu": {
+   "nm": "布迪厄",
+   "en": "PIERRE BOURDIEU",
+   "yr": "1930 — 2002",
+   "robe": "#3d4a52",
+   "disc": "#e9dfc9",
+   "hair": "wild",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "品味也是资本——最不露脸的那种。",
+   "qs": "区分",
+   "kw": [
+    "文化资本",
+    "区分"
+   ]
+  },
+  "warner": {
+   "nm": "华纳",
+   "en": "W. LLOYD WARNER",
+   "yr": "1898 — 1970",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "六级台阶，耶基城一级一级量过去。",
+   "qs": "耶基城",
+   "kw": [
+    "社会阶层",
+    "耶基城"
+   ]
+  },
+  "whyte": {
+   "nm": "怀特",
+   "en": "WILLIAM F. WHYTE",
+   "yr": "1914 — 2000",
+   "robe": "#4a443c",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "拄着拐走遍街角，把街头写成了书。",
+   "qs": "街角社会",
+   "kw": [
+    "参与观察",
+    "科纳维尔"
+   ]
+  },
+  "gans": {
+   "nm": "甘斯",
+   "en": "HERBERT GANS",
+   "yr": "1927 — 2025",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "同一个小区三种活法——「社区丧失」只是其一。",
+   "qs": "莱维敦人",
+   "kw": [
+    "社区",
+    "莱维敦"
+   ]
+  },
+  "oldenburg": {
+   "nm": "奥登堡",
+   "en": "RAY OLDENBURG",
+   "yr": "1932 — 2022",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": false,
+   "q": "家和办公室之外，人还差一个据点。",
+   "qs": "大美好地方",
+   "kw": [
+    "第三地方",
+    "非正式公共生活"
+   ]
+  },
+  "selznick": {
+   "nm": "塞尔兹尼克",
+   "en": "PHILIP SELZNICK",
+   "yr": "1919 — 2010",
+   "robe": "#4a443c",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "组织不只是机器，它会长出自己的灵魂。",
+   "qs": "TVA 与草根",
+   "kw": [
+    "制度化",
+    "TVA"
+   ]
+  },
+  "gouldner": {
+   "nm": "古德纳",
+   "en": "ALVIN GOULDNER",
+   "yr": "1920 — 1980",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "wavy",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": false,
+   "q": "监工攥着两样工人，各有一本账。",
+   "qs": "野猫矿工",
+   "kw": [
+    "世界主义",
+    "本地主义"
+   ]
+  },
+  "blau": {
+   "nm": "布劳",
+   "en": "PETER BLAU",
+   "yr": "1918 — 2002",
+   "robe": "#5a3d2e",
+   "disc": "#f0e6d4",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "五把尺子，量出任何组织的骨架。",
+   "qs": "组织结构",
+   "kw": [
+    "科层",
+    "交换与权力"
+   ]
+  },
+  "comte": {
+   "nm": "孔德",
+   "en": "AUGUSTE COMTE",
+   "yr": "1798 — 1857",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "同一个问题，三代问法：神、自然、规律。",
+   "qs": "三阶段",
+   "kw": [
+    "实证主义",
+    "三阶段律"
+   ],
+   "beardcol": "#b0a68f"
+  },
+  "ogburn": {
+   "nm": "奥格本",
+   "en": "W. F. OGBURN",
+   "yr": "1886 — 1959",
+   "robe": "#3d4a52",
+   "disc": "#e5d9c2",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "技术跑在前，规矩追在后——缺口就是麻烦。",
+   "qs": "文化滞后",
+   "kw": [
+    "文化滞后",
+    "社会变迁"
+   ]
+  },
+  "tonnies": {
+   "nm": "腾尼斯",
+   "en": "F. TÖNNIES",
+   "yr": "1855 — 1936",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "receding",
+   "beard": "full",
+   "face": "wide",
+   "glasses": false,
+   "q": "血缘与契约——两种把人编在一起的办法。",
+   "qs": "共同体与社会",
+   "kw": [
+    "共同体",
+    "社会"
+   ]
+  },
+  "mills": {
+   "nm": "米尔斯",
+   "en": "C. W. MILLS",
+   "yr": "1916 — 1962",
+   "robe": "#4a443c",
+   "disc": "#f0e6d4",
+   "hair": "wavy",
+   "beard": "none",
+   "face": "narrow",
+   "glasses": true,
+   "q": "传记与历史摆一起，愁就换了形状。",
+   "qs": "社会学的想象力",
+   "kw": [
+    "想象力",
+    "权力精英"
+   ]
+  },
+  "schutz": {
+   "nm": "舒茨",
+   "en": "ALFRED SCHUTZ",
+   "yr": "1899 — 1959",
+   "robe": "#3d4a52",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "同一个动作，三个方向问出三种答案。",
+   "qs": "生活世界",
+   "kw": [
+    "生活世界",
+    "因为与为了"
+   ]
+  },
+  "garfinkel": {
+   "nm": "加芬克尔",
+   "en": "HAROLD GARFINKEL",
+   "yr": "1917 — 2011",
+   "robe": "#5a3d2e",
+   "disc": "#e5d9c2",
+   "hair": "receding",
+   "beard": "stubble",
+   "face": "wide",
+   "glasses": false,
+   "q": "破坏一次规则，看不见的规则就显形。",
+   "qs": "民族方法学",
+   "kw": [
+    "民族方法学",
+    "破绽实验"
+   ]
+  },
+  "parsons": {
+   "nm": "帕森斯",
+   "en": "TALCOTT PARSONS",
+   "yr": "1902 — 1979",
+   "robe": "#4a443c",
+   "disc": "#e9dfc9",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": false,
+   "q": "一套理论接住全部——行动、系统、秩序。",
+   "qs": "社会系统",
+   "kw": [
+    "大理论",
+    "社会系统"
+   ]
+  },
+  "merton": {
+   "nm": "默顿",
+   "en": "R. K. MERTON",
+   "yr": "1910 — 2003",
+   "robe": "#3d4a52",
+   "disc": "#f0e6d4",
+   "hair": "receding",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "魔术师的艺名，后来把「中程」做成了名气。",
+   "qs": "社会理论与社会结构",
+   "kw": [
+    "中程理论",
+    "显潜功能"
+   ]
+  },
+  "fei": {
+   "nm": "费孝通",
+   "en": "FEI HSIAO-TONG",
+   "yr": "1910 — 2005",
+   "robe": "#5a3d2e",
+   "disc": "#eee4cf",
+   "hair": "cap",
+   "beard": "none",
+   "face": "wide",
+   "glasses": true,
+   "q": "以自己为中心一圈圈推出去——波纹一样的格局。",
+   "qs": "乡土中国",
+   "kw": [
+    "差序格局",
+    "乡土中国"
+   ]
+  }
+ }
+}

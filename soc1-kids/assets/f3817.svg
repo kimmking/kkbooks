@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="320" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">流动表</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">父辈子辈各一层——对角线之外都是流动（数字为示意）</text>
+<rect x="160" y="96" width="100" height="46" rx="3" fill="#eee7d6" fill-opacity=".9" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="210" y="123" font-size="11.5" text-anchor="middle" fill="#8a3a24">多</text>
+<rect x="270" y="96" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="320" y="123" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="380" y="96" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="430" y="123" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="160" y="150" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="210" y="177" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="270" y="150" width="100" height="46" rx="3" fill="#eee7d6" fill-opacity=".9" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="320" y="177" font-size="11.5" text-anchor="middle" fill="#8a3a24">多</text>
+<rect x="380" y="150" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="430" y="177" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="160" y="204" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="210" y="231" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="270" y="204" width="100" height="46" rx="3" fill="#fdfbf3" fill-opacity=".9" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="320" y="231" font-size="11.5" text-anchor="middle" fill="#8b8272">少</text>
+<rect x="380" y="204" width="100" height="46" rx="3" fill="#eee7d6" fill-opacity=".9" stroke="#8a3a24" stroke-width="1.2"/>
+<text x="430" y="231" font-size="11.5" text-anchor="middle" fill="#8a3a24">多</text>
+<text x="140" y="123" font-size="11" text-anchor="end" fill="#4a443c">父 · 高</text>
+<text x="140" y="177" font-size="11" text-anchor="end" fill="#4a443c">父 · 中</text>
+<text x="140" y="231" font-size="11" text-anchor="end" fill="#4a443c">父 · 低</text>
+<text x="210" y="250" font-size="11" text-anchor="middle" fill="#4a443c">子 · 高</text>
+<text x="320" y="250" font-size="11" text-anchor="middle" fill="#4a443c">子 · 中</text>
+<text x="430" y="250" font-size="11" text-anchor="middle" fill="#4a443c">子 · 低</text>
+<path d="M498,110 L498,230" fill="none" stroke="#8b8272" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="516" y="118" font-size="10.5" text-anchor="start" fill="#8b8272">对角线</text>
+<text x="516" y="136" font-size="10.5" text-anchor="start" fill="#8b8272">= 世袭区</text>
+<text x="516" y="168" font-size="10.5" text-anchor="start" fill="#8a3a24">对角线外</text>
+<text x="516" y="186" font-size="10.5" text-anchor="start" fill="#8a3a24">= 流动区</text>
+<text x="340" y="288" font-size="11.5" text-anchor="middle" fill="#8b8272">父亲的地位，在多大程度上决定儿子的地位?</text>
+</svg>

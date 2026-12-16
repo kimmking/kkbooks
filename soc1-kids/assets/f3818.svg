@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 292" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="292" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">再生产的接力棒</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">布迪厄：阶层不靠遗嘱传——靠饭桌、夸奖和兴趣班</text>
+<rect x="56" y="108" width="106" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M57.6,116 v32" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="109.0" y="134.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">家庭资本</text>
+<path d="M164,132 L176,132" fill="none" stroke="#8b8272" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="178" y="108" width="106" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M179.6,116 v32" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="231.0" y="134.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">学校评价</text>
+<path d="M286,132 L298,132" fill="none" stroke="#8b8272" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="300" y="108" width="106" height="48" rx="3" fill="#fdfbf3" stroke="#a67f28" stroke-width="1.2"/>
+<path d="M301.6,116 v32" stroke="#a67f28" stroke-width="3.5" stroke-linecap="round"/>
+<text x="353.0" y="134.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">学历</text>
+<path d="M408,132 L420,132" fill="none" stroke="#8b8272" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="422" y="108" width="106" height="48" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M423.6,116 v32" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="475.0" y="134.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">职业</text>
+<path d="M530,132 L542,132" fill="none" stroke="#8b8272" stroke-width="1.5" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="544" y="108" width="106" height="48" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M545.6,116 v32" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="597.0" y="134.53" font-size="11.5" text-anchor="middle" fill="#201c18" class="h">回到孩子</text>
+<path d="M558,160 Q400,226 160,164" fill="none" stroke="#8b8272" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="356" y="210" font-size="10.5" text-anchor="middle" fill="#8b8272">品味与习惯悄悄传回去</text>
+<text x="340" y="258" font-size="11.5" text-anchor="middle" fill="#8b8272">每一棒都显得「凭本事」——这正是它牢固的原因</text>
+</svg>

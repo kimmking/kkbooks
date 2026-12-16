@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 296" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="296" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">冲突的用处</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">科泽：外部的敌人，是内部胶水——但胶水也会遮丑</text>
+<rect x="56" y="100" width="256" height="108" rx="3" fill="#fdfbf3" stroke="#8b8272" stroke-width="1.2"/>
+<path d="M57.6,108 v92" stroke="#8b8272" stroke-width="3.5" stroke-linecap="round"/>
+<text x="184.0" y="139.74" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">没有外敌</text>
+<text x="184.0" y="156.75" font-size="10.5" text-anchor="middle" fill="#4a443c">摩擦都朝内</text>
+<text x="184.0" y="173.76000000000002" font-size="10.5" text-anchor="middle" fill="#4a443c">抱怨、分裂、旧账翻出来</text>
+<rect x="368" y="100" width="256" height="108" rx="3" fill="#eee7d6" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M369.6,108 v92" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="496.0" y="139.74" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">有了外敌</text>
+<text x="496.0" y="156.75" font-size="10.5" text-anchor="middle" fill="#4a443c">边界变厚</text>
+<text x="496.0" y="173.76000000000002" font-size="10.5" text-anchor="middle" fill="#4a443c">一致对外、内部团结上升</text>
+<path d="M316,154 L364,154" fill="none" stroke="#8b8272" stroke-width="1.6" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="340" y="142" font-size="10.5" text-anchor="middle" fill="#8b8272">威胁</text>
+<text x="180" y="232" font-size="10.5" text-anchor="middle" fill="#8b8272">内部摩擦</text>
+<text x="496" y="232" font-size="10.5" text-anchor="middle" fill="#8b8272">边界加固</text>
+<text x="340" y="262" font-size="11.5" text-anchor="middle" fill="#8b8272">冲突不总是病——有时是药；可药也能遮丑</text>
+</svg>

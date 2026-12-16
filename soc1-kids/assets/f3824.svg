@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="268" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">正式组织与非正式组织</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">塞尔兹尼克在 TVA 看见：组织不只是执行机器，还会长出自己的价值</text>
+<rect x="72" y="108" width="220" height="88" rx="3" fill="#fdfbf3" stroke="#2c4f5a" stroke-width="1.2"/>
+<path d="M73.6,116 v72" stroke="#2c4f5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="182.0" y="137.74" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">正式组织</text>
+<text x="182.0" y="154.75" font-size="10.5" text-anchor="middle" fill="#4a443c">章程 · 规则 · 目标</text>
+<text x="182.0" y="171.76000000000002" font-size="10.5" text-anchor="middle" fill="#4a443c">写在纸上的骨架</text>
+<rect x="388" y="108" width="220" height="88" rx="3" fill="#fdfbf3" stroke="#8a3a24" stroke-width="1.2"/>
+<path d="M389.6,116 v72" stroke="#8a3a24" stroke-width="3.5" stroke-linecap="round"/>
+<text x="498.0" y="137.74" font-size="12.5" text-anchor="middle" fill="#201c18" class="h">非正式组织</text>
+<text x="498.0" y="154.75" font-size="10.5" text-anchor="middle" fill="#4a443c">交情 · 忠诚 · 本地关系</text>
+<text x="498.0" y="171.76000000000002" font-size="10.5" text-anchor="middle" fill="#4a443c">跑在纸底下的血管</text>
+<circle cx="340" cy="152" r="42" fill="#eee7d6" stroke="#a67f28" stroke-width="1.4" fill-opacity=".9"/>
+<text x="340" y="156" font-size="12.5" text-anchor="middle" fill="#201c18">制度化</text>
+<text x="340" y="232" font-size="11.5" text-anchor="middle" fill="#8b8272">目标会换，关系留下——组织有了「自己」</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 328" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8272"/></marker><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2c4f5a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a67f28"/></marker></defs><rect width="680" height="328" fill="#f6f2e8"/><style>text{font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#201c18}.serif{font-family:"Songti SC","Noto Serif SC",serif}</style>
+<text x="56" y="40" font-size="17" text-anchor="start" fill="#201c18" class="h serif">垂直与水平流动</text>
+<text x="56" y="62" font-size="12" text-anchor="start" fill="#8b8272">索罗金 1927：给「流动」下了第一份系统定义</text>
+<rect x="220" y="96" width="240" height="48" fill="#eee7d6" fill-opacity=".8" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="340.0" y="124" font-size="11" text-anchor="middle" fill="#4a443c">高层</text>
+<rect x="250" y="150" width="180" height="48" fill="#fdfbf3" fill-opacity=".8" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="340.0" y="178" font-size="11" text-anchor="middle" fill="#4a443c">中层</text>
+<rect x="280" y="204" width="120" height="48" fill="#fdfbf3" fill-opacity=".8" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="340.0" y="232" font-size="11" text-anchor="middle" fill="#4a443c">低层</text>
+<path d="M478,226 L478,122" fill="none" stroke="#8a3a24" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="494" y="174" font-size="11" text-anchor="start" fill="#8a3a24">向上 · 爬</text>
+<path d="M566,122 L566,226" fill="none" stroke="#2c4f5a" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="580" y="174" font-size="11" text-anchor="start" fill="#2c4f5a">向下 · 滑</text>
+<path d="M140,174 L208,174" fill="none" stroke="#a67f28" stroke-width="2" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="174" y="162" font-size="11" text-anchor="middle" fill="#a67f28">平移</text>
+<text x="340" y="296" font-size="11.5" text-anchor="middle" fill="#8b8272">换城市换行业不换层——也是流动，只是横着走</text>
+</svg>
