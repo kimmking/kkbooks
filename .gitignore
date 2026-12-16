@@ -37,6 +37,7 @@ npm-debug.log*
 
 # ---- 外部 skill 安装 / 市场研究缓存（非书稿内容）----
 .loomy-skill-store-*/
+.loomy-skill-learned-*/
 
 # ---- 校对用截图（体积大且可重新生成；png 放行，留作正式位图资产）----
 *.jpg
